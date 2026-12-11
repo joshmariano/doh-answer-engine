@@ -28,6 +28,7 @@ RELEVANT = {
     "general": [],
     "travel_vaccines": [],
 }
+SKIP = {("immunizations", "processing_time")}  # not a meaningful question for a shot clinic
 PHONE_RE = re.compile(r"\b(?:1-)?(\d{3})[-.\s](\d{3})[-.\s](\d{4})\b")
 
 
@@ -53,7 +54,7 @@ def gaps(cards):
         for f, v in c["fields"].items():
             if v:
                 continue
-            if relevant is not None and f not in relevant:
+            if (relevant is not None and f not in relevant) or (c["id"], f) in SKIP:
                 continue
             reason = c.get("gap_reasons", {}).get(f)
             if reason is None and f in ("languages", "processing_time", "appointment") and c["area"] == "environmental_health":

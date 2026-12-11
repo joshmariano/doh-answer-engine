@@ -1,4 +1,4 @@
-# Results summary (crawl of Dec 11, 2026)
+# Results summary (crawl of 2026-12-11)
 
 Unofficial prototype built only from public DOH-Orange and floridahealth.gov pages. No patient data, no internal access.
 
@@ -25,7 +25,6 @@ Unofficial prototype built only from public DOH-Orange and floridahealth.gov pag
 - Septic systems (OSTDS permits and inspections): what to bring. No list of what to submit with a permit application on the county page.
 - Wells and drinking water: processing time. No turnaround time for well water test results.
 - Immunization Clinic (shots for children and adults): cost. The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children.
-- Immunization Clinic (shots for children and adults): processing time. Not applicable / not stated.
 - Immunization Clinic (shots for children and adults): language help. No language-assistance information on the Immunizations page.
 - School shot form (DH 680) and exemptions: processing time. No page says whether a DH 680 is printed same-day at the clinic.
 - School shot form (DH 680) and exemptions: language help. Not stated.
@@ -66,8 +65,8 @@ Held-out columns are the honest numbers: those questions were written after the 
 | + guard rules | 57.7 | 33.3 | 66.7 | 80 | **56.8** | 54 |
 | + service cards, router, handoff | 73.1 | 83.3 | 16.7 | 80 | **75.7** | 98.4 |
 
-Every card answer cites a quote that was verified verbatim against the source page (83 of 83 card citations). Cost per question is $0 and latency is under 5 ms because the card path uses no model.
+Every card answer cites a quote verified verbatim against its source page. Cost per question is $0 and latency is a few milliseconds because the card path uses no model.
 
-**Takeaways.** Cards plus handoffs cut wrong answers on unanswerable questions from 67% to 17% on held-out questions. The gap between dev (98%) and held-out (76%) is the keyword router overfitting to the questions it was built on; the plan's small-model router is the fix, and the held-out misses show exactly what it needs to learn (abbreviations like "birth cert", Spanish verb forms, questions phrased without a service keyword).
+**Takeaways.** On held-out questions, cards plus handoffs cut wrong answers to unanswerable questions from 66.7% to 16.7% and raised overall accuracy from 56.8% to 75.7%. The gap between dev (98.4%) and held-out (75.7%) is the keyword router overfitting to the questions it was built on; the plan's small-model router is the fix, and the held-out misses show what it needs to learn (abbreviations like "birth cert", Spanish verb forms, questions with no service keyword).
 
 Not run yet (need accounts): vector search, contextual retrieval, rerank, Claude + Citations for the long tail.

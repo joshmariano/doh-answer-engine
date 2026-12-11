@@ -11,4 +11,5 @@ python3 -m engine.verify_cards
 node evals/run.mjs
 python3 -m engine.audit
 python3 -m engine.build_demo
+python3 -m engine.results_md
 echo "Open web/index.html in a browser."

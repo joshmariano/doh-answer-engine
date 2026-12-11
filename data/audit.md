@@ -1,6 +1,6 @@
 # DOH-Orange public-page audit
 
-_Generated 2026-12-11T20:13:01+00:00 from 47 public documents. Unofficial prototype; public pages only._
+_Generated 2026-12-11T20:13:06+00:00 from 47 public documents. Unofficial prototype; public pages only._
 
 ## Conflicts (same fact, different values)
 
@@ -83,7 +83,6 @@ _Generated 2026-12-11T20:13:01+00:00 from 47 public documents. Unofficial protot
 - **Public pools and spas → Cost**: No crawled page states the cost.
 - **Public pools and spas → What to bring**: No crawled page states the what to bring.
 - **Wells and drinking water → What to bring**: No crawled page states the what to bring.
-- **Immunization Clinic (shots for children and adults) → Processing time**: No crawled page states the processing time.
 
 ## Staleness and broken links
 
