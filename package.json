@@ -1,0 +1,14 @@
+{
+  "name": "doh-answer-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cited service-card answer engine and public-page audit for DOH-Orange (unofficial prototype)",
+  "scripts": {
+    "eval": "node evals/run.mjs",
+    "ask": "node engine/ask.mjs"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "*"
+  }
+}

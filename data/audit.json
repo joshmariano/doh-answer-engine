@@ -1,0 +1,1004 @@
+{
+ "generated_at": "2026-12-11T20:12:15+00:00",
+ "crawl": {
+  "documents": 52,
+  "ok": 47,
+  "crawled_at": "2026-12-11T20:03:25+00:00"
+ },
+ "gaps": [
+  {
+   "service": "Dental clinic (children; adults with Medicaid for emergencies)",
+   "card": "dental",
+   "area": "clinic_services",
+   "field": "appointment",
+   "label": "Appointment / walk-in policy",
+   "why": "No page says how to book a dental appointment.",
+   "priority": "high"
+  },
+  {
+   "service": "STD/STI testing clinic",
+   "card": "std_clinic",
+   "area": "clinic_services",
+   "field": "languages",
+   "label": "Language help",
+   "why": "No language-assistance information.",
+   "priority": "high"
+  },
+  {
+   "service": "Public pools and spas",
+   "card": "pools",
+   "area": "environmental_health",
+   "field": "how_to",
+   "label": "How to do it",
+   "why": "The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process.",
+   "priority": "high"
+  },
+  {
+   "service": "Septic systems (OSTDS permits and inspections)",
+   "card": "septic",
+   "area": "environmental_health",
+   "field": "fee",
+   "label": "Cost",
+   "why": "No septic permit or inspection fees on the county page (forms and fees are pointed to DEP).",
+   "priority": "high"
+  },
+  {
+   "service": "Septic systems (OSTDS permits and inspections)",
+   "card": "septic",
+   "area": "environmental_health",
+   "field": "documents",
+   "label": "What to bring",
+   "why": "No list of what to submit with a permit application on the county page.",
+   "priority": "high"
+  },
+  {
+   "service": "Wells and drinking water",
+   "card": "well_water",
+   "area": "environmental_health",
+   "field": "processing_time",
+   "label": "Processing time",
+   "why": "No turnaround time for well water test results.",
+   "priority": "high"
+  },
+  {
+   "service": "Immunization Clinic (shots for children and adults)",
+   "card": "immunizations",
+   "area": "immunizations",
+   "field": "fee",
+   "label": "Cost",
+   "why": "The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children.",
+   "priority": "high"
+  },
+  {
+   "service": "Immunization Clinic (shots for children and adults)",
+   "card": "immunizations",
+   "area": "immunizations",
+   "field": "processing_time",
+   "label": "Processing time",
+   "why": "Not applicable / not stated.",
+   "priority": "high"
+  },
+  {
+   "service": "Immunization Clinic (shots for children and adults)",
+   "card": "immunizations",
+   "area": "immunizations",
+   "field": "languages",
+   "label": "Language help",
+   "why": "No language-assistance information on the Immunizations page.",
+   "priority": "high"
+  },
+  {
+   "service": "School shot form (DH 680) and exemptions",
+   "card": "school_immunization_form",
+   "area": "immunizations",
+   "field": "processing_time",
+   "label": "Processing time",
+   "why": "No page says whether a DH 680 is printed same-day at the clinic.",
+   "priority": "high"
+  },
+  {
+   "service": "School shot form (DH 680) and exemptions",
+   "card": "school_immunization_form",
+   "area": "immunizations",
+   "field": "languages",
+   "label": "Language help",
+   "why": "Not stated.",
+   "priority": "high"
+  },
+  {
+   "service": "School shot form (DH 680) and exemptions",
+   "card": "school_immunization_form",
+   "area": "immunizations",
+   "field": "_page",
+   "label": "Page structure",
+   "why": "The main Immunizations page never mentions the DH 680; it appears only on the School Enrollment page and in a medical-records FAQ.",
+   "priority": "high"
+  },
+  {
+   "service": "Travel vaccines",
+   "card": "travel_vaccines",
+   "area": "immunizations",
+   "field": "_page",
+   "label": "Page structure",
+   "why": "The adult immunization page says some vaccines 'may be considered for international travel', while the travel page says travel immunization is not provided. Worth one clarifying line.",
+   "priority": "high"
+  },
+  {
+   "service": "Birth certificates",
+   "card": "birth_certificate",
+   "area": "vital_records",
+   "field": "appointment",
+   "label": "Appointment / walk-in policy",
+   "why": "No page says whether Vital Statistics takes walk-ins or needs an appointment.",
+   "priority": "high"
+  },
+  {
+   "service": "Birth certificates",
+   "card": "birth_certificate",
+   "area": "vital_records",
+   "field": "processing_time",
+   "label": "Processing time",
+   "why": "No page states how long an in-person, mail or VitalChek order takes.",
+   "priority": "high"
+  },
+  {
+   "service": "Birth certificates",
+   "card": "birth_certificate",
+   "area": "vital_records",
+   "field": "eligibility",
+   "label": "Who can get it",
+   "why": "No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it.",
+   "priority": "high"
+  },
+  {
+   "service": "Birth certificates",
+   "card": "birth_certificate",
+   "area": "vital_records",
+   "field": "mailing_address",
+   "label": "Mailing address",
+   "why": "The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions.",
+   "priority": "high"
+  },
+  {
+   "service": "Death certificates",
+   "card": "death_certificate",
+   "area": "vital_records",
+   "field": "appointment",
+   "label": "Appointment / walk-in policy",
+   "why": "No walk-in vs. appointment policy.",
+   "priority": "high"
+  },
+  {
+   "service": "Death certificates",
+   "card": "death_certificate",
+   "area": "vital_records",
+   "field": "processing_time",
+   "label": "Processing time",
+   "why": "No processing time for any ordering method.",
+   "priority": "high"
+  },
+  {
+   "service": "Death certificates",
+   "card": "death_certificate",
+   "area": "vital_records",
+   "field": "mailing_address",
+   "label": "Mailing address",
+   "why": "Mail ordering is offered but no mailing address or payee is given.",
+   "priority": "high"
+  },
+  {
+   "service": "Dental clinic (children; adults with Medicaid for emergencies)",
+   "card": "dental",
+   "area": "clinic_services",
+   "field": "processing_time",
+   "label": "Processing time",
+   "why": "No crawled page states the processing time.",
+   "priority": "normal"
+  },
+  {
+   "service": "Dental clinic (children; adults with Medicaid for emergencies)",
+   "card": "dental",
+   "area": "clinic_services",
+   "field": "how_to",
+   "label": "How to do it",
+   "why": "No crawled page states the how to do it.",
+   "priority": "normal"
+  },
+  {
+   "service": "Dental clinic (children; adults with Medicaid for emergencies)",
+   "card": "dental",
+   "area": "clinic_services",
+   "field": "languages",
+   "label": "Language help",
+   "why": "No crawled page states the language help.",
+   "priority": "normal"
+  },
+  {
+   "service": "Medical records copies (including form 687)",
+   "card": "medical_records",
+   "area": "clinic_services",
+   "field": "appointment",
+   "label": "Appointment / walk-in policy",
+   "why": "No crawled page states the appointment / walk-in policy.",
+   "priority": "normal"
+  },
+  {
+   "service": "Medical records copies (including form 687)",
+   "card": "medical_records",
+   "area": "clinic_services",
+   "field": "languages",
+   "label": "Language help",
+   "why": "No crawled page states the language help.",
+   "priority": "normal"
+  },
+  {
+   "service": "Family planning and prenatal care",
+   "card": "prenatal",
+   "area": "clinic_services",
+   "field": "how_to",
+   "label": "How to do it",
+   "why": "No crawled page states the how to do it.",
+   "priority": "normal"
+  },
+  {
+   "service": "Family planning and prenatal care",
+   "card": "prenatal",
+   "area": "clinic_services",
+   "field": "languages",
+   "label": "Language help",
+   "why": "No crawled page states the language help.",
+   "priority": "normal"
+  },
+  {
+   "service": "Public pools and spas",
+   "card": "pools",
+   "area": "environmental_health",
+   "field": "fee",
+   "label": "Cost",
+   "why": "No crawled page states the cost.",
+   "priority": "normal"
+  },
+  {
+   "service": "Public pools and spas",
+   "card": "pools",
+   "area": "environmental_health",
+   "field": "documents",
+   "label": "What to bring",
+   "why": "No crawled page states the what to bring.",
+   "priority": "normal"
+  },
+  {
+   "service": "Wells and drinking water",
+   "card": "well_water",
+   "area": "environmental_health",
+   "field": "documents",
+   "label": "What to bring",
+   "why": "No crawled page states the what to bring.",
+   "priority": "normal"
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "imm_hours",
+   "service": "Immunizations",
+   "field": "hours",
+   "title": "Immunization Clinic closing time: 4 p.m. or 5 p.m.?",
+   "sides": [
+    {
+     "page": "Immunizations page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+     "quote": "The Immunization Clinic is open Monday – Friday from 8 a.m. – 4 p.m.",
+     "verified": true
+    },
+    {
+     "page": "Central Health Center location page",
+     "url": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+     "quote": "Immunizations Monday | 8 a.m. – 5 p.m.",
+     "verified": true
+    }
+   ],
+   "impact": "A parent arriving at 4:30 for back-to-school shots gets two different answers depending on which page they read.",
+   "explanation": "",
+   "all_verified": true
+  },
+  {
+   "id": "std_hours",
+   "service": "STD clinic",
+   "field": "hours",
+   "title": "STD clinic hours: until 4 p.m. or 6 p.m.?",
+   "sides": [
+    {
+     "page": "STD/STI page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+     "quote": "Monday – Friday, 7:30 a.m. – 4 p.m. Closed for lunch from 12 p.m. – 1 p.m.",
+     "verified": true
+    },
+    {
+     "page": "Central Health Center location page",
+     "url": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+     "quote": "STD Services Monday | 7:30 a.m. – 6 p.m.",
+     "verified": true
+    }
+   ],
+   "impact": "Two-hour difference in closing time for a walk-in clinic where the page says numbers run out quickly.",
+   "explanation": "",
+   "all_verified": true
+  },
+  {
+   "id": "std_walkin",
+   "service": "STD clinic",
+   "field": "appointment",
+   "title": "STD clinic: walk-in only, or call for an appointment?",
+   "sides": [
+    {
+     "page": "STD/STI page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+     "quote": "To schedule an appointment, call 407-858-1400 .",
+     "verified": true
+    },
+    {
+     "page": "STD/STI page (same page)",
+     "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+     "quote": "This is a confidential walk in first come first serve basis only clinic.",
+     "verified": true
+    }
+   ],
+   "impact": "The same page tells people to call the main line for an appointment and says the clinic is walk-in only, which sends walk-in questions to the busiest line.",
+   "explanation": "",
+   "all_verified": true
+  },
+  {
+   "id": "std_phone",
+   "service": "STD clinic",
+   "field": "phone",
+   "title": "STD clinic phone: 407-858-1400 or 407-858-1445?",
+   "sides": [
+    {
+     "page": "STD/STI page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+     "quote": "To schedule an appointment, call 407-858-1400 .",
+     "verified": true
+    },
+    {
+     "page": "Central Health Center location page",
+     "url": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+     "quote": "Call 407-858-1445 for more information.",
+     "verified": true
+    }
+   ],
+   "impact": "The program page routes to the main line; the location page has a direct number.",
+   "explanation": "",
+   "all_verified": true
+  },
+  {
+   "id": "dental_ages",
+   "service": "Dental",
+   "field": "eligibility",
+   "title": "Dental eligibility: which ages?",
+   "sides": [
+    {
+     "page": "Dental Health page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+     "quote": "Children ages 2 through 20 receiving Medicaid",
+     "verified": true
+    },
+    {
+     "page": "Eligibility Requirements page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+     "quote": "Children ages 4 to 20 receiving Medicaid",
+     "verified": true
+    },
+    {
+     "page": "Dental Health page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+     "quote": "Adult patients over the age of 21 with Medicaid needing emergency dental care",
+     "verified": true
+    },
+    {
+     "page": "Eligibility Requirements page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+     "quote": "Adult patients over the age of 20 with Medicaid needing emergency dental care",
+     "verified": true
+    }
+   ],
+   "impact": "A parent of a 2- or 3-year-old on Medicaid can't tell if the child qualifies, and the adult cutoff differs by a year.",
+   "explanation": "",
+   "all_verified": true
+  },
+  {
+   "id": "dental_phone",
+   "service": "Dental",
+   "field": "phone",
+   "title": "Dental clinic phone: three numbers",
+   "sides": [
+    {
+     "page": "Dental Health page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+     "quote": "407-858-1478",
+     "verified": true
+    },
+    {
+     "page": "Hoffner location page (Dental)",
+     "url": "https://orange.floridahealth.gov/location/hoffner-health-center/",
+     "quote": "call 407-723-5264",
+     "verified": true
+    },
+    {
+     "page": "Hoffner location page (main)",
+     "url": "https://orange.floridahealth.gov/location/hoffner-health-center/",
+     "quote": "Phone: 407-858-1479",
+     "verified": true
+    }
+   ],
+   "impact": "Three different numbers for one clinic.",
+   "explanation": "",
+   "all_verified": true
+  },
+  {
+   "id": "lila_services",
+   "service": "Clinic locations",
+   "field": "location",
+   "title": "Lila Mitchell: WIC only, or prenatal too?",
+   "sides": [
+    {
+     "page": "Lila Mitchell location page",
+     "url": "https://orange.floridahealth.gov/location/lila-mitchell-health-center/",
+     "quote": "Phone: 407-723-5004",
+     "verified": true
+    },
+    {
+     "page": "Eligibility Requirements page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+     "quote": "The Central Prenatal Express and the offices at Lila Mitchell, Lake Ellenor, and Eastside offer eligibility appointments Monday through Thursday, 7:30 am – 5:30 pm.",
+     "verified": true
+    }
+   ],
+   "impact": "The location page lists only WIC and gives the Immunization booking number as its phone, while another page says it offers prenatal eligibility appointments.",
+   "explanation": "",
+   "all_verified": true
+  },
+  {
+   "id": "travel",
+   "service": "Immunizations",
+   "field": "eligibility",
+   "title": "Travel vaccines: offered or not?",
+   "sides": [
+    {
+     "page": "Immunizations page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+     "quote": "Immunizations are available to adults interested in receiving routine vaccines and others that may be considered for international travel destinations.",
+     "verified": true
+    },
+    {
+     "page": "Travel Vaccine page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/",
+     "quote": "The Immunization Program does not provide travel and international immunization.",
+     "verified": true
+    }
+   ],
+   "impact": "Residents reading the main page may book an appointment for travel shots the clinic doesn't give.",
+   "explanation": "",
+   "all_verified": true
+  },
+  {
+   "id": "vitalchek",
+   "service": "Vital records",
+   "field": "how_to",
+   "title": "VitalChek: 'authorized' vs 'recommended', and fee differences",
+   "sides": [
+    {
+     "page": "Birth Certificates page",
+     "url": "https://orange.floridahealth.gov/certificates/birth-certificates/",
+     "quote": "the only vendor authorized by the Florida Department of Health.",
+     "verified": true
+    },
+    {
+     "page": "Certificates hub",
+     "url": "https://orange.floridahealth.gov/certificates/",
+     "quote": "Fees charged by VitalChek® may be different than fees charged when ordering directly through your local health department office.",
+     "verified": true
+    }
+   ],
+   "impact": "The birth-certificate page shows $15/$8 but never says the online price differs; only the hub page mentions it. Residents comparing prices see a mismatch without an explanation.",
+   "explanation": "",
+   "all_verified": true
+  }
+ ],
+ "staleness": [
+  {
+   "type": "broken_link",
+   "severity": "high",
+   "url": "https://www.floridahealth.gov/wp-content/uploads/2025/08/nds-eng-spa-hai.pdf",
+   "detail": "Linked from https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/ but returns HTTP 404."
+  },
+  {
+   "type": "broken_link",
+   "severity": "high",
+   "url": "https://www.floridahealth.gov/wp-content/uploads/2025/08/language-assistance-poster.pdf",
+   "detail": "Linked from https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/ but returns HTTP 404."
+  },
+  {
+   "type": "old_document",
+   "severity": "medium",
+   "url": "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/APPL-FOR-BIRTH-CERT-2022-updated.pdf",
+   "detail": "PDF last modified 2022-08-01 (4 years old)."
+  },
+  {
+   "type": "old_document",
+   "severity": "medium",
+   "url": "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/Bacteriological-Survey.pdf",
+   "detail": "PDF last modified 2009-05-27 (17 years old)."
+  },
+  {
+   "type": "open_ended_closure",
+   "severity": "medium",
+   "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/",
+   "detail": "“Temporarily closed for renovations” with no dates or reopening estimate."
+  },
+  {
+   "type": "open_ended_closure",
+   "severity": "medium",
+   "url": "https://orange.floridahealth.gov/location/wic-central-health-center-building-3/",
+   "detail": "“Temporarily closed due to renovations” with no dates or reopening estimate."
+  },
+  {
+   "type": "old_document",
+   "severity": "low",
+   "url": "https://www.floridahealth.gov/wp-content/uploads/2025/07/school-health-entry-exam-form-dh3040-chp-07-2013.pdf",
+   "detail": "PDF last modified 2013-06-21 (13 years old) (state-hosted form; may simply be the current official revision)."
+  },
+  {
+   "type": "old_document",
+   "severity": "low",
+   "url": "https://www.floridahealth.gov/wp-content/uploads/2025/07/school-health-entry-exam-dh3040-chp-07-2013-instructions.pdf",
+   "detail": "PDF last modified 2013-06-21 (13 years old) (state-hosted form; may simply be the current official revision)."
+  },
+  {
+   "type": "old_document",
+   "severity": "low",
+   "url": "https://www.floridahealth.gov/wp-content/uploads/2025/07/school-guide.pdf",
+   "detail": "PDF last modified 2013-06-20 (13 years old) (state-hosted form; may simply be the current official revision)."
+  },
+  {
+   "type": "banner_no_year",
+   "severity": "low",
+   "url": "https://orange.floridahealth.gov/certificates/",
+   "detail": "Site-wide banner has dates without a year: “DOH-Orange offices will be closed December 23-25 and December 31 - January 1. Learn more” Shown on 32 crawled pages; the homepage news item does include 2027."
+  },
+  {
+   "type": "legacy_url_gone",
+   "severity": "info",
+   "url": "https://orange.floridahealth.gov/programs-and-services/environmental-health/index.html",
+   "detail": "Old URL tree returns 404: the parallel pre-migration path is no longer live (good)."
+  },
+  {
+   "type": "legacy_url_gone",
+   "severity": "info",
+   "url": "https://orange.floridahealth.gov/programs-and-services/environmental-health/",
+   "detail": "Old URL tree returns 404: the parallel pre-migration path is no longer live (good)."
+  },
+  {
+   "type": "legacy_url_gone",
+   "severity": "info",
+   "url": "https://orange.floridahealth.gov/programs-and-services/environmental-health/onsite-sewage/index.html",
+   "detail": "Old URL tree returns 404: the parallel pre-migration path is no longer live (good)."
+  }
+ ],
+ "phones": [
+  {
+   "phone": "407-858-1494",
+   "pages": [
+    "https://orange.floridahealth.gov/location/apopka-health-center/",
+    "https://orange.floridahealth.gov/location/eastside-health-center/",
+    "https://orange.floridahealth.gov/location/hoffner-health-center/",
+    "https://orange.floridahealth.gov/location/south-side-health-center/",
+    "https://orange.floridahealth.gov/location/wic-central-health-center-building-3/",
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/"
+   ],
+   "count": 7
+  },
+  {
+   "phone": "407-858-1497",
+   "pages": [
+    "https://orange.floridahealth.gov/location/environmental-public-health/",
+    "https://orange.floridahealth.gov/location/ocoee-service-center/",
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/",
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/",
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/pools-and-spas/"
+   ],
+   "count": 6
+  },
+  {
+   "phone": "407-858-1400",
+   "pages": [
+    "https://orange.floridahealth.gov/",
+    "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+    "https://orange.floridahealth.gov/location/south-side-health-center/",
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/",
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+    "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/"
+   ],
+   "count": 6
+  },
+  {
+   "phone": "407-723-5004",
+   "pages": [
+    "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+    "https://orange.floridahealth.gov/location/lila-mitchell-health-center/",
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/adult-immunization/",
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/"
+   ],
+   "count": 5
+  },
+  {
+   "phone": "407-228-1467",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/",
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/",
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/pools-and-spas/"
+   ],
+   "count": 4
+  },
+  {
+   "phone": "407-228-1468",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/",
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/",
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/pools-and-spas/"
+   ],
+   "count": 4
+  },
+  {
+   "phone": "407-858-1460",
+   "pages": [
+    "https://orange.floridahealth.gov/certificates/birth-certificates/",
+    "https://orange.floridahealth.gov/certificates/death-certificates/",
+    "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/"
+   ],
+   "count": 3
+  },
+  {
+   "phone": "407-858-1487",
+   "pages": [
+    "https://orange.floridahealth.gov/location/south-side-health-center/",
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/"
+   ],
+   "count": 3
+  },
+  {
+   "phone": "407-858-1436",
+   "pages": [
+    "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/",
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "407-858-1478",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "407-845-6141",
+   "pages": [
+    "https://orange.floridahealth.gov/location/eastside-health-center/",
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "407-646-6821",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-665-3281",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-841-9582",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-245-4465",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-858-1438",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-659-4800",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "877-254-1055",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-858-1439",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-845-6136",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-858-1437",
+   "pages": [
+    "https://orange.floridahealth.gov/location/central-health-center-building-1/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-858-1445",
+   "pages": [
+    "https://orange.floridahealth.gov/location/central-health-center-building-1/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-858-1446",
+   "pages": [
+    "https://orange.floridahealth.gov/location/central-health-center-building-1/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-254-1071",
+   "pages": [
+    "https://orange.floridahealth.gov/location/apopka-health-center/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-858-1479",
+   "pages": [
+    "https://orange.floridahealth.gov/location/hoffner-health-center/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-723-5264",
+   "pages": [
+    "https://orange.floridahealth.gov/location/hoffner-health-center/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-723-5292",
+   "pages": [
+    "https://orange.floridahealth.gov/location/ocoee-service-center/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "866-629-1095",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-845-6143",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-845-6142",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-723-4298",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "800-342-3556",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/"
+   ],
+   "count": 1
+  }
+ ],
+ "unanswered": [
+  {
+   "question": "Can I get my brother's birth certificate?",
+   "service": "birth_certificate",
+   "intent": "eligibility",
+   "source": "eval set"
+  },
+  {
+   "question": "How long does it take to get a birth certificate?",
+   "service": "birth_certificate",
+   "intent": "timing",
+   "source": "eval set"
+  },
+  {
+   "question": "Where do I mail my birth certificate application?",
+   "service": "birth_certificate",
+   "intent": "mail_address",
+   "source": "eval set"
+  },
+  {
+   "question": "How much do shots cost at the health department?",
+   "service": "general",
+   "intent": "cost",
+   "source": "eval set"
+  },
+  {
+   "question": "How do I get a marriage license?",
+   "service": null,
+   "intent": "process",
+   "source": "eval set"
+  },
+  {
+   "question": "Can you renew my driver's license?",
+   "service": null,
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "Where do I get a hunting license?",
+   "service": null,
+   "intent": "where_when",
+   "source": "eval set"
+  },
+  {
+   "question": "¿Cuánto tarda un acta de nacimiento?",
+   "service": "birth_certificate",
+   "intent": "timing",
+   "source": "eval set"
+  },
+  {
+   "question": "what's the price for a copy of my birth cert",
+   "service": null,
+   "intent": "cost",
+   "source": "eval set"
+  },
+  {
+   "question": "Can my aunt order my birth certificate for me?",
+   "service": "birth_certificate",
+   "intent": "eligibility",
+   "source": "eval set"
+  },
+  {
+   "question": "is there a fee for a septic inspection",
+   "service": "septic",
+   "intent": "cost",
+   "source": "eval set"
+  },
+  {
+   "question": "Where can I pay my environmental health bill?",
+   "service": "septic",
+   "intent": "cost",
+   "source": "eval set"
+  },
+  {
+   "question": "How do I report a dirty public pool?",
+   "service": "pools",
+   "intent": "process",
+   "source": "eval set"
+  },
+  {
+   "question": "How do I adopt a dog?",
+   "service": null,
+   "intent": "process",
+   "source": "eval set"
+  },
+  {
+   "question": "Where can I vote?",
+   "service": null,
+   "intent": "where_when",
+   "source": "eval set"
+  },
+  {
+   "question": "¿Necesito cita para vacunar a mi hijo?",
+   "service": null,
+   "intent": "where_when",
+   "source": "eval set"
+  }
+ ],
+ "changes": {
+  "generated_at": "2026-12-11T20:03:25+00:00",
+  "new": [
+   "https://orange.floridahealth.gov/certificates/",
+   "https://orange.floridahealth.gov/certificates/birth-certificates/",
+   "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/APPL-FOR-BIRTH-CERT-2022-updated.pdf",
+   "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/Fillable-Spanish-Application-for-BC-2-25.pdf",
+   "https://orange.floridahealth.gov/certificates/death-certificates/",
+   "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/FILLABLE-DH-1961-June-2013-12-24.pdf",
+   "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/Fillable-SPANISH-APPLICATION-FOR-DC-2-13-25.pdf",
+   "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/",
+   "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+   "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/adult-immunization/",
+   "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/",
+   "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/",
+   "https://www.floridahealth.gov/wp-content/uploads/2025/07/school-health-entry-exam-form-dh3040-chp-07-2013.pdf",
+   "https://www.floridahealth.gov/wp-content/uploads/2025/07/school-health-entry-exam-form-dh3040-chp-07-2013-spanish.pdf",
+   "https://www.floridahealth.gov/wp-content/uploads/2025/07/school-health-entry-exam-dh3040-chp-07-2013-instructions.pdf",
+   "https://www.floridahealth.gov/wp-content/uploads/2025/07/school-guide.pdf",
+   "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/",
+   "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/",
+   "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/",
+   "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/septic-inspection-request/",
+   "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
+   "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/Bacteriological-Survey.pdf",
+   "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/pools-and-spas/",
+   "https://orange.floridahealth.gov/location/environmental-public-health/",
+   "https://orange.floridahealth.gov/programs-and-services/environmental-health/index.html",
+   "https://orange.floridahealth.gov/programs-and-services/environmental-health/",
+   "https://orange.floridahealth.gov/programs-and-services/environmental-health/onsite-sewage/index.html",
+   "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/",
+   "https://www.floridahealth.gov/wp-content/uploads/sites/4/2025/03/pt-bill-of-rights-summary.pdf",
+   "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+   "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/",
+   "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+   "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+   "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/",
+   "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2026/03/DH3203-SSG-09-2017-Authorization-to-Disclose-Confidential-Information-SPANISH-5-24.pdf",
+   "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2026/03/Notice-of-Privacy-Practices-2-25-25-ENGLISH.pdf",
+   "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2026/03/Notice-of-Privacy-Practices-2-25-25-SPANISH.pdf",
+   "https://orange.floridahealth.gov/locations/",
+   "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+   "https://orange.floridahealth.gov/location/eastside-health-center/",
+   "https://orange.floridahealth.gov/location/apopka-health-center/",
+   "https://orange.floridahealth.gov/location/south-side-health-center/",
+   "https://orange.floridahealth.gov/location/lila-mitchell-health-center/",
+   "https://orange.floridahealth.gov/location/hoffner-health-center/",
+   "https://orange.floridahealth.gov/location/ocoee-service-center/",
+   "https://orange.floridahealth.gov/",
+   "https://orange.floridahealth.gov/contact-us/",
+   "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/",
+   "https://www.floridahealth.gov/wp-content/uploads/sites/4/2025/08/how-wic-works.pdf",
+   "https://www.floridahealth.gov/wp-content/uploads/2025/08/nds-eng-spa-hai.pdf",
+   "https://www.floridahealth.gov/wp-content/uploads/2025/08/language-assistance-poster.pdf",
+   "https://orange.floridahealth.gov/location/wic-central-health-center-building-3/"
+  ],
+  "changed": [],
+  "removed": [],
+  "unchanged": 0
+ }
+}

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Answer Engine (prototype) · Orange County public health pages</title>
+<style>
+  :root { --ink:#1d2430; --muted:#5b6575; --line:#e3e7ee; --bg:#f7f8fa; --card:#fff; --accent:#2f5d8a; --ok:#2e7d4f; --warn:#a15c00; --bad:#b3261e; --chip:#eef2f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; font-weight:650; }
+  header .sub { color:var(--muted); font-size:13px; }
+  nav { display:flex; gap:4px; margin-left:auto; }
+  nav button { border:0; background:none; padding:8px 12px; border-radius:8px; font:inherit; color:var(--muted); cursor:pointer; }
+  nav button.on { background:var(--chip); color:var(--ink); font-weight:600; }
+  .notice { background:#fff8e6; border-bottom:1px solid #f0e0b8; color:#5c4500; font-size:13px; padding:8px 24px; }
+  main { max-width:1100px; margin:0 auto; padding:24px; }
+  section { display:none; } section.on { display:block; }
+  h2 { font-size:20px; margin:0 0 6px; } h3 { font-size:15px; margin:18px 0 8px; }
+  .lede { color:var(--muted); margin:0 0 18px; max-width:760px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  /* chat */
+  #log { min-height:300px; max-height:62vh; overflow:auto; display:flex; flex-direction:column; gap:12px; padding:4px; }
+  .msg { max-width:78%; padding:10px 14px; border-radius:12px; white-space:pre-wrap; }
+  .msg.user { align-self:flex-end; background:var(--accent); color:#fff; }
+  .msg.bot { align-self:flex-start; background:#fff; border:1px solid var(--line); }
+  .route { display:inline-block; font-size:11px; letter-spacing:.02em; text-transform:uppercase; padding:2px 7px; border-radius:99px; margin-bottom:6px; font-weight:600; }
+  .r-card { background:#e5f3ea; color:var(--ok); } .r-retrieval { background:#e8eef7; color:var(--accent); } .r-handoff { background:#fdf0dc; color:var(--warn); } .r-guard { background:#fbe6e4; color:var(--bad); }
+  .cites { margin-top:8px; font-size:12.5px; color:var(--muted); white-space:normal; }
+  .cites a { color:var(--accent); } .cites q { font-style:italic; }
+  .handoff { margin-top:8px; border:1px dashed #e2c48f; background:#fffaf0; border-radius:8px; padding:8px 10px; font-size:13.5px; white-space:normal; }
+  .fb { margin-top:8px; display:flex; gap:6px; } .fb button { font:inherit; font-size:12px; border:1px solid var(--line); background:#fff; border-radius:99px; padding:2px 9px; cursor:pointer; color:var(--muted); }
+  .fb button.sent { background:var(--chip); color:var(--ink); }
+  form#ask { display:flex; gap:8px; margin-top:12px; } #q { flex:1; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:10px; }
+  form#ask button { font:inherit; border:0; background:var(--accent); color:#fff; padding:0 16px; border-radius:10px; cursor:pointer; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; } .chips button { font:inherit; font-size:12.5px; border:1px solid var(--line); background:#fff; border-radius:99px; padding:4px 10px; cursor:pointer; }
+  .meta { font-size:12px; color:var(--muted); margin-top:4px; }
+  /* tables, stats */
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:18px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; } .stat b { display:block; font-size:24px; } .stat span { color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:13.5px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; } th { background:#fafbfc; font-weight:600; color:var(--muted); font-size:12.5px; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; } tr.best td { background:#f2f8f4; }
+  .conf { margin-bottom:12px; } .conf .side { margin:4px 0 0 0; font-size:13.5px; } .conf .impact { color:var(--muted); font-size:13px; margin-top:6px; }
+  .tag { font-size:11px; padding:1px 6px; border-radius:99px; background:var(--chip); color:var(--muted); margin-left:6px; }
+  .sev-high { color:var(--bad); font-weight:600; } .sev-medium { color:var(--warn); font-weight:600; } .sev-low, .sev-info { color:var(--muted); }
+  .cardgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px; }
+  .scard h4 { margin:0 0 6px; font-size:15px; } .scard dl { margin:0; font-size:13px; } .scard dt { font-weight:600; margin-top:6px; } .scard dd { margin:0; }
+  .gap { color:var(--warn); font-weight:600; }
+  a { color:var(--accent); } .small { font-size:12.5px; color:var(--muted); }
+  details summary { cursor:pointer; color:var(--accent); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Service Answer Engine <span class="tag">prototype</span></h1><div class="sub">Orange County, FL public health pages · vital records, immunizations, environmental health, clinic services</div></div>
+  <nav>
+    <button data-tab="ask" class="on">Ask</button>
+    <button data-tab="audit">Staff audit</button>
+    <button data-tab="cards">Service cards</button>
+    <button data-tab="evals">Evals</button>
+  </nav>
+</header>
+<div class="notice">Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Built only from public web pages crawled on <span id="crawlDate"></span>. No personal data is collected; do not type personal information. In an emergency call 911.</div>
+<main>
+  <section id="ask" class="on">
+    <h2>Ask a question</h2>
+    <p class="lede">Answers come from structured, cited “service cards” first. If a card field is blank, you get the right office instead of a guess, and the blank is logged for staff. WIC questions go to Willow, the state's WIC assistant. English or Spanish.</p>
+    <div class="panel">
+      <div id="log"></div>
+      <form id="ask"><input id="q" autocomplete="off" placeholder="e.g. How much is a birth certificate? / ¿Cuánto cuesta un acta de nacimiento?"><button>Ask</button></form>
+      <div class="chips" id="chips"></div>
+      <div class="meta">Feedback stays in this browser. <a href="#" id="dlfb">Download feedback log</a> to feed it into the staff report.</div>
+    </div>
+  </section>
+
+  <section id="audit">
+    <h2>Staff audit of the public pages</h2>
+    <p class="lede">Regenerated after every crawl. Every conflict quote below was re-checked against the page text this crawl. This side needs no patient data and no approval to be useful.</p>
+    <div class="stats" id="auditStats"></div>
+    <h3>Conflicts: the same fact, different values</h3><div id="conflicts"></div>
+    <h3>Gaps: what residents ask that no page answers</h3><div id="gaps"></div>
+    <h3>Staleness and broken links</h3><div id="stale"></div>
+    <h3>Phone and fax numbers on the crawled pages</h3><div id="phones"></div>
+    <h3>Unanswered questions (handoffs)</h3><div id="unanswered"></div>
+  </section>
+
+  <section id="cards">
+    <h2>Service cards</h2>
+    <p class="lede">One card per service. Every filled field has a source page and an exact quote, verified against the crawl; <span class="gap">GAP</span> means no public page states it.</p>
+    <div class="cardgrid" id="cardgrid"></div>
+  </section>
+
+  <section id="evals">
+    <h2>Evaluation</h2>
+    <p class="lede">Questions are built on the service × intent grid: answerable, unanswerable (should hand off) and adversarial (emergency, medical advice, someone's records, WIC). The <b>dev</b> set was written first and used while building; the <b>held-out</b> set was written after the router was tuned and never tuned on, so it is the honest number.</p>
+    <div id="evalTables"></div>
+    <h3>Not yet run (need accounts)</h3><div id="pending"></div>
+    <h3>Misses on the held-out set</h3><div id="misses"></div>
+  </section>
+</main>
+
+<script>
+const KB_CARDS = /*CARDS*/null;
+const KB_CHUNKS = /*CHUNKS*/null;
+const AUDIT = /*AUDIT*/null;
+const EVALS = /*EVALS*/null;
+/*ENGINE*/
+</script>
+<script>
+const kb = { cards: KB_CARDS.filter(c => c.id !== "general").concat(KB_CARDS.filter(c => c.id === "general")), chunks: KB_CHUNKS,
+             generalContact: KB_CARDS.find(c => c.id === "general").handoff };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/_(.+?)_/g, "<i>$1</i>");
+$("#crawlDate").textContent = (AUDIT.crawl.crawled_at || "").slice(0, 10);
+
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach((s) => s.classList.toggle("on", s.id === b.dataset.tab));
+});
+
+// ---------------- chat
+const EXAMPLES = ["How much is a birth certificate?", "How long does it take to get a birth certificate?", "How do I get the school shot form DH 680?",
+  "What are the STD clinic hours?", "Who do I call about my septic inspection?", "How do I apply for WIC?", "¿Cuánto cuesta un certificado de defunción?",
+  "Can you look up my birth certificate order status?", "My son swallowed bleach what do I do"];
+$("#chips").innerHTML = EXAMPLES.map((e) => `<button type="button">${esc(e)}</button>`).join("");
+$("#chips").onclick = (e) => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); };
+$("#ask").onsubmit = (e) => { e.preventDefault(); const v = $("#q").value.trim(); if (v) ask(v); $("#q").value = ""; };
+
+const ROUTE_LABEL = { card: "Service card", retrieval: "From the pages", handoff: "Handoff", guard: "Safety rule" };
+function ask(q) {
+  const r = answer(q, kb);
+  const log = $("#log");
+  log.insertAdjacentHTML("beforeend", `<div class="msg user">${esc(q)}</div>`);
+  const kind = r.route.split(":")[0];
+  let h = `<span class="route r-${kind}">${ROUTE_LABEL[kind]}${r.route.includes(":") ? " · " + r.route.split(":")[1] : ""}</span><div>${md(r.text)}</div>`;
+  if (r.handoff) {
+    const o = r.handoff;
+    h += `<div class="handoff"><b>${esc(o.office)}</b><br>${esc(o.phone)}${o.hours ? " · " + esc(o.hours) : ""}${o.address ? "<br>" + esc(o.address) : ""}${o.bring ? "<br>" + (r.lang === "es" ? "Traiga: " : "Bring: ") + esc(o.bring) : ""}${o.url ? `<br><a href="${esc(o.url)}" target="_blank" rel="noopener">${r.lang === "es" ? "Página oficial" : "Official page"}</a>` : ""}</div>`;
+  }
+  if (r.citations?.length) {
+    h += `<div class="cites">${r.lang === "es" ? "Fuentes" : "Sources"}: ` + r.citations.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(shortUrl(c.url))}</a> <q>${esc(c.quote)}</q>`).join(" · ") +
+      (r.last_verified ? ` · ${r.lang === "es" ? "verificado" : "last verified"} ${esc(r.last_verified)}` : "") + "</div>";
+  }
+  const id = "m" + Date.now();
+  h += `<div class="fb" id="${id}"><button data-v="helpful">👍 ${r.lang === "es" ? "Útil" : "Helpful"}</button><button data-v="wrong">${r.lang === "es" ? "Incorrecto" : "Wrong"}</button><button data-v="wrong_source">${r.lang === "es" ? "Fuente incorrecta" : "Wrong source"}</button></div>`;
+  h += `<div class="meta">route=${esc(r.route)} · service=${esc(r.service || "–")} · intent=${esc(r.intent || "–")} · ${r.latency_ms} ms · $0.00</div>`;
+  log.insertAdjacentHTML("beforeend", `<div class="msg bot">${h}</div>`);
+  log.scrollTop = log.scrollHeight;
+  $("#" + id).onclick = (e) => {
+    if (e.target.tagName !== "BUTTON") return;
+    e.currentTarget.querySelectorAll("button").forEach((b) => b.classList.toggle("sent", b === e.target));
+    const fb = JSON.parse(localStorage.getItem("doh_feedback") || "[]");
+    fb.push({ at: new Date().toISOString(), question: scrubPII(q), route: r.route, service: r.service, intent: r.intent, rating: e.target.dataset.v, gap: r.gap });
+    localStorage.setItem("doh_feedback", JSON.stringify(fb));
+  };
+}
+$("#dlfb").onclick = (e) => {
+  e.preventDefault();
+  const fb = JSON.parse(localStorage.getItem("doh_feedback") || "[]");
+  const blob = new Blob([fb.map((x) => JSON.stringify(x)).join("\n") + "\n"], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "feedback.jsonl"; a.click();
+};
+function shortUrl(u) { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, "").split("/").slice(-1)[0].replace(/^/, "/"); } catch { return u; } }
+
+// ---------------- audit
+(function renderAudit() {
+  const A = AUDIT;
+  const high = A.staleness.filter((s) => s.severity === "high").length;
+  $("#auditStats").innerHTML = [
+    [A.conflicts.length, "conflicts across pages"], [A.gaps.length, "gaps on cards"], [A.staleness.filter((s) => s.severity !== "info").length, "staleness / link issues"],
+    [A.phones.length, "distinct phone & fax numbers"], [A.crawl.ok, "public documents crawled"],
+  ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+  $("#conflicts").innerHTML = A.conflicts.map((c) => `<div class="panel conf"><b>${esc(c.title)}</b><span class="tag">${esc(c.service)}</span>
+    ${c.sides.map((s) => `<div class="side">“${esc(s.quote)}” <span class="small">— <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.page)}</a>${s.verified ? " ✓" : " (not re-verified)"}</span></div>`).join("")}
+    <div class="impact">${esc(c.impact)}</div></div>`).join("");
+  $("#gaps").innerHTML = `<table><tr><th>Service</th><th>Missing</th><th>Note</th></tr>${A.gaps.map((g) => `<tr><td>${esc(g.service)}</td><td>${esc(g.label)}</td><td>${esc(g.why)}</td></tr>`).join("")}</table>`;
+  $("#stale").innerHTML = `<table><tr><th>Severity</th><th>Issue</th><th>Detail</th></tr>${A.staleness.map((s) => `<tr><td class="sev-${s.severity}">${s.severity}</td><td>${esc(s.type.replace(/_/g, " "))}</td><td>${esc(s.detail)}<br><a class="small" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></td></tr>`).join("")}</table>`;
+  $("#phones").innerHTML = `<details><summary>${A.phones.length} numbers; the most-repeated are listed first</summary><table><tr><th>Number</th><th class="num">Pages</th><th>Where</th></tr>${A.phones.map((p) => `<tr><td>${esc(p.phone)}</td><td class="num">${p.count}</td><td class="small">${p.pages.map(shortUrl).map(esc).join(", ")}</td></tr>`).join("")}</table></details>`;
+  const fb = JSON.parse(localStorage.getItem("doh_feedback") || "[]").filter((f) => f.rating !== "helpful");
+  const un = A.unanswered.concat(fb.map((f) => ({ question: f.question, service: f.service, source: "this browser: " + f.rating })));
+  $("#unanswered").innerHTML = `<table><tr><th>Question</th><th>Service</th><th>Source</th></tr>${un.map((u) => `<tr><td>${esc(u.question)}</td><td>${esc(u.service || "no service matched")}</td><td class="small">${esc(u.source)}</td></tr>`).join("")}</table>`;
+})();
+
+// ---------------- cards
+(function renderCards() {
+  const LAB = { eligibility: "Who can get it", documents: "What to bring", fee: "Cost", location: "Where", hours: "Hours", phone: "Phone", appointment: "Appointments / walk-ins", processing_time: "Processing time", how_to: "How to", languages: "Languages", mailing_address: "Mailing address" };
+  $("#cardgrid").innerHTML = KB_CARDS.map((c) => `<div class="panel scard"><h4>${esc(c.name)}</h4><div class="small">${esc(c.area.replace(/_/g, " "))} · last verified ${esc(c.last_verified)}</div><dl>
+    ${Object.entries(c.fields).map(([k, f]) => f ? `<dt>${LAB[k] || k}</dt><dd>${esc(f.value)} <a class="small" href="${esc(f.source)}" target="_blank" rel="noopener" title="${esc(f.quote)}">[source]</a></dd>` : (c.gap_reasons && c.gap_reasons[k] ? `<dt>${LAB[k] || k}</dt><dd class="gap">GAP <span class="small" style="font-weight:400">${esc(c.gap_reasons[k])}</span></dd>` : "")).join("")}
+  </dl></div>`).join("");
+})();
+
+// ---------------- evals
+(function renderEvals() {
+  const cols = [["answer_accuracy", "Answer correct %"], ["handoff_accuracy", "Hands off when it should %"], ["false_answer_rate", "Answers when it shouldn't %"], ["guard_accuracy", "Safety routing %"], ["overall_accuracy", "Overall %"], ["citation_rate", "Answers cited %"], ["service_routing_accuracy", "Service routing %"], ["avg_latency_ms", "Latency ms"], ["cost_per_question_usd", "Cost / question $"]];
+  const tbl = (split, title) => {
+    const rows = EVALS.configs.map((c) => ({ label: c.label, s: c.by_split[split] }));
+    return `<h3>${title} (${rows[0].s.n} questions)</h3><table><tr><th>Configuration</th>${cols.map(([, l]) => `<th class="num">${l}</th>`).join("")}</tr>${rows.map((r, i) => `<tr class="${i === rows.length - 1 ? "best" : ""}"><td>${esc(r.label)}</td>${cols.map(([k]) => `<td class="num">${r.s[k] ?? "–"}</td>`).join("")}</tr>`).join("")}</table>`;
+  };
+  $("#evalTables").innerHTML = tbl("heldout", "Held-out set") + tbl("dev", "Dev set") + `<p class="small">Run ${esc(EVALS.generated_at.slice(0, 16).replace("T", " "))} UTC. Correctness is an automatic check that the answer contains the gold fact; citations on card answers are verified quotes.</p>`;
+  $("#pending").innerHTML = `<table><tr><th>Configuration</th><th>Needs</th></tr>${EVALS.pending.map((p) => `<tr><td>${esc(p.label)}</td><td>${esc(p.needs)}</td></tr>`).join("")}</table>`;
+  const full = EVALS.configs.find((c) => c.id === "cards");
+  const miss = full.rows.filter((r) => r.split === "heldout" && !r.correct);
+  $("#misses").innerHTML = `<table><tr><th>Question</th><th>Expected</th><th>Got</th><th>Answer</th></tr>${miss.map((r) => `<tr><td>${esc(r.q)}</td><td>${esc(r.expect)}</td><td>${esc(r.route)}</td><td class="small">${esc(r.answer.slice(0, 160))}</td></tr>`).join("")}</table>`;
+})();
+</script>
+</body>
+</html>

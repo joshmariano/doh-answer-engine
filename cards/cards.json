@@ -1,0 +1,1042 @@
+[
+ {
+  "id": "birth_certificate",
+  "area": "vital_records",
+  "name": "Birth certificates",
+  "name_es": "Actas de nacimiento",
+  "keywords": [
+   "birth certificate",
+   "birth certificates",
+   "birth record",
+   "vital records",
+   "vital statistics",
+   "certified copy",
+   "acta de nacimiento",
+   "certificado de nacimiento",
+   "partida de nacimiento",
+   "nacimiento",
+   "before 1930",
+   "vitalchek"
+  ],
+  "fields": {
+   "fee": {
+    "value": "$15 for a birth certificate; $8 for each additional certificate (ordered in person or by mail).",
+    "value_es": "$15 por acta de nacimiento; $8 por cada copia adicional (en persona o por correo).",
+    "quote": "$15 Birth Certificates",
+    "source": "https://orange.floridahealth.gov/certificates/birth-certificates/",
+    "note": "VitalChek (online) fees may differ from the office fees.",
+    "note_es": "Las tarifas de VitalChek (en línea) pueden ser diferentes a las de la oficina."
+   },
+   "documents": {
+    "value": "A valid (not expired) photo ID such as a driver's license, state ID, passport or military ID, plus a completed Birth Certificate Application (English or Spanish). For mailed requests, include a clear photocopy of the ID.",
+    "value_es": "Una identificación con foto vigente (licencia de conducir, ID estatal, pasaporte o ID militar) y la solicitud de acta de nacimiento completada (inglés o español). Si envía por correo, incluya una fotocopia clara de la identificación.",
+    "quote": "A valid form of photo identification such as a driver’s license, state-issued ID, passport, or military ID.",
+    "source": "https://orange.floridahealth.gov/certificates/birth-certificates/"
+   },
+   "location": {
+    "value": "Vital Statistics, Central Health Center Building 2: 807 West Church St., Orlando, FL 32805.",
+    "value_es": "Estadísticas Vitales, Central Health Center Edificio 2: 807 West Church St., Orlando, FL 32805.",
+    "quote": "807 West Church St., Orlando, FL 32805",
+    "source": "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/"
+   },
+   "hours": {
+    "value": "Monday to Friday, 8 a.m. to 5 p.m. Closed Saturday and Sunday.",
+    "value_es": "Lunes a viernes, 8 a.m. a 5 p.m. Cerrado sábado y domingo.",
+    "quote": "Monday | 8 a.m. – 5 p.m.",
+    "source": "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/"
+   },
+   "phone": {
+    "value": "407-858-1460 (Vital Statistics)",
+    "value_es": "407-858-1460 (Estadísticas Vitales)",
+    "quote": "407-858-1460",
+    "source": "https://orange.floridahealth.gov/certificates/birth-certificates/"
+   },
+   "appointment": null,
+   "processing_time": null,
+   "eligibility": null,
+   "mailing_address": null,
+   "how_to": {
+    "value": "Three ways: in person at the Vital Statistics office, by mail to that office, or online through VitalChek (the only vendor authorized by the Florida Department of Health). Births before 1930, and records under seal, must be requested from the state Bureau of Vital Statistics in Jacksonville.",
+    "value_es": "Tres formas: en persona en la oficina de Estadísticas Vitales, por correo a esa oficina, o en línea por VitalChek (el único proveedor autorizado). Los nacimientos antes de 1930 y los registros sellados se piden a la Oficina Estatal de Estadísticas Vitales en Jacksonville.",
+    "quote": "Orders may be placed online, by mail, or in-person.",
+    "source": "https://orange.floridahealth.gov/certificates/birth-certificates/"
+   },
+   "languages": {
+    "value": "Application available in English and Spanish.",
+    "value_es": "Solicitud disponible en inglés y español.",
+    "quote": "Birth Certificate Application Form ( English or Spanish )",
+    "source": "https://orange.floridahealth.gov/certificates/birth-certificates/"
+   }
+  },
+  "gap_reasons": {
+   "processing_time": "No page states how long an in-person, mail or VitalChek order takes.",
+   "eligibility": "No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it.",
+   "appointment": "No page says whether Vital Statistics takes walk-ins or needs an appointment.",
+   "mailing_address": "The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions."
+  },
+  "handoff": {
+   "office": "Vital Statistics (birth and death certificates)",
+   "office_es": "Estadísticas Vitales (actas de nacimiento y defunción)",
+   "phone": "407-858-1460",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "hours_es": "Lun–Vie 8 a.m.–5 p.m.",
+   "address": "807 West Church St., Orlando, FL 32805",
+   "bring": "Valid photo ID and the completed application",
+   "bring_es": "Identificación con foto vigente y la solicitud completada",
+   "url": "https://orange.floridahealth.gov/certificates/birth-certificates/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "death_certificate",
+  "area": "vital_records",
+  "name": "Death certificates",
+  "name_es": "Certificados de defunción",
+  "keywords": [
+   "death certificate",
+   "death certificates",
+   "death record",
+   "cause of death",
+   "certificado de defuncion",
+   "acta de defuncion",
+   "defuncion"
+  ],
+  "fields": {
+   "fee": {
+    "value": "$10 per death certificate.",
+    "value_es": "$10 por certificado de defunción.",
+    "quote": "$10 Death Certificate",
+    "source": "https://orange.floridahealth.gov/certificates/death-certificates/"
+   },
+   "documents": {
+    "value": "A legible copy of a valid driver's license, passport, state ID or military ID, plus a completed Death Certificate Application (English or Spanish) and the fee.",
+    "value_es": "Copia legible de licencia de conducir, pasaporte, ID estatal o militar vigente, la solicitud de certificado de defunción completada (inglés o español) y la tarifa.",
+    "quote": "A legible copy of a valid driver’s license, passport, state-issued ID, or military identification card must accompany all requests.",
+    "source": "https://orange.floridahealth.gov/certificates/death-certificates/"
+   },
+   "eligibility": {
+    "value": "The Orange office issues death certificates for Florida deaths from 2009 to present; earlier deaths go to the state Bureau of Vital Statistics in Jacksonville or VitalChek. To get the cause of death you must be a family member or legal representative.",
+    "value_es": "La oficina de Orange emite certificados para muertes en Florida desde 2009; las anteriores se piden a la Oficina Estatal en Jacksonville o por VitalChek. Para obtener la causa de muerte debe ser familiar o representante legal.",
+    "quote": "You must be a family member or legal representative when requesting cause of death.",
+    "source": "https://orange.floridahealth.gov/certificates/death-certificates/"
+   },
+   "location": {
+    "value": "Vital Statistics, Central Health Center Building 2: 807 West Church St., Orlando, FL 32805.",
+    "value_es": "Estadísticas Vitales: 807 West Church St., Orlando, FL 32805.",
+    "quote": "807 West Church St., Orlando, FL 32805",
+    "source": "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/"
+   },
+   "hours": {
+    "value": "Monday to Friday, 8 a.m. to 5 p.m. Closed weekends.",
+    "value_es": "Lunes a viernes, 8 a.m. a 5 p.m. Cerrado fines de semana.",
+    "quote": "Monday | 8 a.m. – 5 p.m.",
+    "source": "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/"
+   },
+   "phone": {
+    "value": "407-858-1460 (Vital Statistics)",
+    "value_es": "407-858-1460 (Estadísticas Vitales)",
+    "quote": "407-858-1460",
+    "source": "https://orange.floridahealth.gov/certificates/death-certificates/"
+   },
+   "how_to": {
+    "value": "In person or by mail at the Vital Statistics office, or online through VitalChek. Deaths before 2009 must be requested from the state Bureau of Vital Statistics in Jacksonville or through VitalChek.",
+    "value_es": "En persona o por correo en la oficina de Estadísticas Vitales, o en línea por VitalChek. Las muertes antes de 2009 se piden a la Oficina Estatal en Jacksonville o por VitalChek.",
+    "quote": "Any death prior to 2009 must be requested from the Florida Department of Health’s Bureau of Vital Statistics in Jacksonville or through VitalChek® .",
+    "source": "https://orange.floridahealth.gov/certificates/death-certificates/"
+   },
+   "appointment": null,
+   "processing_time": null,
+   "mailing_address": null,
+   "languages": {
+    "value": "Application available in English and Spanish.",
+    "value_es": "Solicitud disponible en inglés y español.",
+    "quote": "Death Certificate Application ( English or Spanish )",
+    "source": "https://orange.floridahealth.gov/certificates/death-certificates/"
+   }
+  },
+  "gap_reasons": {
+   "processing_time": "No processing time for any ordering method.",
+   "appointment": "No walk-in vs. appointment policy.",
+   "mailing_address": "Mail ordering is offered but no mailing address or payee is given."
+  },
+  "handoff": {
+   "office": "Vital Statistics",
+   "office_es": "Estadísticas Vitales",
+   "phone": "407-858-1460",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "hours_es": "Lun–Vie 8 a.m.–5 p.m.",
+   "address": "807 West Church St., Orlando, FL 32805",
+   "url": "https://orange.floridahealth.gov/certificates/death-certificates/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "immunizations",
+  "area": "immunizations",
+  "name": "Immunization Clinic (shots for children and adults)",
+  "name_es": "Clínica de vacunas (niños y adultos)",
+  "keywords": [
+   "immunization clinic",
+   "flu shot",
+   "hpv",
+   "tetanus",
+   "hepatitis",
+   "shingles",
+   "mmr",
+   "clinica de vacunas",
+   "book a vaccine",
+   "vaccine appointment"
+  ],
+  "weak_keywords": [
+   "immunization",
+   "immunizations",
+   "vaccine",
+   "vaccines",
+   "vaccination",
+   "shot",
+   "shots",
+   "vacuna",
+   "vacunas",
+   "vacunacion",
+   "inyeccion"
+  ],
+  "fields": {
+   "documents": {
+    "value": "Your picture ID and all previous immunization records for each person getting shots. Prior records must be available before or at the visit.",
+    "value_es": "Su identificación con foto y todos los registros de vacunas anteriores de cada persona que se vacunará. Los registros deben estar disponibles antes o durante la visita.",
+    "quote": "Please bring your picture ID and all previous immunization records for each individual needing services to your appointment",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/"
+   },
+   "hours": {
+    "value": "Monday to Friday, 8 a.m. to 4 p.m. (per the Immunizations page).",
+    "value_es": "Lunes a viernes, 8 a.m. a 4 p.m. (según la página de Vacunas).",
+    "quote": "The Immunization Clinic is open Monday – Friday from 8 a.m. – 4 p.m.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+    "note": "The Central Health Center location page lists Immunizations as 8 a.m. to 5 p.m.; confirm closing time by phone.",
+    "note_es": "La página de ubicación del Central Health Center indica 8 a.m. a 5 p.m.; confirme la hora de cierre por teléfono."
+   },
+   "location": {
+    "value": "Central Health Center, 832 West Central Blvd., Orlando, FL 32805.",
+    "value_es": "Central Health Center, 832 West Central Blvd., Orlando, FL 32805.",
+    "quote": "832 West Central Blvd., Orlando, FL 32805",
+    "source": "https://orange.floridahealth.gov/location/central-health-center-building-1/"
+   },
+   "appointment": {
+    "value": "By appointment: call 407-723-5004 or book online.",
+    "value_es": "Con cita: llame al 407-723-5004 o reserve en línea.",
+    "quote": "To schedule your appointment, call 407-723-5004 or book online .",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/"
+   },
+   "phone": {
+    "value": "407-723-5004 (Immunizations)",
+    "value_es": "407-723-5004 (Vacunas)",
+    "quote": "407-723-5004",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/"
+   },
+   "how_to": {
+    "value": "Call 407-723-5004 or book online, then bring photo ID and prior shot records to the appointment.",
+    "value_es": "Llame al 407-723-5004 o reserve en línea, y lleve identificación con foto y registros de vacunas anteriores a la cita.",
+    "quote": "To schedule your appointment, call 407-723-5004 or book online .",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/"
+   },
+   "fee": null,
+   "eligibility": {
+    "value": "Children and adults. Adult vaccines are available for a fee; Medicaid is accepted for eligible people 19–20, and Medicare for flu and pneumonia. Some adult vaccines need a written prescription.",
+    "value_es": "Niños y adultos. Las vacunas para adultos tienen costo; se acepta Medicaid para personas elegibles de 19–20 años y Medicare para gripe y neumonía. Algunas requieren receta escrita.",
+    "quote": "The following adult immunizations are available for a fee.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/adult-immunization/"
+   },
+   "processing_time": null,
+   "languages": null
+  },
+  "gap_reasons": {
+   "fee": "The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children.",
+   "languages": "No language-assistance information on the Immunizations page.",
+   "processing_time": "Not applicable / not stated."
+  },
+  "handoff": {
+   "office": "Immunization Clinic",
+   "office_es": "Clínica de vacunas",
+   "phone": "407-723-5004",
+   "hours": "Mon–Fri 8 a.m.–4 p.m.",
+   "hours_es": "Lun–Vie 8 a.m.–4 p.m.",
+   "address": "832 West Central Blvd., Orlando, FL 32805",
+   "bring": "Photo ID and all previous shot records",
+   "bring_es": "Identificación con foto y todos los registros de vacunas",
+   "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "school_immunization_form",
+  "area": "immunizations",
+  "name": "School shot form (DH 680) and exemptions",
+  "name_es": "Formulario escolar de vacunas (DH 680) y exenciones",
+  "keywords": [
+   "dh 680",
+   "dh680",
+   "680",
+   "school shot",
+   "school shots",
+   "school form",
+   "school immunization",
+   "school enrollment",
+   "enroll",
+   "kindergarten",
+   "school entry",
+   "back to school",
+   "exemption",
+   "religious exemption",
+   "dh 681",
+   "681",
+   "school-age",
+   "school age",
+   "school physical",
+   "formulario escolar",
+   "escuela",
+   "exencion",
+   "matricula"
+  ],
+  "fields": {
+   "how_to": {
+    "value": "Florida schools require Form DH 680 (Florida Certification of Immunization). It is not available to the public: a licensed Florida physician, APRN or the county health department completes it, usually printed from Florida SHOTS. Bring your child's complete immunization history. DOH-Orange provides the 680 (and religious exemption) only through the Immunization Clinic (407-723-5004).",
+    "value_es": "Las escuelas de Florida exigen el Formulario DH 680 (Certificación de Vacunación de Florida). No está disponible al público: lo completa un médico o APRN con licencia en Florida o el departamento de salud del condado, normalmente impreso desde Florida SHOTS. Lleve el historial completo de vacunas de su hijo. DOH-Orange entrega el 680 (y la exención religiosa) solo en la Clínica de Vacunas (407-723-5004).",
+    "quote": "The Florida Certification of Immunization, Form DH 680, must be used to document the immunizations required for enrollment and attendance in Florida schools.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/"
+   },
+   "documents": {
+    "value": "Your child's complete immunization history (records from other states or countries count), and ID.",
+    "value_es": "El historial completo de vacunas de su hijo (se aceptan registros de otros estados o países) e identificación.",
+    "quote": "It is recommended that parents obtain a copy of the child’s complete immunization history before leaving the current state of residence.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/"
+   },
+   "eligibility": {
+    "value": "Required for school entry, attendance or transfer. Religious exemption is Form DH 681 from a county health department; temporary or permanent medical exemptions are documented on the DH 680 by a private health care provider.",
+    "value_es": "Se requiere para entrar, asistir o transferirse a una escuela. La exención religiosa es el Formulario DH 681 del departamento de salud; las exenciones médicas las documenta un proveedor privado en el DH 680.",
+    "quote": "Form DH 681, Religious Exemption From Immunization, is issued if immunizations are in conflict with the religious tenets and practices of the child’s parent or guardian.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/"
+   },
+   "fee": {
+    "value": "Free school-age immunization events (up to age 18) are held at the Global Family Welcome Center; appointments required (407-858-1438). The clinic's own fee for a 680 is not published.",
+    "value_es": "Hay eventos de vacunación gratis para niños en edad escolar (hasta 18 años) en el Global Family Welcome Center; se requiere cita (407-858-1438). El costo del 680 en la clínica no está publicado.",
+    "quote": "No Cost",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/"
+   },
+   "phone": {
+    "value": "407-723-5004 (Immunization Clinic)",
+    "value_es": "407-723-5004 (Clínica de vacunas)",
+    "quote": "The immunization form needed for school admittance (680) or religious exemption will only be provided through the immunization clinic",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
+   },
+   "hours": {
+    "value": "Immunization Clinic: Monday to Friday, 8 a.m. to 4 p.m.",
+    "value_es": "Clínica de vacunas: lunes a viernes, 8 a.m. a 4 p.m.",
+    "quote": "The Immunization Clinic is open Monday – Friday from 8 a.m. – 4 p.m.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/"
+   },
+   "location": {
+    "value": "Central Health Center, 832 West Central Blvd., Orlando, FL 32805.",
+    "value_es": null,
+    "quote": "832 West Central Blvd., Orlando, FL 32805",
+    "source": "https://orange.floridahealth.gov/location/central-health-center-building-1/"
+   },
+   "appointment": {
+    "value": "Appointments are required for the free school-age events; the clinic books at 407-723-5004.",
+    "value_es": "Se requiere cita para los eventos gratis; la clínica agenda al 407-723-5004.",
+    "quote": "Appointments are required",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/"
+   },
+   "processing_time": null,
+   "languages": null
+  },
+  "gap_reasons": {
+   "processing_time": "No page says whether a DH 680 is printed same-day at the clinic.",
+   "languages": "Not stated.",
+   "_page": "The main Immunizations page never mentions the DH 680; it appears only on the School Enrollment page and in a medical-records FAQ."
+  },
+  "handoff": {
+   "office": "Immunization Clinic",
+   "office_es": "Clínica de vacunas",
+   "phone": "407-723-5004",
+   "hours": "Mon–Fri 8 a.m.–4 p.m.",
+   "hours_es": "Lun–Vie 8 a.m.–4 p.m.",
+   "address": "832 West Central Blvd., Orlando, FL 32805",
+   "bring": "Your child's full shot history and photo ID",
+   "bring_es": "Historial completo de vacunas e identificación con foto",
+   "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "travel_vaccines",
+  "area": "immunizations",
+  "name": "Travel vaccines",
+  "name_es": "Vacunas para viajes",
+  "keywords": [
+   "travel vaccine",
+   "travel vaccines",
+   "travel shots",
+   "yellow fever",
+   "typhoid",
+   "international travel",
+   "traveling abroad",
+   "vacunas para viaje",
+   "viaje"
+  ],
+  "fields": {
+   "eligibility": {
+    "value": "DOH-Orange's Immunization Program does not provide travel and international immunizations. Options listed: ORHS Health Services for Travelers (407-646-6821), DOH-Seminole (407-665-3281), Passport Health (407-841-9582).",
+    "value_es": "El programa de vacunas de DOH-Orange no ofrece vacunas para viajes internacionales. Opciones: ORHS Health Services for Travelers (407-646-6821), DOH-Seminole (407-665-3281), Passport Health (407-841-9582).",
+    "quote": "The Immunization Program does not provide travel and international immunization.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/"
+   },
+   "phone": {
+    "value": "ORHS Health Services for Travelers 407-646-6821; DOH-Seminole 407-665-3281; Passport Health 407-841-9582.",
+    "value_es": null,
+    "quote": "407-646-6821",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/"
+   },
+   "how_to": {
+    "value": "Contact one of the listed travel-vaccine providers; travel services are by appointment only.",
+    "value_es": "Comuníquese con uno de los proveedores indicados; los servicios de viaje son solo con cita.",
+    "quote": "Travel Services are by appointment only.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/"
+   },
+   "fee": null,
+   "documents": null,
+   "location": null,
+   "hours": null,
+   "appointment": null,
+   "processing_time": null,
+   "languages": null
+  },
+  "gap_reasons": {
+   "_page": "The adult immunization page says some vaccines 'may be considered for international travel', while the travel page says travel immunization is not provided. Worth one clarifying line."
+  },
+  "handoff": {
+   "office": "Immunization Clinic",
+   "phone": "407-723-5004",
+   "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "septic",
+  "area": "environmental_health",
+  "name": "Septic systems (OSTDS permits and inspections)",
+  "name_es": "Sistemas sépticos (permisos e inspecciones)",
+  "weak_keywords": [
+   "environmental health",
+   "environmental public health",
+   "salud ambiental"
+  ],
+  "keywords": [
+   "septic",
+   "septic tank",
+   "ostds",
+   "onsite sewage",
+   "drainfield",
+   "drain field",
+   "sewage",
+   "septic inspection",
+   "septic permit",
+   "myfloridaehpermit",
+   "ehpermit",
+   "invoice",
+   "septico",
+   "tanque septico",
+   "fosa septica"
+  ],
+  "fields": {
+   "phone": {
+    "value": "407-858-1497 (Environmental Public Health)",
+    "value_es": "407-858-1497 (Salud Pública Ambiental)",
+    "quote": "407-858-1497",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/"
+   },
+   "location": {
+    "value": "Environmental Public Health: 1001 Executive Center Drive, Suite 200, Orlando, FL 32803. Also served at the Ocoee Service Center, 475 Story Road, Suite 1, Ocoee.",
+    "value_es": "Salud Pública Ambiental: 1001 Executive Center Drive, Suite 200, Orlando, FL 32803. También en Ocoee Service Center, 475 Story Road, Suite 1, Ocoee.",
+    "quote": "1001 Executive Center Drive – Suite 200, Orlando, FL 32803",
+    "source": "https://orange.floridahealth.gov/location/environmental-public-health/"
+   },
+   "hours": {
+    "value": "Monday to Friday, 8 a.m. to 5 p.m. Closed weekends.",
+    "value_es": "Lunes a viernes, 8 a.m. a 5 p.m.",
+    "quote": "Monday | 8 a.m. – 5 p.m.",
+    "source": "https://orange.floridahealth.gov/location/environmental-public-health/"
+   },
+   "how_to": {
+    "value": "Contractors and homeowners request construction, final or private inspections with the online Septic Inspection Request form; requests submitted before 4:00 p.m. get a response the next business day. Bills can be paid in person, by mail, or at MyFloridaEHPermit.com. Private-provider inspection notices go to orangeevhprivateinspections@FLHealth.gov.",
+    "value_es": "Contratistas y propietarios piden inspecciones con el formulario en línea; las solicitudes antes de las 4:00 p.m. reciben respuesta el siguiente día hábil. Las facturas se pagan en persona, por correo o en MyFloridaEHPermit.com.",
+    "quote": "Any request forms submitted before 4:00pm will be responded to within the next business day.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/septic-inspection-request/"
+   },
+   "processing_time": {
+    "value": "Inspection requests submitted before 4:00 p.m. are responded to within the next business day. Permit review times are not published.",
+    "value_es": "Las solicitudes de inspección antes de las 4:00 p.m. reciben respuesta el siguiente día hábil. No se publican tiempos de revisión de permisos.",
+    "quote": "Any request forms submitted before 4:00pm will be responded to within the next business day.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/septic-inspection-request/"
+   },
+   "eligibility": {
+    "value": "Since July 1, 2021 the state DEP oversees septic rules, but the county health department still does septic permitting and inspections.",
+    "value_es": "Desde el 1 de julio de 2021 el DEP supervisa las normas, pero el departamento de salud del condado sigue haciendo los permisos e inspecciones.",
+    "quote": "the county health department offices will continue to do the permitting and inspection for septic tanks",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/"
+   },
+   "fee": null,
+   "documents": null,
+   "appointment": null,
+   "languages": null
+  },
+  "gap_reasons": {
+   "fee": "No septic permit or inspection fees on the county page (forms and fees are pointed to DEP).",
+   "documents": "No list of what to submit with a permit application on the county page."
+  },
+  "handoff": {
+   "office": "Environmental Public Health",
+   "office_es": "Salud Pública Ambiental",
+   "phone": "407-858-1497",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "hours_es": "Lun–Vie 8 a.m.–5 p.m.",
+   "address": "1001 Executive Center Drive, Suite 200, Orlando, FL 32803",
+   "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "well_water",
+  "area": "environmental_health",
+  "name": "Wells and drinking water",
+  "name_es": "Pozos y agua potable",
+  "keywords": [
+   "well",
+   "wells",
+   "well water",
+   "drinking water",
+   "water test",
+   "water testing",
+   "bacteria in water",
+   "iron",
+   "water system",
+   "limited use",
+   "well construction",
+   "pozo",
+   "agua potable",
+   "prueba de agua"
+  ],
+  "fields": {
+   "phone": {
+    "value": "407-858-1497. Best time to call is 8–10 a.m.",
+    "value_es": "407-858-1497. El mejor horario para llamar es 8–10 a.m.",
+    "quote": "Call 407-858-1497 to discuss any problems you may be having with your drinking water.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
+   },
+   "fee": {
+    "value": "Limited-use public water systems: annual renewal fee $175, which includes a bacteriological water sample test.",
+    "value_es": "Sistemas de agua de uso limitado: renovación anual $175, incluye una prueba bacteriológica.",
+    "quote": "The annual renewal fee is $175.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
+   },
+   "eligibility": {
+    "value": "DOH-Orange regulates limited-use community and commercial water systems and private, monitoring and irrigation well construction; larger community water supplies are regulated by DEP.",
+    "value_es": "DOH-Orange regula sistemas de agua de uso limitado y la construcción de pozos privados; los sistemas comunitarios grandes los regula el DEP.",
+    "quote": "We also regulate private, monitoring, and irrigation well construction.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
+   },
+   "location": {
+    "value": "Environmental Public Health: 1001 Executive Center Drive, Suite 200, Orlando, FL 32803.",
+    "value_es": null,
+    "quote": "1001 Executive Center Drive – Suite 200, Orlando, FL 32803",
+    "source": "https://orange.floridahealth.gov/location/environmental-public-health/"
+   },
+   "hours": {
+    "value": "Monday to Friday, 8 a.m. to 5 p.m.",
+    "value_es": "Lunes a viernes, 8 a.m. a 5 p.m.",
+    "quote": "Monday | 8 a.m. – 5 p.m.",
+    "source": "https://orange.floridahealth.gov/location/environmental-public-health/"
+   },
+   "how_to": {
+    "value": "Call 407-858-1497 (best 8–10 a.m.) about water problems such as bacteria, odors or iron; the office offers testing for private wells.",
+    "value_es": "Llame al 407-858-1497 (mejor 8–10 a.m.) por problemas de agua; la oficina ofrece pruebas para pozos privados.",
+    "quote": "We provide testing services for private wells for the following problems:",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
+   },
+   "documents": null,
+   "appointment": null,
+   "processing_time": null,
+   "languages": null
+  },
+  "gap_reasons": {
+   "processing_time": "No turnaround time for well water test results."
+  },
+  "handoff": {
+   "office": "Environmental Public Health (water)",
+   "phone": "407-858-1497",
+   "hours": "Mon–Fri 8 a.m.–5 p.m. (best 8–10 a.m.)",
+   "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "pools",
+  "area": "environmental_health",
+  "name": "Public pools and spas",
+  "name_es": "Piscinas y spas públicos",
+  "keywords": [
+   "pool",
+   "pools",
+   "spa",
+   "spas",
+   "swimming pool",
+   "public pool",
+   "bathing",
+   "piscina",
+   "piscinas"
+  ],
+  "fields": {
+   "eligibility": {
+    "value": "The Florida Department of Health regulates all public pools and bathing places under Chapter 64E-9, Florida Administrative Code.",
+    "value_es": "El Departamento de Salud de Florida regula todas las piscinas públicas según el Capítulo 64E-9 del Código Administrativo de Florida.",
+    "quote": "The Florida Department of Health regulates all public pools and bathing places as defined in Chapter 64E-9 of the Florida Administrative Code.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/pools-and-spas/"
+   },
+   "phone": {
+    "value": "407-858-1497 (Environmental Public Health)",
+    "value_es": "407-858-1497 (Salud Pública Ambiental)",
+    "quote": "407-858-1497",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/"
+   },
+   "location": {
+    "value": "Environmental Public Health: 1001 Executive Center Drive, Suite 200, Orlando, FL 32803.",
+    "value_es": null,
+    "quote": "1001 Executive Center Drive – Suite 200, Orlando, FL 32803",
+    "source": "https://orange.floridahealth.gov/location/environmental-public-health/"
+   },
+   "hours": {
+    "value": "Monday to Friday, 8 a.m. to 5 p.m.",
+    "value_es": "Lunes a viernes, 8 a.m. a 5 p.m.",
+    "quote": "Monday | 8 a.m. – 5 p.m.",
+    "source": "https://orange.floridahealth.gov/location/environmental-public-health/"
+   },
+   "fee": null,
+   "documents": null,
+   "appointment": null,
+   "processing_time": null,
+   "how_to": null,
+   "languages": null
+  },
+  "gap_reasons": {
+   "how_to": "The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process."
+  },
+  "handoff": {
+   "office": "Environmental Public Health",
+   "phone": "407-858-1497",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/pools-and-spas/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "std_clinic",
+  "area": "clinic_services",
+  "name": "STD/STI testing clinic",
+  "name_es": "Clínica de pruebas de ETS/ITS",
+  "keywords": [
+   "std",
+   "stds",
+   "sti",
+   "stis",
+   "std testing",
+   "std test",
+   "sti testing",
+   "hiv test",
+   "hiv testing",
+   "chlamydia",
+   "gonorrhea",
+   "syphilis",
+   "sexually transmitted",
+   "ets",
+   "its",
+   "prueba de vih",
+   "clinica de ets",
+   "enfermedades de transmision sexual"
+  ],
+  "fields": {
+   "fee": {
+    "value": "Low- or no-cost testing for chlamydia, gonorrhea, syphilis and HIV. Fees are on a sliding scale, from $20 and up depending on services, clinician and medication. Cash, credit/debit, Medicaid and Medicare accepted.",
+    "value_es": "Pruebas de bajo o ningún costo para clamidia, gonorrea, sífilis y VIH. Tarifas en escala móvil, desde $20 según servicios, clínico y medicamentos. Se acepta efectivo, tarjeta, Medicaid y Medicare.",
+    "quote": "Clinic Fees range from $20 and up depending on the services provided and Clinician seen, and/or Medication provided if applicable.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/"
+   },
+   "documents": {
+    "value": "A photo ID is required to receive services.",
+    "value_es": "Se requiere identificación con foto para recibir servicios.",
+    "quote": "Please bring a Photo ID (required in order to receive services)",
+    "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/"
+   },
+   "location": {
+    "value": "Central Health Center, 832 West Central Blvd., Orlando, FL 32805.",
+    "value_es": "Central Health Center, 832 West Central Blvd., Orlando, FL 32805.",
+    "quote": "832 West Central Blvd. Orlando, FL 32805",
+    "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/"
+   },
+   "hours": {
+    "value": "Monday to Friday, 7:30 a.m. to 4 p.m., closed for lunch 12–1 p.m. (per the STD page). Arrive near opening; numbers are assigned quickly.",
+    "value_es": "Lunes a viernes, 7:30 a.m. a 4 p.m., cerrado de 12 a 1 p.m. (según la página de ETS). Llegue temprano; los números se asignan rápido.",
+    "quote": "Monday – Friday, 7:30 a.m. – 4 p.m. Closed for lunch from 12 p.m. – 1 p.m.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+    "note": "The Central Health Center location page lists STD Services as 7:30 a.m. to 6 p.m.; confirm by phone.",
+    "note_es": "La página de ubicación indica 7:30 a.m. a 6 p.m.; confirme por teléfono."
+   },
+   "appointment": {
+    "value": "Walk-in, first come first served. The visit takes about 2–3 hours.",
+    "value_es": "Sin cita, por orden de llegada. La visita dura unas 2–3 horas.",
+    "quote": "This is a confidential walk in first come first serve basis only clinic.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+    "note": "The same page also says 'To schedule an appointment, call 407-858-1400', which conflicts with walk-in only.",
+    "note_es": "La misma página también dice que llame al 407-858-1400 para una cita, lo que contradice 'solo sin cita'."
+   },
+   "processing_time": {
+    "value": "Lab results take about 1 week and are given in person during clinic hours (or by coded text if you sign up).",
+    "value_es": "Los resultados tardan aproximadamente 1 semana y se entregan en persona (o por mensaje codificado si se inscribe).",
+    "quote": "you will go to the Lab for a blood draw and your test results will take approximately 1 week to be available",
+    "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/"
+   },
+   "phone": {
+    "value": "407-858-1400 (per the STD page). The location page lists 407-858-1445 for STD Services.",
+    "value_es": "407-858-1400 (según la página de ETS). La página de ubicación indica 407-858-1445.",
+    "quote": "To schedule an appointment, call 407-858-1400 .",
+    "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/"
+   },
+   "eligibility": {
+    "value": "Anyone; confidential. A sliding-fee eligibility application is offered at check-in.",
+    "value_es": "Cualquier persona; confidencial. Se ofrece una solicitud de escala móvil al registrarse.",
+    "quote": "You will be offered an application to determine eligibility for our sliding fee scale for payment of services provided",
+    "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/"
+   },
+   "how_to": {
+    "value": "Walk in to the Central Health Center with photo ID, check in at the intake window, take a number, see a counselor or nurse, then the lab.",
+    "value_es": "Llegue al Central Health Center con identificación con foto, regístrese, tome un número, vea a un consejero o enfermero y luego el laboratorio.",
+    "quote": "After checking in at the intake window and completing your registration form, you will be given a number to be seen by a clinician",
+    "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/"
+   },
+   "languages": null
+  },
+  "gap_reasons": {
+   "languages": "No language-assistance information."
+  },
+  "handoff": {
+   "office": "STD Clinic, Central Health Center",
+   "office_es": "Clínica de ETS, Central Health Center",
+   "phone": "407-858-1400",
+   "hours": "Mon–Fri 7:30 a.m.–4 p.m. (lunch 12–1)",
+   "hours_es": "Lun–Vie 7:30 a.m.–4 p.m. (almuerzo 12–1)",
+   "address": "832 West Central Blvd., Orlando, FL 32805",
+   "bring": "Photo ID",
+   "bring_es": "Identificación con foto",
+   "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "dental",
+  "area": "clinic_services",
+  "name": "Dental clinic (children; adults with Medicaid for emergencies)",
+  "name_es": "Clínica dental (niños; adultos con Medicaid para emergencias)",
+  "keywords": [
+   "dental",
+   "dentist",
+   "teeth",
+   "tooth",
+   "toothache",
+   "cleaning",
+   "sealant",
+   "sealants",
+   "dental care",
+   "dentista",
+   "dientes",
+   "muela",
+   "dental clinic"
+  ],
+  "fields": {
+   "eligibility": {
+    "value": "Children receiving Medicaid (the Dental page says ages 2 through 20). Adults with Medicaid needing emergency dental care (pain) can contact the clinic. Adults without Medicaid get referral numbers.",
+    "value_es": "Niños con Medicaid (la página Dental dice de 2 a 20 años). Adultos con Medicaid con emergencia dental (dolor) pueden comunicarse con la clínica. Adultos sin Medicaid reciben números de referencia.",
+    "quote": "Children ages 2 through 20 receiving Medicaid",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+    "note": "The Eligibility Requirements page says ages 4 to 18 on a sliding scale and 4 to 20 with Medicaid; confirm with the clinic.",
+    "note_es": "La página de Requisitos de Elegibilidad dice 4 a 18 años con escala móvil y 4 a 20 con Medicaid; confirme con la clínica."
+   },
+   "hours": {
+    "value": "Monday to Friday, 8 a.m. to 5 p.m. (closed for lunch noon–1 p.m. and on state holidays).",
+    "value_es": "Lunes a viernes, 8 a.m. a 5 p.m. (cerrado de 12 a 1 p.m. y en días feriados estatales).",
+    "quote": "The dental clinic is open from 8 a.m. to 5 p.m., Monday through Friday (excluding State Holidays).",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/"
+   },
+   "location": {
+    "value": "Hoffner Dental Clinic, 5449 S. Semoran Blvd., Suite 19B, Orlando, FL 32822.",
+    "value_es": "Clínica Dental Hoffner, 5449 S. Semoran Blvd., Suite 19B, Orlando, FL 32822.",
+    "quote": "5449 S. Semoran Blvd., Suite 19B Orlando, FL 32822",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/"
+   },
+   "phone": {
+    "value": "407-858-1478 (Dental page). The Hoffner location page lists 407-723-5264 for Dental.",
+    "value_es": "407-858-1478 (página Dental). La página de ubicación Hoffner indica 407-723-5264.",
+    "quote": "407-858-1478",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/"
+   },
+   "fee": {
+    "value": "Sliding-scale fees for children 4–18; Medicaid accepted.",
+    "value_es": "Tarifas de escala móvil para niños de 4 a 18 años; se acepta Medicaid.",
+    "quote": "Children ages 4 to 18 – fees based on a sliding scale",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/"
+   },
+   "documents": {
+    "value": "A birth certificate and/or court-appointed legal guardianship papers for each eligible child.",
+    "value_es": "Acta de nacimiento y/o documentos de tutela legal para cada niño elegible.",
+    "quote": "Must have Birth Certificate and / or court appointed legal guardianship for each eligible child.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/"
+   },
+   "appointment": null,
+   "processing_time": null,
+   "how_to": null,
+   "languages": null
+  },
+  "gap_reasons": {
+   "appointment": "No page says how to book a dental appointment."
+  },
+  "handoff": {
+   "office": "Hoffner Dental Clinic",
+   "office_es": "Clínica Dental Hoffner",
+   "phone": "407-858-1478",
+   "hours": "Mon–Fri 8 a.m.–5 p.m. (lunch 12–1)",
+   "hours_es": "Lun–Vie 8 a.m.–5 p.m. (almuerzo 12–1)",
+   "address": "5449 S. Semoran Blvd., Suite 19B, Orlando, FL 32822",
+   "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "prenatal",
+  "area": "clinic_services",
+  "name": "Family planning and prenatal care",
+  "name_es": "Planificación familiar y cuidado prenatal",
+  "keywords": [
+   "family planning",
+   "birth control",
+   "contraception",
+   "prenatal",
+   "pregnancy test",
+   "pregnant",
+   "pregnancy",
+   "prenatal package",
+   "planificacion familiar",
+   "anticonceptivo",
+   "prenatal",
+   "embarazo",
+   "prueba de embarazo",
+   "embarazada"
+  ],
+  "fields": {
+   "fee": {
+    "value": "Fees are based on eligibility (Medicaid, Family Planning Waiver or sliding scale); family planning is usually free for teens. If you don't qualify for Medicaid, the Prenatal Care package is $1500 (routine visits and labs), with a payment plan.",
+    "value_es": "Las tarifas dependen de la elegibilidad (Medicaid, Family Planning Waiver o escala móvil); suele ser gratis para adolescentes. Si no califica para Medicaid, el paquete prenatal cuesta $1500 (visitas y laboratorios de rutina), con plan de pagos.",
+    "quote": "The Prenatal Package is $1500.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/"
+   },
+   "phone": {
+    "value": "407-858-1487 (Family Planning & Prenatal)",
+    "value_es": "407-858-1487 (Planificación Familiar y Prenatal)",
+    "quote": "Call 407-858-1487 for more information.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/"
+   },
+   "eligibility": {
+    "value": "Family planning: anyone of childbearing age. Prenatal: uninsured, underinsured or Medicaid-qualified pregnant women living in Orange County. Staff help apply for Presumptive Eligibility for Pregnant Women Medicaid.",
+    "value_es": "Planificación familiar: cualquier persona en edad fértil. Prenatal: embarazadas sin seguro, con seguro insuficiente o con Medicaid que vivan en Orange. El personal ayuda a solicitar Medicaid presuntivo para embarazadas.",
+    "quote": "Family planning services are available to every person of childbearing age.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/"
+   },
+   "documents": {
+    "value": "Required: valid ID or passport. Requested: proof of address and proof of income for the last 4 weeks.",
+    "value_es": "Requerido: identificación o pasaporte vigente. Solicitado: comprobante de domicilio e ingresos de las últimas 4 semanas.",
+    "quote": "Valid ID/Passport",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/"
+   },
+   "hours": {
+    "value": "Eligibility appointments Monday–Thursday, 7:30 a.m.–5:30 p.m. (Central Prenatal Express, Lila Mitchell, Lake Ellenor, Eastside).",
+    "value_es": "Citas de elegibilidad de lunes a jueves, 7:30 a.m.–5:30 p.m.",
+    "quote": "offer eligibility appointments Monday through Thursday, 7:30 am – 5:30 pm.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/"
+   },
+   "location": {
+    "value": "South Side Health Center, 6101 Lake Ellenor Drive, Orlando, FL 32809 (Family Planning & Prenatal), and other sites.",
+    "value_es": "South Side Health Center, 6101 Lake Ellenor Drive, Orlando, FL 32809, y otros sitios.",
+    "quote": "6101 Lake Ellenor Drive, Orlando, FL 32809",
+    "source": "https://orange.floridahealth.gov/location/south-side-health-center/"
+   },
+   "appointment": {
+    "value": "By appointment: call 407-858-1487.",
+    "value_es": "Con cita: llame al 407-858-1487.",
+    "quote": "Call 407-858-1487 for more information and to schedule an appointment at a location near you!",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/"
+   },
+   "processing_time": {
+    "value": "Pregnancy test results are available immediately.",
+    "value_es": "Los resultados de la prueba de embarazo están disponibles de inmediato.",
+    "quote": "Results are available immediately.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/"
+   },
+   "how_to": null,
+   "languages": null
+  },
+  "gap_reasons": {},
+  "handoff": {
+   "office": "Family Planning & Prenatal",
+   "office_es": "Planificación Familiar y Prenatal",
+   "phone": "407-858-1487",
+   "hours": "Mon–Thu 7:30 a.m.–5:30 p.m.",
+   "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "medical_records",
+  "area": "clinic_services",
+  "name": "Medical records copies (including form 687)",
+  "name_es": "Copias de expedientes médicos (incluido el formulario 687)",
+  "keywords": [
+   "medical records",
+   "medical record",
+   "copy of records",
+   "copies of records",
+   "687",
+   "dh3203",
+   "health information management",
+   "expediente medico",
+   "expedientes medicos",
+   "copia de expediente"
+  ],
+  "fields": {
+   "fee": {
+    "value": "$1 per printed page for the first 25 pages, then $0.25 per page. Clinical record (687) immunization forms are $15 per copy. No fee when sent directly to a provider, to Medicare/public programs, or to your patient portal.",
+    "value_es": "$1 por página impresa las primeras 25 páginas, luego $0.25 por página. El formulario 687 de vacunas cuesta $15 por copia. Sin costo si se envía a un proveedor, a Medicare o a su portal de paciente.",
+    "quote": "Copies of records are charged at $1 per printed page for the first 25 pages, then $0.25 for each additional printed page.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
+   },
+   "documents": {
+    "value": "Complete all sections of the Authorization to Disclose Confidential Information form (DH3203) and include a copy of your valid photo ID if mailing.",
+    "value_es": "Complete todas las secciones del formulario DH3203 e incluya copia de su identificación con foto si lo envía por correo.",
+    "quote": "Complete ALL sections of the Authorization to Disclose Confidential Information Form (DH3203)",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
+   },
+   "processing_time": {
+    "value": "Generally 5–10 business days; up to 15 days in exceptional cases.",
+    "value_es": "Generalmente 5–10 días hábiles; hasta 15 días en casos excepcionales.",
+    "quote": "Requests are generally honored in 5-10 business days.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
+   },
+   "phone": {
+    "value": "407-858-1436 (Medical Records)",
+    "value_es": "407-858-1436 (Expedientes Médicos)",
+    "quote": "Contact our medical records office at 407-858-1436 to schedule an appointment.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
+   },
+   "hours": {
+    "value": "Pick-up Monday to Friday, 8 a.m. to 5 p.m.",
+    "value_es": "Recogida de lunes a viernes, 8 a.m. a 5 p.m.",
+    "quote": "you can arrange to pick them up from 8 a.m. to 5 p.m., Monday through Friday, at our office .",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
+   },
+   "location": {
+    "value": "Central Health Center Building 2, 807 West Church St., Orlando, FL 32805.",
+    "value_es": null,
+    "quote": "807 West Church St., Orlando, FL 32805",
+    "source": "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/"
+   },
+   "eligibility": {
+    "value": "The patient, or a representative with their own valid photo ID, a notarized letter of permission and a copy of the patient's ID.",
+    "value_es": "El paciente, o un representante con su identificación, una carta notariada de permiso y copia de la identificación del paciente.",
+    "quote": "A notarized letter from you stating that they have permission to pick up the records on your behalf",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
+   },
+   "how_to": {
+    "value": "Mail or hand-deliver the completed DH3203 form. Records can be mailed or picked up; records are not sent by email.",
+    "value_es": "Envíe por correo o entregue el formulario DH3203. Los expedientes se envían por correo o se recogen; no se envían por email.",
+    "quote": "Mail or hand deliver the completed form to our office .",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
+   },
+   "appointment": null,
+   "languages": null
+  },
+  "gap_reasons": {},
+  "handoff": {
+   "office": "Medical Records (Health Information Management)",
+   "office_es": "Expedientes Médicos",
+   "phone": "407-858-1436",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "address": "807 West Church St., Orlando, FL 32805",
+   "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "general",
+  "area": "general",
+  "name": "DOH-Orange general information",
+  "name_es": "Información general de DOH-Orange",
+  "keywords": [
+   "health department",
+   "doh-orange",
+   "doh orange",
+   "main number",
+   "main line",
+   "main phone",
+   "general",
+   "christmas",
+   "new year",
+   "holiday",
+   "holidays",
+   "departamento de salud",
+   "navidad",
+   "feriado"
+  ],
+  "fields": {
+   "phone": {
+    "value": "407-858-1400 (main line)",
+    "value_es": "407-858-1400 (línea principal)",
+    "quote": "407-858-1400",
+    "source": "https://orange.floridahealth.gov/"
+   },
+   "hours": {
+    "value": "Most offices: Monday to Friday, 8 a.m. to 5 p.m. Offices close December 23–25 for Christmas and December 31 through January 1, 2027, for New Year's Day.",
+    "value_es": "La mayoría de las oficinas: lunes a viernes, 8 a.m. a 5 p.m. Cerradas del 23 al 25 de diciembre y del 31 de diciembre al 1 de enero de 2027.",
+    "quote": "DOH-Orange offices will close December 23-25 for Christmas and December 31 through January 1, 2027, for New Year’s Day.",
+    "source": "https://orange.floridahealth.gov/"
+   },
+   "location": {
+    "value": "Central Health Center, 832 West Central Blvd., Orlando, FL 32805 (main campus).",
+    "value_es": null,
+    "quote": "832 West Central Blvd., Orlando, FL 32805",
+    "source": "https://orange.floridahealth.gov/location/central-health-center-building-1/"
+   },
+   "fee": null,
+   "documents": null,
+   "eligibility": null,
+   "appointment": null,
+   "processing_time": null,
+   "how_to": null,
+   "languages": null
+  },
+  "gap_reasons": {},
+  "handoff": {
+   "office": "DOH-Orange main line",
+   "office_es": "Línea principal de DOH-Orange",
+   "phone": "407-858-1400",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "hours_es": "Lun–Vie 8 a.m.–5 p.m.",
+   "url": "https://orange.floridahealth.gov/"
+  },
+  "last_verified": "2026-12-11"
+ }
+]

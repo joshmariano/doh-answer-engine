@@ -1,0 +1,500 @@
+[
+ {
+  "card": "birth_certificate",
+  "field": "fee",
+  "source": "https://orange.floridahealth.gov/certificates/birth-certificates/",
+  "verified": true
+ },
+ {
+  "card": "birth_certificate",
+  "field": "documents",
+  "source": "https://orange.floridahealth.gov/certificates/birth-certificates/",
+  "verified": true
+ },
+ {
+  "card": "birth_certificate",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/",
+  "verified": true
+ },
+ {
+  "card": "birth_certificate",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/",
+  "verified": true
+ },
+ {
+  "card": "birth_certificate",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/certificates/birth-certificates/",
+  "verified": true
+ },
+ {
+  "card": "birth_certificate",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/certificates/birth-certificates/",
+  "verified": true
+ },
+ {
+  "card": "birth_certificate",
+  "field": "languages",
+  "source": "https://orange.floridahealth.gov/certificates/birth-certificates/",
+  "verified": true
+ },
+ {
+  "card": "death_certificate",
+  "field": "fee",
+  "source": "https://orange.floridahealth.gov/certificates/death-certificates/",
+  "verified": true
+ },
+ {
+  "card": "death_certificate",
+  "field": "documents",
+  "source": "https://orange.floridahealth.gov/certificates/death-certificates/",
+  "verified": true
+ },
+ {
+  "card": "death_certificate",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/certificates/death-certificates/",
+  "verified": true
+ },
+ {
+  "card": "death_certificate",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/",
+  "verified": true
+ },
+ {
+  "card": "death_certificate",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/",
+  "verified": true
+ },
+ {
+  "card": "death_certificate",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/certificates/death-certificates/",
+  "verified": true
+ },
+ {
+  "card": "death_certificate",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/certificates/death-certificates/",
+  "verified": true
+ },
+ {
+  "card": "death_certificate",
+  "field": "languages",
+  "source": "https://orange.floridahealth.gov/certificates/death-certificates/",
+  "verified": true
+ },
+ {
+  "card": "immunizations",
+  "field": "documents",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+  "verified": true
+ },
+ {
+  "card": "immunizations",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+  "verified": true
+ },
+ {
+  "card": "immunizations",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+  "verified": true
+ },
+ {
+  "card": "immunizations",
+  "field": "appointment",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+  "verified": true
+ },
+ {
+  "card": "immunizations",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+  "verified": true
+ },
+ {
+  "card": "immunizations",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+  "verified": true
+ },
+ {
+  "card": "immunizations",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/adult-immunization/",
+  "verified": true
+ },
+ {
+  "card": "school_immunization_form",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/",
+  "verified": true
+ },
+ {
+  "card": "school_immunization_form",
+  "field": "documents",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/",
+  "verified": true
+ },
+ {
+  "card": "school_immunization_form",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/",
+  "verified": true
+ },
+ {
+  "card": "school_immunization_form",
+  "field": "fee",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/",
+  "verified": true
+ },
+ {
+  "card": "school_immunization_form",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/",
+  "verified": true
+ },
+ {
+  "card": "school_immunization_form",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+  "verified": true
+ },
+ {
+  "card": "school_immunization_form",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+  "verified": true
+ },
+ {
+  "card": "school_immunization_form",
+  "field": "appointment",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/",
+  "verified": true
+ },
+ {
+  "card": "travel_vaccines",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/",
+  "verified": true
+ },
+ {
+  "card": "travel_vaccines",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/",
+  "verified": true
+ },
+ {
+  "card": "travel_vaccines",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/",
+  "verified": true
+ },
+ {
+  "card": "septic",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/",
+  "verified": true
+ },
+ {
+  "card": "septic",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "septic",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/location/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "septic",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/septic-inspection-request/",
+  "verified": true
+ },
+ {
+  "card": "septic",
+  "field": "processing_time",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/septic-inspection-request/",
+  "verified": true
+ },
+ {
+  "card": "septic",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/",
+  "verified": true
+ },
+ {
+  "card": "well_water",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
+  "verified": true
+ },
+ {
+  "card": "well_water",
+  "field": "fee",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
+  "verified": true
+ },
+ {
+  "card": "well_water",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
+  "verified": true
+ },
+ {
+  "card": "well_water",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "well_water",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/location/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "well_water",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
+  "verified": true
+ },
+ {
+  "card": "pools",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/pools-and-spas/",
+  "verified": true
+ },
+ {
+  "card": "pools",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "pools",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "pools",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/location/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "std_clinic",
+  "field": "fee",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+  "verified": true
+ },
+ {
+  "card": "std_clinic",
+  "field": "documents",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+  "verified": true
+ },
+ {
+  "card": "std_clinic",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+  "verified": true
+ },
+ {
+  "card": "std_clinic",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+  "verified": true
+ },
+ {
+  "card": "std_clinic",
+  "field": "appointment",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+  "verified": true
+ },
+ {
+  "card": "std_clinic",
+  "field": "processing_time",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+  "verified": true
+ },
+ {
+  "card": "std_clinic",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+  "verified": true
+ },
+ {
+  "card": "std_clinic",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+  "verified": true
+ },
+ {
+  "card": "std_clinic",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+  "verified": true
+ },
+ {
+  "card": "dental",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+  "verified": true
+ },
+ {
+  "card": "dental",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+  "verified": true
+ },
+ {
+  "card": "dental",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+  "verified": true
+ },
+ {
+  "card": "dental",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+  "verified": true
+ },
+ {
+  "card": "dental",
+  "field": "fee",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+  "verified": true
+ },
+ {
+  "card": "dental",
+  "field": "documents",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+  "verified": true
+ },
+ {
+  "card": "prenatal",
+  "field": "fee",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+  "verified": true
+ },
+ {
+  "card": "prenatal",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+  "verified": true
+ },
+ {
+  "card": "prenatal",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/",
+  "verified": true
+ },
+ {
+  "card": "prenatal",
+  "field": "documents",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/",
+  "verified": true
+ },
+ {
+  "card": "prenatal",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+  "verified": true
+ },
+ {
+  "card": "prenatal",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/south-side-health-center/",
+  "verified": true
+ },
+ {
+  "card": "prenatal",
+  "field": "appointment",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/",
+  "verified": true
+ },
+ {
+  "card": "prenatal",
+  "field": "processing_time",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/",
+  "verified": true
+ },
+ {
+  "card": "medical_records",
+  "field": "fee",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/",
+  "verified": true
+ },
+ {
+  "card": "medical_records",
+  "field": "documents",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/",
+  "verified": true
+ },
+ {
+  "card": "medical_records",
+  "field": "processing_time",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/",
+  "verified": true
+ },
+ {
+  "card": "medical_records",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/",
+  "verified": true
+ },
+ {
+  "card": "medical_records",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/",
+  "verified": true
+ },
+ {
+  "card": "medical_records",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/",
+  "verified": true
+ },
+ {
+  "card": "medical_records",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/",
+  "verified": true
+ },
+ {
+  "card": "medical_records",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/",
+  "verified": true
+ },
+ {
+  "card": "general",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/",
+  "verified": true
+ },
+ {
+  "card": "general",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/",
+  "verified": true
+ },
+ {
+  "card": "general",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+  "verified": true
+ }
+]

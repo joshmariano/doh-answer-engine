@@ -1,0 +1,197 @@
+[
+ {
+  "id": "imm_hours",
+  "service": "Immunizations",
+  "field": "hours",
+  "title": "Immunization Clinic closing time: 4 p.m. or 5 p.m.?",
+  "sides": [
+   {
+    "page": "Immunizations page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+    "quote": "The Immunization Clinic is open Monday – Friday from 8 a.m. – 4 p.m."
+   },
+   {
+    "page": "Central Health Center location page",
+    "url": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+    "quote": "Immunizations Monday | 8 a.m. – 5 p.m."
+   }
+  ],
+  "impact": "A parent arriving at 4:30 for back-to-school shots gets two different answers depending on which page they read.",
+  "explanation": ""
+ },
+ {
+  "id": "std_hours",
+  "service": "STD clinic",
+  "field": "hours",
+  "title": "STD clinic hours: until 4 p.m. or 6 p.m.?",
+  "sides": [
+   {
+    "page": "STD/STI page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+    "quote": "Monday – Friday, 7:30 a.m. – 4 p.m. Closed for lunch from 12 p.m. – 1 p.m."
+   },
+   {
+    "page": "Central Health Center location page",
+    "url": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+    "quote": "STD Services Monday | 7:30 a.m. – 6 p.m."
+   }
+  ],
+  "impact": "Two-hour difference in closing time for a walk-in clinic where the page says numbers run out quickly.",
+  "explanation": ""
+ },
+ {
+  "id": "std_walkin",
+  "service": "STD clinic",
+  "field": "appointment",
+  "title": "STD clinic: walk-in only, or call for an appointment?",
+  "sides": [
+   {
+    "page": "STD/STI page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+    "quote": "To schedule an appointment, call 407-858-1400 ."
+   },
+   {
+    "page": "STD/STI page (same page)",
+    "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+    "quote": "This is a confidential walk in first come first serve basis only clinic."
+   }
+  ],
+  "impact": "The same page tells people to call the main line for an appointment and says the clinic is walk-in only, which sends walk-in questions to the busiest line.",
+  "explanation": ""
+ },
+ {
+  "id": "std_phone",
+  "service": "STD clinic",
+  "field": "phone",
+  "title": "STD clinic phone: 407-858-1400 or 407-858-1445?",
+  "sides": [
+   {
+    "page": "STD/STI page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+    "quote": "To schedule an appointment, call 407-858-1400 ."
+   },
+   {
+    "page": "Central Health Center location page",
+    "url": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+    "quote": "Call 407-858-1445 for more information."
+   }
+  ],
+  "impact": "The program page routes to the main line; the location page has a direct number.",
+  "explanation": ""
+ },
+ {
+  "id": "dental_ages",
+  "service": "Dental",
+  "field": "eligibility",
+  "title": "Dental eligibility: which ages?",
+  "sides": [
+   {
+    "page": "Dental Health page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+    "quote": "Children ages 2 through 20 receiving Medicaid"
+   },
+   {
+    "page": "Eligibility Requirements page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+    "quote": "Children ages 4 to 20 receiving Medicaid"
+   },
+   {
+    "page": "Dental Health page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+    "quote": "Adult patients over the age of 21 with Medicaid needing emergency dental care"
+   },
+   {
+    "page": "Eligibility Requirements page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+    "quote": "Adult patients over the age of 20 with Medicaid needing emergency dental care"
+   }
+  ],
+  "impact": "A parent of a 2- or 3-year-old on Medicaid can't tell if the child qualifies, and the adult cutoff differs by a year.",
+  "explanation": ""
+ },
+ {
+  "id": "dental_phone",
+  "service": "Dental",
+  "field": "phone",
+  "title": "Dental clinic phone: three numbers",
+  "sides": [
+   {
+    "page": "Dental Health page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+    "quote": "407-858-1478"
+   },
+   {
+    "page": "Hoffner location page (Dental)",
+    "url": "https://orange.floridahealth.gov/location/hoffner-health-center/",
+    "quote": "call 407-723-5264"
+   },
+   {
+    "page": "Hoffner location page (main)",
+    "url": "https://orange.floridahealth.gov/location/hoffner-health-center/",
+    "quote": "Phone: 407-858-1479"
+   }
+  ],
+  "impact": "Three different numbers for one clinic.",
+  "explanation": ""
+ },
+ {
+  "id": "lila_services",
+  "service": "Clinic locations",
+  "field": "location",
+  "title": "Lila Mitchell: WIC only, or prenatal too?",
+  "sides": [
+   {
+    "page": "Lila Mitchell location page",
+    "url": "https://orange.floridahealth.gov/location/lila-mitchell-health-center/",
+    "quote": "Phone: 407-723-5004"
+   },
+   {
+    "page": "Eligibility Requirements page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+    "quote": "The Central Prenatal Express and the offices at Lila Mitchell, Lake Ellenor, and Eastside offer eligibility appointments Monday through Thursday, 7:30 am – 5:30 pm."
+   }
+  ],
+  "impact": "The location page lists only WIC and gives the Immunization booking number as its phone, while another page says it offers prenatal eligibility appointments.",
+  "explanation": ""
+ },
+ {
+  "id": "travel",
+  "service": "Immunizations",
+  "field": "eligibility",
+  "title": "Travel vaccines: offered or not?",
+  "sides": [
+   {
+    "page": "Immunizations page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+    "quote": "Immunizations are available to adults interested in receiving routine vaccines and others that may be considered for international travel destinations."
+   },
+   {
+    "page": "Travel Vaccine page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/",
+    "quote": "The Immunization Program does not provide travel and international immunization."
+   }
+  ],
+  "impact": "Residents reading the main page may book an appointment for travel shots the clinic doesn't give.",
+  "explanation": ""
+ },
+ {
+  "id": "vitalchek",
+  "service": "Vital records",
+  "field": "how_to",
+  "title": "VitalChek: 'authorized' vs 'recommended', and fee differences",
+  "sides": [
+   {
+    "page": "Birth Certificates page",
+    "url": "https://orange.floridahealth.gov/certificates/birth-certificates/",
+    "quote": "the only vendor authorized by the Florida Department of Health."
+   },
+   {
+    "page": "Certificates hub",
+    "url": "https://orange.floridahealth.gov/certificates/",
+    "quote": "Fees charged by VitalChek® may be different than fees charged when ordering directly through your local health department office."
+   }
+  ],
+  "impact": "The birth-certificate page shows $15/$8 but never says the online price differs; only the hub page mentions it. Residents comparing prices see a mismatch without an explanation.",
+  "explanation": ""
+ }
+]

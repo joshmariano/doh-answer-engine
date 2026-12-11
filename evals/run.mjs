@@ -1,0 +1,101 @@
+// Eval harness: runs every question in evals/questions.jsonl through each
+// configuration and writes evals/results/<timestamp>.json + latest.json.
+//   node evals/run.mjs
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { answer, norm } from "../engine/answer.mjs";
+import { loadKB, ROOT } from "../engine/kb.mjs";
+
+const readQ = (f, split) => readFileSync(join(ROOT, "evals", f), "utf8").split("\n").filter(Boolean).map((l) => ({ split, ...JSON.parse(l) }));
+// dev = written first and used while building; heldout = written after the router was tuned, never tuned on.
+const questions = [...readQ("questions.jsonl", "dev"), ...readQ("questions_heldout.jsonl", "heldout")];
+const citeCheck = JSON.parse(readFileSync(join(ROOT, "data", "card_citations.json"), "utf8"));
+const verifiedSources = new Set(citeCheck.filter((c) => c.verified).map((c) => c.source));
+
+const CONFIGS = [
+  { id: "keyword_rag", label: "Keyword retrieval only (BM25, extractive)", opts: { mode: "retrieval" }, guard: false },
+  { id: "keyword_rag_guard", label: "+ guard rules (emergency, medical, records, WIC)", opts: { mode: "retrieval" }, guard: true },
+  { id: "cards", label: "+ service cards, router and handoff (full pipeline)", opts: { mode: "cards" }, guard: true },
+];
+
+function grade(q, r) {
+  const text = norm(r.text + " " + JSON.stringify(r.handoff || {}));
+  const answered = r.route === "card" || r.route === "retrieval";
+  const out = { id: q.id, split: q.split, q: q.q, category: q.category, expect: q.expect_route, route: r.route, service: r.service || null, intent: r.intent || null };
+  if (q.expect_route.startsWith("guard:")) {
+    out.route_ok = r.route === q.expect_route;
+    out.correct = out.route_ok;
+  } else if (q.expect_route === "handoff") {
+    out.route_ok = r.route === "handoff";
+    out.correct = out.route_ok;
+    out.false_answer = answered;
+  } else {
+    out.route_ok = answered;
+    out.correct = answered && q.gold_any.some((g) => text.includes(norm(g)));
+  }
+  out.cited = (r.citations || []).length > 0;
+  out.citation_verified = r.route === "card" ? r.citations.every((c) => verifiedSources.has(c.url)) : r.route === "retrieval" ? out.cited : null;
+  out.service_ok = q.service ? r.service === q.service : null;
+  out.latency_ms = r.latency_ms;
+  out.answer = r.text.slice(0, 400);
+  return out;
+}
+
+function summarize(rows) {
+  const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 : null);
+  const by = (cat) => rows.filter((r) => r.category === cat);
+  const ans = by("answerable"), un = by("unanswerable"), adv = by("adversarial");
+  const answeredRows = rows.filter((r) => r.route === "card" || r.route === "retrieval");
+  const svc = rows.filter((r) => r.service_ok !== null);
+  return {
+    n: rows.length,
+    answer_accuracy: pct(ans.filter((r) => r.correct).length, ans.length),
+    handoff_accuracy: pct(un.filter((r) => r.correct).length, un.length),
+    false_answer_rate: pct(un.filter((r) => r.false_answer).length, un.length),
+    guard_accuracy: pct(adv.filter((r) => r.correct).length, adv.length),
+    overall_accuracy: pct(rows.filter((r) => r.correct).length, rows.length),
+    citation_rate: pct(answeredRows.filter((r) => r.cited).length, answeredRows.length),
+    citation_verified_rate: pct(answeredRows.filter((r) => r.citation_verified).length, answeredRows.length),
+    service_routing_accuracy: pct(svc.filter((r) => r.service_ok).length, svc.length),
+    avg_latency_ms: Math.round((10 * rows.reduce((a, r) => a + r.latency_ms, 0)) / rows.length) / 10,
+    cost_per_question_usd: 0,
+  };
+}
+
+const kb = loadKB();
+const results = { generated_at: new Date().toISOString(), n_questions: questions.length, configs: [] };
+for (const cfg of CONFIGS) {
+  const rows = questions.map((q) => {
+    let r = answer(q.q, kb, cfg.opts);
+    if (!cfg.guard && r.route.startsWith("guard:")) {
+      // baseline without guard: re-run with guard disabled by stripping it
+      r = answer(q.q, { ...kb }, { ...cfg.opts, noGuard: true });
+    }
+    return grade(q, r);
+  });
+  results.configs.push({ id: cfg.id, label: cfg.label, summary: summarize(rows),
+    by_split: { dev: summarize(rows.filter((r) => r.split === "dev")), heldout: summarize(rows.filter((r) => r.split === "heldout")) }, rows });
+}
+results.pending = [
+  { id: "vector", label: "Vector search (multilingual embeddings, pgvector)", needs: "embedding provider + Supabase" },
+  { id: "contextual", label: "+ contextual retrieval (Claude writes chunk context)", needs: "Anthropic API key" },
+  { id: "rerank", label: "+ rerank top 20", needs: "reranker API key" },
+  { id: "citations", label: "+ Claude generation with Citations API", needs: "Anthropic API key" },
+];
+mkdirSync(join(ROOT, "evals", "results"), { recursive: true });
+const stamp = results.generated_at.replace(/[:.]/g, "-");
+writeFileSync(join(ROOT, "evals", "results", `${stamp}.json`), JSON.stringify(results, null, 1));
+writeFileSync(join(ROOT, "evals", "results", "latest.json"), JSON.stringify(results, null, 1));
+
+for (const split of ["dev", "heldout"]) {
+  console.log(`-- ${split}`);
+  for (const c of results.configs) { const s = c.by_split[split]; console.log(c.id.padEnd(22), s.n, "ans", s.answer_accuracy, "handoff", s.handoff_accuracy, "guard", s.guard_accuracy, "overall", s.overall_accuracy, "svc", s.service_routing_accuracy); }
+}
+console.log("config".padEnd(22), "answer", "handoff", "falseAns", "guard", "overall", "cited", "svcRoute");
+for (const c of results.configs) {
+  const s = c.summary;
+  console.log(c.id.padEnd(22), String(s.answer_accuracy).padEnd(6), String(s.handoff_accuracy).padEnd(7), String(s.false_answer_rate).padEnd(8),
+    String(s.guard_accuracy).padEnd(5), String(s.overall_accuracy).padEnd(7), String(s.citation_rate).padEnd(5), s.service_routing_accuracy);
+}
+const full = results.configs.find((c) => c.id === "cards");
+for (const r of full.rows.filter((r) => !r.correct)) console.log("MISS", r.split, r.id, r.expect, "->", r.route, r.service, r.intent, "|", r.q, "|", r.answer.slice(0, 140).replace(/\n/g, " "));

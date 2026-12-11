@@ -1,0 +1,72 @@
+{
+  "county": "DOH-Orange (Florida Department of Health in Orange County)",
+  "user_agent": "DOH-Answer-Engine-Prototype/0.1 (public-page research crawler; respects robots.txt)",
+  "allowed_hosts": ["orange.floridahealth.gov", "www.floridahealth.gov", "floridahealth.gov"],
+  "follow_pdf_hosts": ["orange.floridahealth.gov", "www.floridahealth.gov"],
+  "max_pdfs_per_page": 6,
+  "services": {
+    "vital_records": {
+      "seeds": [
+        "https://orange.floridahealth.gov/certificates/",
+        "https://orange.floridahealth.gov/certificates/birth-certificates/",
+        "https://orange.floridahealth.gov/certificates/death-certificates/",
+        "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/"
+      ],
+      "follow_prefixes": ["https://www.floridahealth.gov/certificates/"]
+    },
+    "immunizations": {
+      "seeds": [
+        "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/",
+        "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/adult-immunization/",
+        "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/",
+        "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/",
+        "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/"
+      ],
+      "follow_prefixes": ["https://www.floridahealth.gov/programs-and-services/immunization/"]
+    },
+    "environmental_health": {
+      "seeds": [
+        "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/",
+        "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/",
+        "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/septic-inspection-request/",
+        "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
+        "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/pools-and-spas/",
+        "https://orange.floridahealth.gov/location/environmental-public-health/"
+      ],
+      "follow_prefixes": [],
+      "probe_legacy": [
+        "https://orange.floridahealth.gov/programs-and-services/environmental-health/index.html",
+        "https://orange.floridahealth.gov/programs-and-services/environmental-health/",
+        "https://orange.floridahealth.gov/programs-and-services/environmental-health/onsite-sewage/index.html"
+      ]
+    },
+    "clinic_services": {
+      "seeds": [
+        "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/",
+        "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/eligibility-requirements/",
+        "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/",
+        "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/",
+        "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/",
+        "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/",
+        "https://orange.floridahealth.gov/locations/",
+        "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+        "https://orange.floridahealth.gov/location/eastside-health-center/",
+        "https://orange.floridahealth.gov/location/apopka-health-center/",
+        "https://orange.floridahealth.gov/location/south-side-health-center/",
+        "https://orange.floridahealth.gov/location/lila-mitchell-health-center/",
+        "https://orange.floridahealth.gov/location/hoffner-health-center/",
+        "https://orange.floridahealth.gov/location/ocoee-service-center/"
+      ],
+      "follow_prefixes": []
+    },
+    "general": {
+      "seeds": [
+        "https://orange.floridahealth.gov/",
+        "https://orange.floridahealth.gov/contact-us/",
+        "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/",
+        "https://orange.floridahealth.gov/location/wic-central-health-center-building-3/"
+      ],
+      "follow_prefixes": []
+    }
+  }
+}
