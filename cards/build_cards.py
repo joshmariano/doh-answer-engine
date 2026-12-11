@@ -151,7 +151,7 @@ cards = [
     },
     "gap_reasons": {"fee": "The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children.",
                     "languages": "No language-assistance information on the Immunizations page.",
-                    "processing_time": "Not applicable / not stated."},
+                    },
     "handoff": {"office": "Immunization Clinic", "office_es": "Clínica de vacunas", "phone": "407-723-5004", "hours": "Mon–Fri 8 a.m.–4 p.m.",
                 "hours_es": "Lun–Vie 8 a.m.–4 p.m.", "address": "832 West Central Blvd., Orlando, FL 32805",
                 "bring": "Photo ID and all previous shot records", "bring_es": "Identificación con foto y todos los registros de vacunas", "url": IMM},

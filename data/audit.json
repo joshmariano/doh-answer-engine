@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T20:12:15+00:00",
+ "generated_at": "2026-12-11T20:13:01+00:00",
  "crawl": {
   "documents": 52,
   "ok": 47,
@@ -67,15 +67,6 @@
    "field": "fee",
    "label": "Cost",
    "why": "The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children.",
-   "priority": "high"
-  },
-  {
-   "service": "Immunization Clinic (shots for children and adults)",
-   "card": "immunizations",
-   "area": "immunizations",
-   "field": "processing_time",
-   "label": "Processing time",
-   "why": "Not applicable / not stated.",
    "priority": "high"
   },
   {
@@ -274,6 +265,15 @@
    "field": "documents",
    "label": "What to bring",
    "why": "No crawled page states the what to bring.",
+   "priority": "normal"
+  },
+  {
+   "service": "Immunization Clinic (shots for children and adults)",
+   "card": "immunizations",
+   "area": "immunizations",
+   "field": "processing_time",
+   "label": "Processing time",
+   "why": "No crawled page states the processing time.",
    "priority": "normal"
   }
  ],

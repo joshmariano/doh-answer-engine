@@ -251,8 +251,7 @@
   },
   "gap_reasons": {
    "fee": "The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children.",
-   "languages": "No language-assistance information on the Immunizations page.",
-   "processing_time": "Not applicable / not stated."
+   "languages": "No language-assistance information on the Immunizations page."
   },
   "handoff": {
    "office": "Immunization Clinic",
