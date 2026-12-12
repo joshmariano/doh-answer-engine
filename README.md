@@ -4,24 +4,27 @@ Turns the public pages of the Florida Department of Health in Orange County into
 
 Unofficial student prototype. Public pages only. No patient data, no logins, no internal systems.
 
-**Open `web/index.html` in any browser** for the demo: Ask (chat), Staff audit, Service cards, Evals. It is one self-contained file, so it works offline and can be emailed or put on any static host. See `RESULTS.md` for the findings and numbers.
+**Open `web/index.html` in any browser** for the demo: Ask (English/Spanish, open-now badges, tap-to-call, directions, sources), Staff fix list (CSV, print), Audit details, Service cards, Evals, Embed. `BRIEF.md` is the one-page summary for DOH. It is one self-contained file, so it works offline and can be emailed or put on any static host. See `RESULTS.md` for the findings and numbers.
 
 ## Pipeline
 
 ```
 [1] engine/crawl.py         public pages + linked PDFs, robots.txt and its 10s Crawl-delay respected, change detection
 [2] engine/chunk.py         heading-aware chunks with section paths
-[3] cards/build_cards.py    13 service cards; every field = value + exact quote + source URL; blank = GAP
+[3] cards/build_cards.py    19 service cards (18 services + general); every field = value + exact quote + source URL; blank = GAP
     engine/verify_cards.py  fails if any quote is not found verbatim on its page
 [4-9] engine/answer.mjs     guard -> language -> router -> card lookup -> retrieval -> handoff
     engine/llm.mjs          optional: Claude + Citations for long-tail questions (needs credentials)
 [10] scrubPII()             scrubs names, phones, emails, dates, SSNs before anything is logged
      engine/audit.py        gaps, conflicts (cards/conflicts.json, re-verified each run), staleness, phone inventory, unanswered
-     evals/run.mjs          dev + held-out question sets, comparison table, results JSON
+     evals/run.mjs          300 questions in 5 sets (dev, held-out, stress, blind v3, new services), results JSON
+     engine/review_changes.py   weekly staff review: changed cited pages, quotes that stopped matching
+     web/widget.js          one-line "Ask a question" button for any page (iframe panel, no cookies)
+     .github/workflows/weekly-refresh.yml   weekly re-crawl, re-verify, rebuild, open a review issue
      engine/build_demo.py   builds web/index.html
 ```
 
-Service areas: vital records (birth, death), immunizations (clinic, DH 680 school form, travel), environmental health (septic, wells/water, pools), clinic services (STD, dental, family planning/prenatal, medical records). WIC is routed to Willow (web, Florida WIC app, WhatsApp 833-703-4425), not answered.
+Service areas: vital records (birth, death), immunizations (clinic, DH 680 school form, travel), environmental health (septic, wells/water, pools), clinic services (STD, dental, family planning/prenatal, medical records, TB, HIV care, parent classes), plus animal bites/rabies, sanitary nuisance complaints and disease/food-poisoning reporting. WIC is routed to Willow (web, Florida WIC app, WhatsApp 833-703-4425), not answered.
 
 ## Run it
 
@@ -44,7 +47,9 @@ node engine/ask.mjs --llm "I was born at home in 1985, what do I need?"
 
 - **Cards first, retrieval second.** Most questions want one exact field (fee, hours, phone). A card answers precisely and refuses cleanly when the field is blank, and the blank becomes a staff finding.
 - **Every answer is checkable.** Card quotes are verified verbatim against the crawl; conflict quotes are re-verified on every audit run.
-- **Honest evals.** The dev set was written first and used while building. The held-out set was written after tuning and never tuned on; report the held-out number.
+- **Honest evals.** Test sets are committed to git before the engine is run on them, and the first-run score is recorded (stress v2: 91.6%, blind v3: 82.9%, new services: 91.3%) before any fixes. See RESULTS.md.
+- **Stale facts don't ship.** If a quoted sentence disappears from its page, that field is paused (the helper hands off instead) until staff re-check it.
+- **Accessible.** 0 automated WCAG 2.1 AA violations (axe-core) on every tab; keyboard and screen-reader friendly; works on phones.
 - **Swappable model layer.** The only model call is in `engine/llm.mjs`, so it can move to whatever environment state IT approves.
 
 ## Not built yet
