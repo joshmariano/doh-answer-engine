@@ -1,0 +1,46 @@
+# Weekly refresh: re-crawl the public pages (politely, honoring robots.txt
+# Crawl-delay), re-verify every quoted citation, rerun evals, rebuild the
+# fix list and the static page. If any card's source text changed, the job
+# opens an issue for staff review instead of silently changing answers.
+name: weekly-refresh
+on:
+  schedule:
+    - cron: "0 9 * * 1"   # Mondays 09:00 UTC (5 a.m. Eastern)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: pip install -r requirements.txt
+      - run: ./run_all.sh
+      - name: Check for changed sources
+        id: changes
+        run: |
+          python3 -m engine.review_changes > review.md
+          echo "count=$(grep -c '^- ' review.md || true)" >> "$GITHUB_OUTPUT"
+      - name: Fail if any quoted citation no longer matches its page
+        run: python3 -m engine.verify_cards --strict
+      - name: Open a review issue when cited pages changed
+        if: steps.changes.outputs.count != '0'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = require("fs").readFileSync("review.md", "utf8");
+            await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo,
+              title: `Weekly refresh: ${{ steps.changes.outputs.count }} cited page(s) changed`, body });
+      - name: Commit refreshed data and page
+        run: |
+          git config user.name "weekly-refresh"
+          git config user.email "actions@users.noreply.github.com"
+          git add data web RESULTS.md evals/results/latest.json
+          git commit -m "Weekly refresh $(date -u +%F)" || echo "No changes"
+          git push

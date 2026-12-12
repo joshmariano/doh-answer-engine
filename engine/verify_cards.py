@@ -1,7 +1,7 @@
 """Citation check for service cards: every filled field's quote must appear
 verbatim (whitespace-normalized) in the crawled text of its source URL.
 
-Usage: python -m engine.verify_cards   (exit code 1 on any failure)
+Usage: python -m engine.verify_cards [--strict]   (--strict: exit code 1 on any failure)
 """
 import json
 import re
@@ -40,7 +40,7 @@ def main():
                 print(f"UNVERIFIED {c['id']}.{field}: {f['quote'][:80]!r} not in {f['source']}", file=sys.stderr)
     (ROOT / "data" / "card_citations.json").write_text(json.dumps(report, indent=1))
     print(f"{ok} citations verified, {bad} failed, {gaps} gap fields")
-    sys.exit(1 if bad else 0)
+    sys.exit(1 if bad and "--strict" in sys.argv else 0)
 
 
 if __name__ == "__main__":

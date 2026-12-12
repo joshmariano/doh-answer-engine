@@ -95,6 +95,9 @@
   @media (max-width:640px) { .bar { padding:8px 12px; } main { padding:12px; } nav { margin-left:0; width:100%; overflow-x:auto; flex-wrap:nowrap; }
     .hero { padding:16px; } .hero h2 { font-size:20px; } .rows { grid-template-columns:1fr; gap:0 0; } .rows dt { margin-top:6px; } .q { max-width:92%; } }
   @media print { header nav, .notice, .toolbar, .fb { display:none; } section[role=tabpanel] { display:none !important; } section.on { display:block !important; } }
+  .embed nav, .embed .brand small { display:none; }
+  .embed .bar { padding:8px 12px; } .embed main { padding:10px; } .embed .tiles { grid-template-columns:1fr 1fr; }
+  .embed .hero h2 { font-size:18px; }
 </style>
 </head>
 <body>
@@ -182,7 +185,10 @@ const kb = { cards: KB_CARDS.filter((c) => c.id !== "general").concat([general])
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/_(.+?)_/g, "<i>$1</i>");
-let LANG = (navigator.language || "en").startsWith("es") ? "es" : "en";
+const PARAMS = new URLSearchParams(location.search);
+let LANG = PARAMS.get("lang") === "es" || PARAMS.get("lang") === "en" ? PARAMS.get("lang") : (navigator.language || "en").startsWith("es") ? "es" : "en";
+// Embedded in the widget panel: resident view only, compact header.
+if (PARAMS.get("embed") === "1") document.documentElement.classList.add("embed");
 
 const I18N = {
   en: { tagline: "Answers from DOH-Orange's public pages, with sources", tab_ask: "Ask", hero: "What do you need from the health department?",
@@ -397,6 +403,7 @@ function ask(q) {
 
 $("#snippet").textContent = `<!-- Health services helper: one line on any page -->
 <script src="https://YOUR-HOST/doh-helper/widget.js" defer><\/script>
+<!-- options: data-lang="es"  data-label="Ask a question"  data-src="https://YOUR-HOST/doh-helper/" -->
 
 <!-- or link the full page -->
 <a href="https://YOUR-HOST/doh-helper/">Ask a question about our services</a>`;

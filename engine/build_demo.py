@@ -14,7 +14,17 @@ def main():
     tpl = (ROOT / "web" / "template.html").read_text()
     engine = (ROOT / "engine" / "answer.mjs").read_text()
     engine = re.sub(r"^export\s+", "", engine, flags=re.M)
-    cards = (ROOT / "cards" / "cards.json").read_text()
+    cards = json.loads((ROOT / "cards" / "cards.json").read_text())
+    # A field whose quote no longer matches its page is not served until staff re-check it.
+    bad = {(x["card"], x["field"]) for x in json.loads((ROOT / "data" / "card_citations.json").read_text()) if not x["verified"]}
+    for c in cards:
+        for f in list(c["fields"]):
+            if (c["id"], f) in bad:
+                c["fields"][f] = None
+                c.setdefault("gap_reasons", {})[f] = "Paused: the quoted text no longer appears on the source page."
+        if (c["id"], "notice") in bad:
+            c["notice"] = None
+    cards = json.dumps(cards, ensure_ascii=False)
     chunks = [json.loads(l) for l in (ROOT / "data" / "chunks.jsonl").read_text().splitlines() if l.strip()]
     chunks = [{k: c[k] for k in ("id", "url", "title", "path", "text", "services")} for c in chunks if c["path"][-1] != "Sidebar"]
     audit = (ROOT / "data" / "audit.json").read_text()
