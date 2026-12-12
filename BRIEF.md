@@ -10,12 +10,20 @@ Residents call the main line for answers that are already on the website, or tha
 
 Two tools in one static web page:
 
-1. **For residents: an answer helper.** Ask in English or Spanish ("how much is a birth certificate", "mi hijo necesita el formulario de vacunas para la escuela"). It answers from 24 service cards (birth and death certificates, shots and school forms, STD, TB and HIV care, dental, prenatal, records, septic, wells, pools, animal bites, health hazards, needle disposal, mammograms, refugee health and more), each fact quoted word for word from a public page with a link to that page, plus a live "open now / closes at" badge that knows the holiday closures. When the pages don't say, it **does not guess**: it names the right office and number. Emergencies go to 911 and Poison Control, crisis to 988, medical-advice questions to a clinician, personal record lookups to the right office, WIC to Willow.
+1. **For residents: an answer helper.** Ask in English or Spanish, in your own words ("how much is a birth certificate", "mi hijo necesita el formulario de vacunas para la escuela"). It answers from 24 service cards (birth and death certificates, shots and school forms, STD, TB and HIV care, dental, prenatal, records, septic, wells, pools, animal bites, health hazards, needle disposal, mammograms, refugee health and more), each fact quoted word for word from a public page with a link to that page, plus a live "open now / closes at" badge that knows the holiday closures. It keeps up with a conversation ("how much?" then "where?" stay on the same service), asks "which one do you mean?" when a request is vague, offers one-tap follow-ups, and has an office finder for all 9 locations with call and directions buttons. When the pages don't say, it **does not guess**: it names the right office and number. Emergencies go to 911 and Poison Control, crisis to 988, abuse and trafficking to the hotlines the county's own pages list, medical-advice questions to a clinician, personal record lookups to the right office, WIC to Willow.
 2. **For staff: a website fix list.** A prioritized, printable list (with CSV download) of the conflicts, gaps and stale pages, each with the exact quotes and suggested replacement text. This is useful even if the helper is never published.
 
 ## How well it works
 
-On 70 realistic questions written and locked in before the helper ever saw them, it was right **82.9%** of the time on the first try (plain keyword search: 51%), and **98.6%** after fixing the general patterns those misses exposed. It gave **0 confident wrong answers** to questions the pages can't answer, and sent **100%** of emergency, crisis, medical and personal-record questions to the right place. 300 test questions in total; methods and every miss are in the Evals tab.
+Every test set is written and locked in before the helper sees it, and I report the first try next to the score after fixes.
+
+- **Realistic questions (70):** right **82.9%** on the first try (plain keyword search: 47.1%), **98.6%** after fixing the general patterns the misses exposed.
+- **The way residents really type (85: follow-ups, texting, vague asks):** **51.8%** on the first try, which is what prompted conversation memory, clarifying questions and the office finder. Now **97.6%**. A fresh set of 45 written afterwards scored **71.1%** first try and 100% after fixes.
+- **Honest limit:** on 30 urgent messages worded in new ways (abuse, overdose, crisis), the rules caught 23 on the first try. They now catch all 30, and a safety line appears on any unmatched message with risk words, but a small AI safety check should be added before any public launch.
+
+441 test questions in total. A new, unseen question should be expected to land between the first-try and after-fix numbers. Methods and every miss are in the Evals tab.
+
+**Usability checks:** works on a 320-pixel phone with no sideways scrolling, tap targets of 44 pixels, keyboard-only use, and 0 automated WCAG 2.2 AA violations on every screen. Answers appear in about a millisecond. Median reading level of answers is 8th grade; the hardest ones were rewritten in plain language. Spanish answers and the Haitian Creole notice need review by a native speaker.
 
 ## What it costs and needs
 

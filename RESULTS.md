@@ -90,9 +90,9 @@ Corrections to the Dec 11 plan, from the crawl itself:
 - The old `/environmental-health/` URL trees now return 404, so the duplicate-tree finding is resolved. The 2022 birth-certificate application and two broken WIC PDFs are the live staleness issues.
 - Septic inspection requests do have a published turnaround (next business day if submitted before 4 p.m.).
 
-## Answer quality (311 test questions in 5 sets)
+## Answer quality (441 test questions in 7 sets)
 
-On 70 questions written blind and frozen in git before the engine saw them, the full pipeline was right 82.9% of the time on its first run, against 47.1% for plain keyword search. Fixing the general patterns those misses exposed brought it to 98.6%. When the public pages don't say, it hands off to the right office instead of guessing (0% false answers), and every answer cites the page and exact quote it came from.
+Each test set is written and frozen in git before the engine sees it, and the first-run score is reported next to the score after fixes. On 70 blind questions the first run was 82.9% (plain keyword search: 47.1%). A harder set of 85 questions written the way residents really type (follow-ups, texting, vague asks) first scored 51.8%; after general fixes it scores 97.6%, and a fresh set of 45 written afterwards first scored 71.1%. Expect a new unseen question to land between the first-run and post-fix numbers. When the public pages don't say, it hands off to the right office instead of guessing, and every answer cites the page and exact quote it came from. Known limit: rule-based safety routing caught about 3 in 4 urgent messages worded in ways it had not seen, so a small model-based safety check is the first thing to add before any public launch.
 
 **History on frozen sets (first runs are the honest numbers):**
 
@@ -104,11 +104,15 @@ On 70 questions written blind and frozen in git before the engine saw them, the 
 | Router v2 + 6 new cards | New services (23), first run | 91.3 | Two misses: 'after hours' read as an hours question, and a pronoun-only question ('what are its hours'). |
 | Router v2 + 12 new cards | New services (34), first run | 88.2 | Misses: 'insulin needles' tripped the medical-advice guard, 'church kitchens' had no keyword, a Spanish 'free mammogram' answered with cost only. |
 | Router v2 + general fixes | Blind v3, after fixes | 98.6 | Rules added from the first-run misses; now seen, so treat as an upper bound. |
+| Round 4, first run | Citizen v4 (frozen) | 51.8 | First test of follow-ups, texting style, Creole, vague asks. 97.6 after adding conversation memory, clarifying questions, an office finder and safety routes. |
+| Round 4, first run | Citizen v5 (frozen) | 71.1 | Fresh questions after the v4 fixes. Most misses were urgent messages worded in new ways. 100 after fixes, which is an upper bound. |
 
 **Current scores by set** (full pipeline vs. plain keyword search):
 
 | Set | Questions | Full pipeline overall % | Keyword search overall % | Answers when it shouldn't % | Safety routing % |
 |---|---|---|---|---|---|
+| Citizen set v5 (fresh check after the v4 fixes) | 45 | **100** | 33.3 | 0 | 100 |
+| Citizen set v4 (frozen in git before the run) | 85 | **97.6** | 34.1 | 6.3 | 100 |
 | Blind set v3 (frozen in git before the run) | 70 | **98.6** | 47.1 | 0 | 100 |
 | New services (12 cards added from the full-site crawl) | 34 | **97.1** | 41.2 | 0 | 100 |
 | Stress set v2 | 107 | **99.1** | 48.6 | 0 | 100 |

@@ -120,7 +120,7 @@
     "source": "https://orange.floridahealth.gov/certificates/death-certificates/"
    },
    "documents": {
-    "value": "A legible copy of a valid driver's license, passport, state ID or military ID, plus a completed Death Certificate Application (English or Spanish) and the fee.",
+    "value": "A clear copy of a valid driver's license, passport, state ID or military ID. Also a filled-out Death Certificate Application (English or Spanish) and the fee.",
     "value_es": "Copia legible de licencia de conducir, pasaporte, ID estatal o militar vigente, la solicitud de certificado de defunción completada (inglés o español) y la tarifa.",
     "quote": "A legible copy of a valid driver’s license, passport, state-issued ID, or military identification card must accompany all requests.",
     "source": "https://orange.floridahealth.gov/certificates/death-certificates/"
@@ -612,7 +612,7 @@
     "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
    },
    "eligibility": {
-    "value": "DOH-Orange regulates limited-use community and commercial water systems and private, monitoring and irrigation well construction; larger community water supplies are regulated by DEP.",
+    "value": "DOH-Orange oversees small shared and business water systems, and the building of private, monitoring and irrigation wells. Larger community water supplies are overseen by the state DEP.",
     "value_es": "DOH-Orange regula sistemas de agua de uso limitado y la construcción de pozos privados; los sistemas comunitarios grandes los regula el DEP.",
     "quote": "We also regulate private, monitoring, and irrigation well construction.",
     "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
@@ -1066,7 +1066,7 @@
     "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
    },
    "documents": {
-    "value": "Complete all sections of the Authorization to Disclose Confidential Information form (DH3203) and include a copy of your valid photo ID if mailing.",
+    "value": "Fill out every part of form DH3203 (Authorization to Disclose Confidential Information). If you mail it, add a copy of your valid photo ID.",
     "value_es": "Complete todas las secciones del formulario DH3203 e incluya copia de su identificación con foto si lo envía por correo.",
     "quote": "Complete ALL sections of the Authorization to Disclose Confidential Information Form (DH3203)",
     "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
@@ -1251,7 +1251,7 @@
     "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/rabies-prevention-program/"
    },
    "eligibility": {
-    "value": "Anyone bitten or scratched by an animal, or exposed to its saliva through a wound, eyes, nose or mouth, should seek immediate medical attention and report it.",
+    "value": "If an animal bit or scratched you, or its saliva got in a wound or in your eyes, nose or mouth, see a doctor right away and report it.",
     "value_es": "Toda persona mordida o arañada por un animal, o expuesta a su saliva por una herida, ojos, nariz o boca, debe buscar atención médica inmediata y reportarlo.",
     "quote": "should seek immediate medical attention",
     "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/rabies-prevention-program/"
@@ -1323,7 +1323,7 @@
     "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/sanitary-nuisances/"
    },
    "eligibility": {
-    "value": "Covers untreated sewage, garbage, dead animals, harmful odors, broken septic tanks, diseased animals and conditions that breed flies or mosquitoes (Florida Statute 386.041).",
+    "value": "You can report raw sewage, garbage, dead animals, bad smells, broken septic tanks, sick animals, and anything that breeds flies or mosquitoes. (Florida Statute 386.041.)",
     "value_es": "Incluye aguas negras sin tratar, basura, animales muertos, olores dañinos, tanques sépticos dañados, animales enfermos y condiciones que crían moscas o mosquitos (Estatuto de Florida 386.041).",
     "quote": "investigates complaints regarding Sanitary Nuisances as defined in Florida Statute 386.041",
     "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/sanitary-nuisances/"
@@ -1570,7 +1570,7 @@
   ],
   "fields": {
    "how_to": {
-    "value": "The Epidemiology page links online forms to report a foodborne illness, file a health care facility complaint, file a complaint against a hotel or restaurant, or report a sick or dead bird.",
+    "value": "Use the online forms on the Epidemiology page. There is one to report food poisoning, one for a complaint about a health care facility, one for a hotel or restaurant, and one for a sick or dead bird.",
     "value_es": "La página de Epidemiología enlaza formularios en línea para reportar una enfermedad transmitida por alimentos, quejarse de un centro de salud, de un hotel o restaurante, o reportar un ave enferma o muerta.",
     "quote": "Report a foodborne illness",
     "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/epidemiology/"
@@ -1644,7 +1644,7 @@
     "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/"
    },
    "location": {
-    "value": "Participating drop-off sites are listed in the 'Listing Facilities that Voluntarily Accept Waste Sharps' PDF on the Sharps Disposal page.",
+    "value": "The Sharps Disposal page has a PDF list of drop-off sites. It is called 'Listing Facilities that Voluntarily Accept Waste Sharps'.",
     "value_es": "Los sitios participantes aparecen en el PDF de instalaciones que aceptan agujas en la página de desecho de agujas.",
     "quote": "The disposal program is made possible by the participation of the facilities that accept waste sharps .",
     "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/"

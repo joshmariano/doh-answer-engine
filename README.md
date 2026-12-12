@@ -4,20 +4,20 @@ Turns the public pages of the Florida Department of Health in Orange County into
 
 Unofficial student prototype. Public pages only. No patient data, no logins, no internal systems.
 
-**Open `web/index.html` in any browser** for the demo: Ask (English/Spanish, open-now badges, tap-to-call, directions, sources), Staff fix list (CSV, print), Audit details, Service cards, Evals, Embed. `BRIEF.md` is the one-page summary for DOH. It is one self-contained file, so it works offline and can be emailed or put on any static host. See `RESULTS.md` for the findings and numbers.
+**Open `web/index.html` in any browser** for the demo: Ask (English/Spanish, follow-up questions, clarifying choices, office finder, open-now badges, tap-to-call, directions, sources; add `?debug=1` to see routing details), Staff fix list (CSV, print), Audit details, Service cards, Evals, Embed. `BRIEF.md` is the one-page summary for DOH. It is one self-contained file, so it works offline and can be emailed or put on any static host. See `RESULTS.md` for the findings and numbers.
 
 ## Pipeline
 
 ```
 [1] engine/crawl.py         public pages + linked PDFs, robots.txt and its 10s Crawl-delay respected, change detection
 [2] engine/chunk.py         heading-aware chunks with section paths
-[3] cards/build_cards.py    25 service cards (24 services + general); every field = value + exact quote + source URL; blank = GAP
+[3] cards/build_cards.py    26 cards (24 services + general + office finder with 9 sites); every field = value + exact quote + source URL; blank = GAP
     engine/verify_cards.py  fails if any quote is not found verbatim on its page
 [4-9] engine/answer.mjs     guard -> language -> router -> card lookup -> retrieval -> handoff
     engine/llm.mjs          optional: Claude + Citations for long-tail questions (needs credentials)
 [10] scrubPII()             scrubs names, phones, emails, dates, SSNs before anything is logged
      engine/audit.py        gaps, conflicts (cards/conflicts.json, re-verified each run), staleness, phone inventory, unanswered
-     evals/run.mjs          300 questions in 5 sets (dev, held-out, stress, blind v3, new services), results JSON
+     evals/run.mjs          441 questions in 7 sets (dev, held-out, stress, blind v3, new services, citizen v4, citizen v5), results JSON; evals/questions_guard_v6.jsonl is a separate frozen safety check
      engine/review_changes.py   weekly staff review: changed cited pages, quotes that stopped matching
      web/widget.js          one-line "Ask a question" button for any page (iframe panel, no cookies)
      .github/workflows/weekly-refresh.yml   weekly re-crawl, re-verify, rebuild, open a review issue
@@ -47,7 +47,7 @@ node engine/ask.mjs --llm "I was born at home in 1985, what do I need?"
 
 - **Cards first, retrieval second.** Most questions want one exact field (fee, hours, phone). A card answers precisely and refuses cleanly when the field is blank, and the blank becomes a staff finding.
 - **Every answer is checkable.** Card quotes are verified verbatim against the crawl; conflict quotes are re-verified on every audit run.
-- **Honest evals.** Test sets are committed to git before the engine is run on them, and the first-run score is recorded (stress v2: 91.6%, blind v3: 82.9%, new services: 91.3%) before any fixes. See RESULTS.md.
+- **Honest evals.** Test sets are committed to git before the engine is run on them, and the first-run score is recorded (stress v2: 91.6%, blind v3: 82.9%, new services: 91.3%, citizen v4: 51.8%, citizen v5: 71.1%, safety check v6: 23/30 urgent caught, 16/20 look-alikes passed) before any fixes. See RESULTS.md.
 - **Stale facts don't ship.** If a quoted sentence disappears from its page, that field is paused (the helper hands off instead) until staff re-check it.
 - **Accessible.** 0 automated WCAG 2.1 AA violations (axe-core) on every tab; keyboard and screen-reader friendly; works on phones.
 - **Swappable model layer.** The only model call is in `engine/llm.mjs`, so it can move to whatever environment state IT approves.
@@ -55,3 +55,10 @@ node engine/ask.mjs --llm "I was born at home in 1985, what do I need?"
 ## Not built yet
 
 Vector search on Supabase/pgvector, contextual retrieval, rerank and the Claude router need accounts. A hosted chat (Vercel) is optional since the demo is a static file. Version 2 (staff mode over internal procedures, real-traffic clustering, change alerts, Haitian Creole) needs DOH access.
+
+## Round 4 notes (resident and UI stress tests)
+
+- The engine keeps conversation context: `answer(q, kb, { lang, context })` returns `r.context` to pass into the next turn. `{ service: id, overview: true }` answers for a service the resident tapped.
+- New routes: `clarify` (with `options`), `chat` (greeting/thanks), `guard:safety` (abuse, trafficking). `r.lead` carries a condolence, a Haitian Creole notice or a safety line.
+- Known limits: safety routing is rule-based and caught 23 of 30 urgent messages in unseen wording on its first run; add a small model classifier before public use. Spanish text and the Creole notice need native-speaker review. Creole questions are understood by keyword only and answered in English.
+- UI checks (Playwright + axe-core): no horizontal scroll at 320 px, 44 px tap targets on touch devices, keyboard-only flow, 0 WCAG 2.2 AA violations on all tabs and answer types, about 1 ms per answer.

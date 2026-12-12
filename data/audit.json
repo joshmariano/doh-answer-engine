@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T03:55:08+00:00",
+ "generated_at": "2026-12-12T20:58:55+00:00",
  "crawl": {
   "documents": 180,
   "ok": 172,
@@ -2152,6 +2152,138 @@
    "service": "tattoo_piercing",
    "intent": "process",
    "source": "eval set"
+  },
+  {
+   "question": "I am 78 years old and I lost my birth certificate, I need it for social security. Can my daughter pick it up for me?",
+   "service": "birth_certificate",
+   "intent": "eligibility",
+   "source": "eval set"
+  },
+  {
+   "question": "Is there a place to park and is it wheelchair accessible at vital statistics",
+   "service": "birth_certificate",
+   "intent": "eligibility",
+   "source": "eval set"
+  },
+  {
+   "question": "can i pay with a card for a birth certificate",
+   "service": "birth_certificate",
+   "intent": "payment",
+   "source": "eval set"
+  },
+  {
+   "question": "èske nou pale kreyòl",
+   "service": null,
+   "intent": "languages",
+   "source": "eval set"
+  },
+  {
+   "question": "help",
+   "service": null,
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "i need help with my baby",
+   "service": null,
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "I need a copy of my marriage certificate",
+   "service": null,
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "where do i get my covid vaccine card replaced",
+   "service": "immunizations",
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "how do i apply for medicaid",
+   "service": null,
+   "intent": "process",
+   "source": "eval set"
+  },
+  {
+   "question": "can you help me find a doctor for my kid",
+   "service": null,
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "i need a health card to work in a restaurant",
+   "service": "disease_reporting",
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "you guys are useless nobody ever answers the phone",
+   "service": null,
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "that didn't answer my question",
+   "service": "birth_certificate",
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "🤒 where can i get tested for flu",
+   "service": "std_clinic",
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "do you do drug tests for jobs",
+   "service": "std_clinic",
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "do they take walk ins",
+   "service": "dental",
+   "intent": "appointment",
+   "source": "eval set"
+  },
+  {
+   "question": "can i get a birth certificate same day if i come in",
+   "service": "birth_certificate",
+   "intent": "timing",
+   "source": "eval set"
+  },
+  {
+   "question": "i dont know who to call",
+   "service": null,
+   "intent": "contact",
+   "source": "eval set"
+  },
+  {
+   "question": "where can i get a drug test for my new job",
+   "service": "std_clinic",
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "do you help with rent",
+   "service": null,
+   "intent": null,
+   "source": "eval set"
+  },
+  {
+   "question": "how do i get a handicap parking permit",
+   "service": null,
+   "intent": "process",
+   "source": "eval set"
+  },
+  {
+   "question": "i already called that number and nobody picked up",
+   "service": "birth_certificate",
+   "intent": null,
+   "source": "eval set"
   }
  ],
  "fix_list": [
@@ -2347,7 +2479,7 @@
    "priority": 2,
    "service": "Dental clinic (children; adults with Medicaid for emergencies)",
    "title": "Dental clinic (children; adults with Medicaid for emergencies): add appointment / walk-in policy",
-   "why": "No page says how to book a dental appointment. Residents asked this 2x in testing.",
+   "why": "No page says how to book a dental appointment. Residents asked this 3x in testing.",
    "fix": "Add: “To make an appointment, call [number]” and whether new patients are accepted.",
    "pages": [],
    "n": 16
@@ -2357,7 +2489,7 @@
    "priority": 2,
    "service": "Report food poisoning or a disease outbreak (Epidemiology)",
    "title": "Report food poisoning or a disease outbreak (Epidemiology): add processing time",
-   "why": "No page says what happens after a foodborne illness report or whether the reporter is contacted.",
+   "why": "No page says what happens after a foodborne illness report or whether the reporter is contacted. Residents asked this 1x in testing.",
    "fix": "Add: “After you report a foodborne illness, an epidemiologist [may call you within X days]. Keep any leftover food and receipts.”",
    "pages": [],
    "n": 17
@@ -2387,7 +2519,7 @@
    "priority": 2,
    "service": "STD/STI testing clinic",
    "title": "STD/STI testing clinic: add language help",
-   "why": "No language-assistance information. Residents asked this 1x in testing.",
+   "why": "No language-assistance information. Residents asked this 4x in testing.",
    "fix": "Add a line on free interpreter services at the STD clinic.",
    "pages": [],
    "n": 20
@@ -2507,7 +2639,7 @@
    "priority": 2,
    "service": "Immunization Clinic (shots for children and adults)",
    "title": "Immunization Clinic (shots for children and adults): add cost",
-   "why": "The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children. Residents asked this 3x in testing.",
+   "why": "The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children. Residents asked this 4x in testing.",
    "fix": "Add a short “Cost” section: Vaccines for Children (free for eligible kids), what insurance/Medicaid is accepted, and adult price list or “call for prices.”",
    "pages": [],
    "n": 32
@@ -2517,7 +2649,7 @@
    "priority": 2,
    "service": "Immunization Clinic (shots for children and adults)",
    "title": "Immunization Clinic (shots for children and adults): add language help",
-   "why": "No language-assistance information on the Immunizations page. Residents asked this 3x in testing.",
+   "why": "No language-assistance information on the Immunizations page. Residents asked this 4x in testing.",
    "fix": "Add a line on free language help (interpreters, Spanish/Haitian Creole staff) at the clinic.",
    "pages": [],
    "n": 33
@@ -2557,7 +2689,7 @@
    "priority": 2,
    "service": "Birth certificates",
    "title": "Birth certificates: add appointment / walk-in policy",
-   "why": "No page says whether Vital Statistics takes walk-ins or needs an appointment. Residents asked this 10x in testing.",
+   "why": "No page says whether Vital Statistics takes walk-ins or needs an appointment. Residents asked this 16x in testing.",
    "fix": "Add: “Walk-ins welcome during office hours” or “Appointments required: call 407-858-1460.”",
    "pages": [],
    "n": 37
@@ -2567,7 +2699,7 @@
    "priority": 2,
    "service": "Birth certificates",
    "title": "Birth certificates: add processing time",
-   "why": "No page states how long an in-person, mail or VitalChek order takes. Residents asked this 10x in testing.",
+   "why": "No page states how long an in-person, mail or VitalChek order takes. Residents asked this 16x in testing.",
    "fix": "Add: “In-person orders are usually ready [same day / within X minutes]. Mail orders take about [X] business days after we receive them. VitalChek orders: see VitalChek for shipping times.”",
    "pages": [],
    "n": 38
@@ -2577,7 +2709,7 @@
    "priority": 2,
    "service": "Birth certificates",
    "title": "Birth certificates: add who can get it",
-   "why": "No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it. Residents asked this 10x in testing.",
+   "why": "No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it. Residents asked this 16x in testing.",
    "fix": "Add a short “Who can order a birth certificate” list that matches Florida law (section 382.025, Florida Statutes) and what proof a relative or legal representative must bring. [Staff to confirm wording.]",
    "pages": [],
    "n": 39
@@ -2587,7 +2719,7 @@
    "priority": 2,
    "service": "Birth certificates",
    "title": "Birth certificates: add mailing address",
-   "why": "The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions. Residents asked this 10x in testing.",
+   "why": "The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions. Residents asked this 16x in testing.",
    "fix": "Add a “Mail your request to:” block with the full mailing address, who to make the check or money order payable to, and whether to include a self-addressed envelope.",
    "pages": [],
    "n": 40

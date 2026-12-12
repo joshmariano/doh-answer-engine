@@ -1,6 +1,6 @@
 # DOH-Orange public-page audit
 
-_Generated 2026-12-12T03:55:08+00:00 from 172 public documents. Unofficial prototype; public pages only._
+_Generated 2026-12-12T20:58:55+00:00 from 172 public documents. Unofficial prototype; public pages only._
 
 ## Fix list (priority order, copy-ready)
 
@@ -34,15 +34,15 @@ _Generated 2026-12-12T03:55:08+00:00 from 172 public documents. Unofficial proto
    _Suggested fix:_ Fix or remove the link (the file returns 404).
 15. **Free or low-cost mammograms and Pap tests: add phone** — The program page has no direct phone number or address for returning the application; only the main line appears.  
    _Suggested fix:_ Add a direct phone number and where to return the application: “Mail or bring your application to [address]; questions: [phone].”
-16. **Dental clinic (children; adults with Medicaid for emergencies): add appointment / walk-in policy** — No page says how to book a dental appointment. Residents asked this 2x in testing.  
+16. **Dental clinic (children; adults with Medicaid for emergencies): add appointment / walk-in policy** — No page says how to book a dental appointment. Residents asked this 3x in testing.  
    _Suggested fix:_ Add: “To make an appointment, call [number]” and whether new patients are accepted.
-17. **Report food poisoning or a disease outbreak (Epidemiology): add processing time** — No page says what happens after a foodborne illness report or whether the reporter is contacted.  
+17. **Report food poisoning or a disease outbreak (Epidemiology): add processing time** — No page says what happens after a foodborne illness report or whether the reporter is contacted. Residents asked this 1x in testing.  
    _Suggested fix:_ Add: “After you report a foodborne illness, an epidemiologist [may call you within X days]. Keep any leftover food and receipts.”
 18. **HIV care (Sunshine Care Center): add what to bring** — No page lists what new Sunshine Care patients need to bring for the Ryan White eligibility determination.  
    _Suggested fix:_ Add a “What to bring to your first visit” list: [photo ID, proof of Orange County address, proof of income, proof of HIV diagnosis, insurance card].
 19. **Childbirth, new-parent and car seat classes: add phone** — The page gives a phone number only for the dads' class; no general number for childbirth or car seat classes.  
    _Suggested fix:_ Add one contact for childbirth and car seat classes: “Questions about classes: [phone] / [email].”
-20. **STD/STI testing clinic: add language help** — No language-assistance information. Residents asked this 1x in testing.  
+20. **STD/STI testing clinic: add language help** — No language-assistance information. Residents asked this 4x in testing.  
    _Suggested fix:_ Add a line on free interpreter services at the STD clinic.
 21. **Tuberculosis (TB) clinic: add cost** — The TB page describes the disease and clinic hours but not testing costs, whether a TB test needs an appointment, or what to bring. Residents asked this 1x in testing.  
    _Suggested fix:_ Add to the TB page: “TB testing: [skin test / blood test], cost $[amount] ([sliding scale / Medicaid accepted]). Results: [timing].”
@@ -66,9 +66,9 @@ _Generated 2026-12-12T03:55:08+00:00 from 172 public documents. Unofficial proto
    _Suggested fix:_ Add the steps for an artist or shop permit: [application link], [fee], [exam/training requirement], [inspection timing], contact 407-858-1497.
 31. **Wells and drinking water: add processing time** — No turnaround time for well water test results. Residents asked this 1x in testing.  
    _Suggested fix:_ Add how long well-water test results usually take.
-32. **Immunization Clinic (shots for children and adults): add cost** — The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children. Residents asked this 3x in testing.  
+32. **Immunization Clinic (shots for children and adults): add cost** — The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children. Residents asked this 4x in testing.  
    _Suggested fix:_ Add a short “Cost” section: Vaccines for Children (free for eligible kids), what insurance/Medicaid is accepted, and adult price list or “call for prices.”
-33. **Immunization Clinic (shots for children and adults): add language help** — No language-assistance information on the Immunizations page. Residents asked this 3x in testing.  
+33. **Immunization Clinic (shots for children and adults): add language help** — No language-assistance information on the Immunizations page. Residents asked this 4x in testing.  
    _Suggested fix:_ Add a line on free language help (interpreters, Spanish/Haitian Creole staff) at the clinic.
 34. **School shot form (DH 680) and exemptions: add processing time** — No page says whether a DH 680 is printed same-day at the clinic.  
    _Suggested fix:_ Say whether the DH 680 is printed the same day at the appointment.
@@ -76,13 +76,13 @@ _Generated 2026-12-12T03:55:08+00:00 from 172 public documents. Unofficial proto
    _Suggested fix:_ On the main Immunizations page, add: “Need the school form (DH 680)? Bring your child's shot records to an appointment and we can print it. Call 407-723-5004.”
 36. **Travel vaccines: add page structure** — The adult immunization page says some vaccines 'may be considered for international travel', while the travel page says travel immunization is not provided. Worth one clarifying line.  
    _Suggested fix:_ See the travel-vaccine conflict: one clarifying line on the Immunizations page.
-37. **Birth certificates: add appointment / walk-in policy** — No page says whether Vital Statistics takes walk-ins or needs an appointment. Residents asked this 10x in testing.  
+37. **Birth certificates: add appointment / walk-in policy** — No page says whether Vital Statistics takes walk-ins or needs an appointment. Residents asked this 16x in testing.  
    _Suggested fix:_ Add: “Walk-ins welcome during office hours” or “Appointments required: call 407-858-1460.”
-38. **Birth certificates: add processing time** — No page states how long an in-person, mail or VitalChek order takes. Residents asked this 10x in testing.  
+38. **Birth certificates: add processing time** — No page states how long an in-person, mail or VitalChek order takes. Residents asked this 16x in testing.  
    _Suggested fix:_ Add: “In-person orders are usually ready [same day / within X minutes]. Mail orders take about [X] business days after we receive them. VitalChek orders: see VitalChek for shipping times.”
-39. **Birth certificates: add who can get it** — No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it. Residents asked this 10x in testing.  
+39. **Birth certificates: add who can get it** — No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it. Residents asked this 16x in testing.  
    _Suggested fix:_ Add a short “Who can order a birth certificate” list that matches Florida law (section 382.025, Florida Statutes) and what proof a relative or legal representative must bring. [Staff to confirm wording.]
-40. **Birth certificates: add mailing address** — The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions. Residents asked this 10x in testing.  
+40. **Birth certificates: add mailing address** — The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions. Residents asked this 16x in testing.  
    _Suggested fix:_ Add a “Mail your request to:” block with the full mailing address, who to make the check or money order payable to, and whether to include a self-addressed envelope.
 41. **Death certificates: add appointment / walk-in policy** — No walk-in vs. appointment policy. Residents asked this 2x in testing.  
    _Suggested fix:_ Add walk-in vs. appointment policy (same wording as Birth Certificates).
@@ -416,3 +416,25 @@ _Generated 2026-12-12T03:55:08+00:00 from 172 public documents. Unofficial proto
 - how much does a tb skin test cost (tb_clinic, eval set)
 - how fast do you investigate a nuisance complaint (sanitary_nuisance, eval set)
 - how do i get a tattoo artist license in orlando (tattoo_piercing, eval set)
+- I am 78 years old and I lost my birth certificate, I need it for social security. Can my daughter pick it up for me? (birth_certificate, eval set)
+- Is there a place to park and is it wheelchair accessible at vital statistics (birth_certificate, eval set)
+- can i pay with a card for a birth certificate (birth_certificate, eval set)
+- èske nou pale kreyòl (no service matched, eval set)
+- help (no service matched, eval set)
+- i need help with my baby (no service matched, eval set)
+- I need a copy of my marriage certificate (no service matched, eval set)
+- where do i get my covid vaccine card replaced (immunizations, eval set)
+- how do i apply for medicaid (no service matched, eval set)
+- can you help me find a doctor for my kid (no service matched, eval set)
+- i need a health card to work in a restaurant (disease_reporting, eval set)
+- you guys are useless nobody ever answers the phone (no service matched, eval set)
+- that didn't answer my question (birth_certificate, eval set)
+- 🤒 where can i get tested for flu (std_clinic, eval set)
+- do you do drug tests for jobs (std_clinic, eval set)
+- do they take walk ins (dental, eval set)
+- can i get a birth certificate same day if i come in (birth_certificate, eval set)
+- i dont know who to call (no service matched, eval set)
+- where can i get a drug test for my new job (std_clinic, eval set)
+- do you help with rent (no service matched, eval set)
+- how do i get a handicap parking permit (no service matched, eval set)
+- i already called that number and nobody picked up (birth_certificate, eval set)

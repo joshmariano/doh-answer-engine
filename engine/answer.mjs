@@ -340,8 +340,8 @@ const GUARD_REPLY = {
     es: "No tiene que pasar por esto solo/a. Llame o envíe un mensaje al 988 (Línea de Prevención del Suicidio y Crisis, 24/7, en español), o llame al 911 si está en peligro inmediato.",
   },
   safety: {
-    en: "If you are in danger right now, call 911. You can talk to someone confidentially, any time: Florida Domestic Violence Hotline 1-800-500-1119, National Domestic Violence Hotline 1-800-799-7233 (or text START to 88788), National Human Trafficking Hotline 1-888-373-7888. To report abuse of a child or vulnerable adult, call 1-800-962-2873.",
-    es: "Si está en peligro ahora, llame al 911. Puede hablar con alguien de forma confidencial, a cualquier hora: Línea de Violencia Doméstica de Florida 1-800-500-1119, Línea Nacional de Violencia Doméstica 1-800-799-7233 (o envíe START al 88788), Línea Nacional contra la Trata de Personas 1-888-373-7888. Para reportar abuso de un menor o adulto vulnerable, llame al 1-800-962-2873.",
+    en: "If you are in danger right now, call 911.\nYou can talk to someone in private, any time, day or night:\n- Florida Domestic Violence Hotline: 1-800-500-1119\n- National Domestic Violence Hotline: 1-800-799-7233 (or text START to 88788)\n- National Human Trafficking Hotline: 1-888-373-7888\n- To report abuse of a child or vulnerable adult: 1-800-962-2873",
+    es: "Si está en peligro ahora, llame al 911.\nPuede hablar con alguien en privado, a cualquier hora:\n- Línea de Violencia Doméstica de Florida: 1-800-500-1119\n- Línea Nacional de Violencia Doméstica: 1-800-799-7233 (o envíe START al 88788)\n- Línea Nacional contra la Trata de Personas: 1-888-373-7888\n- Para reportar abuso de un menor o adulto vulnerable: 1-800-962-2873",
   },
   medical: {
     en: "I can't give medical advice. Please ask your doctor or pharmacist. If you don't have one, call 211 to find care near you. I can help with where to go, costs, hours and what to bring.",
@@ -679,7 +679,7 @@ export function answer(question, kb, options = {}) {
       return finish({ ...base, route: "handoff", service: kwCard ? kwCard.id : null, text: T[lang].notCovered, handoff: handoffCard(kwCard, kb.generalContact, lang), citations: [],
         gap: { service: kwCard ? kwCard.id : null, field: null, intent: null, not_covered: true } }, t0);
     }
-    if (MENU.test(qs) && !kwCard) {
+    if (MENU.test(qs) && !kwCard && !options.service) {
       const g = kb.cards.find((c) => c.id === "general");
       const names = kb.cards.filter((c) => c.id !== "general").map((c) => `- ${(lang === "es" && c.name_es) || c.name}`);
       return finish({ ...base, route: "card", service: "general", intent: "overview", text: `${T[lang].menu}\n${names.join("\n")}\n- WIC (Willow)\n\n${T[lang].menuTail}`,
@@ -687,7 +687,7 @@ export function answer(question, kb, options = {}) {
     }
     const bare = qs.replace(/^(hi|hello|hey|hola|please|i need|i want|need|necesito|quiero|copy of|a copy of|una copia de)\s+/g, "").replace(/^(i need|i want|need|copy of|a copy of)\s+/g, "").trim();
     const amb = AMBIGUOUS.find((a) => a.re.test(bare));
-    if (amb && !(ctxCard && amb.ids.includes(ctxCard.id))) {
+    if (amb && !options.service && !(ctxCard && amb.ids.includes(ctxCard.id))) {
       const opts = amb.ids.map((id) => kb.cards.find((c) => c.id === id)).filter(Boolean).map((c) => ({ id: c.id, name: (lang === "es" && c.name_es) || c.name }));
       return finish({ ...base, route: "clarify", service: null, intent: null, text: `${T[lang].clarify}\n${opts.map((o) => `- ${o.name}`).join("\n")}`, options: opts,
         citations: [], handoff: handoffCard(null, kb.generalContact, lang), gap: null }, t0);
@@ -697,10 +697,13 @@ export function answer(question, kb, options = {}) {
   // [6] router
   let { intent, intents, ranked: rankedIntents = [] } = routeIntent(cleaned, kb);
   let { card, via } = routeService(cleaned, kb.cards, kb);
+  // options.service: the resident tapped a service by name (a clarify choice or a menu item), so there is nothing to guess.
+  const picked = options.service ? kb.cards.find((c) => c.id === options.service) : null;
+  if (picked) { card = picked; via = "picked"; if (options.overview) { intent = "overview"; intents = ["overview"]; rankedIntents = []; } }
   if (HUMAN.test(qs) && via !== "keywords") { card = ctxCard || kb.cards.find((c) => c.id === "general"); via = "human"; intent = "contact"; intents = ["contact"]; }
   // Follow-up questions ("how much is it?", "and the hours?") stay on the service from the previous turn.
   const shortQ = qs.split(" ").filter((w) => w && !STOP.has(w)).length <= 6;
-  if (ctxCard && via !== "keywords" && via !== "human" && (card === null || shortQ)) { card = ctxCard; via = "context"; }
+  if (ctxCard && via !== "keywords" && via !== "human" && via !== "picked" && (card === null || shortQ)) { card = ctxCard; via = "context"; }
   if (creole && !card) {
     return finish({ ...base, route: "handoff", service: null, intent, text: intent === "languages" ? T.en.langGap : T.en.noMatch, handoff: handoffCard(null, kb.generalContact, "en"), citations: [],
       gap: { service: null, field: intent === "languages" ? "languages" : null, intent, unanswered: true, language: "ht" } }, t0);

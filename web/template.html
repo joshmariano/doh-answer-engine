@@ -54,7 +54,6 @@
   .rows { display:grid; grid-template-columns:max-content 1fr; gap:6px 14px; font-size:15px; }
   .rows dt { color:var(--muted); font-size:13.5px; padding-top:2px; } .rows dd { margin:0; }
   .note { font-size:13.5px; color:var(--warn); background:var(--warn-bg); border-radius:8px; padding:6px 10px; margin-top:8px; }
-  .plain { white-space:pre-wrap; }
   .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .actions a, .actions button { display:inline-flex; align-items:center; gap:6px; text-decoration:none; border:1px solid var(--line); background:#fff; color:var(--ink);
     border-radius:10px; padding:7px 12px; font-size:14px; cursor:pointer; }
@@ -66,6 +65,43 @@
   .fb button { border:1px solid var(--line); background:#fff; border-radius:99px; padding:3px 10px; cursor:pointer; font-size:12.5px; color:var(--muted); }
   .fb button[aria-pressed=true] { background:var(--chip); color:var(--ink); border-color:#c9d2de; }
   .meta { font-size:11.5px; color:#5f6b7a; margin-top:6px; }
+
+  .hint { font-size:13.5px; color:var(--muted); margin:8px 2px 0; }
+  .a p { margin:0 0 8px; } .a ul { margin:4px 0 8px; padding-left:20px; } .a li { margin:3px 0; }
+  .a .body p:last-child, .a .tail { margin-bottom:0; }
+  .a a.tel { white-space:nowrap; font-weight:600; }
+  .lead { font-size:15px; margin:0 0 10px; color:var(--ink); }
+  .lead-warn { background:var(--bad-bg); border:1px solid #f0c4bf; color:#7a1810; border-radius:10px; padding:9px 12px; font-weight:600; } .lead-warn a { color:#7a1810; }
+  .confirm { font-size:13.5px; color:var(--muted); margin:10px 0 0 !important; }
+  .choices, .more { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center; }
+  .more { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); } .more span { font-size:13.5px; color:var(--muted); }
+  .choice { border:1.5px solid #b9c9db; background:var(--accent-2); color:#163f66; border-radius:99px; padding:8px 14px; font-size:14.5px; cursor:pointer; min-height:40px; text-align:left; }
+  .choice:hover { background:#d9e7f5; }
+  .ask-which { font-weight:650; font-size:16px; }
+  .sites { list-style:none; padding:0 !important; margin:8px 0 !important; display:grid; gap:8px; }
+  .sites li { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:0; }
+  .sites b { display:block; } .sites .svc { display:block; font-size:14px; color:var(--ok); font-weight:600; } .sites .addr { display:block; font-size:14.5px; margin-top:2px; }
+  .sites .actions { margin-top:8px; }
+  .actions a.danger { background:var(--bad); border-color:var(--bad); }
+  .tile[aria-pressed=true] { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-2); }
+  .composer { display:none; position:sticky; bottom:0; z-index:4; margin:18px -20px -20px; padding:10px 20px calc(10px + env(safe-area-inset-bottom)); background:rgba(246,247,249,.96); border-top:1px solid var(--line); backdrop-filter:blur(6px); }
+  .composer-in { max-width:720px; } .composer form.ask { margin-top:0; }
+  .composer-tools { display:flex; gap:8px; margin-top:8px; }
+  .composer-tools button { border:1px solid var(--line); background:#fff; border-radius:99px; padding:6px 13px; font-size:13.5px; cursor:pointer; color:var(--ink); min-height:36px; }
+  .chatting .composer { display:block; }
+  .chatting .hero { display:none; } .chatting.topics-open .hero { display:block; margin-bottom:14px; } .chatting .hero h2, .chatting .hero .hint { display:none; }
+  .chatting .tiles { margin-top:0; } .chatting #log { margin-top:0; min-height:55vh; }
+  @media (pointer:coarse) { .tile, .quick button, .choice, .actions a, .fb button, nav button, .lang button, .composer-tools button, details.src summary { min-height:44px; }
+    .quick button, .fb button, .composer-tools button { padding:9px 14px; font-size:14.5px; } .lang button { padding:9px 12px; } .actions a { padding:10px 14px; font-size:15px; }
+    details.src summary { display:flex; align-items:center; } .fb { gap:8px; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto !important; transition:none !important; } }
+
+  .skip { position:absolute; left:8px; top:-60px; background:#fff; color:var(--accent); padding:10px 14px; border-radius:8px; z-index:20; font-weight:600; border:2px solid var(--accent); } .skip:focus { top:8px; }
+  .q, .a { overflow-wrap:anywhere; } .q { scroll-margin-top:76px; }
+  .tile span { font-size:13px; } .route { font-size:12px; } .badge { font-size:12.5px; }
+  @media (max-width:640px) { header { position:static; } .q { scroll-margin-top:8px; } .tiles { grid-template-columns:1fr 1fr; gap:8px; } .tile { padding:10px; } .tile b { font-size:14.5px; }
+    .brand small { display:none; } .bar { gap:8px 12px; } .composer-tools button { min-height:36px !important; padding:5px 12px !important; font-size:13.5px !important; }
+    .composer { padding-top:8px; } .composer-tools { margin-top:6px; } .notice div { padding:6px 12px; } .chatting ~ * {} }
   /* staff */
   .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
   .stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; } .stat b { display:block; font-size:26px; line-height:1.1; } .stat span { color:var(--muted); font-size:13px; }
@@ -92,15 +128,16 @@
   pre.code { background:#0f1720; color:#dbe7f3; padding:14px; border-radius:12px; overflow:auto; font-size:13px; }
   .toolbar { display:flex; gap:8px; margin:0 0 12px; flex-wrap:wrap; }
   .toolbar button { border:1px solid var(--line); background:#fff; border-radius:9px; padding:6px 12px; cursor:pointer; font-size:13.5px; }
-  @media (max-width:640px) { .bar { padding:8px 12px; } main { padding:12px; } nav { margin-left:0; width:100%; overflow-x:auto; flex-wrap:nowrap; }
+  @media (max-width:640px) { .bar { padding:8px 12px; } main { padding:12px; } .composer { margin:14px -12px -12px; padding-left:12px; padding-right:12px; } form.ask button { padding:0 16px; } nav { margin-left:0; width:100%; overflow-x:auto; flex-wrap:nowrap; }
     .hero { padding:16px; } .hero h2 { font-size:20px; } .rows { grid-template-columns:1fr; gap:0 0; } .rows dt { margin-top:6px; } .q { max-width:92%; } }
   @media print { header nav, .notice, .toolbar, .fb { display:none; } section[role=tabpanel] { display:none !important; } section.on { display:block !important; } }
   .embed nav, .embed .brand small { display:none; }
-  .embed .bar { padding:8px 12px; } .embed main { padding:10px; } .embed .tiles { grid-template-columns:1fr 1fr; }
+  .embed .bar { padding:8px 12px; } .embed main { padding:10px; } .embed .composer { margin:12px -10px -10px; padding-left:10px; padding-right:10px; } .embed .tiles { grid-template-columns:1fr 1fr; }
   .embed .hero h2 { font-size:18px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#q" data-i18n="skip">Skip to the question box</a>
 <header>
   <div class="bar">
     <div class="brand">Orange County Health Services Helper<small data-i18n="tagline">Answers from DOH-Orange's public pages, with sources</small></div>
@@ -116,20 +153,27 @@
       <button role="tab" data-tab="embed" aria-selected="false">Embed</button>
     </nav>
   </div>
-  <div class="notice"><div data-i18n="notice">Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Built only from public pages crawled on {date}. Don't enter personal information. In an emergency call 911.</div></div>
 </header>
+  <div class="notice"><div data-i18n="notice">Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Built only from public pages crawled on {date}. Don't enter personal information. In an emergency call 911.</div></div>
 <main>
   <section id="ask" role="tabpanel" class="on">
     <div class="hero">
       <h2 data-i18n="hero">What do you need from the health department?</h2>
-      <form class="ask" id="askForm" role="search">
+      <div id="heroForm"><form class="ask" id="askForm" role="search">
         <label for="q" class="sr" data-i18n="ask_label">Your question</label>
-        <input id="q" autocomplete="off" enterkeyhint="send" data-i18n-ph="placeholder" placeholder="e.g. How much is a birth certificate?">
+        <input id="q" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="500" data-i18n-ph="placeholder" placeholder="e.g. How much is a birth certificate?">
         <button data-i18n="ask_btn">Ask</button>
-      </form>
+      </form></div>
+      <p class="hint" data-i18n="hint">Ask in your own words, in English or Spanish. Don't type names, birth dates or other personal details.</p>
       <div class="tiles" id="tiles"></div>
     </div>
-    <div id="log" aria-live="polite"></div>
+    <div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+    <div class="composer" id="composer">
+      <div class="composer-in">
+        <div id="composerSlot"></div>
+        <div class="composer-tools"><button type="button" id="topicsBtn" aria-expanded="false" aria-controls="tiles" data-i18n="topics">Browse topics</button><button type="button" id="resetBtn" data-i18n="reset">Start over</button></div>
+      </div>
+    </div>
   </section>
 
   <section id="fixes" role="tabpanel">
@@ -161,7 +205,7 @@
     <p class="lede" id="evalLede"></p>
     <div id="evalTables"></div>
     <h3>Not yet run (need accounts)</h3><div id="pending"></div>
-    <h3>Remaining misses (blind set)</h3><div class="tablewrap" id="misses"></div>
+    <h3>Remaining misses (all sets)</h3><div class="tablewrap" id="misses"></div>
   </section>
 
   <section id="embed" role="tabpanel">
@@ -196,13 +240,19 @@ const I18N = {
         notice: "Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Built only from public pages crawled on {date}. Don't enter personal information. In an emergency call 911.",
         call: "Call", directions: "Directions", page: "Official page", sources: "Sources", verified: "verified", helpful: "Helpful", wrong: "Wrong", wrongsrc: "Wrong source",
         was: "Was this right?", thanks: "Thanks, logged for staff.", bring: "Bring", willow: "Chat with Willow (WhatsApp)", r_card: "From the service card", r_retrieval: "From the pages",
-        r_handoff: "Best to call", r_guard: "Safety" },
+        r_handoff: "Best to call", r_guard: "Safety", r_clarify: "Quick question",
+        skip: "Skip to the question box", hint: "Ask in your own words, in English or Spanish. Don't type names, birth dates or other personal details.", topics: "Browse topics", reset: "Start over", more: "Also ask:", text: "Text",
+        dv: "Florida Domestic Violence Hotline", dv_nat: "National Domestic Violence Hotline", traffick: "Human Trafficking Hotline", abuse: "Report abuse", you_asked: "You asked:",
+        oops: "Something went wrong on this page. Please call the main line:" },
   es: { tagline: "Respuestas de las páginas públicas de DOH-Orange, con fuentes", tab_ask: "Preguntar", hero: "¿Qué necesita del departamento de salud?",
         placeholder: "p. ej. ¿Cuánto cuesta un acta de nacimiento?", ask_btn: "Preguntar", ask_label: "Su pregunta",
         notice: "Prototipo estudiantil no oficial, sin afiliación ni respaldo del Departamento de Salud de Florida. Creado solo con páginas públicas revisadas el {date}. No escriba información personal. En una emergencia llame al 911.",
         call: "Llamar", directions: "Cómo llegar", page: "Página oficial", sources: "Fuentes", verified: "verificado", helpful: "Útil", wrong: "Incorrecto", wrongsrc: "Fuente incorrecta",
         was: "¿Fue correcto?", thanks: "Gracias, se registró para el personal.", bring: "Traiga", willow: "Hablar con Willow (WhatsApp)", r_card: "De la ficha del servicio", r_retrieval: "De las páginas",
-        r_handoff: "Mejor llamar", r_guard: "Seguridad" },
+        r_handoff: "Mejor llamar", r_guard: "Seguridad", r_clarify: "Una pregunta",
+        skip: "Ir al cuadro de pregunta", hint: "Pregunte con sus propias palabras, en español o inglés. No escriba nombres, fechas de nacimiento ni otros datos personales.", topics: "Ver temas", reset: "Empezar de nuevo", more: "También pregunte:", text: "Enviar texto al",
+        dv: "Línea de Violencia Doméstica de Florida", dv_nat: "Línea Nacional de Violencia Doméstica", traffick: "Línea contra la Trata de Personas", abuse: "Reportar abuso", you_asked: "Usted preguntó:",
+        oops: "Algo falló en esta página. Por favor llame a la línea principal:" },
 };
 const TOPICS = [
   { card: "birth_certificate", en: ["Birth certificates", "Cost, ID, hours, ordering"], es: ["Actas de nacimiento", "Costo, ID, horario"],
@@ -254,6 +304,11 @@ document.querySelectorAll("[role=tab]").forEach((b) => b.onclick = () => {
   document.querySelectorAll("[role=tabpanel]").forEach((s) => s.classList.toggle("on", s.id === b.dataset.tab));
   history.replaceState(null, "", "#" + b.dataset.tab); window.scrollTo(0, 0);
 });
+$("nav[role=tablist]").addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const tabs = [...document.querySelectorAll("[role=tab]")]; const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click();
+});
 if (location.hash) document.querySelector(`[data-tab="${location.hash.slice(1)}"]`)?.click();
 
 function cardById(id) { return KB_CARDS.find((c) => c.id === id); }
@@ -262,21 +317,22 @@ function renderTiles() {
     const c = t.card && cardById(t.card);
     const st = c && c.schedule ? openStatus(c, kb.closures, LANG) : null;
     const open = st && /^(Open|Abierto)/.test(st);
-    return `<button class="tile" data-i="${i}"><b>${esc(t[LANG][0])}</b><span>${esc(t[LANG][1])}</span>${st ? `<br><span class="badge ${open ? "b-open" : "b-closed"}">${esc(st)}</span>` : ""}</button>`;
+    return `<button type="button" class="tile" aria-pressed="false" data-i="${i}"><b>${esc(t[LANG][0])}</b><span>${esc(t[LANG][1])}</span>${st ? `<br><span class="badge ${open ? "b-open" : "b-closed"}">${esc(st)}</span>` : ""}</button>`;
   }).join("") + `<div class="quick" id="quick" style="grid-column:1/-1"></div>`;
 }
 $("#tiles").onclick = (e) => {
   const tile = e.target.closest(".tile");
   if (tile) {
     const t = TOPICS[+tile.dataset.i];
+    document.querySelectorAll(".tile").forEach((x) => x.setAttribute("aria-pressed", x === tile));
     $("#quick").innerHTML = (t.qs[LANG] || t.qs.en).map((q) => `<button type="button">${esc(q)}</button>`).join("");
+    $("#quick").scrollIntoView({ block: "nearest" });
     return;
   }
   if (e.target.closest("#quick button")) ask(e.target.textContent);
 };
-$("#askForm").onsubmit = (e) => { e.preventDefault(); const v = $("#q").value.trim(); if (v) { ask(v); $("#q").value = ""; } };
+$("#askForm").onsubmit = (e) => { e.preventDefault(); const v = $("#q").value.trim(); if (v) { ask(v); $("#q").value = ""; if (coarse) $("#q").blur(); } };
 
-const LABELS = { en: {}, es: {} };
 function rowsFrom(text) {
   // Turn "**Label:** value" lines from the engine into a definition list.
   const lines = text.split("\n");
@@ -285,71 +341,153 @@ function rowsFrom(text) {
   let status = null;
   for (const l of lines) {
     let m;
-    if ((m = l.match(/^\*\*(.+?)\*\*$/))) status = m[1];
-    else if ((m = l.match(/^\*\*(.+?):\*\* (.*)$/))) rows.push([m[1], m[2]]);
+    if ((m = l.match(/^\*\*([^*]+?)\*\*$/))) status = m[1];
+    else if ((m = l.match(/^\*\*([^*]+?):\*\* (.*)$/))) rows.push([m[1], m[2]]);
     else if ((m = l.match(/^_(.+)_$/))) notes.push(m[1]);
     else if (l.trim()) other.push(l);
   }
   return { title, status, rows, notes, other };
 }
 function mapsLink(addr) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr); }
-function telLink(p) { return "tel:+1" + p.replace(/\D/g, "").slice(-10); }
+function telLink(p) { const d = p.replace(/\D/g, ""); return d.length <= 3 ? "tel:" + d : "tel:+1" + d.slice(-10); }
+// Phone numbers in answer text become tap-to-call links.
+const tel = (html) => html.replace(/(?<![\d-])((?:1-)?\d{3}-\d{3}-\d{4})(?![\d-])/g, (m) => `<a class="tel" href="${telLink(m)}">${m}</a>`);
+// Engine text to HTML: bold/italic, "- " lines as a list, phone links.
+function rich(text) {
+  const out = []; let list = null;
+  for (const l of String(text || "").split("\n")) {
+    if (/^- /.test(l)) { (list ||= []).push(`<li>${tel(md(l.slice(2)))}</li>`); continue; }
+    if (list) { out.push(`<ul>${list.join("")}</ul>`); list = null; }
+    if (l.trim()) out.push(`<p>${tel(md(l))}</p>`);
+  }
+  if (list) out.push(`<ul>${list.join("")}</ul>`);
+  return out.join("");
+}
+const FOLLOW = {
+  en: { fee: ["Cost", "How much does it cost?"], hours: ["Hours", "What are the hours?"], documents: ["What to bring", "What do I need to bring?"], location: ["Where", "Where is it?"],
+        how_to: ["How to do it", "How do I do it?"], eligibility: ["Who can get it", "Who can get it?"], appointment: ["Appointments", "Do I need an appointment?"], processing_time: ["How long", "How long does it take?"] },
+  es: { fee: ["Costo", "¿Cuánto cuesta?"], hours: ["Horario", "¿Cuál es el horario?"], documents: ["Qué traer", "¿Qué necesito llevar?"], location: ["Dónde", "¿Dónde queda?"],
+        how_to: ["Cómo hacerlo", "¿Cómo lo hago?"], eligibility: ["Quién puede", "¿Quién puede recibirlo?"], appointment: ["Citas", "¿Necesito cita?"], processing_time: ["Cuánto tarda", "¿Cuánto tarda?"] },
+};
+const SHOWN = { fee: /^\*\*(Cost|Costo):/m, hours: /^\*\*(Hours|Horario):/m, documents: /^\*\*(What to bring|Qué traer):/m, location: /^\*\*(Where|Dónde):/m,
+  how_to: /^\*\*(How to do it|Cómo hacerlo):/m, eligibility: /^\*\*(Who can get it|Quién puede[^:]*):/m, appointment: /^\*\*(Appointments?[^:]*|Citas?[^:]*):/m, processing_time: /^\*\*(How long[^:]*|Processing[^:]*|Cuánto tarda[^:]*|Tiempo[^:]*):/m };
 
-function ask(q) {
-  const r = answer(q, kb, { lang: detectLanguage(q) === "es" ? "es" : LANG });
-  const L = I18N[r.lang];
-  $("#log").insertAdjacentHTML("afterbegin", ""); // keep order: newest at bottom
+let CTX = null;          // the service the conversation is about, so "how much?" works as a follow-up
+let TURN = 0;
+const DEBUG = PARAMS.get("debug") === "1";
+const coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+
+function startChat() {
+  const sec = $("#ask");
+  if (sec.classList.contains("chatting")) return;
+  sec.classList.add("chatting");
+  const had = document.activeElement === $("#q");
+  $("#composerSlot").appendChild($("#askForm"));
+  if (had && !coarse) $("#q").focus({ preventScroll: true });
+  $("#topicsBtn").setAttribute("aria-expanded", "false");
+}
+function resetChat() {
+  CTX = null; TURN = 0;
+  $("#log").innerHTML = "";
+  $("#ask").classList.remove("chatting", "topics-open");
+  $("#heroForm").appendChild($("#askForm"));
+  $("#q").value = ""; window.scrollTo(0, 0); if (!coarse) $("#q").focus();
+}
+
+function ask(q, opts = {}) {
+  q = String(q).trim().slice(0, 500);
+  if (!q) return;
+  const lang = detectLanguage(q) === "es" ? "es" : LANG;
+  let r;
+  try { r = answer(q, kb, { lang, context: CTX, service: opts.service, overview: !!opts.service }); }
+  catch (err) { r = { route: "handoff", lang, text: I18N[lang].oops, handoff: { office: "DOH-Orange", phone: kb.generalContact.phone, url: kb.generalContact.url }, citations: [], context: CTX }; }
+  CTX = r.context && r.context.service ? r.context : (r.route.startsWith("guard") || r.route === "chat" ? CTX : null);
+  const L = I18N[r.lang] || I18N.en;
+  startChat();
+  $("#ask").classList.remove("topics-open"); $("#topicsBtn").setAttribute("aria-expanded", "false");
   const log = $("#log");
-  log.insertAdjacentHTML("beforeend", `<div class="q">${esc(q)}</div>`);
+  log.insertAdjacentHTML("beforeend", `<div class="q"><span class="sr">${esc(L.you_asked)} </span>${esc(q)}</div>`);
   const kind = r.route.split(":")[0];
   const card = r.service && cardById(r.service);
-  let h = `<span class="route r-${kind}">${esc(L["r_" + kind])}</span>`;
-  if (kind === "card") {
+  let h = "";
+  if (kind !== "chat") h += `<span class="route r-${kind}">${esc(L["r_" + kind] || kind)}</span>`;
+  if (r.lead) h += `<div class="lead ${r.safety_net ? "lead-warn" : ""}">${tel(md(r.lead)).replace(/\b(911|988)\b/g, (m) => `<a class="tel" href="tel:${m}">${m}</a>`)}</div>`;
+
+  if (r.route === "clarify") {
+    h += `<p class="ask-which">${esc(r.text.split("\n")[0])}</p><div class="choices">${r.options.map((o) => `<button type="button" class="choice" data-service="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</div>`;
+  } else if (r.menu) {
+    const lines = r.text.split("\n");
+    h += `<p>${esc(lines[0])}</p><div class="choices">${kb.cards.filter((c) => c.id !== "general").map((c) => `<button type="button" class="choice" data-service="${esc(c.id)}">${esc((r.lang === "es" && c.name_es) || c.name)}</button>`).join("")}<button type="button" class="choice" data-ask="${esc(r.lang === "es" ? "¿Cómo solicito WIC?" : "How do I apply for WIC?")}">WIC</button></div><p class="tail">${tel(md(lines[lines.length - 1]))}</p>`;
+  } else if (kind === "card" && r.sites && /^- /m.test(r.text)) {
+    const lines = r.text.split("\n").filter((l) => l.trim() && !/^- /.test(l) && !/confirm|Confirme/.test(l));
+    h += `<div class="title">${esc(lines[0])}</div>${lines[1] ? `<p>${tel(md(lines[1]))}</p>` : ""}<ul class="sites">${r.sites.map((s) => `<li><b>${esc((r.lang === "es" && s.name_es) || s.name)}</b><span class="svc">${esc((r.lang === "es" && s.services_es) || s.services)}</span><span class="addr">${esc(s.address)}</span>
+      <span class="actions"><a href="${telLink(s.phone)}">${esc(L.call)} ${esc(s.phone)}</a><a href="${mapsLink(s.address)}" target="_blank" rel="noopener">${esc(L.directions)}</a></span></li>`).join("")}</ul>${lines.slice(2).map((l) => `<p class="tail">${tel(md(l))}</p>`).join("")}`;
+  } else if (kind === "card") {
     const p = rowsFrom(r.text);
     h += `<div class="title">${esc(p.title)}</div>`;
     if (p.status) h += `<div class="status ${/^(Open|Abierto)/.test(p.status) ? "b-open" : "b-closed"}">${esc(p.status)}</div>`;
-    if (p.rows.length) h += `<dl class="rows">${p.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+    if (p.rows.length) h += `<dl class="rows">${p.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${tel(md(v))}</dd>`).join("")}</dl>`;
+    const confirm = p.other.filter((l) => /confirm|Confirme/.test(l));
     const body = p.other.filter((l) => !/confirm|Confirme/.test(l));
-    if (body.length) h += `<div class="plain">${md(body.join("\n"))}</div>`;
-    h += p.notes.map((n) => `<div class="note">${esc(n)}</div>`).join("");
+    if (body.length) h += `<div class="body">${rich(body.join("\n"))}</div>`;
+    h += p.notes.map((n) => `<div class="note">${tel(esc(n))}</div>`).join("");
+    if (confirm.length) h += `<p class="confirm">${esc(confirm[0])}</p>`;
   } else {
-    h += `<div class="plain">${md(r.text)}</div>`;
+    h += `<div class="body">${rich(r.text)}</div>`;
   }
+
   // actions
   const acts = [];
   const ph = (r.handoff && r.handoff.phone) || (card && card.handoff && card.handoff.phone);
-  if (r.route === "guard:emergency") acts.push(`<a class="primary" href="tel:911">Call 911</a><a href="tel:+18002221222">Poison Control 1-800-222-1222</a>`);
-  else if (r.route === "guard:crisis") acts.push(`<a class="primary" href="tel:988">Call 988</a><a href="sms:988">Text 988</a>`);
-  else if (r.route === "guard:wic") acts.push(`<a class="primary" href="https://wa.me/18337034425">${esc(L.willow)}</a><a href="tel:+14078581494">${esc(L.call)} 407-858-1494</a>`);
+  if (r.route === "guard:emergency") acts.push(`<a class="primary danger" href="tel:911">${esc(L.call)} 911</a><a href="tel:+18002221222">Poison Control 1-800-222-1222</a>`);
+  else if (r.route === "guard:crisis") acts.push(`<a class="primary danger" href="tel:988">${esc(L.call)} 988</a><a href="sms:988">${esc(L.text)} 988</a>`);
+  else if (r.route === "guard:safety") acts.push(`<a class="primary danger" href="tel:911">${esc(L.call)} 911</a><a href="tel:+18005001119">${esc(L.call)} 1-800-500-1119</a><a href="sms:88788?&body=START">${esc(L.text)} START · 88788</a>`);
+  else if (r.route === "guard:wic") acts.push(`<a class="primary" href="https://wa.me/18337034425" target="_blank" rel="noopener">${esc(L.willow)}</a><a href="tel:+14078581494">${esc(L.call)} 407-858-1494</a>`);
   else if (r.route === "guard:medical") acts.push(`<a class="primary" href="tel:211">${esc(L.call)} 211</a>`);
-  else if (ph) acts.push(`<a class="primary" href="${telLink(ph)}">${esc(L.call)} ${esc(ph)}</a>`);
+  else if (ph && !r.sites && kind !== "chat" && !r.menu) acts.push(`<a class="primary" href="${telLink(ph)}">${esc(L.call)} ${esc(ph)}</a>`);
+  const plainRoute = !r.route.startsWith("guard") && kind !== "chat" && !r.sites && !r.menu && kind !== "clarify";
   const addr = (r.handoff && r.handoff.address) || (card && card.handoff && card.handoff.address);
-  if (addr && !r.route.startsWith("guard")) acts.push(`<a href="${mapsLink(addr)}" target="_blank" rel="noopener">${esc(L.directions)}</a>`);
+  if (addr && plainRoute) acts.push(`<a href="${mapsLink(addr)}" target="_blank" rel="noopener">${esc(L.directions)}</a>`);
   const url = (r.handoff && r.handoff.url) || (card && card.handoff && card.handoff.url);
-  if (url && !r.route.startsWith("guard")) acts.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(L.page)}</a>`);
-  if (r.handoff && kind !== "card") {
+  if (url && plainRoute) acts.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(L.page)}</a>`);
+  if (r.handoff && kind === "handoff") {
     const o = r.handoff;
-    h += `<div class="handoff"><b>${esc(o.office)}</b><br>${esc(o.phone)}${o.hours ? " · " + esc(o.hours) : ""}${o.address ? "<br>" + esc(o.address) : ""}${o.bring ? `<br>${esc(L.bring)}: ${esc(o.bring)}` : ""}</div>`;
+    h += `<div class="handoff"><b>${esc(o.office)}</b><br>${tel(esc(o.phone))}${o.hours ? " · " + esc(o.hours) : ""}${o.address ? "<br>" + esc(o.address) : ""}${o.bring ? `<br>${esc(L.bring)}: ${esc(o.bring)}` : ""}</div>`;
   }
   if (acts.length) h += `<div class="actions">${acts.join("")}</div>`;
+
+  // follow-ups: the other things this card can answer, one tap each
+  if (kind === "card" && card && !r.sites && !r.menu && card.id !== "general") {
+    const more = Object.keys(FOLLOW.en).filter((f) => card.fields[f] && !SHOWN[f].test(r.text)).slice(0, 4);
+    if (more.length) h += `<div class="more"><span>${esc(L.more)}</span>${more.map((f) => `<button type="button" class="choice" data-ask="${esc(FOLLOW[r.lang][f][1])}">${esc(FOLLOW[r.lang][f][0])}</button>`).join("")}</div>`;
+  }
   if (r.citations?.length) {
     h += `<details class="src"><summary>${esc(L.sources)} (${r.citations.length})${r.last_verified ? ` · ${esc(L.verified)} ${esc(r.last_verified)}` : ""}</summary><ul>` +
       r.citations.map((c) => `<li><q>${esc(c.quote)}</q><br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url.replace(/^https:\/\//, ""))}</a></li>`).join("") + "</ul></details>";
   }
-  const id = "f" + Math.random().toString(36).slice(2);
-  h += `<div class="fb" id="${id}"><span>${esc(L.was)}</span><button data-v="helpful" aria-pressed="false">👍 ${esc(L.helpful)}</button><button data-v="wrong" aria-pressed="false">${esc(L.wrong)}</button><button data-v="wrong_source" aria-pressed="false">${esc(L.wrongsrc)}</button></div>`;
-  h += `<div class="meta">${esc(r.route)} · ${esc(r.service || "–")} · ${esc(r.intent || "–")} · ${r.latency_ms} ms</div>`;
-  log.insertAdjacentHTML("beforeend", `<div class="a">${h}</div>`);
-  log.lastElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  $("#" + id).onclick = (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    e.currentTarget.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    const fb = JSON.parse(localStorage.getItem("doh_feedback") || "[]");
-    fb.push({ at: new Date().toISOString(), question: scrubPII(q), route: r.route, service: r.service, intent: r.intent, rating: b.dataset.v, gap: r.gap });
-    localStorage.setItem("doh_feedback", JSON.stringify(fb));
-    e.currentTarget.querySelector("span").textContent = L.thanks;
+  const id = "t" + (++TURN);
+  const wantsFb = ["card", "retrieval", "handoff"].includes(kind) && !r.menu;
+  if (wantsFb) h += `<div class="fb"><span>${esc(L.was)}</span><button type="button" data-v="helpful" aria-pressed="false">${esc(L.helpful)}</button><button type="button" data-v="wrong" aria-pressed="false">${esc(L.wrong)}</button><button type="button" data-v="wrong_source" aria-pressed="false">${esc(L.wrongsrc)}</button></div>`;
+  if (DEBUG) h += `<div class="meta">${esc(r.route)} · ${esc(r.service || "–")} · ${esc(r.intent || "–")} · ${esc(r.router || "–")} · ${r.latency_ms} ms</div>`;
+  log.insertAdjacentHTML("beforeend", `<div class="a" id="${id}" lang="${esc(r.lang)}">${h}</div>`);
+  const el = $("#" + id);
+  // Show the question at the top of the screen so the start of the answer is what people read first.
+  el.previousElementSibling.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  el.onclick = (e) => {
+    const c = e.target.closest(".choice");
+    if (c) { ask(c.dataset.ask || c.textContent, c.dataset.service ? { service: c.dataset.service } : {}); return; }
+    const b = e.target.closest(".fb button"); if (!b) return;
+    b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    try {
+      const fb = JSON.parse(localStorage.getItem("doh_feedback") || "[]");
+      fb.push({ at: new Date().toISOString(), question: scrubPII(q), route: r.route, service: r.service, intent: r.intent, rating: b.dataset.v, gap: r.gap });
+      localStorage.setItem("doh_feedback", JSON.stringify(fb.slice(-200)));
+    } catch {}
+    b.parentElement.querySelector("span").textContent = L.thanks;
   };
 }
+$("#topicsBtn").onclick = () => { const on = $("#ask").classList.toggle("topics-open"); $("#topicsBtn").setAttribute("aria-expanded", on); if (on) $("#tiles").scrollIntoView({ block: "start" }); };
+$("#resetBtn").onclick = resetChat;
 
 // ---------------- staff: fix list
 (function renderFixes() {
@@ -411,7 +549,7 @@ function ask(q) {
   $("#pending").innerHTML = `<div class="tablewrap"><table><tr><th>Configuration</th><th>Needs</th></tr>${EVALS.pending.map((p) => `<tr><td>${esc(p.label)}</td><td>${esc(p.needs)}</td></tr>`).join("")}</table></div>`;
   const full = EVALS.configs.find((c) => c.id === "cards");
   const blind = EVALS.blind_split || "heldout";
-  const miss = full.rows.filter((r) => r.split === blind && !r.correct);
+  const miss = full.rows.filter((r) => !r.correct);
   $("#misses").innerHTML = miss.length ? `<table><tr><th>Question</th><th>Expected</th><th>Got</th><th>Answer</th></tr>${miss.map((r) => `<tr><td>${esc(r.q)}</td><td>${esc(r.expect)}</td><td>${esc(r.route)}</td><td class="small">${esc(r.answer.slice(0, 160))}</td></tr>`).join("")}</table>` : "<p class='small'>None.</p>";
 })();
 
