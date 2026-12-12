@@ -486,6 +486,168 @@
   "verified": true
  },
  {
+  "card": "tb_clinic",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/tuberculosis/",
+  "verified": true
+ },
+ {
+  "card": "tb_clinic",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/tuberculosis/",
+  "verified": true
+ },
+ {
+  "card": "tb_clinic",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+  "verified": true
+ },
+ {
+  "card": "rabies_bites",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/rabies-prevention-program/",
+  "verified": true
+ },
+ {
+  "card": "rabies_bites",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/rabies-prevention-program/",
+  "verified": true
+ },
+ {
+  "card": "rabies_bites",
+  "field": "processing_time",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/rabies-prevention-program/",
+  "verified": true
+ },
+ {
+  "card": "rabies_bites",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/rabies-prevention-program/",
+  "verified": true
+ },
+ {
+  "card": "sanitary_nuisance",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/sanitary-nuisances/",
+  "verified": true
+ },
+ {
+  "card": "sanitary_nuisance",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/sanitary-nuisances/",
+  "verified": true
+ },
+ {
+  "card": "sanitary_nuisance",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/sanitary-nuisances/",
+  "verified": true
+ },
+ {
+  "card": "sanitary_nuisance",
+  "field": "mailing_address",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/sanitary-nuisances/",
+  "verified": true
+ },
+ {
+  "card": "sanitary_nuisance",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "sanitary_nuisance",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/location/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "hiv_care",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/area-7-hiv-aids-program/sunshine-care-center/",
+  "verified": true
+ },
+ {
+  "card": "hiv_care",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/area-7-hiv-aids-program/sunshine-care-center/",
+  "verified": true
+ },
+ {
+  "card": "hiv_care",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/area-7-hiv-aids-program/sunshine-care-center/",
+  "verified": true
+ },
+ {
+  "card": "hiv_care",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+  "verified": true
+ },
+ {
+  "card": "hiv_care",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/area-7-hiv-aids-program/",
+  "verified": true
+ },
+ {
+  "card": "parent_classes",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/bellies-babies-and-beyond-bbb/",
+  "verified": true
+ },
+ {
+  "card": "parent_classes",
+  "field": "fee",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/bellies-babies-and-beyond-bbb/",
+  "verified": true
+ },
+ {
+  "card": "parent_classes",
+  "field": "appointment",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/bellies-babies-and-beyond-bbb/",
+  "verified": true
+ },
+ {
+  "card": "parent_classes",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/bellies-babies-and-beyond-bbb/",
+  "verified": true
+ },
+ {
+  "card": "parent_classes",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/bellies-babies-and-beyond-bbb/",
+  "verified": true
+ },
+ {
+  "card": "parent_classes",
+  "field": "languages",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/bellies-babies-and-beyond-bbb/",
+  "verified": true
+ },
+ {
+  "card": "disease_reporting",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/epidemiology/",
+  "verified": true
+ },
+ {
+  "card": "disease_reporting",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/epidemiology/",
+  "verified": true
+ },
+ {
+  "card": "disease_reporting",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/epidemiology/",
+  "verified": true
+ },
+ {
   "card": "general",
   "field": "phone",
   "source": "https://orange.floridahealth.gov/",

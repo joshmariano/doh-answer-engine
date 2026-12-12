@@ -425,7 +425,7 @@ RABIES = f"{O}/programs-and-services/infectious-disease-services/rabies-preventi
 NUISANCE = f"{O}/programs-and-services/environmental-public-health/sanitary-nuisances/"
 HIV = f"{O}/programs-and-services/infectious-disease-services/area-7-hiv-aids-program/"
 SUNSHINE = f"{O}/programs-and-services/infectious-disease-services/area-7-hiv-aids-program/sunshine-care-center/"
-BBB = f"{O}/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/"
+BBB = f"{O}/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/bellies-babies-and-beyond-bbb/"
 EPI = f"{O}/programs-and-services/infectious-disease-services/epidemiology/"
 NEW_CARDS = [
   {

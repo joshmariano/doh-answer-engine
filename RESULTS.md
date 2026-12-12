@@ -2,7 +2,7 @@
 
 Unofficial prototype built only from public DOH-Orange and floridahealth.gov pages. No patient data, no internal access.
 
-## What the audit found on 47 public documents
+## What the audit found on 81 public documents
 
 **10 conflicts** (same fact, different values; every quote re-verified against the crawl):
 
@@ -65,7 +65,7 @@ Corrections to the Dec 11 plan, from the crawl itself:
 
 ## Answer quality (300 test questions in 5 sets)
 
-On 70 questions written blind and frozen in git before the engine saw them, the full pipeline was right 82.9% of the time on its first run, against 51.4% for plain keyword search. Fixing the general patterns those misses exposed brought it to 98.6%. When the public pages don't say, it hands off to the right office instead of guessing (0% false answers), and every answer cites the page and exact quote it came from.
+On 70 questions written blind and frozen in git before the engine saw them, the full pipeline was right 82.9% of the time on its first run, against 48.6% for plain keyword search. Fixing the general patterns those misses exposed brought it to 98.6%. When the public pages don't say, it hands off to the right office instead of guessing (0% false answers), and every answer cites the page and exact quote it came from.
 
 **History on frozen sets (first runs are the honest numbers):**
 
@@ -81,8 +81,8 @@ On 70 questions written blind and frozen in git before the engine saw them, the 
 
 | Set | Questions | Full pipeline overall % | Keyword search overall % | Answers when it shouldn't % | Safety routing % |
 |---|---|---|---|---|---|
-| Blind set v3 (frozen in git before the run) | 70 | **98.6** | 51.4 | 0 | 100 |
-| New services (TB, animal bites, nuisances, HIV care, classes, disease reporting) | 23 | **100** | 30.4 | 0 | 100 |
+| Blind set v3 (frozen in git before the run) | 70 | **98.6** | 48.6 | 0 | 100 |
+| New services (TB, animal bites, nuisances, HIV care, classes, disease reporting) | 23 | **100** | 47.8 | 0 | 100 |
 | Stress set v2 | 107 | **99.1** | 49.5 | 0 | 100 |
 | Held-out set | 37 | **100** | 48.6 | 0 | 100 |
 | Dev set | 63 | **98.4** | 42.9 | 11.1 | 100 |

@@ -1,6 +1,6 @@
 # DOH-Orange public-page audit
 
-_Generated 2026-12-12T03:42:25+00:00 from 47 public documents. Unofficial prototype; public pages only._
+_Generated 2026-12-12T03:43:21+00:00 from 81 public documents. Unofficial prototype; public pages only._
 
 ## Fix list (priority order, copy-ready)
 
@@ -124,7 +124,7 @@ _Generated 2026-12-12T03:42:25+00:00 from 47 public documents. Unofficial protot
 - Why it matters: The birth-certificate page shows $15/$8 but never says the online price differs; only the hub page mentions it. Residents comparing prices see a mismatch without an explanation.
 
 ### TB clinic: last patient at 3:30 p.m. or 4 p.m.?  (Tuberculosis clinic)
-- “The last patient will be seen at 3:30 p.m., Monday – Thursday” — [Tuberculosis page](https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/tuberculosis/) (quote not re-verified this crawl)
+- “The last patient will be seen at 3:30 p.m., Monday – Thursday” — [Tuberculosis page](https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/tuberculosis/)
 - “Monday – Thursday, the last patient will be seen at 4 p.m.” — [Central Health Center location page](https://orange.floridahealth.gov/location/central-health-center-building-1/)
 - Why it matters: Someone sent for a TB test who arrives at 3:45 may be turned away or not, depending on which page they read.
 
@@ -182,7 +182,7 @@ _Generated 2026-12-12T03:42:25+00:00 from 47 public documents. Unofficial protot
 - [low] old document: PDF last modified 2013-06-21 (13 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/school-health-entry-exam-form-dh3040-chp-07-2013.pdf)
 - [low] old document: PDF last modified 2013-06-21 (13 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/school-health-entry-exam-dh3040-chp-07-2013-instructions.pdf)
 - [low] old document: PDF last modified 2013-06-20 (13 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/school-guide.pdf)
-- [low] banner no year: Site-wide banner has dates without a year: “DOH-Orange offices will be closed December 23-25 and December 31 - January 1. Learn more” Shown on 32 crawled pages; the homepage news item does include 2027. (https://orange.floridahealth.gov/certificates/)
+- [low] banner no year: Site-wide banner has dates without a year: “DOH-Orange offices will be closed December 23-25 and December 31 - January 1. Learn more” Shown on 65 crawled pages; the homepage news item does include 2027. (https://orange.floridahealth.gov/certificates/)
 - [info] legacy url gone: Old URL tree returns 404: the parallel pre-migration path is no longer live (good). (https://orange.floridahealth.gov/programs-and-services/environmental-health/index.html)
 - [info] legacy url gone: Old URL tree returns 404: the parallel pre-migration path is no longer live (good). (https://orange.floridahealth.gov/programs-and-services/environmental-health/)
 - [info] legacy url gone: Old URL tree returns 404: the parallel pre-migration path is no longer live (good). (https://orange.floridahealth.gov/programs-and-services/environmental-health/onsite-sewage/index.html)

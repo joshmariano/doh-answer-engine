@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-12T03:42:25+00:00",
+ "generated_at": "2026-12-12T03:43:21+00:00",
  "crawl": {
-  "documents": 52,
-  "ok": 47,
+  "documents": 86,
+  "ok": 81,
   "crawled_at": "2026-12-11T20:03:25+00:00"
  },
  "gaps": [
@@ -612,7 +612,7 @@
      "page": "Tuberculosis page",
      "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/tuberculosis/",
      "quote": "The last patient will be seen at 3:30 p.m., Monday – Thursday",
-     "verified": false
+     "verified": true
     },
     {
      "page": "Central Health Center location page",
@@ -624,7 +624,7 @@
    "impact": "Someone sent for a TB test who arrives at 3:45 may be turned away or not, depending on which page they read.",
    "explanation": "",
    "suggested_fix": "Use one cutoff on both pages: “TB Clinic: Monday–Friday, 8 a.m.–5 p.m. Last patient [time] Monday–Thursday and 11 a.m. Friday.”",
-   "all_verified": false
+   "all_verified": true
   }
  ],
  "staleness": [
@@ -686,7 +686,7 @@
    "type": "banner_no_year",
    "severity": "low",
    "url": "https://orange.floridahealth.gov/certificates/",
-   "detail": "Site-wide banner has dates without a year: “DOH-Orange offices will be closed December 23-25 and December 31 - January 1. Learn more” Shown on 32 crawled pages; the homepage news item does include 2027."
+   "detail": "Site-wide banner has dates without a year: “DOH-Orange offices will be closed December 23-25 and December 31 - January 1. Learn more” Shown on 65 crawled pages; the homepage news item does include 2027."
   },
   {
    "type": "legacy_url_gone",

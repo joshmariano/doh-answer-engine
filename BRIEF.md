@@ -1,6 +1,6 @@
 # Orange County Health Services Helper: one-page brief
 
-*Unofficial student prototype by Joshua Mariano, built only from DOH-Orange's public web pages. Not affiliated with or endorsed by the Florida Department of Health. No patient data, no internal systems.*
+*Unofficial student prototype by Joshua, a student developer, built only from DOH-Orange's public web pages. Not affiliated with or endorsed by the Florida Department of Health. No patient data, no internal systems.*
 
 ## The problem it targets
 
@@ -29,4 +29,4 @@ On 70 realistic questions written and locked in before the helper ever saw them,
 2. Someone to review the fix list: confirming the correct STD hours, dental number and TB cutoff would immediately help callers, whether or not the helper goes live.
 3. If yes: permission to show it as a pilot on one page (Vital Statistics or Immunizations are the highest-volume candidates), with the "unofficial" notice until it is reviewed.
 
-Contact: Joshua Mariano. The code, data and test questions are all available for review.
+Contact: Joshua, [email]. The code, data and test questions are all available for review.
