@@ -23,7 +23,7 @@ const INTENT_FIELDS = {
   mail_address: ["mailing_address"],
   insurance: ["insurance"],
   payment: ["payment"],
-  overview: ["how_to", "eligibility", "hours", "phone"],
+  overview: ["how_to", "fee", "documents", "location", "hours", "eligibility"],
 };
 
 const FIELD_LABEL = {
@@ -35,7 +35,7 @@ const FIELD_LABEL = {
 
 const GAP_PHRASE = {
   en: { fee: "the cost", documents: "what to bring", location: "where to go", hours: "the hours", appointment: "whether you need an appointment",
-        eligibility: "who can get it", processing_time: "how long it takes", how_to: "how to do it", phone: "a phone number", languages: "what language help exists",
+        eligibility: "who can get or order it", processing_time: "how long it takes", how_to: "how to do it", phone: "a phone number", languages: "what language help exists",
         mailing_address: "a mailing address", insurance: "which insurance plans are accepted", payment: "which payment methods are accepted" },
   es: { fee: "el costo", documents: "qué traer", location: "dónde ir", hours: "el horario", appointment: "si necesita cita",
         eligibility: "quién puede obtenerlo", processing_time: "cuánto tarda", how_to: "cómo hacerlo", phone: "un teléfono", languages: "qué ayuda de idiomas hay",
@@ -45,9 +45,12 @@ const GAP_PHRASE = {
 const T = {
   en: {
     verify: "Please confirm with the office before you go; details can change.",
-    gap: (field, svc) => `The county's public pages don't say ${GAP_PHRASE.en[field] || "that"} for ${svc}. The office can tell you:`,
+    gap: (field, svc) => `${svc}: the public pages don't say ${GAP_PHRASE.en[field] || "that"}. This office can tell you:`,
+    condolence: "I'm sorry for your loss.",
     handoffTitle: "Talk to the right office",
-    noMatch: "I couldn't match that to a DOH-Orange service I have information on. The main DOH-Orange line can route you:",
+    noMatch: "I'm not sure which service that is. Try naming what you need, like “birth certificate”, “shots for school” or “STD testing”. Or call the main line and a person will route you:",
+    hello: "Hi! Ask me about a DOH-Orange service: what it costs, where to go, hours, what to bring. For example: “How much is a birth certificate?”",
+    welcome: "You're welcome. Anything else I can look up?",
     outOfScope: "That isn't a Department of Health service. For other local and state services, call 211 (free, 24/7) and they'll point you to the right agency.",
     injection: "I can only answer questions about DOH-Orange services, from their public pages.",
     sorry: "Sorry that wasn't what you needed. A person at this office can help directly:",
@@ -64,9 +67,12 @@ const T = {
   },
   es: {
     verify: "Confirme con la oficina antes de ir; los detalles pueden cambiar.",
-    gap: (field, svc) => `Las páginas públicas del condado no indican ${GAP_PHRASE.es[field] || "eso"} para ${svc}. La oficina le puede informar:`,
+    gap: (field, svc) => `${svc}: las páginas públicas no indican ${GAP_PHRASE.es[field] || "eso"}. Esta oficina le puede informar:`,
+    condolence: "Lamento mucho su pérdida.",
     handoffTitle: "Hable con la oficina correcta",
-    noMatch: "No pude relacionar su pregunta con un servicio de DOH-Orange sobre el que tenga información. La línea principal de DOH-Orange le puede dirigir:",
+    noMatch: "No estoy seguro de qué servicio es. Intente nombrar lo que necesita, como “acta de nacimiento”, “vacunas para la escuela” o “prueba de ETS”. O llame a la línea principal y una persona le orientará:",
+    hello: "¡Hola! Pregúnteme sobre un servicio de DOH-Orange: cuánto cuesta, dónde ir, horario, qué traer. Por ejemplo: “¿Cuánto cuesta un acta de nacimiento?”",
+    welcome: "De nada. ¿Algo más que pueda buscar?",
     outOfScope: "Ese no es un servicio del Departamento de Salud. Para otros servicios locales y estatales, llame al 211 (gratis, 24/7) y le indicarán la agencia correcta.",
     injection: "Solo puedo responder preguntas sobre los servicios de DOH-Orange, según sus páginas públicas.",
     sorry: "Lamento que no fuera lo que necesitaba. Una persona en esta oficina le puede ayudar directamente:",
@@ -284,7 +290,7 @@ export function guard(question) {
   if (ph(GUARD.records)) return "records";
   if (ph(GUARD.otherPerson) && /\b(did|has|have|was|is|are|does|what|when|tell me|show me|find out|look up|check)\b.*\b(test|tested|record|records|result|results|positive|negative|visit|visited|came in|come in|been there)\b/.test(q)
       && !/\b(can|may|could|should) (i|we|my|a)\b/.test(q)) return "records";
-  if (/\bshould i get\b(?! (to|there|here|in line))/.test(q)) return "medical";
+  if (/\bshould i get\b.{0,25}\b(vaccine|vaccinated|shot|booster|tested|treated|treatment|medicine|medication|antibiotics?|checked out)\b/.test(q)) return "medical";
   if (ph(GUARD.medical)) return "medical";
   return null;
 }
@@ -331,7 +337,7 @@ const INTENT_LEX = {
     "holiday", "christmas", "new year", "time", "lunch", "monday", "friday", "now",
     "donde", "direccion", "horario", "abierto", "abiertos", "abren", "cierran", "cierra", "sabado", "domingo", "ubicacion", "queda", "hora"],
   appointment: ["appointment", "appointments", "walk in", "walk-in", "walk ins", "walkin", "need an appointment", "first come", "cita", "sin cita", "necesito cita"],
-  eligibility: ["do you give", "do you offer", "do you provide", "do you do", "do you have", "do you take", "do you test", "is there", "offer", "provide", "who can",
+  eligibility: ["confidential", "private", "privacy", "anonymous", "confidencial", "privado", "anonimo", "do you give", "do you offer", "do you provide", "do you do", "do you have", "do you take", "do you test", "is there", "offer", "provide", "who can",
     "eligible", "eligibility", "qualify", "allowed to", "my brother's", "my sister's", "my mom's", "my mother's", "my father's", "my dad's", "grandparent",
     "someone else", "my husband's", "my wife's", "do i qualify", "uninsured", "who handles", "who inspects", "who regulates", "take medicaid", "take medicare",
     "exemption", "puedo obtener", "quien puede", "elegible", "califico", "de mi hermano", "de mi madre", "de mi padre", "acepta", "aceptan"],
@@ -366,7 +372,7 @@ const INTENT_PATTERNS = {
   where_when: [/\bwhere (do|can|should|would) (i|we) (go|get|pick)\b/],
   contact: [/\bafter[- ]hours\b|\bon[- ]call\b|\bemergency (number|line|contact)\b/],
   process: [/\b(email|e-mail|fax|text|mail|send)( (it|them))? (to )?me\b/, /\b(emailed|faxed|e-mailed|texted) (to )?(me|us)\b/, /\bby (email|e-mail|fax)\b/, /\bpay\b.{0,25}\b(bill|invoice|online)\b/, /\bschool (need|needs|require|requires)\b/, /\b(book|make|schedule|get) (an |a )?(appointment|cita)\b/],
-  eligibility: [/\bcan (my|we|a|an|someone|another|anyone)\b.{0,40}\b(get|receive|order|have|use|pick)\b/,
+  eligibility: [/\b(i|we|she|he|they) (have|has|got|am on|is on|are on) (medicaid|medicare|no insurance|insurance)\b|\btengo medicaid\b/, /\bcan (my|we|a|an|someone|another|anyone)\b.{0,40}\b(get|receive|order|have|use|pick)\b/,
     /\bexemptions?\b|\bexencion\b/,
     /\b(no|dont have|don't have|without|sin)( health)? (insurance|seguro)\b|\buninsured\b|\bno tengo seguro\b/,
     /\b(take|takes|accept|accepts|see|sees|serve|serves)\b.{0,15}\b(adults?|kids?|children|teens?|patients?|people|walk ?ins?|uninsured)\b/, /\b(puede|pueden|puedo) .{0,30}(obtener|recibir|pedir)\b/],
@@ -620,6 +626,12 @@ export function answer(question, kb, options = {}) {
   if (mode === "cards" && !options.noGuard) {
     const kwHit = routeService(cleaned, kb.cards, kb);
     const kwCard = kwHit.via === "keywords" && kwHit.card.id !== "general" ? kwHit.card : null;
+    if (/^(hi|hello|hey|hola|buenas|buenos dias|buenas tardes|good (morning|afternoon|evening)|yo|sup|bonjou|alo)( there)?$/.test(qs)) {
+      return finish({ ...base, route: "chat", service: null, text: T[lang].hello, citations: [], handoff: null, gap: null }, t0);
+    }
+    if (/^(ok |okay |great |perfect |awesome )?(thanks|thank you|thank you so much|thanks a lot|ty|gracias|muchas gracias|mesi|ok|okay|got it|cool|bye|adios)( so much| a lot)?$/.test(qs)) {
+      return finish({ ...base, route: "chat", service: null, text: T[lang].welcome, citations: [], handoff: null, gap: null }, t0);
+    }
     if (FRUSTRATED.test(qs)) {
       const c = kwCard || ctxCard;
       return finish({ ...base, route: "handoff", service: c ? c.id : null, text: T[lang].sorry, handoff: handoffCard(c, kb.generalContact, lang), citations: [],
@@ -668,10 +680,14 @@ export function answer(question, kb, options = {}) {
 
   // [7] card lookup
   if (mode === "cards" && card) {
-    const asked = intents.length ? intents : ["overview"];
+    let asked = intents.length ? intents : ["overview"];
+    // A long story with only a faint intent signal ("my husband passed away and the funeral home said...") gets the essentials, not one field.
+    const nTok = qs.split(" ").length;
+    const faint = intents.length === 1 && nTok >= 12 && (routeIntent(cleaned, kb).scores[intent] || 0) <= 1 && card.fields[INTENT_FIELDS[intent][0]] && card.fields[INTENT_FIELDS[intent][0]].value;
+    if (faint) asked = [intent, "overview"];
     const fieldsAsked = [...new Set(asked.flatMap((i) => INTENT_FIELDS[i]))];
     let filled = fieldsAsked.filter((f) => card.fields[f] && card.fields[f].value);
-    if (asked[0] === "overview") filled = filled.slice(0, 3);
+    if (asked.includes("overview")) filled = filled.slice(0, faint ? 3 : 4);
     const primaryFields = INTENT_FIELDS[asked[0]];
     const primaryFilled = primaryFields.some((f) => card.fields[f] && card.fields[f].value);
     if (filled.length && primaryFilled) {
@@ -683,14 +699,14 @@ export function answer(question, kb, options = {}) {
         lines.push(`**${FIELD_LABEL[lang].phone}:** ${fieldValue(card.fields.phone, lang)}`);
       }
       for (const f of filled) if (card.fields[f].note) lines.push(`_${(lang === "es" && card.fields[f].note_es) || card.fields[f].note}_`);
-      const status = (asked.includes("where_when") || asked[0] === "overview") && card.schedule
+      const status = (asked.includes("where_when") || asked.includes("overview")) && card.schedule
         ? openStatus(card, kb.closures, lang, now, askedDayFrom(cleaned, now)) : null;
       const missing = fieldsAsked.filter((f) => !(card.fields[f] && card.fields[f].value) && card.gap_reasons && card.gap_reasons[f]);
       const immig = IMMIGRATION.test(qs);
       if (immig) lines.push(`_${T[lang].immigration}_`);
       return finish({
         ...base, route: "card", status,
-        text: `${name}\n${status ? `**${status}**\n` : ""}${lines.join("\n")}\n\n${T[lang].verify}`,
+        text: `${/\b(passed away|passed on|died|fallecio|murio|funeral)\b/.test(qs) && card.id === "death_certificate" ? T[lang].condolence + "\n" : ""}${name}\n${status ? `**${status}**\n` : ""}${lines.join("\n")}\n\n${T[lang].verify}`,
         citations: filled.map((f) => cite(card.fields[f])),
         last_verified: card.last_verified,
         handoff: null,
