@@ -3,101 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Service Answer Engine (prototype) · Orange County public health pages</title>
+<title>Orange County Health Services Helper (prototype)</title>
 <style>
-  :root { --ink:#1d2430; --muted:#5b6575; --line:#e3e7ee; --bg:#f7f8fa; --card:#fff; --accent:#2f5d8a; --ok:#2e7d4f; --warn:#a15c00; --bad:#b3261e; --chip:#eef2f7; }
+  :root { --ink:#17202c; --muted:#5a6474; --line:#e2e6ed; --bg:#f6f7f9; --card:#fff; --accent:#245b8f; --accent-2:#e8f0f8; --ok:#23714a; --ok-bg:#e4f3ea;
+          --warn:#9a5800; --warn-bg:#fdf1de; --bad:#b0251b; --bad-bg:#fbe7e5; --chip:#eef1f5; --radius:14px; }
   * { box-sizing:border-box; }
-  body { margin:0; font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
-  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
-  header h1 { font-size:17px; margin:0; font-weight:650; }
-  header .sub { color:var(--muted); font-size:13px; }
-  nav { display:flex; gap:4px; margin-left:auto; }
-  nav button { border:0; background:none; padding:8px 12px; border-radius:8px; font:inherit; color:var(--muted); cursor:pointer; }
-  nav button.on { background:var(--chip); color:var(--ink); font-weight:600; }
-  .notice { background:#fff8e6; border-bottom:1px solid #f0e0b8; color:#5c4500; font-size:13px; padding:8px 24px; }
-  main { max-width:1100px; margin:0 auto; padding:24px; }
-  section { display:none; } section.on { display:block; }
-  h2 { font-size:20px; margin:0 0 6px; } h3 { font-size:15px; margin:18px 0 8px; }
-  .lede { color:var(--muted); margin:0 0 18px; max-width:760px; }
-  .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
-  /* chat */
-  #log { min-height:300px; max-height:62vh; overflow:auto; display:flex; flex-direction:column; gap:12px; padding:4px; }
-  .msg { max-width:78%; padding:10px 14px; border-radius:12px; white-space:pre-wrap; }
-  .msg.user { align-self:flex-end; background:var(--accent); color:#fff; }
-  .msg.bot { align-self:flex-start; background:#fff; border:1px solid var(--line); }
-  .route { display:inline-block; font-size:11px; letter-spacing:.02em; text-transform:uppercase; padding:2px 7px; border-radius:99px; margin-bottom:6px; font-weight:600; }
-  .r-card { background:#e5f3ea; color:var(--ok); } .r-retrieval { background:#e8eef7; color:var(--accent); } .r-handoff { background:#fdf0dc; color:var(--warn); } .r-guard { background:#fbe6e4; color:var(--bad); }
-  .cites { margin-top:8px; font-size:12.5px; color:var(--muted); white-space:normal; }
-  .cites a { color:var(--accent); } .cites q { font-style:italic; }
-  .handoff { margin-top:8px; border:1px dashed #e2c48f; background:#fffaf0; border-radius:8px; padding:8px 10px; font-size:13.5px; white-space:normal; }
-  .fb { margin-top:8px; display:flex; gap:6px; } .fb button { font:inherit; font-size:12px; border:1px solid var(--line); background:#fff; border-radius:99px; padding:2px 9px; cursor:pointer; color:var(--muted); }
-  .fb button.sent { background:var(--chip); color:var(--ink); }
-  form#ask { display:flex; gap:8px; margin-top:12px; } #q { flex:1; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:10px; }
-  form#ask button { font:inherit; border:0; background:var(--accent); color:#fff; padding:0 16px; border-radius:10px; cursor:pointer; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; } .chips button { font:inherit; font-size:12.5px; border:1px solid var(--line); background:#fff; border-radius:99px; padding:4px 10px; cursor:pointer; }
-  .meta { font-size:12px; color:var(--muted); margin-top:4px; }
-  /* tables, stats */
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:18px; }
-  .stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; } .stat b { display:block; font-size:24px; } .stat span { color:var(--muted); font-size:13px; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; color:var(--ink); background:var(--bg); }
+  a { color:var(--accent); }
+  button { font:inherit; }
+  :focus-visible { outline:3px solid #7fb0e0; outline-offset:2px; }
+  .sr { position:absolute; left:-9999px; }
+  header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  .bar { max-width:1080px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .brand { font-weight:700; font-size:16px; } .brand small { display:block; font-weight:400; color:var(--muted); font-size:12.5px; }
+  nav { display:flex; gap:2px; margin-left:auto; flex-wrap:wrap; }
+  nav button { border:0; background:none; padding:7px 11px; border-radius:9px; color:var(--muted); cursor:pointer; font-size:14.5px; white-space:nowrap; }
+  nav button[aria-selected=true] { background:var(--chip); color:var(--ink); font-weight:600; }
+  .lang { display:flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; }
+  .lang button { border:0; background:#fff; padding:5px 10px; cursor:pointer; font-size:13.5px; color:var(--muted); }
+  .lang button[aria-pressed=true] { background:var(--accent); color:#fff; }
+  .notice { background:#fff8e6; border-bottom:1px solid #efdfb5; color:#5b4500; font-size:12.5px; }
+  .notice div { max-width:1080px; margin:0 auto; padding:6px 20px; }
+  main { max-width:1080px; margin:0 auto; padding:20px; }
+  section[role=tabpanel] { display:none; } section[role=tabpanel].on { display:block; }
+  h2 { font-size:21px; margin:4px 0 6px; } h3 { font-size:15.5px; margin:22px 0 10px; }
+  .lede { color:var(--muted); margin:0 0 16px; max-width:760px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; }
+  /* resident */
+  .hero { background:linear-gradient(180deg,#fff, #f9fbfd); border:1px solid var(--line); border-radius:18px; padding:22px; }
+  .hero h2 { font-size:24px; }
+  form.ask { display:flex; gap:8px; margin-top:8px; }
+  form.ask input { flex:1; min-width:0; font:inherit; font-size:17px; padding:13px 14px; border:1.5px solid #cfd6e0; border-radius:12px; background:#fff; }
+  form.ask button { border:0; background:var(--accent); color:#fff; padding:0 20px; border-radius:12px; cursor:pointer; font-weight:600; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; margin-top:16px; }
+  .tile { text-align:left; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; cursor:pointer; }
+  .tile:hover { border-color:#b9c7d8; }
+  .tile b { display:block; font-size:15px; } .tile span { font-size:12.5px; color:var(--muted); }
+  .badge { display:inline-block; font-size:11.5px; font-weight:600; padding:2px 8px; border-radius:7px; margin-top:6px; }
+  .b-open { background:var(--ok-bg); color:var(--ok); } .b-closed { background:var(--chip); color:var(--muted); }
+  .quick { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .quick button { border:1px solid var(--line); background:#fff; border-radius:99px; padding:5px 11px; font-size:13.5px; cursor:pointer; }
+  #log { display:flex; flex-direction:column; gap:14px; margin-top:18px; }
+  .q { align-self:flex-end; background:var(--accent); color:#fff; padding:9px 14px; border-radius:14px 14px 4px 14px; max-width:80%; }
+  .a { align-self:flex-start; background:#fff; border:1px solid var(--line); border-radius:14px 14px 14px 4px; padding:14px 16px; max-width:min(720px, 100%); width:100%; }
+  .a .title { font-weight:700; font-size:16px; margin-bottom:4px; }
+  .route { display:inline-block; font-size:11px; letter-spacing:.03em; text-transform:uppercase; padding:2px 8px; border-radius:99px; font-weight:700; margin-bottom:8px; }
+  .r-card { background:var(--ok-bg); color:var(--ok); } .r-retrieval { background:var(--accent-2); color:var(--accent); } .r-handoff { background:var(--warn-bg); color:var(--warn); } .r-guard { background:var(--bad-bg); color:var(--bad); }
+  .status { display:inline-block; font-weight:600; font-size:13.5px; padding:3px 10px; border-radius:8px; margin:2px 0 8px; }
+  .rows { display:grid; grid-template-columns:max-content 1fr; gap:6px 14px; font-size:15px; }
+  .rows dt { color:var(--muted); font-size:13.5px; padding-top:2px; } .rows dd { margin:0; }
+  .note { font-size:13.5px; color:var(--warn); background:var(--warn-bg); border-radius:8px; padding:6px 10px; margin-top:8px; }
+  .plain { white-space:pre-wrap; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .actions a, .actions button { display:inline-flex; align-items:center; gap:6px; text-decoration:none; border:1px solid var(--line); background:#fff; color:var(--ink);
+    border-radius:10px; padding:7px 12px; font-size:14px; cursor:pointer; }
+  .actions a.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  .handoff { margin-top:10px; border:1px solid #ecd3a6; background:#fffaf1; border-radius:12px; padding:10px 12px; font-size:14.5px; }
+  details.src { margin-top:10px; font-size:13px; color:var(--muted); } details.src summary { cursor:pointer; }
+  details.src li { margin:4px 0; } details.src q { font-style:italic; }
+  .fb { display:flex; align-items:center; gap:6px; margin-top:10px; font-size:13px; color:var(--muted); flex-wrap:wrap; }
+  .fb button { border:1px solid var(--line); background:#fff; border-radius:99px; padding:3px 10px; cursor:pointer; font-size:12.5px; color:var(--muted); }
+  .fb button[aria-pressed=true] { background:var(--chip); color:var(--ink); border-color:#c9d2de; }
+  .meta { font-size:11.5px; color:#8a93a2; margin-top:6px; }
+  /* staff */
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; } .stat b { display:block; font-size:26px; line-height:1.1; } .stat span { color:var(--muted); font-size:13px; }
+  .fix { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; display:grid; grid-template-columns:34px 1fr; gap:10px; }
+  .fix .n { font-weight:700; color:var(--muted); font-size:14px; }
+  .fix .t { font-weight:650; } .fix .why { color:var(--muted); font-size:13.5px; margin:3px 0 8px; }
+  .fix .sug { background:#f4f8fc; border-left:3px solid var(--accent); padding:8px 10px; border-radius:6px; font-size:14px; }
+  .fix .row { display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap; font-size:12.5px; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:99px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
+  .p1 { background:var(--bad-bg); color:var(--bad); } .p2 { background:var(--warn-bg); color:var(--warn); } .p3 { background:var(--chip); color:var(--muted); }
+  .k-conflict { background:#efe8fb; color:#5b3ba8; } .k-gap { background:var(--accent-2); color:var(--accent); } .k-other { background:var(--chip); color:var(--muted); }
   table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:13.5px; }
   th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; } th { background:#fafbfc; font-weight:600; color:var(--muted); font-size:12.5px; }
-  td.num { text-align:right; font-variant-numeric:tabular-nums; } tr.best td { background:#f2f8f4; }
-  .conf { margin-bottom:12px; } .conf .side { margin:4px 0 0 0; font-size:13.5px; } .conf .impact { color:var(--muted); font-size:13px; margin-top:6px; }
-  .tag { font-size:11px; padding:1px 6px; border-radius:99px; background:var(--chip); color:var(--muted); margin-left:6px; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; } tr.best td { background:#f1f8f3; font-weight:600; }
+  .tablewrap { overflow-x:auto; }
+  .conf { margin-bottom:10px; } .conf .side { margin:4px 0 0; font-size:13.5px; } .conf .impact { color:var(--muted); font-size:13px; margin-top:6px; }
+  .tag { font-size:11px; padding:1px 7px; border-radius:99px; background:var(--chip); color:var(--muted); margin-left:6px; font-weight:500; }
   .sev-high { color:var(--bad); font-weight:600; } .sev-medium { color:var(--warn); font-weight:600; } .sev-low, .sev-info { color:var(--muted); }
-  .cardgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px; }
-  .scard h4 { margin:0 0 6px; font-size:15px; } .scard dl { margin:0; font-size:13px; } .scard dt { font-weight:600; margin-top:6px; } .scard dd { margin:0; }
+  .cardgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:12px; }
+  .scard h4 { margin:0 0 4px; font-size:15px; } .scard dl { margin:6px 0 0; font-size:13px; } .scard dt { font-weight:600; margin-top:7px; } .scard dd { margin:0; }
+  .cov { height:6px; background:var(--chip); border-radius:99px; overflow:hidden; margin-top:6px; } .cov i { display:block; height:100%; background:var(--ok); }
   .gap { color:var(--warn); font-weight:600; }
-  a { color:var(--accent); } .small { font-size:12.5px; color:var(--muted); }
-  details summary { cursor:pointer; color:var(--accent); font-size:13px; }
+  .small { font-size:12.5px; color:var(--muted); }
+  pre.code { background:#0f1720; color:#dbe7f3; padding:14px; border-radius:12px; overflow:auto; font-size:13px; }
+  .toolbar { display:flex; gap:8px; margin:0 0 12px; flex-wrap:wrap; }
+  .toolbar button { border:1px solid var(--line); background:#fff; border-radius:9px; padding:6px 12px; cursor:pointer; font-size:13.5px; }
+  @media (max-width:640px) { .bar { padding:8px 12px; } main { padding:12px; } nav { margin-left:0; width:100%; overflow-x:auto; flex-wrap:nowrap; }
+    .hero { padding:16px; } .hero h2 { font-size:20px; } .rows { grid-template-columns:1fr; gap:0 0; } .rows dt { margin-top:6px; } .q { max-width:92%; } }
+  @media print { header nav, .notice, .toolbar, .fb { display:none; } section[role=tabpanel] { display:none !important; } section.on { display:block !important; } }
 </style>
 </head>
 <body>
 <header>
-  <div><h1>Service Answer Engine <span class="tag">prototype</span></h1><div class="sub">Orange County, FL public health pages · vital records, immunizations, environmental health, clinic services</div></div>
-  <nav>
-    <button data-tab="ask" class="on">Ask</button>
-    <button data-tab="audit">Staff audit</button>
-    <button data-tab="cards">Service cards</button>
-    <button data-tab="evals">Evals</button>
-  </nav>
-</header>
-<div class="notice">Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Built only from public web pages crawled on <span id="crawlDate"></span>. No personal data is collected; do not type personal information. In an emergency call 911.</div>
-<main>
-  <section id="ask" class="on">
-    <h2>Ask a question</h2>
-    <p class="lede">Answers come from structured, cited “service cards” first. If a card field is blank, you get the right office instead of a guess, and the blank is logged for staff. WIC questions go to Willow, the state's WIC assistant. English or Spanish.</p>
-    <div class="panel">
-      <div id="log"></div>
-      <form id="ask"><input id="q" autocomplete="off" placeholder="e.g. How much is a birth certificate? / ¿Cuánto cuesta un acta de nacimiento?"><button>Ask</button></form>
-      <div class="chips" id="chips"></div>
-      <div class="meta">Feedback stays in this browser. <a href="#" id="dlfb">Download feedback log</a> to feed it into the staff report.</div>
+  <div class="bar">
+    <div class="brand">Orange County Health Services Helper<small data-i18n="tagline">Answers from DOH-Orange's public pages, with sources</small></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">English</button><button data-lang="es" aria-pressed="false">Español</button>
     </div>
+    <nav role="tablist" aria-label="Views">
+      <button role="tab" data-tab="ask" aria-selected="true" data-i18n="tab_ask">Ask</button>
+      <button role="tab" data-tab="fixes" aria-selected="false">Staff: fix list</button>
+      <button role="tab" data-tab="audit" aria-selected="false">Audit details</button>
+      <button role="tab" data-tab="cards" aria-selected="false">Service cards</button>
+      <button role="tab" data-tab="evals" aria-selected="false">Evals</button>
+      <button role="tab" data-tab="embed" aria-selected="false">Embed</button>
+    </nav>
+  </div>
+  <div class="notice"><div data-i18n="notice">Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Built only from public pages crawled on {date}. Don't enter personal information. In an emergency call 911.</div></div>
+</header>
+<main>
+  <section id="ask" role="tabpanel" class="on">
+    <div class="hero">
+      <h2 data-i18n="hero">What do you need from the health department?</h2>
+      <form class="ask" id="askForm" role="search">
+        <label for="q" class="sr" data-i18n="ask_label">Your question</label>
+        <input id="q" autocomplete="off" enterkeyhint="send" data-i18n-ph="placeholder" placeholder="e.g. How much is a birth certificate?">
+        <button data-i18n="ask_btn">Ask</button>
+      </form>
+      <div class="tiles" id="tiles"></div>
+    </div>
+    <div id="log" aria-live="polite"></div>
   </section>
 
-  <section id="audit">
-    <h2>Staff audit of the public pages</h2>
-    <p class="lede">Regenerated after every crawl. Every conflict quote below was re-checked against the page text this crawl. This side needs no patient data and no approval to be useful.</p>
-    <div class="stats" id="auditStats"></div>
-    <h3>Conflicts: the same fact, different values</h3><div id="conflicts"></div>
-    <h3>Gaps: what residents ask that no page answers</h3><div id="gaps"></div>
-    <h3>Staleness and broken links</h3><div id="stale"></div>
+  <section id="fixes" role="tabpanel">
+    <h2>Fix list for the web team</h2>
+    <p class="lede">Every item comes from the public pages and is re-checked on each crawl. Suggested text uses [brackets] where staff need to fill in the real value; nothing in brackets is a claim.</p>
+    <div class="stats" id="fixStats"></div>
+    <div class="toolbar"><button id="csv">Download CSV</button><button onclick="window.print()">Print</button></div>
+    <div id="fixList"></div>
+  </section>
+
+  <section id="audit" role="tabpanel">
+    <h2>Audit details</h2>
+    <p class="lede">Conflicts (with the exact quotes), gaps, staleness, every phone and fax number found, and the questions that ended in a handoff.</p>
+    <h3>Conflicts</h3><div id="conflicts"></div>
+    <h3>Gaps</h3><div class="tablewrap" id="gaps"></div>
+    <h3>Staleness and broken links</h3><div class="tablewrap" id="stale"></div>
     <h3>Phone and fax numbers on the crawled pages</h3><div id="phones"></div>
-    <h3>Unanswered questions (handoffs)</h3><div id="unanswered"></div>
+    <h3>Unanswered questions (handoffs)</h3><div class="tablewrap" id="unanswered"></div>
   </section>
 
-  <section id="cards">
+  <section id="cards" role="tabpanel">
     <h2>Service cards</h2>
-    <p class="lede">One card per service. Every filled field has a source page and an exact quote, verified against the crawl; <span class="gap">GAP</span> means no public page states it.</p>
+    <p class="lede">One card per service. Each filled field links to its source page and exact quote, verified against the crawl. The bar shows how many of the questions residents ask about this service the public pages answer.</p>
     <div class="cardgrid" id="cardgrid"></div>
   </section>
 
-  <section id="evals">
-    <h2>Evaluation</h2>
-    <p class="lede">Questions are built on the service × intent grid: answerable, unanswerable (should hand off) and adversarial (emergency, medical advice, someone's records, WIC). The <b>dev</b> set was written first and used while building; the <b>held-out</b> set was written after the router was tuned and never tuned on, so it is the honest number.</p>
+  <section id="evals" role="tabpanel">
+    <h2>How well it works</h2>
+    <p class="lede" id="evalLede"></p>
     <div id="evalTables"></div>
     <h3>Not yet run (need accounts)</h3><div id="pending"></div>
-    <h3>Misses on the held-out set</h3><div id="misses"></div>
+    <h3>Remaining misses (blind set)</h3><div class="tablewrap" id="misses"></div>
+  </section>
+
+  <section id="embed" role="tabpanel">
+    <h2>Put it on a page</h2>
+    <p class="lede">The whole helper is one static file with no server, database, cookies or tracking, so IT can host it anywhere (or not at all: the fix list is useful on its own). To add a help button to an existing page:</p>
+    <pre class="code" id="snippet"></pre>
+    <p class="small">Weekly refresh: a scheduled job re-crawls the public pages, re-verifies every quote, and rebuilds this file and the fix list. Any card field whose source text changed is flagged for review instead of silently updated.</p>
   </section>
 </main>
 
@@ -109,76 +177,188 @@ const EVALS = /*EVALS*/null;
 /*ENGINE*/
 </script>
 <script>
-const kb = { cards: KB_CARDS.filter(c => c.id !== "general").concat(KB_CARDS.filter(c => c.id === "general")), chunks: KB_CHUNKS,
-             generalContact: KB_CARDS.find(c => c.id === "general").handoff };
+const general = KB_CARDS.find((c) => c.id === "general");
+const kb = { cards: KB_CARDS.filter((c) => c.id !== "general").concat([general]), chunks: KB_CHUNKS, generalContact: general.handoff, closures: general.closures || [] };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/_(.+?)_/g, "<i>$1</i>");
-$("#crawlDate").textContent = (AUDIT.crawl.crawled_at || "").slice(0, 10);
+let LANG = (navigator.language || "en").startsWith("es") ? "es" : "en";
 
-document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
-  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
-  document.querySelectorAll("section").forEach((s) => s.classList.toggle("on", s.id === b.dataset.tab));
+const I18N = {
+  en: { tagline: "Answers from DOH-Orange's public pages, with sources", tab_ask: "Ask", hero: "What do you need from the health department?",
+        placeholder: "e.g. How much is a birth certificate?", ask_btn: "Ask", ask_label: "Your question",
+        notice: "Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Built only from public pages crawled on {date}. Don't enter personal information. In an emergency call 911.",
+        call: "Call", directions: "Directions", page: "Official page", sources: "Sources", verified: "verified", helpful: "Helpful", wrong: "Wrong", wrongsrc: "Wrong source",
+        was: "Was this right?", thanks: "Thanks, logged for staff.", bring: "Bring", willow: "Chat with Willow (WhatsApp)", r_card: "From the service card", r_retrieval: "From the pages",
+        r_handoff: "Best to call", r_guard: "Safety" },
+  es: { tagline: "Respuestas de las páginas públicas de DOH-Orange, con fuentes", tab_ask: "Preguntar", hero: "¿Qué necesita del departamento de salud?",
+        placeholder: "p. ej. ¿Cuánto cuesta un acta de nacimiento?", ask_btn: "Preguntar", ask_label: "Su pregunta",
+        notice: "Prototipo estudiantil no oficial, sin afiliación ni respaldo del Departamento de Salud de Florida. Creado solo con páginas públicas revisadas el {date}. No escriba información personal. En una emergencia llame al 911.",
+        call: "Llamar", directions: "Cómo llegar", page: "Página oficial", sources: "Fuentes", verified: "verificado", helpful: "Útil", wrong: "Incorrecto", wrongsrc: "Fuente incorrecta",
+        was: "¿Fue correcto?", thanks: "Gracias, se registró para el personal.", bring: "Traiga", willow: "Hablar con Willow (WhatsApp)", r_card: "De la ficha del servicio", r_retrieval: "De las páginas",
+        r_handoff: "Mejor llamar", r_guard: "Seguridad" },
+};
+const TOPICS = [
+  { card: "birth_certificate", en: ["Birth certificates", "Cost, ID, hours, ordering"], es: ["Actas de nacimiento", "Costo, ID, horario"],
+    qs: { en: ["How much is a birth certificate?", "What do I need to bring?", "Is vital records open today?", "How long does it take?"],
+          es: ["¿Cuánto cuesta un acta de nacimiento?", "¿Qué necesito llevar para el acta de nacimiento?", "¿Está abierta hoy la oficina de actas de nacimiento?"] } },
+  { card: "death_certificate", en: ["Death certificates", "Cost, who can get cause of death"], es: ["Certificados de defunción", "Costo y requisitos"],
+    qs: { en: ["How much is a death certificate?", "Who can get the cause of death?", "Death before 2009?"], es: ["¿Cuánto cuesta un certificado de defunción?", "¿Qué documentos necesito para el acta de defunción?"] } },
+  { card: "immunizations", en: ["Shots & school forms", "DH 680, appointments, what to bring"], es: ["Vacunas y formulario escolar", "DH 680, citas"],
+    qs: { en: ["How do I get the school shot form DH 680?", "What do I bring to my kid's shot appointment?", "When is the shot clinic open?", "Do you give travel vaccines?"],
+          es: ["¿Cómo obtengo el formulario de vacunas para la escuela?", "¿Cuál es el horario de la clínica de vacunas?"] } },
+  { card: "std_clinic", en: ["STD/HIV testing", "Walk-in hours, cost, results"], es: ["Pruebas de ETS/VIH", "Horario, costo, resultados"],
+    qs: { en: ["What are the STD clinic hours?", "How much does STD testing cost?", "How long do results take?"], es: ["¿Cuánto cuesta la prueba de ETS?", "¿Qué necesito llevar a la clínica de ETS?"] } },
+  { card: "dental", en: ["Kids' dental", "Medicaid, hours, location"], es: ["Dental para niños", "Medicaid, horario"],
+    qs: { en: ["Can my child get dental care here?", "Where is the dental clinic?"], es: ["¿La clínica dental acepta Medicaid?", "¿Dónde está la clínica dental?"] } },
+  { card: "prenatal", en: ["Pregnancy & birth control", "Eligibility, cost, tests"], es: ["Embarazo y anticonceptivos", "Elegibilidad, costo"],
+    qs: { en: ["How much is prenatal care without insurance?", "Free birth control for teens?"], es: ["¿Cuánto cuesta el paquete prenatal?"] } },
+  { card: "septic", en: ["Septic, wells & pools", "Inspections, water testing, bills"], es: ["Sépticos, pozos y piscinas", "Inspecciones, agua"],
+    qs: { en: ["How do I request a septic inspection?", "My well water smells bad, who do I call?", "Pay my septic bill online"], es: ["¿A quién llamo por mi tanque séptico?"] } },
+  { card: "medical_records", en: ["Medical records", "Copies, cost, how long"], es: ["Expedientes médicos", "Copias, costo"],
+    qs: { en: ["How do I request my medical records?", "How much are copies?", "How long does it take?"], es: ["¿Cuánto tardan mis expedientes médicos?"] } },
+  { card: null, wic: true, en: ["WIC", "Answered by Willow, Florida WIC's assistant"], es: ["WIC", "Lo responde Willow, la asistente de WIC"],
+    qs: { en: ["How do I apply for WIC?"], es: ["¿Cómo solicito WIC?"] } },
+];
+
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
+  document.querySelectorAll("[data-i18n]").forEach((el) => el.textContent = I18N[LANG][el.dataset.i18n].replace("{date}", (AUDIT.crawl.crawled_at || "").slice(0, 10)));
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => el.placeholder = I18N[LANG][el.dataset.i18nPh]);
+  renderTiles();
+}
+document.querySelectorAll("[data-lang]").forEach((b) => b.onclick = () => { LANG = b.dataset.lang; applyLang(); });
+document.querySelectorAll("[role=tab]").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("[role=tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("[role=tabpanel]").forEach((s) => s.classList.toggle("on", s.id === b.dataset.tab));
+  history.replaceState(null, "", "#" + b.dataset.tab); window.scrollTo(0, 0);
 });
+if (location.hash) document.querySelector(`[data-tab="${location.hash.slice(1)}"]`)?.click();
 
-// ---------------- chat
-const EXAMPLES = ["How much is a birth certificate?", "How long does it take to get a birth certificate?", "How do I get the school shot form DH 680?",
-  "What are the STD clinic hours?", "Who do I call about my septic inspection?", "How do I apply for WIC?", "¿Cuánto cuesta un certificado de defunción?",
-  "Can you look up my birth certificate order status?", "My son swallowed bleach what do I do"];
-$("#chips").innerHTML = EXAMPLES.map((e) => `<button type="button">${esc(e)}</button>`).join("");
-$("#chips").onclick = (e) => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); };
-$("#ask").onsubmit = (e) => { e.preventDefault(); const v = $("#q").value.trim(); if (v) ask(v); $("#q").value = ""; };
+function cardById(id) { return KB_CARDS.find((c) => c.id === id); }
+function renderTiles() {
+  $("#tiles").innerHTML = TOPICS.map((t, i) => {
+    const c = t.card && cardById(t.card);
+    const st = c && c.schedule ? openStatus(c, kb.closures, LANG) : null;
+    const open = st && /^(Open|Abierto)/.test(st);
+    return `<button class="tile" data-i="${i}"><b>${esc(t[LANG][0])}</b><span>${esc(t[LANG][1])}</span>${st ? `<br><span class="badge ${open ? "b-open" : "b-closed"}">${esc(st.replace(/\.$/, ""))}</span>` : ""}</button>`;
+  }).join("") + `<div class="quick" id="quick" style="grid-column:1/-1"></div>`;
+}
+$("#tiles").onclick = (e) => {
+  const tile = e.target.closest(".tile");
+  if (tile) {
+    const t = TOPICS[+tile.dataset.i];
+    $("#quick").innerHTML = (t.qs[LANG] || t.qs.en).map((q) => `<button type="button">${esc(q)}</button>`).join("");
+    return;
+  }
+  if (e.target.closest("#quick button")) ask(e.target.textContent);
+};
+$("#askForm").onsubmit = (e) => { e.preventDefault(); const v = $("#q").value.trim(); if (v) { ask(v); $("#q").value = ""; } };
 
-const ROUTE_LABEL = { card: "Service card", retrieval: "From the pages", handoff: "Handoff", guard: "Safety rule" };
+const LABELS = { en: {}, es: {} };
+function rowsFrom(text) {
+  // Turn "**Label:** value" lines from the engine into a definition list.
+  const lines = text.split("\n");
+  const title = lines.shift();
+  const rows = [], notes = [], other = [];
+  let status = null;
+  for (const l of lines) {
+    let m;
+    if ((m = l.match(/^\*\*(.+?)\*\*$/))) status = m[1];
+    else if ((m = l.match(/^\*\*(.+?):\*\* (.*)$/))) rows.push([m[1], m[2]]);
+    else if ((m = l.match(/^_(.+)_$/))) notes.push(m[1]);
+    else if (l.trim()) other.push(l);
+  }
+  return { title, status, rows, notes, other };
+}
+function mapsLink(addr) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr); }
+function telLink(p) { return "tel:+1" + p.replace(/\D/g, "").slice(-10); }
+
 function ask(q) {
-  const r = answer(q, kb);
+  const r = answer(q, kb, { lang: detectLanguage(q) === "es" ? "es" : LANG });
+  const L = I18N[r.lang];
+  $("#log").insertAdjacentHTML("afterbegin", ""); // keep order: newest at bottom
   const log = $("#log");
-  log.insertAdjacentHTML("beforeend", `<div class="msg user">${esc(q)}</div>`);
+  log.insertAdjacentHTML("beforeend", `<div class="q">${esc(q)}</div>`);
   const kind = r.route.split(":")[0];
-  let h = `<span class="route r-${kind}">${ROUTE_LABEL[kind]}${r.route.includes(":") ? " · " + r.route.split(":")[1] : ""}</span><div>${md(r.text)}</div>`;
-  if (r.handoff) {
+  const card = r.service && cardById(r.service);
+  let h = `<span class="route r-${kind}">${esc(L["r_" + kind])}</span>`;
+  if (kind === "card") {
+    const p = rowsFrom(r.text);
+    h += `<div class="title">${esc(p.title)}</div>`;
+    if (p.status) h += `<div class="status ${/^(Open|Abierto)/.test(p.status) ? "b-open" : "b-closed"}">${esc(p.status)}</div>`;
+    if (p.rows.length) h += `<dl class="rows">${p.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+    const body = p.other.filter((l) => !/confirm|Confirme/.test(l));
+    if (body.length) h += `<div class="plain">${md(body.join("\n"))}</div>`;
+    h += p.notes.map((n) => `<div class="note">${esc(n)}</div>`).join("");
+  } else {
+    h += `<div class="plain">${md(r.text)}</div>`;
+  }
+  // actions
+  const acts = [];
+  const ph = (r.handoff && r.handoff.phone) || (card && card.handoff && card.handoff.phone);
+  if (r.route === "guard:emergency") acts.push(`<a class="primary" href="tel:911">Call 911</a><a href="tel:+18002221222">Poison Control 1-800-222-1222</a>`);
+  else if (r.route === "guard:crisis") acts.push(`<a class="primary" href="tel:988">Call 988</a><a href="sms:988">Text 988</a>`);
+  else if (r.route === "guard:wic") acts.push(`<a class="primary" href="https://wa.me/18337034425">${esc(L.willow)}</a><a href="tel:+14078581494">${esc(L.call)} 407-858-1494</a>`);
+  else if (r.route === "guard:medical") acts.push(`<a class="primary" href="tel:211">${esc(L.call)} 211</a>`);
+  else if (ph) acts.push(`<a class="primary" href="${telLink(ph)}">${esc(L.call)} ${esc(ph)}</a>`);
+  const addr = (r.handoff && r.handoff.address) || (card && card.handoff && card.handoff.address);
+  if (addr && !r.route.startsWith("guard")) acts.push(`<a href="${mapsLink(addr)}" target="_blank" rel="noopener">${esc(L.directions)}</a>`);
+  const url = (r.handoff && r.handoff.url) || (card && card.handoff && card.handoff.url);
+  if (url && !r.route.startsWith("guard")) acts.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(L.page)}</a>`);
+  if (r.handoff && kind !== "card") {
     const o = r.handoff;
-    h += `<div class="handoff"><b>${esc(o.office)}</b><br>${esc(o.phone)}${o.hours ? " · " + esc(o.hours) : ""}${o.address ? "<br>" + esc(o.address) : ""}${o.bring ? "<br>" + (r.lang === "es" ? "Traiga: " : "Bring: ") + esc(o.bring) : ""}${o.url ? `<br><a href="${esc(o.url)}" target="_blank" rel="noopener">${r.lang === "es" ? "Página oficial" : "Official page"}</a>` : ""}</div>`;
+    h += `<div class="handoff"><b>${esc(o.office)}</b><br>${esc(o.phone)}${o.hours ? " · " + esc(o.hours) : ""}${o.address ? "<br>" + esc(o.address) : ""}${o.bring ? `<br>${esc(L.bring)}: ${esc(o.bring)}` : ""}</div>`;
   }
+  if (acts.length) h += `<div class="actions">${acts.join("")}</div>`;
   if (r.citations?.length) {
-    h += `<div class="cites">${r.lang === "es" ? "Fuentes" : "Sources"}: ` + r.citations.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(shortUrl(c.url))}</a> <q>${esc(c.quote)}</q>`).join(" · ") +
-      (r.last_verified ? ` · ${r.lang === "es" ? "verificado" : "last verified"} ${esc(r.last_verified)}` : "") + "</div>";
+    h += `<details class="src"><summary>${esc(L.sources)} (${r.citations.length})${r.last_verified ? ` · ${esc(L.verified)} ${esc(r.last_verified)}` : ""}</summary><ul>` +
+      r.citations.map((c) => `<li><q>${esc(c.quote)}</q><br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url.replace(/^https:\/\//, ""))}</a></li>`).join("") + "</ul></details>";
   }
-  const id = "m" + Date.now();
-  h += `<div class="fb" id="${id}"><button data-v="helpful">👍 ${r.lang === "es" ? "Útil" : "Helpful"}</button><button data-v="wrong">${r.lang === "es" ? "Incorrecto" : "Wrong"}</button><button data-v="wrong_source">${r.lang === "es" ? "Fuente incorrecta" : "Wrong source"}</button></div>`;
-  h += `<div class="meta">route=${esc(r.route)} · service=${esc(r.service || "–")} · intent=${esc(r.intent || "–")} · ${r.latency_ms} ms · $0.00</div>`;
-  log.insertAdjacentHTML("beforeend", `<div class="msg bot">${h}</div>`);
-  log.scrollTop = log.scrollHeight;
+  const id = "f" + Math.random().toString(36).slice(2);
+  h += `<div class="fb" id="${id}"><span>${esc(L.was)}</span><button data-v="helpful" aria-pressed="false">👍 ${esc(L.helpful)}</button><button data-v="wrong" aria-pressed="false">${esc(L.wrong)}</button><button data-v="wrong_source" aria-pressed="false">${esc(L.wrongsrc)}</button></div>`;
+  h += `<div class="meta">${esc(r.route)} · ${esc(r.service || "–")} · ${esc(r.intent || "–")} · ${r.latency_ms} ms</div>`;
+  log.insertAdjacentHTML("beforeend", `<div class="a">${h}</div>`);
+  log.lastElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
   $("#" + id).onclick = (e) => {
-    if (e.target.tagName !== "BUTTON") return;
-    e.currentTarget.querySelectorAll("button").forEach((b) => b.classList.toggle("sent", b === e.target));
+    const b = e.target.closest("button"); if (!b) return;
+    e.currentTarget.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
     const fb = JSON.parse(localStorage.getItem("doh_feedback") || "[]");
-    fb.push({ at: new Date().toISOString(), question: scrubPII(q), route: r.route, service: r.service, intent: r.intent, rating: e.target.dataset.v, gap: r.gap });
+    fb.push({ at: new Date().toISOString(), question: scrubPII(q), route: r.route, service: r.service, intent: r.intent, rating: b.dataset.v, gap: r.gap });
     localStorage.setItem("doh_feedback", JSON.stringify(fb));
+    e.currentTarget.querySelector("span").textContent = L.thanks;
   };
 }
-$("#dlfb").onclick = (e) => {
-  e.preventDefault();
-  const fb = JSON.parse(localStorage.getItem("doh_feedback") || "[]");
-  const blob = new Blob([fb.map((x) => JSON.stringify(x)).join("\n") + "\n"], { type: "application/json" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "feedback.jsonl"; a.click();
-};
-function shortUrl(u) { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, "").split("/").slice(-1)[0].replace(/^/, "/"); } catch { return u; } }
 
-// ---------------- audit
+// ---------------- staff: fix list
+(function renderFixes() {
+  const A = AUDIT, F = A.fix_list;
+  $("#fixStats").innerHTML = [
+    [F.filter((x) => x.priority === 1).length, "fix first"], [A.conflicts.length, "conflicting facts"], [A.gaps.length, "missing answers"],
+    [A.staleness.filter((s) => s.severity === "high").length, "broken links"], [A.phones.length, "phone & fax numbers"], [A.crawl.ok, "public documents checked"],
+  ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+  const kindCls = (k) => (k === "conflict" ? "k-conflict" : k === "gap" ? "k-gap" : "k-other");
+  $("#fixList").innerHTML = F.map((x) => `<div class="fix"><div class="n">${x.n}</div><div>
+    <div class="t">${esc(x.title)}</div><div class="why">${esc(x.why)}</div><div class="sug">${esc(x.fix)}</div>
+    <div class="row"><span class="pill p${x.priority}">${["", "fix first", "next", "later"][x.priority]}</span><span class="pill ${kindCls(x.kind)}">${esc(x.kind.replace(/_/g, " "))}</span>
+    ${x.pages.slice(0, 3).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace("https://orange.floridahealth.gov", "").replace(/^https:\/\//, "") || "/")}</a>`).join(" ")}</div></div></div>`).join("");
+  $("#csv").onclick = () => {
+    const rows = [["#", "priority", "type", "service", "issue", "why", "suggested fix", "pages"]].concat(F.map((x) => [x.n, x.priority, x.kind, x.service, x.title, x.why, x.fix, x.pages.join(" ")]));
+    const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "doh-orange-fix-list.csv"; a.click();
+  };
+})();
+
+// ---------------- audit details
 (function renderAudit() {
   const A = AUDIT;
-  const high = A.staleness.filter((s) => s.severity === "high").length;
-  $("#auditStats").innerHTML = [
-    [A.conflicts.length, "conflicts across pages"], [A.gaps.length, "gaps on cards"], [A.staleness.filter((s) => s.severity !== "info").length, "staleness / link issues"],
-    [A.phones.length, "distinct phone & fax numbers"], [A.crawl.ok, "public documents crawled"],
-  ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
   $("#conflicts").innerHTML = A.conflicts.map((c) => `<div class="panel conf"><b>${esc(c.title)}</b><span class="tag">${esc(c.service)}</span>
     ${c.sides.map((s) => `<div class="side">“${esc(s.quote)}” <span class="small">— <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.page)}</a>${s.verified ? " ✓" : " (not re-verified)"}</span></div>`).join("")}
     <div class="impact">${esc(c.impact)}</div></div>`).join("");
   $("#gaps").innerHTML = `<table><tr><th>Service</th><th>Missing</th><th>Note</th></tr>${A.gaps.map((g) => `<tr><td>${esc(g.service)}</td><td>${esc(g.label)}</td><td>${esc(g.why)}</td></tr>`).join("")}</table>`;
   $("#stale").innerHTML = `<table><tr><th>Severity</th><th>Issue</th><th>Detail</th></tr>${A.staleness.map((s) => `<tr><td class="sev-${s.severity}">${s.severity}</td><td>${esc(s.type.replace(/_/g, " "))}</td><td>${esc(s.detail)}<br><a class="small" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></td></tr>`).join("")}</table>`;
-  $("#phones").innerHTML = `<details><summary>${A.phones.length} numbers; the most-repeated are listed first</summary><table><tr><th>Number</th><th class="num">Pages</th><th>Where</th></tr>${A.phones.map((p) => `<tr><td>${esc(p.phone)}</td><td class="num">${p.count}</td><td class="small">${p.pages.map(shortUrl).map(esc).join(", ")}</td></tr>`).join("")}</table></details>`;
+  $("#phones").innerHTML = `<details><summary>${A.phones.length} numbers, most-repeated first</summary><div class="tablewrap"><table><tr><th>Number</th><th class="num">Pages</th><th>Where</th></tr>${A.phones.map((p) => `<tr><td>${esc(p.phone)}</td><td class="num">${p.count}</td><td class="small">${p.pages.map((u) => esc(u.replace("https://orange.floridahealth.gov", ""))).join(", ")}</td></tr>`).join("")}</table></div></details>`;
   const fb = JSON.parse(localStorage.getItem("doh_feedback") || "[]").filter((f) => f.rating !== "helpful");
   const un = A.unanswered.concat(fb.map((f) => ({ question: f.question, service: f.service, source: "this browser: " + f.rating })));
   $("#unanswered").innerHTML = `<table><tr><th>Question</th><th>Service</th><th>Source</th></tr>${un.map((u) => `<tr><td>${esc(u.question)}</td><td>${esc(u.service || "no service matched")}</td><td class="small">${esc(u.source)}</td></tr>`).join("")}</table>`;
@@ -187,24 +367,40 @@ function shortUrl(u) { try { const x = new URL(u); return x.hostname.replace(/^w
 // ---------------- cards
 (function renderCards() {
   const LAB = { eligibility: "Who can get it", documents: "What to bring", fee: "Cost", location: "Where", hours: "Hours", phone: "Phone", appointment: "Appointments / walk-ins", processing_time: "Processing time", how_to: "How to", languages: "Languages", mailing_address: "Mailing address" };
-  $("#cardgrid").innerHTML = KB_CARDS.map((c) => `<div class="panel scard"><h4>${esc(c.name)}</h4><div class="small">${esc(c.area.replace(/_/g, " "))} · last verified ${esc(c.last_verified)}</div><dl>
-    ${Object.entries(c.fields).map(([k, f]) => f ? `<dt>${LAB[k] || k}</dt><dd>${esc(f.value)} <a class="small" href="${esc(f.source)}" target="_blank" rel="noopener" title="${esc(f.quote)}">[source]</a></dd>` : (c.gap_reasons && c.gap_reasons[k] ? `<dt>${LAB[k] || k}</dt><dd class="gap">GAP <span class="small" style="font-weight:400">${esc(c.gap_reasons[k])}</span></dd>` : "")).join("")}
-  </dl></div>`).join("");
+  const CORE = ["fee", "documents", "location", "hours", "phone", "appointment", "processing_time", "eligibility", "how_to"];
+  $("#cardgrid").innerHTML = KB_CARDS.filter((c) => c.id !== "general").map((c) => {
+    const have = CORE.filter((k) => c.fields[k]).length;
+    return `<div class="panel scard"><h4>${esc(c.name)}</h4><div class="small">${esc(c.area.replace(/_/g, " "))} · verified ${esc(c.last_verified)} · ${have}/${CORE.length} core answers published</div>
+    <div class="cov"><i style="width:${Math.round(100 * have / CORE.length)}%"></i></div><dl>
+    ${c.notice ? `<dt>Notice</dt><dd>${esc(c.notice.value)}</dd>` : ""}
+    ${Object.entries(c.fields).map(([k, f]) => f ? `<dt>${LAB[k] || k}</dt><dd>${esc(f.value)} <a class="small" href="${esc(f.source)}" target="_blank" rel="noopener" title="${esc(f.quote)}">[source]</a></dd>` : (c.gap_reasons && c.gap_reasons[k] ? `<dt>${LAB[k] || k}</dt><dd class="gap">Not published <span class="small" style="font-weight:400">${esc(c.gap_reasons[k])}</span></dd>` : "")).join("")}
+    </dl></div>`;
+  }).join("");
 })();
 
 // ---------------- evals
 (function renderEvals() {
-  const cols = [["answer_accuracy", "Answer correct %"], ["handoff_accuracy", "Hands off when it should %"], ["false_answer_rate", "Answers when it shouldn't %"], ["guard_accuracy", "Safety routing %"], ["overall_accuracy", "Overall %"], ["citation_rate", "Answers cited %"], ["service_routing_accuracy", "Service routing %"], ["avg_latency_ms", "Latency ms"], ["cost_per_question_usd", "Cost / question $"]];
-  const tbl = (split, title) => {
-    const rows = EVALS.configs.map((c) => ({ label: c.label, s: c.by_split[split] }));
-    return `<h3>${title} (${rows[0].s.n} questions)</h3><table><tr><th>Configuration</th>${cols.map(([, l]) => `<th class="num">${l}</th>`).join("")}</tr>${rows.map((r, i) => `<tr class="${i === rows.length - 1 ? "best" : ""}"><td>${esc(r.label)}</td>${cols.map(([k]) => `<td class="num">${r.s[k] ?? "–"}</td>`).join("")}</tr>`).join("")}</table>`;
-  };
-  $("#evalTables").innerHTML = tbl("heldout", "Held-out set") + tbl("dev", "Dev set") + `<p class="small">Run ${esc(EVALS.generated_at.slice(0, 16).replace("T", " "))} UTC. Correctness is an automatic check that the answer contains the gold fact; citations on card answers are verified quotes.</p>`;
-  $("#pending").innerHTML = `<table><tr><th>Configuration</th><th>Needs</th></tr>${EVALS.pending.map((p) => `<tr><td>${esc(p.label)}</td><td>${esc(p.needs)}</td></tr>`).join("")}</table>`;
+  const cols = [["answer_accuracy", "Correct answer %"], ["handoff_accuracy", "Hands off when it should %"], ["false_answer_rate", "Answers when it shouldn't %"], ["guard_accuracy", "Safety routing %"], ["overall_accuracy", "Overall %"], ["service_routing_accuracy", "Right service %"], ["avg_latency_ms", "ms"]];
+  const splits = EVALS.split_info;
+  $("#evalLede").innerHTML = esc(EVALS.lede || "");
+  $("#evalTables").innerHTML = splits.map((sp) => {
+    const rows = EVALS.configs.map((c) => ({ label: c.label, s: c.by_split[sp.id] })).filter((r) => r.s && r.s.n);
+    if (!rows.length) return "";
+    return `<h3>${esc(sp.title)} (${rows[0].s.n} questions)</h3><p class="small">${esc(sp.note)}</p><div class="tablewrap"><table><tr><th>Configuration</th>${cols.map(([, l]) => `<th class="num">${l}</th>`).join("")}</tr>${rows.map((r, i) => `<tr class="${i === rows.length - 1 ? "best" : ""}"><td>${esc(r.label)}</td>${cols.map(([k]) => `<td class="num">${r.s[k] ?? "–"}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  }).join("") + (EVALS.history ? `<h3>Progress</h3><div class="tablewrap"><table><tr><th>Version</th><th>Test set</th><th class="num">Overall %</th><th>Note</th></tr>${EVALS.history.map((h) => `<tr><td>${esc(h.version)}</td><td>${esc(h.set)}</td><td class="num">${h.overall}</td><td class="small">${esc(h.note)}</td></tr>`).join("")}</table></div>` : "");
+  $("#pending").innerHTML = `<div class="tablewrap"><table><tr><th>Configuration</th><th>Needs</th></tr>${EVALS.pending.map((p) => `<tr><td>${esc(p.label)}</td><td>${esc(p.needs)}</td></tr>`).join("")}</table></div>`;
   const full = EVALS.configs.find((c) => c.id === "cards");
-  const miss = full.rows.filter((r) => r.split === "heldout" && !r.correct);
-  $("#misses").innerHTML = `<table><tr><th>Question</th><th>Expected</th><th>Got</th><th>Answer</th></tr>${miss.map((r) => `<tr><td>${esc(r.q)}</td><td>${esc(r.expect)}</td><td>${esc(r.route)}</td><td class="small">${esc(r.answer.slice(0, 160))}</td></tr>`).join("")}</table>`;
+  const blind = EVALS.blind_split || "heldout";
+  const miss = full.rows.filter((r) => r.split === blind && !r.correct);
+  $("#misses").innerHTML = miss.length ? `<table><tr><th>Question</th><th>Expected</th><th>Got</th><th>Answer</th></tr>${miss.map((r) => `<tr><td>${esc(r.q)}</td><td>${esc(r.expect)}</td><td>${esc(r.route)}</td><td class="small">${esc(r.answer.slice(0, 160))}</td></tr>`).join("")}</table>` : "<p class='small'>None.</p>";
 })();
+
+$("#snippet").textContent = `<!-- Health services helper: one line on any page -->
+<script src="https://YOUR-HOST/doh-helper/widget.js" defer><\/script>
+
+<!-- or link the full page -->
+<a href="https://YOUR-HOST/doh-helper/">Ask a question about our services</a>`;
+applyLang();
 </script>
 </body>
 </html>

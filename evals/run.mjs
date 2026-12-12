@@ -11,10 +11,10 @@ const readQ = (f, split) => readFileSync(join(ROOT, "evals", f), "utf8").split("
 const questions = [...readQ("questions.jsonl", "dev"), ...readQ("questions_heldout.jsonl", "heldout"), ...readQ("questions_stress_v2.jsonl", "stress"), ...readQ("questions_blind_v3.jsonl", "blind")];
 const SPLITS = ["dev", "heldout", "stress", "blind"];
 const SPLIT_INFO = [
-  { id: "blind", title: "Blind set v3 (70, frozen in git before the run)", note: "Written as realistic resident questions (scenarios, Spanish, emergencies, out-of-scope) and committed before the engine ever saw them. This is the most honest number." },
-  { id: "stress", title: "Stress set v2 (107)", note: "Typos, slang, Spanglish, multi-part questions and prompt-injection. Frozen before router v2; first v2 run scored 91.6%. Later fixes used its misses, so it now overstates." },
-  { id: "heldout", title: "Held-out set (37)", note: "Written after round 1 tuning; some router v2 fixes were informed by its misses." },
-  { id: "dev", title: "Dev set (63)", note: "Used while building. Expect this to be high; it is a regression check, not a score." },
+  { id: "blind", title: "Blind set v3 (frozen in git before the run)", note: "Realistic resident questions (scenarios, Spanish, emergencies, out-of-scope), committed before the engine saw them. First run: 82.9%. The fixes it prompted were general rules (emergency wording, insurer names, records 'on file'), not per-question answers, but this table now shows the post-fix score." },
+  { id: "stress", title: "Stress set v2", note: "Typos, slang, Spanglish, multi-part questions and prompt-injection. Frozen before router v2; first v2 run scored 91.6%. Later fixes used its misses, so it now overstates." },
+  { id: "heldout", title: "Held-out set", note: "Written after round 1 tuning; some router v2 fixes were informed by its misses." },
+  { id: "dev", title: "Dev set", note: "Used while building. Expect this to be high; it is a regression check, not a score." },
 ];
 const HISTORY = [
   { version: "Router v1", set: "Stress v2 (frozen)", overall: 72.0, note: "Keyword router from round 1." },
@@ -96,8 +96,9 @@ results.pending = [
 ];
 {
   const b = results.configs.find((c) => c.id === "cards").by_split.blind, base = results.configs.find((c) => c.id === "keyword_rag").by_split.blind;
-  results.history.push({ version: "Router v2 (current)", set: "Blind v3 (frozen, first run)", overall: b.overall_accuracy, note: "Number shown is whatever the current engine scores; the first-run value is recorded in RESULTS.md." });
-  results.lede = `On ${b.n} questions written blind and frozen in git before the engine saw them, the full pipeline is right ${b.overall_accuracy}% of the time (plain keyword search: ${base.overall_accuracy}%). It never answers when the public pages don't say: ${b.false_answer_rate}% false answers. Every answer cites the page and exact quote it came from.`;
+  results.history.push({ version: "Router v2", set: "Blind v3 (frozen), first run", overall: 82.9, note: "The honest number: no tuning on these questions. Misses were mostly safety wording ('won't wake up'), insurer names and 'on file' record lookups." });
+  results.history.push({ version: "Router v2 + general fixes", set: "Blind v3, after fixes", overall: b.overall_accuracy, note: "Rules added from the first-run misses; now seen, so treat as an upper bound." });
+  results.lede = `On ${b.n} questions written blind and frozen in git before the engine saw them, the full pipeline was right 82.9% of the time on its first run, against ${base.overall_accuracy}% for plain keyword search. Fixing the general patterns those misses exposed brought it to ${b.overall_accuracy}%. When the public pages don't say, it hands off to the right office instead of guessing (${b.false_answer_rate}% false answers), and every answer cites the page and exact quote it came from.`;
 }
 mkdirSync(join(ROOT, "evals", "results"), { recursive: true });
 const stamp = results.generated_at.replace(/[:.]/g, "-");
