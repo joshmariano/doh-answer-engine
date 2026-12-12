@@ -93,7 +93,7 @@ const SYNONYMS = [
   [/\bimmuni[sz]ations?\b(?! (clinic|program))/g, "vaccine"],
   [/\bjabs?\b/g, "shot"],
   [/\bdh ?-?680\b/g, "dh 680"], [/\bdh ?-?681\b/g, "dh 681"],
-  [/\bstis?\b|\bstds?\b|\bets\b|\bits\b/g, "std"],
+  [/\bstis?\b|\bstds?\b|\bets\b/g, "std"], [/\b(de|las|una|la|prueba|pruebas) its\b/g, "$1 std"],
   [/\bsexually transmitted (infections?|diseases?)\b/g, "std"],
   [/\b(enfermedades|infecciones) de transmision sexual\b/g, "std"],
   [/\bclamidia\b/g, "chlamydia"], [/\bgonorrea\b/g, "gonorrhea"], [/\bsifilis\b/g, "syphilis"], [/\bvih\b/g, "hiv"],

@@ -17,7 +17,8 @@
    }
   ],
   "impact": "A parent arriving at 4:30 for back-to-school shots gets two different answers depending on which page they read.",
-  "explanation": ""
+  "explanation": "",
+  "suggested_fix": "Make both pages say the same closing time. If the clinic stops seeing patients at 4 p.m. but the building is open until 5, say so on both: “Immunization Clinic: Monday–Friday, 8 a.m.–[4] p.m. (last patient at [time]).”"
  },
  {
   "id": "std_hours",
@@ -37,7 +38,8 @@
    }
   ],
   "impact": "Two-hour difference in closing time for a walk-in clinic where the page says numbers run out quickly.",
-  "explanation": ""
+  "explanation": "",
+  "suggested_fix": "Use one set of hours on both pages, e.g. “STD Services: Monday–Friday, 7:30 a.m.–[time]; closed 12–1 p.m. for lunch. Arrive early: numbers are given out first come, first served.”"
  },
  {
   "id": "std_walkin",
@@ -57,7 +59,8 @@
    }
   ],
   "impact": "The same page tells people to call the main line for an appointment and says the clinic is walk-in only, which sends walk-in questions to the busiest line.",
-  "explanation": ""
+  "explanation": "",
+  "suggested_fix": "Pick one: either “Walk-in only, no appointments” or “Call [number] to schedule.” If both exist (e.g. walk-in testing, appointments for treatment), say which is which."
  },
  {
   "id": "std_phone",
@@ -77,7 +80,8 @@
    }
   ],
   "impact": "The program page routes to the main line; the location page has a direct number.",
-  "explanation": ""
+  "explanation": "",
+  "suggested_fix": "List the clinic's direct number on the STD page (the location page shows 407-858-1445), so callers don't need the main line."
  },
  {
   "id": "dental_ages",
@@ -107,7 +111,8 @@
    }
   ],
   "impact": "A parent of a 2- or 3-year-old on Medicaid can't tell if the child qualifies, and the adult cutoff differs by a year.",
-  "explanation": ""
+  "explanation": "",
+  "suggested_fix": "Use one eligibility line on both pages, e.g. “Children ages [2] through 20 with Medicaid; ages [4]–18 on a sliding scale. Adults [21]+ with Medicaid: emergency care only.”"
  },
  {
   "id": "dental_phone",
@@ -132,7 +137,8 @@
    }
   ],
   "impact": "Three different numbers for one clinic.",
-  "explanation": ""
+  "explanation": "",
+  "suggested_fix": "Show one booking number for the dental clinic on the Dental page and the Hoffner location page, and label any second number (e.g. “front desk” vs “appointments”)."
  },
  {
   "id": "lila_services",
@@ -152,7 +158,8 @@
    }
   ],
   "impact": "The location page lists only WIC and gives the Immunization booking number as its phone, while another page says it offers prenatal eligibility appointments.",
-  "explanation": ""
+  "explanation": "",
+  "suggested_fix": "Update the Lila Mitchell location page to list every service offered there (WIC, prenatal eligibility, …) and which phone number to call for each."
  },
  {
   "id": "travel",
@@ -172,7 +179,8 @@
    }
   ],
   "impact": "Residents reading the main page may book an appointment for travel shots the clinic doesn't give.",
-  "explanation": ""
+  "explanation": "",
+  "suggested_fix": "On the Immunizations page, change “others that may be considered for international travel” to “Travel vaccines are not offered here; see Travel Vaccine Information for local providers.”"
  },
  {
   "id": "vitalchek",
@@ -192,6 +200,28 @@
    }
   ],
   "impact": "The birth-certificate page shows $15/$8 but never says the online price differs; only the hub page mentions it. Residents comparing prices see a mismatch without an explanation.",
-  "explanation": ""
+  "explanation": "",
+  "suggested_fix": "On the Birth Certificates page, add one sentence under Fees: “Ordering online through VitalChek costs more than ordering in person or by mail because VitalChek adds its own fees.”"
+ },
+ {
+  "id": "tb_last_patient",
+  "service": "Tuberculosis clinic",
+  "field": "hours",
+  "title": "TB clinic: last patient at 3:30 p.m. or 4 p.m.?",
+  "sides": [
+   {
+    "page": "Tuberculosis page",
+    "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/tuberculosis/",
+    "quote": "The last patient will be seen at 3:30 p.m., Monday – Thursday"
+   },
+   {
+    "page": "Central Health Center location page",
+    "url": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+    "quote": "Monday – Thursday, the last patient will be seen at 4 p.m."
+   }
+  ],
+  "impact": "Someone sent for a TB test who arrives at 3:45 may be turned away or not, depending on which page they read.",
+  "explanation": "",
+  "suggested_fix": "Use one cutoff on both pages: “TB Clinic: Monday–Friday, 8 a.m.–5 p.m. Last patient [time] Monday–Thursday and 11 a.m. Friday.”"
  }
 ]

@@ -419,6 +419,150 @@ cards = [
   },
 ]
 
+# ---- Round 3: cards for services found in the whole-site crawl (Dec 12, 2026) ----
+TB = f"{O}/programs-and-services/infectious-disease-services/tuberculosis/"
+RABIES = f"{O}/programs-and-services/infectious-disease-services/rabies-prevention-program/"
+NUISANCE = f"{O}/programs-and-services/environmental-public-health/sanitary-nuisances/"
+HIV = f"{O}/programs-and-services/infectious-disease-services/area-7-hiv-aids-program/"
+SUNSHINE = f"{O}/programs-and-services/infectious-disease-services/area-7-hiv-aids-program/sunshine-care-center/"
+BBB = f"{O}/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/"
+EPI = f"{O}/programs-and-services/infectious-disease-services/epidemiology/"
+NEW_CARDS = [
+  {
+    "id": "tb_clinic", "area": "clinic_services",
+    "name": "Tuberculosis (TB) clinic", "name_es": "Clínica de tuberculosis (TB)",
+    "keywords": ["tb", "tuberculosis", "tb clinic", "tb test", "tb testing", "ppd", "skin test", "quantiferon", "latent tb", "tuberculosis clinic", "pulmonology", "tuberculosis test"],
+    "fields": {
+      "phone": F("407-858-1446 (TB program)", "407-858-1446 Call for more information.", TB, "407-858-1446 (programa de TB)"),
+      "hours": F("Monday to Friday, 8 a.m. to 5 p.m. Last patient seen at 3:30 p.m. Monday–Thursday and at 11 a.m. on Fridays (per the TB page).",
+                 "The last patient will be seen at 3:30 p.m., Monday – Thursday", TB,
+                 "Lunes a viernes, 8 a.m. a 5 p.m. Último paciente a las 3:30 p.m. de lunes a jueves y a las 11 a.m. los viernes (según la página de TB).",
+                 note="The Central Health Center location page says the last patient is seen at 4 p.m. Monday–Thursday.",
+                 note_es="La página de ubicación del Central Health Center dice que el último paciente se atiende a las 4 p.m. de lunes a jueves."),
+      "location": F("Central Health Center, 832 West Central Blvd., Orlando, FL 32805 (listed as Pulmonology/Tuberculosis).", "832 West Central Blvd., Orlando, FL 32805", CENTRAL,
+                    "Central Health Center, 832 West Central Blvd., Orlando, FL 32805."),
+      "eligibility": GAP, "fee": GAP, "documents": GAP, "appointment": GAP, "processing_time": GAP, "how_to": GAP, "languages": GAP,
+    },
+    "gap_reasons": {"fee": "The TB page describes the disease and clinic hours but not testing costs, whether a TB test needs an appointment, or what to bring.",
+                    "appointment": "No page says whether TB testing is walk-in or by appointment."},
+    "handoff": {"office": "Tuberculosis program", "office_es": "Programa de tuberculosis", "phone": "407-858-1446", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": TB},
+  },
+  {
+    "id": "rabies_bites", "area": "environmental_health",
+    "name": "Animal bites and rabies", "name_es": "Mordeduras de animales y rabia",
+    "keywords": ["rabies", "animal bite", "dog bite", "cat bite", "bitten", "bit me", "bit my", "scratched by", "bat in", "raccoon", "stray dog", "stray cat",
+                 "report a bite", "mordida", "mordedura", "me mordio", "rabia"],
+    "fields": {
+      "how_to": F("If you were bitten or scratched, get medical care right away. Then report it to Orange County Animal Services (407-836-3111) and DOH-Orange (407-858-1420). You can also file an online report.",
+                  "All incidents should be reported to Orange County Animal Services by calling 407-836-3111 and DOH-Orange 407-858-1420 .", RABIES,
+                  "Si lo mordieron o arañaron, busque atención médica de inmediato. Luego repórtelo a Orange County Animal Services (407-836-3111) y a DOH-Orange (407-858-1420). También puede hacer un reporte en línea."),
+      "phone": F("Orange County Animal Services 407-836-3111; DOH-Orange Epidemiology 407-858-1420.", "call Orange County Animal Services at 407-836-3111", RABIES,
+                 "Orange County Animal Services 407-836-3111; Epidemiología de DOH-Orange 407-858-1420."),
+      "processing_time": F("Reported animals are quarantined and observed for 10 days after the bite.",
+                           "the animal is placed under quarantine for observation for 10 days following an exposure", RABIES,
+                           "El animal reportado queda en cuarentena y observación por 10 días después de la mordida."),
+      "eligibility": F("Anyone bitten or scratched by an animal, or exposed to its saliva through a wound, eyes, nose or mouth, should seek immediate medical attention and report it.",
+                       "should seek immediate medical attention", RABIES,
+                       "Toda persona mordida o arañada por un animal, o expuesta a su saliva por una herida, ojos, nariz o boca, debe buscar atención médica inmediata y reportarlo."),
+      "fee": GAP, "documents": GAP, "location": GAP, "hours": GAP, "appointment": GAP, "languages": GAP,
+    },
+    "gap_reasons": {"fee": "No page says who pays for rabies shots after a bite or where to get them; the page says the program coordinates treatment."},
+    "handoff": {"office": "DOH-Orange Epidemiology", "office_es": "Epidemiología de DOH-Orange", "phone": "407-858-1420", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": RABIES},
+  },
+  {
+    "id": "sanitary_nuisance", "area": "environmental_health",
+    "name": "Sanitary nuisance complaints (sewage, waste, odors)", "name_es": "Quejas de molestias sanitarias (aguas negras, basura, olores)",
+    "keywords": ["sanitary nuisance", "nuisance", "raw sewage", "sewage", "sewage leak", "overflowing septic", "dead animal", "human waste", "foul odor", "bad smell",
+                 "breeding mosquitoes", "standing water", "file a complaint", "complaint", "report my neighbor", "aguas negras", "malos olores", "queja"],
+    "fields": {
+      "how_to": F("Call Environmental Public Health at 407-858-1497 or email OrangeEPHSanitaryNuisance@FLHealth.gov. Staff investigate; if a nuisance is found, the owner gets a notice with time to fix it.",
+                  "407-858-1497 Call if you have a concern about a possible sanitary nuisance.", NUISANCE,
+                  "Llame a Salud Pública Ambiental al 407-858-1497 o escriba a OrangeEPHSanitaryNuisance@FLHealth.gov. El personal investiga; si hay una molestia, el dueño recibe un aviso con plazo para corregirla."),
+      "eligibility": F("Covers untreated sewage, garbage, dead animals, harmful odors, broken septic tanks, diseased animals and conditions that breed flies or mosquitoes (Florida Statute 386.041).",
+                       "investigates complaints regarding Sanitary Nuisances as defined in Florida Statute 386.041", NUISANCE,
+                       "Incluye aguas negras sin tratar, basura, animales muertos, olores dañinos, tanques sépticos dañados, animales enfermos y condiciones que crían moscas o mosquitos (Estatuto de Florida 386.041)."),
+      "phone": F("407-858-1497 (Environmental Public Health). Fax 407-228-1467 or 407-228-1468.", "407-858-1497 Fax: 407-228-1467 or 407-228-1468", NUISANCE,
+                 "407-858-1497 (Salud Pública Ambiental). Fax 407-228-1467 o 407-228-1468."),
+      "mailing_address": F("1001 Executive Center Drive, Suite 200, Orlando, FL 32803.", "Mailing Address 1001 Executive Center Drive, Suite 200 Orlando, FL 32803", NUISANCE),
+      "location": F("Environmental Public Health: 1001 Executive Center Drive, Suite 200, Orlando, FL 32803.", "1001 Executive Center Drive – Suite 200, Orlando, FL 32803", EPH_LOC),
+      "hours": F("Monday to Friday, 8 a.m. to 5 p.m.", "Monday | 8 a.m. – 5 p.m.", EPH_LOC, "Lunes a viernes, 8 a.m. a 5 p.m."),
+      "fee": GAP, "documents": GAP, "appointment": GAP, "processing_time": GAP, "languages": GAP,
+    },
+    "gap_reasons": {"processing_time": "The page says a notice gives 'a reasonable time for correction' but not how soon a complaint is investigated."},
+    "handoff": {"office": "Environmental Public Health", "phone": "407-858-1497", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": NUISANCE},
+  },
+  {
+    "id": "hiv_care", "area": "clinic_services",
+    "name": "HIV care (Sunshine Care Center)", "name_es": "Atención de VIH (Sunshine Care Center)",
+    "keywords": ["hiv care", "living with hiv", "hiv positive", "hiv treatment", "hiv doctor", "ryan white", "adap", "aids drug assistance", "sunshine care",
+                 "hiv medication", "aids", "prep", "pep", "atencion de vih", "tratamiento de vih"],
+    "fields": {
+      "eligibility": F("People living with HIV: primary and specialty medical care, the AIDS Drug Assistance Program (ADAP), case management, lab services, and help with housing and transportation. Financial eligibility for Ryan White services is determined on site.",
+                       "Financial eligibility determination for Ryan White Services", SUNSHINE,
+                       "Personas que viven con VIH: atención médica primaria y especializada, el Programa de Asistencia de Medicamentos para el SIDA (ADAP), manejo de casos, laboratorio y ayuda con vivienda y transporte. La elegibilidad financiera para Ryan White se determina en el lugar."),
+      "location": F("Central Health Center, Building 1, 832 West Central Blvd., Orlando, FL 32805.",
+                    "The Sunshine Care Center is located at Central Health Center, Building 1, 832 West Central Blvd. Orlando, FL 32805.", SUNSHINE,
+                    "Central Health Center, Edificio 1, 832 West Central Blvd., Orlando, FL 32805."),
+      "phone": F("407-858-1437. 24/7 emergency contact for patients: 321-230-7410.", "For more information, call 407-858-1437 .", SUNSHINE,
+                 "407-858-1437. Contacto de emergencia 24/7 para pacientes: 321-230-7410."),
+      "hours": F("Monday to Friday, 7:30 a.m. to 5:30 p.m.", "Monday | 7:30 a.m. – 5:30 p.m.", CENTRAL, "Lunes a viernes, 7:30 a.m. a 5:30 p.m."),
+      "how_to": F("For PrEP or PEP, the HIV program page links a statewide locator to find a provider; for HIV testing, see the STD clinic or order a free at-home kit.",
+                  "Find locations near you that can provide pre and post-exposure prophylaxis.", HIV,
+                  "Para PrEP o PEP, la página del programa de VIH enlaza un buscador estatal de proveedores; para la prueba de VIH, vea la clínica de ETS o pida una prueba gratis para la casa."),
+      "fee": GAP, "documents": GAP, "appointment": GAP, "processing_time": GAP, "languages": GAP,
+    },
+    "gap_reasons": {"documents": "No page lists what new Sunshine Care patients need to bring for the Ryan White eligibility determination."},
+    "handoff": {"office": "Sunshine Care Center", "phone": "407-858-1437", "hours": "Mon–Fri 7:30 a.m.–5:30 p.m.", "url": SUNSHINE},
+  },
+  {
+    "id": "parent_classes", "area": "clinic_services",
+    "name": "Childbirth, new-parent and car seat classes", "name_es": "Clases de parto, padres nuevos y asientos de auto",
+    "keywords": ["childbirth class", "birthing class", "lamaze", "car seat", "car seat class", "boot camp for new dads", "new dad", "dads class", "parenting class",
+                 "bellies babies", "safe ride", "safe sleep class", "infant cpr", "prenatal class", "clase de parto", "asiento de auto", "silla de auto"],
+    "fields": {
+      "eligibility": F("Childbirth classes for expectant parents (four-evening series, or a one-day Saturday class in English or Spanish), Boot Camp for New Dads, the 24/7 Dad program, Safe Ride 4 Babies car seat class, and W.I.S.E. maternal health classes.",
+                       "This is a four-evening class series that covers signs of labor", BBB,
+                       "Clases de parto para futuros padres (serie de cuatro noches, o una clase de un sábado en inglés o español), Boot Camp for New Dads, el programa 24/7 Dad, la clase de asientos de auto Safe Ride 4 Babies y clases W.I.S.E. de salud materna."),
+      "fee": F("Car seat class: $35, and participants receive a new convertible car seat (valued at $90).",
+               "Cost is $35, participants receive a new (Evenflo SureRide/Titan 65) convertible seat, valued at $90.", BBB,
+               "Clase de asientos de auto: $35, y cada participante recibe un asiento convertible nuevo (valorado en $90)."),
+      "appointment": F("Advance registration is required; register online from the Bellies, Babies & Beyond page.", "A one-day class is also offered on Saturdays. Advanced registration is required.", BBB,
+                       "Se requiere inscripción previa; inscríbase en línea desde la página de Bellies, Babies & Beyond."),
+      "how_to": F("Register online from the class page. Expecting dads can also register for Boot Camp for New Dads by calling 407-276-6816.",
+                  "Expecting dads can register online or with Fatherhood Coordinator Luc Desir at 407-276-6816 .", BBB,
+                  "Inscríbase en línea desde la página de clases. Los futuros papás también pueden inscribirse en Boot Camp for New Dads llamando al 407-276-6816."),
+      "location": F("Classes are held at various locations around the county.", "Classes are held at various locations throughout the county.", BBB,
+                    "Las clases se dan en varios lugares del condado."),
+      "languages": F("The one-day Saturday childbirth class and the car seat class are offered in English and Spanish.", "Register for English Class Register for Spanish Class", BBB,
+                     "La clase de parto de un sábado y la clase de asientos de auto se ofrecen en inglés y español."),
+      "phone": GAP, "documents": GAP, "hours": GAP, "processing_time": GAP,
+    },
+    "gap_reasons": {"phone": "The page gives a phone number only for the dads' class; no general number for childbirth or car seat classes."},
+    "handoff": {"office": "DOH-Orange main line", "office_es": "Línea principal de DOH-Orange", "phone": "407-858-1400", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": BBB},
+  },
+  {
+    "id": "disease_reporting", "area": "clinic_services",
+    "name": "Report food poisoning or a disease outbreak (Epidemiology)", "name_es": "Reportar intoxicación alimentaria o un brote (Epidemiología)",
+    "keywords": ["food poisoning", "foodborne illness", "got sick after eating", "sick from a restaurant", "outbreak", "epidemiology", "reportable disease",
+                 "report a disease", "dead bird", "sick bird", "restaurant complaint", "hotel complaint", "intoxicacion alimentaria", "brote"],
+    "fields": {
+      "how_to": F("The Epidemiology page links online forms to report a foodborne illness, file a health care facility complaint, file a complaint against a hotel or restaurant, or report a sick or dead bird.",
+                  "Report a foodborne illness", EPI,
+                  "La página de Epidemiología enlaza formularios en línea para reportar una enfermedad transmitida por alimentos, quejarse de un centro de salud, de un hotel o restaurante, o reportar un ave enferma o muerta."),
+      "phone": F("407-858-1420 (Epidemiology). For an urgent reportable disease or outbreak after hours, call this number and follow the prompts for on-call staff.",
+                 "call 407-858-1420 and follow the prompts to access health department on-call staff", EPI,
+                 "407-858-1420 (Epidemiología). Para una enfermedad reportable urgente o un brote fuera de horario, llame a este número y siga las opciones para el personal de guardia."),
+      "eligibility": F("Anyone can report a suspected foodborne illness or complaint; licensed practitioners and labs are required by law to report notifiable diseases.",
+                       "Licensed medical practitioners shall immediately report diseases of public health significance", EPI,
+                       "Cualquier persona puede reportar una posible enfermedad por alimentos o una queja; los profesionales con licencia y laboratorios deben reportar por ley las enfermedades de notificación obligatoria."),
+      "fee": GAP, "documents": GAP, "location": GAP, "hours": GAP, "appointment": GAP, "processing_time": GAP, "languages": GAP,
+    },
+    "gap_reasons": {"processing_time": "No page says what happens after a foodborne illness report or whether the reporter is contacted."},
+    "handoff": {"office": "DOH-Orange Epidemiology", "office_es": "Epidemiología de DOH-Orange", "phone": "407-858-1420", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": EPI},
+  },
+]
+cards[-1:-1] = NEW_CARDS
+
 # Structured weekly schedule (from the hours fields above) for open-now status.
 WEEKDAYS = [1, 2, 3, 4, 5]
 SCHEDULES = {
@@ -434,6 +578,9 @@ SCHEDULES = {
     "prenatal": {"days": [1, 2, 3, 4], "open": "07:30", "close": "17:30"},
     "medical_records": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
     "general": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
+    "tb_clinic": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
+    "sanitary_nuisance": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
+    "hiv_care": {"days": WEEKDAYS, "open": "07:30", "close": "17:30"},
 }
 # Holiday closures from the homepage news item ("December 23-25 ... December 31 through January 1, 2027").
 CLOSURES = [{"from": "2026-12-23", "to": "2026-12-25", "source": HOME}, {"from": "2026-12-31", "to": "2027-01-01", "source": HOME}]

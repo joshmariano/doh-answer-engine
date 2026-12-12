@@ -5,3 +5,5 @@ __pycache__/
 .env.*
 data/feedback.jsonl
 .DS_Store
+data/raw/
+evals/results/20*.json

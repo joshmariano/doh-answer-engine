@@ -1,0 +1,20 @@
+{
+ "birth_certificate.processing_time": "Add: “In-person orders are usually ready [same day / within X minutes]. Mail orders take about [X] business days after we receive them. VitalChek orders: see VitalChek for shipping times.”",
+ "birth_certificate.eligibility": "Add a short “Who can order a birth certificate” list that matches Florida law (section 382.025, Florida Statutes) and what proof a relative or legal representative must bring. [Staff to confirm wording.]",
+ "birth_certificate.appointment": "Add: “Walk-ins welcome during office hours” or “Appointments required: call 407-858-1460.”",
+ "birth_certificate.mailing_address": "Add a “Mail your request to:” block with the full mailing address, who to make the check or money order payable to, and whether to include a self-addressed envelope.",
+ "death_certificate.processing_time": "Add expected turnaround for in-person and mail orders.",
+ "death_certificate.appointment": "Add walk-in vs. appointment policy (same wording as Birth Certificates).",
+ "death_certificate.mailing_address": "Add the mailing address and payee for mailed death-certificate requests.",
+ "immunizations.fee": "Add a short “Cost” section: Vaccines for Children (free for eligible kids), what insurance/Medicaid is accepted, and adult price list or “call for prices.”",
+ "immunizations.languages": "Add a line on free language help (interpreters, Spanish/Haitian Creole staff) at the clinic.",
+ "school_immunization_form._page": "On the main Immunizations page, add: “Need the school form (DH 680)? Bring your child's shot records to an appointment and we can print it. Call 407-723-5004.”",
+ "school_immunization_form.processing_time": "Say whether the DH 680 is printed the same day at the appointment.",
+ "septic.fee": "Link or list current septic permit and inspection fees (or the DEP fee schedule) on the county page.",
+ "septic.documents": "Add a checklist of what to submit with a septic permit application, or link DEP's application packet directly.",
+ "well_water.processing_time": "Add how long well-water test results usually take.",
+ "pools.how_to": "Expand the Pools page: how to get or renew a pool operating permit, inspection schedule, fees, and how to report an unsafe public pool.",
+ "std_clinic.languages": "Add a line on free interpreter services at the STD clinic.",
+ "dental.appointment": "Add: “To make an appointment, call [number]” and whether new patients are accepted.",
+ "travel_vaccines._page": "See the travel-vaccine conflict: one clarifying line on the Immunizations page."
+}
