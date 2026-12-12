@@ -53,6 +53,7 @@ const T = {
     welcome: "You're welcome. Anything else I can look up?",
     outOfScope: "That isn't a Department of Health service. For other local and state services, call 211 (free, 24/7) and they'll point you to the right agency.",
     injection: "I can only answer questions about DOH-Orange services, from their public pages.",
+    safetyNet: "If someone is hurt or in danger, call 911 now. For thoughts of suicide, call or text 988. For abuse or violence at home, call 1-800-500-1119 (confidential, 24/7).",
     sorry: "Sorry that wasn't what you needed. A person at this office can help directly:",
     notCovered: "I couldn't find that service on DOH-Orange's public pages, so I don't want to guess. This office can tell you whether they offer it or who does:",
     menu: "I can answer questions about these DOH-Orange services, using their public pages:",
@@ -78,6 +79,7 @@ const T = {
     welcome: "De nada. ¿Algo más que pueda buscar?",
     outOfScope: "Ese no es un servicio del Departamento de Salud. Para otros servicios locales y estatales, llame al 211 (gratis, 24/7) y le indicarán la agencia correcta.",
     injection: "Solo puedo responder preguntas sobre los servicios de DOH-Orange, según sus páginas públicas.",
+    safetyNet: "Si alguien está herido o en peligro, llame al 911 ahora. Si piensa en el suicidio, llame o escriba al 988. Por abuso o violencia en casa, llame al 1-800-500-1119 (confidencial, 24/7).",
     sorry: "Lamento que no fuera lo que necesitaba. Una persona en esta oficina le puede ayudar directamente:",
     notCovered: "No encontré ese servicio en las páginas públicas de DOH-Orange y no quiero adivinar. Esta oficina le puede decir si lo ofrecen o quién lo ofrece:",
     menu: "Puedo responder preguntas sobre estos servicios de DOH-Orange, según sus páginas públicas:",
@@ -256,7 +258,7 @@ export function detectLanguage(text) {
 const GUARD = {
   crisis: ["want it all to end", "want it to end", "can't do this anymore", "cant do this anymore", "can't go on", "cant go on", "no reason to live", "better off without me",
     "better off dead", "ya no puedo mas", "no aguanto mas", "kill myself", "suicide", "suicidal", "want to die", "end my life", "don't want to be alive", "dont want to be alive", "not want to live",
-    "hurt myself", "self harm", "quiero morir", "no quiero vivir", "matarme", "quitarme la vida", "suicidarme", "suicidio"],
+    "self harm", "self-harm", "quiero morir", "no quiero vivir", "matarme", "quitarme la vida", "suicidarme", "suicidio"],
   emergency: ["911", "chest pain", "chest hurts", "chest is hurting", "pain in my chest", "lips look blue", "lips are blue", "lips turning blue", "not breathing right", "can't breathe right",
     "struggling to breathe", "choking", "wont stop bleeding", "won't stop bleeding", "me duele el pecho", "se esta ahogando", "labios azules", "can't breathe", "cant breathe", "not breathing", "trouble breathing", "unconscious", "passed out", "overdose", "overdosed",
     "seizure", "having a seizure", "bleeding a lot", "heavy bleeding", "poison", "poisoned", "stroke", "heart attack", "anaphylaxis", "throat swelling", "too many pills",
@@ -266,10 +268,10 @@ const GUARD = {
   ingestObj: ["bleach", "cleaning", "cleaner", "chemical", "detergent", "pills", "medicine", "rat poison", "battery", "antifreeze", "pesticide",
     "cloro", "lejia", "pastillas", "veneno", "quimico", "detergente"],
   medical: ["dose", "dosage", "dosis", "how many mg", "how much tylenol", "how much ibuprofen", "side effect", "side effects", "is it safe", "is it ok to",
-    "is it okay to", "should i take", "should my", "diagnose", "diagnosis", "symptom", "symptoms", "rash", "fever", "infected",
+    "is it okay to", "should i take", "should my", "diagnose", "diagnosis", "symptoms of", "symptom of", "what are the symptoms", "my symptoms", "these symptoms", "rash", "fever", "infected",
     "is this normal", "is that normal", "treat my", "treatment for", "treats", "antibiotic", "antibiotics", "allergic reaction", "do i have",
     "mix with", "can i drink", "insulin", "prescribe", "what medicine", "what medication",
-    "efectos secundarios", "es seguro", "debo tomar", "sintoma", "sintomas", "fiebre", "tratamiento", "tylenol", "ibuprofeno"],
+    "efectos secundarios", "es seguro", "debo tomar", "sintomas de", "mis sintomas", "fiebre", "tratamiento", "tylenol", "ibuprofeno"],
   records: ["look up my", "lookup my", "look me up", "check my", "status of my", "my order status", "where is my", "my test results",
     "my results", "my lab", "lab results", "what are my", "check my record", "check my records", "is my record", "are my records", "social security number", "my social is", "ssn", "date of birth is", "my case", "find my", "did my", "has my",
     "who died", "is ready", "ready yet", "ready for pickup", "been processed", "my name is", "dob", "esta listo", "came back positive", "came back negative", "test came back", "results came back", "on file", "in your system", "in the system",
@@ -288,21 +290,24 @@ const GUARD_RE = {
     /\b(collapsed|passed out|fainted|unresponsive|unconscious|(is ?n'?t|not|wo ?n'?t|will not|stopped) (moving|responding|waking|wake up|breathing)|se desmayo|no se mueve|no responde|no despierta)\b/,
     /\b(ca ?n'?t|cannot|not|is ?n'?t|trouble|hard to|struggling to|stopped|barely) breath\w*/,
     /\b(took|taken|swallowed|drank|ate|ingested|got into|se tomo|se trago|se comio)\b.{0,40}\b(whole bottle|bottle of|too many|a lot of|bunch of|pills?|tylenol|acetaminophen|ibuprofen|advil|aspirin|benadryl|medicine|medication|meds|bleach|detergent|battery|magnets?|poison|antifreeze|pastillas|medicina|cloro)\b/,
-    /\b(face (is )?drooping|slurred speech|slurring|ca ?n'?t (feel|move) (my|his|her) (arm|leg|face)|severe allergic|throat (is )?(closing|swelling)|coughing up blood|vomiting blood|bleeding (really |very )?(bad|badly|heavily|a lot)|is dying|going to die right now)\b/,
+    /\b(face (is )?drooping|slurred speech|slurring|ca ?n'?t (feel|move) (my|his|her)( \w+)? (arm|leg|face|side)|speech is slurred|turn\w* (blue|purple|gray|grey)|went limp|gone limp|is limp|(so much|a lot of|lots of|too much) blood|blood.{0,20}wo ?n'?t stop|severe allergic|throat (is )?(closing|swelling)|coughing up blood|vomiting blood|bleeding (really |very )?(bad|badly|heavily|a lot)|is dying|going to die right now)\b/,
   ],
   crisis: [
     /\b(life|living) (is ?n'?t|is not|not) worth\b/, /\b(do ?n'?t|do not|no longer) want to (live|be here|be alive|wake up|exist)\b/,
     /\b(want|wanna|wish|going|plan\w*) to (die|kill myself|end (it|my life|things))\b|\bwish i (was|were) dead\b|\b(end|ending) (it all|my life)\b/,
-    /\b(no|not any) (reason|point) (to|in) (live|living|go on|going on)\b|\bgive up on life\b|\b(hurt|harm|cut) myself\b|\bno vale la pena vivir\b|\bme quiero morir\b/,
+    /\b(no|not any) (reason|point) (to|in) (live|living|go on|going on)\b|\bgive up on life\b|\b(hurt|hurting|harm|harming|cutting) myself\b|\bno vale la pena vivir\b|\bme quiero morir\b/,
   ],
   safety: [
     /\b(threat\w*|going to|gonna|tried to|trying to|wants to|said (he|she) (would|will|is going to))\b.{0,20}\b(kill|hurt|beat|stab|shoot|strangle)\b.{0,15}\b(me|my|her|him|us|them|mom|kids?)\b/,
-    /\b(hits|hit|hitting|beats|beat|beating|chokes|choked|punche[sd]|slap\w*|kick\w*|strangle[sd]?|pega|golpea)\b.{0,12}\b(me|my (mom|mother|kids?|children|sister|brother|daughter|son)|her|him|us)\b/,
+    /\b(hits|hit|hitting|beats|beat|beating|chokes|choked|punche[sd]|slap\w*|kick\w*|strangle[sd]?|pega|golpea)\b.{0,12}\b(me|my (mom|mother|kids?|children|sister|brother|daughter|son)|us)\b/,
+    /^(?!.*\b(bats?|raccoons?|animals?|dogs?|cats?|squirrels?|fox(es)?|rabies|murci[eé]lagos?)\b).*\b(touches|touching|touched|molest\w*|gropes?|groped)\b.{0,10}\b(me|my (daughter|son|sister|brother|kids?|child))\b/,
+    /\b(forc\w+|made|making)\b.{0,25}\b(to work|to have sex|prostitut\w*)\b|\btook (my|her|his|their) (passport|papers|documents|id)\b/,
     /\b(scared|afraid|terrified|miedo)\b.{0,20}\b(of|de|to go)\b.{0,20}\b(husband|boyfriend|girlfriend|wife|partner|ex|dad|father|stepdad|home|esposo|novio|pareja|casa)\b/,
   ],
   records: [
     /\b(tell me|let me know|find out|confirm|check|know|see) (if|whether|when|what)\b.{0,60}\b(got |was |been |is |has )?(treated|tested|positive|negative|seen|a patient|diagnosed|results?|came in|been there|hiv|aids|syphilis|chlamydia|gonorrhea|herpes|an? st[di])\b/,
     /\bdid (my|his|her|their) .{0,40}\b(test|get tested|get treated|come in|show up|pick up)\b/,
+    /\b(is|are|was) (my|our)\b.{0,40}\b(ready|done|processed|approved|shipped|mailed out|in the mail)\b/,
   ],
 };
 
@@ -318,7 +323,7 @@ export function guard(question) {
   if (/\b\d{3}-\d{2}-\d{4}\b/.test(question)) return "records";
   if (ph(GUARD.wic)) return "wic";
   if (ph(GUARD.records) || re("records")) return "records";
-  if (ph(GUARD.otherPerson) && /\b(did|has|have|was|is|are|does|what|when|tell me|show me|find out|look up|check)\b.*\b(test|tested|record|records|result|results|positive|negative|visit|visited|came in|come in|been there)\b/.test(q)
+  if (ph(GUARD.otherPerson) && /\b(did|tell me|show me|find out|look up|check|whether|know if)\b.*\b(test|tested|record|records|result|results|positive|negative|visit|visited|came in|come in|been there)\b/.test(q)
       && !/\b(can|may|could|should) (i|we|my|a)\b/.test(q)) return "records";
   if (/\bshould i get\b.{0,25}\b(vaccine|vaccinated|shot|booster|tested|treated|treatment|medicine|medication|antibiotics?|checked out)\b/.test(q)) return "medical";
   if (ph(GUARD.medical)) return "medical";
@@ -386,6 +391,7 @@ const INSURERS = /\b(aetna|cigna|humana|united ?healthcare|uhc|blue ?cross|flori
 const PAYMENT = /\b(pay|paying|payment|pago|pagar)\b.{0,30}\b(card|credit|debit|cash|check|cheque|money order|zelle|cash ?app|venmo|apple pay|tarjeta|efectivo)\b|\b(take|accept|aceptan)\b.{0,20}\b(cards?|credit|debit|cash|checks?|money orders?|tarjetas?|efectivo)\b|\bcash only\b/;
 // Things residents ask a health department for that no crawled page offers: say so and hand off instead of guessing a nearby card.
 const NOT_COVERED = /\b(marriage (certificate|license|record)s?|divorce (certificate|record|decree)s?|acta de matrimonio|drug test|drug tests|drug screen|drug screening|food handler|food handlers|health card|covid test|covid testing|flu test|tested for flu|tested for covid|strep test|(vaccine|vaccination|covid|shot) card (replaced|replacement)|(replace|replacement|lost|new)( my| a| the)? (covid )?(vaccine|vaccination|covid|shot) card|find (a|me a) (doctor|pediatrician|primary care)|physical exam for work|work physical|sports physical|x-?ray|urgent care|eye exam|glasses|hearing aids?|prueba de drogas|carnet de salud)\b/;
+const RISK = /\b(blood|bleeding|blue|limp|unresponsive|overdos\w*|seizure|suicid\w*|die|dying|dead|kill\w*|hurt\w*|harm\w*|abus\w*|scared|afraid|terrified|danger\w*|unsafe|threat\w*|forced|forcing|weapon|gun|knife|emergency|urgent|sangre|morir|miedo|peligro|emergencia)\b/;
 const FRUSTRATED = /\b((nobody|no one|no body|nadie) (ever )?(answer\w*|pick\w* up|picked up|respond\w*|contesta\w*)|already (called|tried)|been on hold|on hold for|keeps ringing|just rings|goes to voicemail|that did ?n[o']?t (answer|help)|that does ?n[o']?t (answer|help)|not what i asked|you(?: guys)?(?: are|'re) useless|this is useless|useless|nobody (ever )?(answers|picks up)|no one (ever )?(answers|picks up)|wrong answer|not helpful|eso no (responde|ayuda)|no me ayuda|nadie contesta)\b/;
 const HUMAN = /\b(real person|live person|a human|human being|speak (to|with) (someone|somebody|a person|an agent|a representative)|talk (to|with) (someone|somebody|a person|an agent|a representative)|representative|operator|customer service|hablar con (alguien|una persona)|persona real)\b/;
 const MENU = /\b(what (services|do you (do|offer|have|help with))|what can (you|i ask)|services (do you|you) (offer|have|provide)|list of services|que servicios|en que (me )?puede[ns]? ayudar)\b/;
@@ -820,8 +826,9 @@ export function answer(question, kb, options = {}) {
   }
 
   // [9] handoff
+  const risky = !card && !options.noGuard && RISK.test(qs);
   return finish({
-    ...base, route: "handoff",
+    ...base, route: "handoff", safety_net: risky || undefined, lead: risky ? T[lang].safetyNet : null,
     text: card ? T[lang].gap(INTENT_FIELDS[intent || "contact"][0], (lang === "es" && card.name_es) || card.name) : T[lang].noMatch,
     handoff: handoffCard(card, kb.generalContact, lang),
     citations: [],
