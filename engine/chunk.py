@@ -64,7 +64,7 @@ def chunk_page(page: dict) -> list[dict]:
 
 
 def main():
-    pages = [json.loads(l) for l in (DATA / "pages.jsonl").read_text().splitlines() if l.strip()]
+    pages = [json.loads(l) for l in (DATA / "pages.jsonl").read_text().split("\n") if l.strip()]
     all_chunks = []
     for p in pages:
         if p.get("status") != 200:

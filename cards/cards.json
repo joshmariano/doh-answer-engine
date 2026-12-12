@@ -1568,6 +1568,385 @@
   "last_verified": "2026-12-11"
  },
  {
+  "id": "sharps_disposal",
+  "area": "environmental_health",
+  "name": "Disposing of used needles (sharps)",
+  "name_es": "Desecho de agujas usadas",
+  "keywords": [
+   "sharps",
+   "needles",
+   "needle disposal",
+   "syringes",
+   "insulin needles",
+   "used needles",
+   "sharps container",
+   "dispose of needles",
+   "agujas",
+   "jeringas"
+  ],
+  "fields": {
+   "how_to": {
+    "value": "Take used needles in an approved, sealed sharps container to one of the participating drop-off sites (listed in a PDF on the Sharps Disposal page) during its hours, and hand it to staff. Never put a sharps container in household trash.",
+    "value_es": "Lleve las agujas usadas en un contenedor aprobado y sellado a uno de los sitios participantes (en un PDF de la página de desecho de agujas) en su horario y entréguelo al personal. Nunca ponga un contenedor de agujas en la basura de la casa.",
+    "quote": "Do not bring sharps to the disposal sites in anything other than the approved sharps containers provided by the site.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/"
+   },
+   "fee": {
+    "value": "Free: participating sites accept sharps at no cost to residents.",
+    "value_es": "Gratis: los sitios participantes aceptan agujas sin costo para los residentes.",
+    "quote": "Each of the participating disposal sites has volunteered to provide this service to the community free of any cost to you.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/"
+   },
+   "phone": {
+    "value": "407-858-1497 (Environmental Public Health)",
+    "value_es": "407-858-1497 (Salud Pública Ambiental)",
+    "quote": "407-858-1497",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/"
+   },
+   "location": {
+    "value": "Participating drop-off sites are listed in the 'Listing Facilities that Voluntarily Accept Waste Sharps' PDF on the Sharps Disposal page.",
+    "value_es": "Los sitios participantes aparecen en el PDF de instalaciones que aceptan agujas en la página de desecho de agujas.",
+    "quote": "The disposal program is made possible by the participation of the facilities that accept waste sharps .",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/"
+   },
+   "eligibility": null,
+   "documents": null,
+   "hours": null,
+   "appointment": null,
+   "processing_time": null,
+   "languages": null
+  },
+  "gap_reasons": {
+   "hours": "Drop-off hours vary by site and are only in the PDF list, not on the page."
+  },
+  "handoff": {
+   "office": "Environmental Public Health",
+   "phone": "407-858-1497",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "tattoo_piercing",
+  "area": "environmental_health",
+  "name": "Tattoo and body-piercing permits and inspections",
+  "name_es": "Permisos e inspecciones de tatuajes y perforaciones",
+  "keywords": [
+   "tattoo",
+   "tattoos",
+   "tattoo license",
+   "tattoo artist",
+   "tattoo shop",
+   "body piercing",
+   "piercing",
+   "piercing shop",
+   "tatuaje",
+   "tatuajes",
+   "perforaciones"
+  ],
+  "fields": {
+   "eligibility": {
+    "value": "DOH-Orange permits and inspects tattoo facilities and permits tattoo artists in Orange County; body-piercing salons are inspected every year and piercers need annual safety and sterilization training.",
+    "value_es": "DOH-Orange otorga permisos e inspecciona establecimientos de tatuajes y da permisos a tatuadores en el condado de Orange; los salones de perforación se inspeccionan cada año y los perforadores necesitan capacitación anual.",
+    "quote": "The Florida Department of Health in Orange County conducts permitting and inspections of tattooing facilities in Orange County and permitting of tattoo artists to prevent the spread of bloodborne disease.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/tattoo-establishment-and-artists/"
+   },
+   "phone": {
+    "value": "407-858-1497 (Environmental Public Health)",
+    "value_es": "407-858-1497 (Salud Pública Ambiental)",
+    "quote": "407-858-1497",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/tattoo-establishment-and-artists/"
+   },
+   "location": {
+    "value": "Environmental Public Health: 1001 Executive Center Drive, Suite 200, Orlando, FL 32803.",
+    "value_es": null,
+    "quote": "1001 Executive Center Drive – Suite 200, Orlando, FL 32803",
+    "source": "https://orange.floridahealth.gov/location/environmental-public-health/"
+   },
+   "hours": {
+    "value": "Monday to Friday, 8 a.m. to 5 p.m.",
+    "value_es": "Lunes a viernes, 8 a.m. a 5 p.m.",
+    "quote": "Monday | 8 a.m. – 5 p.m.",
+    "source": "https://orange.floridahealth.gov/location/environmental-public-health/"
+   },
+   "how_to": null,
+   "fee": null,
+   "documents": null,
+   "appointment": null,
+   "processing_time": null,
+   "languages": null
+  },
+  "gap_reasons": {
+   "how_to": "The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state)."
+  },
+  "handoff": {
+   "office": "Environmental Public Health",
+   "phone": "407-858-1497",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/tattoo-establishment-and-artists/"
+  },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "08:00",
+   "close": "17:00"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "food_hygiene",
+  "area": "environmental_health",
+  "name": "Food safety inspections (schools, facilities, bars)",
+  "name_es": "Inspecciones de alimentos (escuelas, instalaciones, bares)",
+  "keywords": [
+   "food hygiene",
+   "food safety",
+   "food inspection",
+   "school cafeteria",
+   "cafeteria",
+   "food permit",
+   "kitchen inspection",
+   "concession",
+   "inspeccion de alimentos"
+  ],
+  "fields": {
+   "eligibility": {
+    "value": "DOH regulates food service in schools, residential facilities, after-school meal programs, jails, civic and fraternal clubs, snack-only theaters, and bars that don't serve food. It does not regulate food areas of hospitals, nursing homes, child care centers, group homes, churches or other non-profits.",
+    "value_es": "El DOH regula la comida en escuelas, instalaciones residenciales, programas de comidas después de clases, cárceles, clubes cívicos, teatros que solo venden bocadillos y bares sin comida. No regula hospitales, asilos, guarderías, hogares grupales, iglesias ni otras organizaciones sin fines de lucro.",
+    "quote": "The Florida Department of Health does not have regulatory authority over the food areas of hospitals, nursing homes, childcare facilities, group homes, churches, and other non-profit organizations.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/food-hygiene/"
+   },
+   "phone": {
+    "value": "407-858-1497 (Environmental Public Health)",
+    "value_es": "407-858-1497 (Salud Pública Ambiental)",
+    "quote": "407-858-1497",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/food-hygiene/"
+   },
+   "location": {
+    "value": "Environmental Public Health: 1001 Executive Center Drive, Suite 200, Orlando, FL 32803.",
+    "value_es": null,
+    "quote": "1001 Executive Center Drive – Suite 200, Orlando, FL 32803",
+    "source": "https://orange.floridahealth.gov/location/environmental-public-health/"
+   },
+   "how_to": null,
+   "fee": null,
+   "documents": null,
+   "hours": null,
+   "appointment": null,
+   "processing_time": null,
+   "languages": null
+  },
+  "gap_reasons": {
+   "how_to": "The Food Hygiene page lists what DOH regulates but not who handles restaurants or how to file a food complaint (that link is on the Epidemiology page)."
+  },
+  "handoff": {
+   "office": "Environmental Public Health",
+   "phone": "407-858-1497",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/food-hygiene/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "indoor_air",
+  "area": "environmental_health",
+  "name": "Mold, radon and indoor air questions",
+  "name_es": "Moho, radón y calidad del aire interior",
+  "keywords": [
+   "mold",
+   "mould",
+   "black mold",
+   "radon",
+   "indoor air",
+   "air quality",
+   "carbon monoxide",
+   "moho",
+   "hongos",
+   "calidad del aire"
+  ],
+  "fields": {
+   "eligibility": {
+    "value": "DOH does not test for mold. The Indoor Air program gives guidance by phone on mold, radon and carbon monoxide concerns in homes, schools and public buildings.",
+    "value_es": "El DOH no hace pruebas de moho. El programa de aire interior orienta por teléfono sobre moho, radón y monóxido de carbono en casas, escuelas y edificios públicos.",
+    "quote": "The Florida Department of Health does not provide mold testing.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
+   },
+   "phone": {
+    "value": "Orange County indoor air contact: 407-289-9715.",
+    "value_es": "Contacto de aire interior del condado de Orange: 407-289-9715.",
+    "quote": "Orange | Andel Gokool 407-289-9715",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
+   },
+   "how_to": null,
+   "fee": null,
+   "documents": null,
+   "location": null,
+   "hours": null,
+   "appointment": null,
+   "processing_time": null,
+   "languages": null
+  },
+  "gap_reasons": {},
+  "handoff": {
+   "office": "Environmental Public Health",
+   "phone": "407-858-1497",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "breast_cervical_screening",
+  "area": "clinic_services",
+  "name": "Free or low-cost mammograms and Pap tests",
+  "name_es": "Mamografías y Papanicolaou gratis o de bajo costo",
+  "keywords": [
+   "mammogram",
+   "mammograms",
+   "pap smear",
+   "pap test",
+   "breast cancer",
+   "cervical cancer",
+   "breast exam",
+   "cancer screening",
+   "pelvic exam",
+   "mamografia",
+   "papanicolaou",
+   "cancer de mama",
+   "cancer de seno"
+  ],
+  "fields": {
+   "eligibility": {
+    "value": "Women ages 40–64 who are low income and uninsured. Note: if you had a mammogram anywhere in the last year, the program can't help until a year has passed.",
+    "value_es": "Mujeres de 40 a 64 años con bajos ingresos y sin seguro. Si se hizo una mamografía en el último año, el programa no puede ayudar hasta que pase un año.",
+    "quote": "provides no-cost or low cost exams for women between the ages of 40-64 years old, low income, and uninsured",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/breast-and-cervical-cancer-early-detection-program/"
+   },
+   "fee": {
+    "value": "No cost or low cost; the program schedules and authorizes payment for screenings and related tests for one year.",
+    "value_es": "Sin costo o de bajo costo; el programa programa y autoriza el pago de las pruebas por un año.",
+    "quote": "we will schedule and authorize payment for all your appointments for breast and cervical cancer screenings",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/breast-and-cervical-cancer-early-detection-program/"
+   },
+   "how_to": {
+    "value": "Fill out the application packet (English, Spanish or Haitian Creole) linked on the program page. Once it's received, staff call to say whether you qualify and make your first appointment.",
+    "value_es": "Llene la solicitud (inglés, español o criollo haitiano) en la página del programa. Al recibirla, el personal le llama para decirle si califica y darle su primera cita.",
+    "quote": "Once we receive your completed application, we will call you to let you know if you qualify and to make your first appointment.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/breast-and-cervical-cancer-early-detection-program/"
+   },
+   "languages": {
+    "value": "Application packet in English, Spanish and Haitian Creole.",
+    "value_es": "Solicitud en inglés, español y criollo haitiano.",
+    "quote": "Florida Breast and Cervical Cancer Early Detection Program Application Packet | Haitian Creole | Spanish",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/breast-and-cervical-cancer-early-detection-program/"
+   },
+   "phone": null,
+   "documents": null,
+   "location": null,
+   "hours": null,
+   "appointment": null,
+   "processing_time": null
+  },
+  "gap_reasons": {
+   "phone": "The program page has no direct phone number or address for returning the application; only the main line appears."
+  },
+  "handoff": {
+   "office": "DOH-Orange main line",
+   "office_es": "Línea principal de DOH-Orange",
+   "phone": "407-858-1400",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/breast-and-cervical-cancer-early-detection-program/"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "refugee_health",
+  "area": "clinic_services",
+  "name": "Refugee health assessments and vaccines",
+  "name_es": "Evaluación de salud y vacunas para refugiados",
+  "keywords": [
+   "refugee",
+   "refugees",
+   "asylee",
+   "asylum",
+   "parolee",
+   "refugee health",
+   "i-94",
+   "cuban entrant",
+   "haitian entrant",
+   "refugiado",
+   "refugiados",
+   "asilo"
+  ],
+  "fields": {
+   "eligibility": {
+    "value": "Refugees, asylees, Cuban and Haitian asylum applicants and entrants (including parolees), Amerasians, Iraqi/Afghan special immigrants, and certain trafficking victims.",
+    "value_es": "Refugiados, asilados, solicitantes de asilo y entrantes cubanos y haitianos (incluidos parolees), amerasiáticos, inmigrantes especiales iraquíes/afganos y ciertas víctimas de trata.",
+    "quote": "Cuban and Haitian Entrants (including parolees)",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/"
+   },
+   "appointment": {
+    "value": "Walk in during regular business hours for the vaccines needed to complete the health assessment.",
+    "value_es": "Venga sin cita en horario regular para las vacunas que necesita para completar la evaluación.",
+    "quote": "please walk-in to the Central Health Center, Building 1 during our regular business hours",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/"
+   },
+   "location": {
+    "value": "Central Health Center, 832 West Central Blvd., Suite 212, Orlando, FL 32805.",
+    "value_es": "Central Health Center, 832 West Central Blvd., Suite 212, Orlando, FL 32805.",
+    "quote": "832 West Central Blvd., Suite 212 Orlando, FL 32805",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/"
+   },
+   "hours": {
+    "value": "Monday to Friday, 8 a.m. to 5 p.m.",
+    "value_es": "Lunes a viernes, 8 a.m. a 5 p.m.",
+    "quote": "Monday – Friday, 8 a.m. – 5 p.m.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/"
+   },
+   "documents": {
+    "value": "Your I-94, passport, Notice to Appear (Form I-862) and any other immigration documents.",
+    "value_es": "Su I-94, pasaporte, Aviso de Comparecencia (Formulario I-862) y otros documentos de inmigración.",
+    "quote": "Homeland Security Notice to Appear Form I-862",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/"
+   },
+   "phone": {
+    "value": "407-723-5004",
+    "value_es": null,
+    "quote": "407-723-5004 OrangeCHD-Feedback@FLHealth.gov",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/"
+   },
+   "fee": null,
+   "how_to": null,
+   "processing_time": null,
+   "languages": null
+  },
+  "gap_reasons": {},
+  "handoff": {
+   "office": "Refugee Health (Central Health Center)",
+   "phone": "407-723-5004",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/"
+  },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "08:00",
+   "close": "17:00"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
   "id": "general",
   "area": "general",
   "name": "DOH-Orange general information",

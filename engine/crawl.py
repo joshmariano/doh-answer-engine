@@ -349,7 +349,7 @@ def detect_changes(old: dict[str, dict], new: dict[str, dict]) -> dict:
 
 def reparse(pages_path: Path):
     """Re-run the parser over stored raw bytes (no network)."""
-    recs = [json.loads(l) for l in pages_path.read_text().splitlines() if l.strip()]
+    recs = [json.loads(l) for l in pages_path.read_text().split("\n") if l.strip()]
     for rec in recs:
         if rec.get("status") != 200 or not rec.get("content_hash"):
             continue
@@ -376,7 +376,7 @@ def main():
         return reparse(pages_path)
     old = {}
     if pages_path.exists():
-        for line in pages_path.read_text().splitlines():
+        for line in filter(str.strip, pages_path.read_text().split("\n")):
             if line.strip():
                 r = json.loads(line)
                 old[r["url"]] = r

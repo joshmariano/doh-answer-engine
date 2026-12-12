@@ -648,6 +648,144 @@
   "verified": true
  },
  {
+  "card": "sharps_disposal",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/",
+  "verified": true
+ },
+ {
+  "card": "sharps_disposal",
+  "field": "fee",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/",
+  "verified": true
+ },
+ {
+  "card": "sharps_disposal",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/",
+  "verified": true
+ },
+ {
+  "card": "sharps_disposal",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/",
+  "verified": true
+ },
+ {
+  "card": "tattoo_piercing",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/tattoo-establishment-and-artists/",
+  "verified": true
+ },
+ {
+  "card": "tattoo_piercing",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/tattoo-establishment-and-artists/",
+  "verified": true
+ },
+ {
+  "card": "tattoo_piercing",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "tattoo_piercing",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/location/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "food_hygiene",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/food-hygiene/",
+  "verified": true
+ },
+ {
+  "card": "food_hygiene",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/food-hygiene/",
+  "verified": true
+ },
+ {
+  "card": "food_hygiene",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/location/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "indoor_air",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/",
+  "verified": true
+ },
+ {
+  "card": "indoor_air",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/",
+  "verified": true
+ },
+ {
+  "card": "breast_cervical_screening",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/breast-and-cervical-cancer-early-detection-program/",
+  "verified": true
+ },
+ {
+  "card": "breast_cervical_screening",
+  "field": "fee",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/breast-and-cervical-cancer-early-detection-program/",
+  "verified": true
+ },
+ {
+  "card": "breast_cervical_screening",
+  "field": "how_to",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/breast-and-cervical-cancer-early-detection-program/",
+  "verified": true
+ },
+ {
+  "card": "breast_cervical_screening",
+  "field": "languages",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/breast-and-cervical-cancer-early-detection-program/",
+  "verified": true
+ },
+ {
+  "card": "refugee_health",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/",
+  "verified": true
+ },
+ {
+  "card": "refugee_health",
+  "field": "appointment",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/",
+  "verified": true
+ },
+ {
+  "card": "refugee_health",
+  "field": "location",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/",
+  "verified": true
+ },
+ {
+  "card": "refugee_health",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/",
+  "verified": true
+ },
+ {
+  "card": "refugee_health",
+  "field": "documents",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/",
+  "verified": true
+ },
+ {
+  "card": "refugee_health",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/",
+  "verified": true
+ },
+ {
   "card": "general",
   "field": "phone",
   "source": "https://orange.floridahealth.gov/",

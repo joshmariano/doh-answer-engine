@@ -34,6 +34,12 @@ RELEVANT = {
     "hiv_care": ["documents", "appointment"],
     "parent_classes": ["phone", "hours"],
     "disease_reporting": ["processing_time"],
+    "sharps_disposal": ["hours"],
+    "tattoo_piercing": ["how_to", "fee"],
+    "food_hygiene": ["how_to"],
+    "indoor_air": [],
+    "breast_cervical_screening": ["phone"],
+    "refugee_health": [],
 }
 SKIP = {("immunizations", "processing_time")}  # not a meaningful question for a shot clinic
 PHONE_RE = re.compile(r"\b(?:1-)?(\d{3})[-.\s](\d{3})[-.\s](\d{4})\b")
@@ -45,7 +51,7 @@ def n(s: str) -> str:
 
 
 def load_pages():
-    return [json.loads(l) for l in (DATA / "pages.jsonl").read_text().splitlines() if l.strip()]
+    return [json.loads(l) for l in (DATA / "pages.jsonl").read_text().split("\n") if l.strip()]
 
 
 def pdf_date(meta: dict | None) -> str | None:
@@ -150,7 +156,7 @@ def unanswered():
                 out.append({"question": r["q"], "service": r["service"], "intent": r["intent"], "source": "eval set"})
     fb = DATA / "feedback.jsonl"
     if fb.exists():
-        for l in fb.read_text().splitlines():
+        for l in filter(str.strip, fb.read_text().split("\n")):
             f = json.loads(l)
             if f.get("rating") in ("wrong", "wrong_source") or f.get("route") == "handoff":
                 out.append({"question": f.get("question"), "service": f.get("service"), "intent": f.get("intent"), "source": f"feedback: {f.get('rating')}"})

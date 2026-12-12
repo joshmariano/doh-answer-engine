@@ -563,6 +563,123 @@ NEW_CARDS = [
 ]
 cards[-1:-1] = NEW_CARDS
 
+EPH_P = f"{O}/programs-and-services/environmental-public-health/"
+SHARPS = EPH_P + "biomedical-waste-program/sharps-disposal-program/"
+TATTOO = EPH_P + "tattoo-establishment-and-artists/"
+PIERCING = EPH_P + "body-piercing/"
+FOOD = EPH_P + "food-hygiene/"
+AIR = EPH_P + "indoor-air-quality/"
+BCC = f"{O}/programs-and-services/clinical-and-nutrition-services/breast-and-cervical-cancer-early-detection-program/"
+REFUGEE = f"{O}/programs-and-services/clinical-and-nutrition-services/refugee-health-services/"
+NEW_CARDS += [
+  {
+    "id": "sharps_disposal", "area": "environmental_health",
+    "name": "Disposing of used needles (sharps)", "name_es": "Desecho de agujas usadas",
+    "keywords": ["sharps", "needles", "needle disposal", "syringes", "insulin needles", "used needles", "sharps container", "dispose of needles", "agujas", "jeringas"],
+    "fields": {
+      "how_to": F("Take used needles in an approved, sealed sharps container to one of the participating drop-off sites (listed in a PDF on the Sharps Disposal page) during its hours, and hand it to staff. Never put a sharps container in household trash.",
+                  "Do not bring sharps to the disposal sites in anything other than the approved sharps containers provided by the site.", SHARPS,
+                  "Lleve las agujas usadas en un contenedor aprobado y sellado a uno de los sitios participantes (en un PDF de la página de desecho de agujas) en su horario y entréguelo al personal. Nunca ponga un contenedor de agujas en la basura de la casa."),
+      "fee": F("Free: participating sites accept sharps at no cost to residents.", "Each of the participating disposal sites has volunteered to provide this service to the community free of any cost to you.", SHARPS,
+               "Gratis: los sitios participantes aceptan agujas sin costo para los residentes."),
+      "phone": F("407-858-1497 (Environmental Public Health)", "407-858-1497", SHARPS, "407-858-1497 (Salud Pública Ambiental)"),
+      "location": F("Participating drop-off sites are listed in the 'Listing Facilities that Voluntarily Accept Waste Sharps' PDF on the Sharps Disposal page.", "The disposal program is made possible by the participation of the facilities that accept waste sharps .", SHARPS,
+                    "Los sitios participantes aparecen en el PDF de instalaciones que aceptan agujas en la página de desecho de agujas."),
+      "eligibility": GAP, "documents": GAP, "hours": GAP, "appointment": GAP, "processing_time": GAP, "languages": GAP,
+    },
+    "gap_reasons": {"hours": "Drop-off hours vary by site and are only in the PDF list, not on the page."},
+    "handoff": {"office": "Environmental Public Health", "phone": "407-858-1497", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": SHARPS},
+  },
+  {
+    "id": "tattoo_piercing", "area": "environmental_health",
+    "name": "Tattoo and body-piercing permits and inspections", "name_es": "Permisos e inspecciones de tatuajes y perforaciones",
+    "keywords": ["tattoo", "tattoos", "tattoo license", "tattoo artist", "tattoo shop", "body piercing", "piercing", "piercing shop", "tatuaje", "tatuajes", "perforaciones"],
+    "fields": {
+      "eligibility": F("DOH-Orange permits and inspects tattoo facilities and permits tattoo artists in Orange County; body-piercing salons are inspected every year and piercers need annual safety and sterilization training.",
+                       "The Florida Department of Health in Orange County conducts permitting and inspections of tattooing facilities in Orange County and permitting of tattoo artists to prevent the spread of bloodborne disease.", TATTOO,
+                       "DOH-Orange otorga permisos e inspecciona establecimientos de tatuajes y da permisos a tatuadores en el condado de Orange; los salones de perforación se inspeccionan cada año y los perforadores necesitan capacitación anual."),
+      "phone": F("407-858-1497 (Environmental Public Health)", "407-858-1497", TATTOO, "407-858-1497 (Salud Pública Ambiental)"),
+      "location": F("Environmental Public Health: 1001 Executive Center Drive, Suite 200, Orlando, FL 32803.", "1001 Executive Center Drive – Suite 200, Orlando, FL 32803", EPH_LOC),
+      "hours": F("Monday to Friday, 8 a.m. to 5 p.m.", "Monday | 8 a.m. – 5 p.m.", EPH_LOC, "Lunes a viernes, 8 a.m. a 5 p.m."),
+      "how_to": GAP, "fee": GAP, "documents": GAP, "appointment": GAP, "processing_time": GAP, "languages": GAP,
+    },
+    "gap_reasons": {"how_to": "The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state)."},
+    "handoff": {"office": "Environmental Public Health", "phone": "407-858-1497", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": TATTOO},
+  },
+  {
+    "id": "food_hygiene", "area": "environmental_health",
+    "name": "Food safety inspections (schools, facilities, bars)", "name_es": "Inspecciones de alimentos (escuelas, instalaciones, bares)",
+    "keywords": ["food hygiene", "food safety", "food inspection", "school cafeteria", "cafeteria", "food permit", "kitchen inspection", "concession", "inspeccion de alimentos"],
+    "fields": {
+      "eligibility": F("DOH regulates food service in schools, residential facilities, after-school meal programs, jails, civic and fraternal clubs, snack-only theaters, and bars that don't serve food. It does not regulate food areas of hospitals, nursing homes, child care centers, group homes, churches or other non-profits.",
+                       "The Florida Department of Health does not have regulatory authority over the food areas of hospitals, nursing homes, childcare facilities, group homes, churches, and other non-profit organizations.", FOOD,
+                       "El DOH regula la comida en escuelas, instalaciones residenciales, programas de comidas después de clases, cárceles, clubes cívicos, teatros que solo venden bocadillos y bares sin comida. No regula hospitales, asilos, guarderías, hogares grupales, iglesias ni otras organizaciones sin fines de lucro."),
+      "phone": F("407-858-1497 (Environmental Public Health)", "407-858-1497", FOOD, "407-858-1497 (Salud Pública Ambiental)"),
+      "location": F("Environmental Public Health: 1001 Executive Center Drive, Suite 200, Orlando, FL 32803.", "1001 Executive Center Drive – Suite 200, Orlando, FL 32803", EPH_LOC),
+      "how_to": GAP, "fee": GAP, "documents": GAP, "hours": GAP, "appointment": GAP, "processing_time": GAP, "languages": GAP,
+    },
+    "gap_reasons": {"how_to": "The Food Hygiene page lists what DOH regulates but not who handles restaurants or how to file a food complaint (that link is on the Epidemiology page)."},
+    "handoff": {"office": "Environmental Public Health", "phone": "407-858-1497", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": FOOD},
+  },
+  {
+    "id": "indoor_air", "area": "environmental_health",
+    "name": "Mold, radon and indoor air questions", "name_es": "Moho, radón y calidad del aire interior",
+    "keywords": ["mold", "mould", "black mold", "radon", "indoor air", "air quality", "carbon monoxide", "moho", "hongos", "calidad del aire"],
+    "fields": {
+      "eligibility": F("DOH does not test for mold. The Indoor Air program gives guidance by phone on mold, radon and carbon monoxide concerns in homes, schools and public buildings.",
+                       "The Florida Department of Health does not provide mold testing.", AIR,
+                       "El DOH no hace pruebas de moho. El programa de aire interior orienta por teléfono sobre moho, radón y monóxido de carbono en casas, escuelas y edificios públicos."),
+      "phone": F("Orange County indoor air contact: 407-289-9715.", "Orange | Andel Gokool 407-289-9715", AIR, "Contacto de aire interior del condado de Orange: 407-289-9715."),
+      "how_to": GAP, "fee": GAP, "documents": GAP, "location": GAP, "hours": GAP, "appointment": GAP, "processing_time": GAP, "languages": GAP,
+    },
+    "gap_reasons": {},
+    "handoff": {"office": "Environmental Public Health", "phone": "407-858-1497", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": AIR},
+  },
+  {
+    "id": "breast_cervical_screening", "area": "clinic_services",
+    "name": "Free or low-cost mammograms and Pap tests", "name_es": "Mamografías y Papanicolaou gratis o de bajo costo",
+    "keywords": ["mammogram", "mammograms", "pap smear", "pap test", "breast cancer", "cervical cancer", "breast exam", "cancer screening", "pelvic exam",
+                 "mamografia", "papanicolaou", "cancer de mama", "cancer de seno"],
+    "fields": {
+      "eligibility": F("Women ages 40–64 who are low income and uninsured. Note: if you had a mammogram anywhere in the last year, the program can't help until a year has passed.",
+                       "provides no-cost or low cost exams for women between the ages of 40-64 years old, low income, and uninsured", BCC,
+                       "Mujeres de 40 a 64 años con bajos ingresos y sin seguro. Si se hizo una mamografía en el último año, el programa no puede ayudar hasta que pase un año."),
+      "fee": F("No cost or low cost; the program schedules and authorizes payment for screenings and related tests for one year.", "we will schedule and authorize payment for all your appointments for breast and cervical cancer screenings", BCC,
+               "Sin costo o de bajo costo; el programa programa y autoriza el pago de las pruebas por un año."),
+      "how_to": F("Fill out the application packet (English, Spanish or Haitian Creole) linked on the program page. Once it's received, staff call to say whether you qualify and make your first appointment.",
+                  "Once we receive your completed application, we will call you to let you know if you qualify and to make your first appointment.", BCC,
+                  "Llene la solicitud (inglés, español o criollo haitiano) en la página del programa. Al recibirla, el personal le llama para decirle si califica y darle su primera cita."),
+      "languages": F("Application packet in English, Spanish and Haitian Creole.", "Florida Breast and Cervical Cancer Early Detection Program Application Packet | Haitian Creole | Spanish", BCC,
+                     "Solicitud en inglés, español y criollo haitiano."),
+      "phone": GAP, "documents": GAP, "location": GAP, "hours": GAP, "appointment": GAP, "processing_time": GAP,
+    },
+    "gap_reasons": {"phone": "The program page has no direct phone number or address for returning the application; only the main line appears."},
+    "handoff": {"office": "DOH-Orange main line", "office_es": "Línea principal de DOH-Orange", "phone": "407-858-1400", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": BCC},
+  },
+  {
+    "id": "refugee_health", "area": "clinic_services",
+    "name": "Refugee health assessments and vaccines", "name_es": "Evaluación de salud y vacunas para refugiados",
+    "keywords": ["refugee", "refugees", "asylee", "asylum", "parolee", "refugee health", "i-94", "cuban entrant", "haitian entrant", "refugiado", "refugiados", "asilo"],
+    "fields": {
+      "eligibility": F("Refugees, asylees, Cuban and Haitian asylum applicants and entrants (including parolees), Amerasians, Iraqi/Afghan special immigrants, and certain trafficking victims.",
+                       "Cuban and Haitian Entrants (including parolees)", REFUGEE,
+                       "Refugiados, asilados, solicitantes de asilo y entrantes cubanos y haitianos (incluidos parolees), amerasiáticos, inmigrantes especiales iraquíes/afganos y ciertas víctimas de trata."),
+      "appointment": F("Walk in during regular business hours for the vaccines needed to complete the health assessment.", "please walk-in to the Central Health Center, Building 1 during our regular business hours", REFUGEE,
+                       "Venga sin cita en horario regular para las vacunas que necesita para completar la evaluación."),
+      "location": F("Central Health Center, 832 West Central Blvd., Suite 212, Orlando, FL 32805.", "832 West Central Blvd., Suite 212 Orlando, FL 32805", REFUGEE,
+                    "Central Health Center, 832 West Central Blvd., Suite 212, Orlando, FL 32805."),
+      "hours": F("Monday to Friday, 8 a.m. to 5 p.m.", "Monday – Friday, 8 a.m. – 5 p.m.", REFUGEE, "Lunes a viernes, 8 a.m. a 5 p.m."),
+      "documents": F("Your I-94, passport, Notice to Appear (Form I-862) and any other immigration documents.", "Homeland Security Notice to Appear Form I-862", REFUGEE,
+                     "Su I-94, pasaporte, Aviso de Comparecencia (Formulario I-862) y otros documentos de inmigración."),
+      "phone": F("407-723-5004", "407-723-5004 OrangeCHD-Feedback@FLHealth.gov", REFUGEE),
+      "fee": GAP, "how_to": GAP, "processing_time": GAP, "languages": GAP,
+    },
+    "gap_reasons": {},
+    "handoff": {"office": "Refugee Health (Central Health Center)", "phone": "407-723-5004", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": REFUGEE},
+  },
+]
+cards[-1:-1] = NEW_CARDS[6:]
+
 # Structured weekly schedule (from the hours fields above) for open-now status.
 WEEKDAYS = [1, 2, 3, 4, 5]
 SCHEDULES = {
@@ -581,6 +698,8 @@ SCHEDULES = {
     "tb_clinic": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
     "sanitary_nuisance": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
     "hiv_care": {"days": WEEKDAYS, "open": "07:30", "close": "17:30"},
+    "tattoo_piercing": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
+    "refugee_health": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
 }
 # Holiday closures from the homepage news item ("December 23-25 ... December 31 through January 1, 2027").
 CLOSURES = [{"from": "2026-12-23", "to": "2026-12-25", "source": HOME}, {"from": "2026-12-31", "to": "2027-01-01", "source": HOME}]

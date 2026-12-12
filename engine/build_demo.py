@@ -25,7 +25,7 @@ def main():
         if (c["id"], "notice") in bad:
             c["notice"] = None
     cards = json.dumps(cards, ensure_ascii=False)
-    chunks = [json.loads(l) for l in (ROOT / "data" / "chunks.jsonl").read_text().splitlines() if l.strip()]
+    chunks = [json.loads(l) for l in (ROOT / "data" / "chunks.jsonl").read_text().split("\n") if l.strip()]
     chunks = [{k: c[k] for k in ("id", "url", "title", "path", "text", "services")} for c in chunks if c["path"][-1] != "Sidebar"]
     audit = (ROOT / "data" / "audit.json").read_text()
     evals = json.loads((ROOT / "evals" / "results" / "latest.json").read_text())

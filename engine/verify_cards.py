@@ -18,7 +18,7 @@ def n(s: str) -> str:
 
 def main():
     pages = {}
-    for l in (ROOT / "data" / "pages.jsonl").read_text().splitlines():
+    for l in filter(str.strip, (ROOT / "data" / "pages.jsonl").read_text().split("\n")):
         r = json.loads(l)
         if r.get("status") == 200:
             pages[r["url"]] = n(r.get("text", ""))
