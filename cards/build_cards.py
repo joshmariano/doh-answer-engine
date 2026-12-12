@@ -473,7 +473,7 @@ NEW_CARDS = [
     "id": "sanitary_nuisance", "area": "environmental_health",
     "name": "Sanitary nuisance complaints (sewage, waste, odors)", "name_es": "Quejas de molestias sanitarias (aguas negras, basura, olores)",
     "keywords": ["sanitary nuisance", "nuisance", "raw sewage", "sewage", "sewage leak", "overflowing septic", "dead animal", "human waste", "foul odor", "bad smell",
-                 "breeding mosquitoes", "standing water", "file a complaint", "complaint", "report my neighbor", "aguas negras", "malos olores", "queja"],
+                 "breeding mosquitoes", "standing water", "mosquito", "mosquitoes", "flies", "mosquitos", "zancudos", "file a complaint", "complaint", "report my neighbor", "aguas negras", "malos olores", "queja"],
     "fields": {
       "how_to": F("Call Environmental Public Health at 407-858-1497 or email OrangeEPHSanitaryNuisance@FLHealth.gov. Staff investigate; if a nuisance is found, the owner gets a notice with time to fix it.",
                   "407-858-1497 Call if you have a concern about a possible sanitary nuisance.", NUISANCE,

@@ -425,6 +425,11 @@ function dayStatus(card, closures, dateIso, dow) {
 }
 
 export function openStatus(card, closures, lang, now = new Date(), askedDay = null) {
+  const r = openStatusRaw(card, closures, lang, now, askedDay);
+  return r && r.replace(/\.\.$/, ".");
+}
+
+function openStatusRaw(card, closures, lang, now, askedDay) {
   if (!card.schedule) return null;
   const t = T[lang];
   const cur = nowInOrlando(now);
@@ -432,7 +437,9 @@ export function openStatus(card, closures, lang, now = new Date(), askedDay = nu
     const date = addDays(cur.date, askedDay.offset);
     const dow = (cur.dow + askedDay.offset) % 7;
     const st = dayStatus(card, closures, date, dow);
-    const label = `${t.days[dow][0].toUpperCase()}${t.days[dow].slice(1)} ${date}`;
+    const MON = { en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] };
+    const [, mm, dd] = date.split("-").map(Number);
+    const label = `${t.days[dow][0].toUpperCase()}${t.days[dow].slice(1)}, ${lang === "es" ? `${dd} ${MON.es[mm - 1]}` : `${MON.en[mm - 1]} ${dd}`}`;
     if (!st.open) return `${label}: ${t.closedOn.toLowerCase()}${st.holiday ? ` (${t.holiday})` : ""}.`;
     return `${label}: ${t.openOn.toLowerCase()} ${fmt(st.openMin)}–${fmt(st.closeMin)}.`;
   }
@@ -457,6 +464,22 @@ function askedDayFrom(question, now) {
     [/\bnew year'?s eve\b/, `${year}-12-31`], [/\bnew year'?s?( day)?\b|\bano nuevo\b/, cur.date.slice(5) > "01-01" ? `${year + 1}-01-01` : `${year}-01-01`]];
   for (const [re, iso] of special) {
     if (re.test(q)) {
+      const off = Math.round((new Date(iso + "T12:00:00Z") - new Date(cur.date + "T12:00:00Z")) / 864e5);
+      if (off >= 0 && off < 370) return { offset: off };
+    }
+  }
+  // Explicit dates: "dec 26", "december 26th", "12/26", "26 de diciembre", "jan 2".
+  const MONTHS = { jan: 1, january: 1, enero: 1, feb: 2, february: 2, febrero: 2, mar: 3, march: 3, marzo: 3, apr: 4, april: 4, abril: 4, may: 5, mayo: 5,
+    jun: 6, june: 6, junio: 6, jul: 7, july: 7, julio: 7, aug: 8, august: 8, agosto: 8, sep: 9, sept: 9, september: 9, septiembre: 9,
+    oct: 10, october: 10, octubre: 10, nov: 11, november: 11, noviembre: 11, dec: 12, december: 12, diciembre: 12 };
+  const mname = Object.keys(MONTHS).join("|");
+  let mo = null, da = null, m;
+  if ((m = q.match(new RegExp(`\\b(${mname})\\.? (\\d{1,2})(st|nd|rd|th)?\\b`)))) { mo = MONTHS[m[1]]; da = +m[2]; }
+  else if ((m = q.match(new RegExp(`\\b(\\d{1,2}) de (${mname})\\b`)))) { mo = MONTHS[m[2]]; da = +m[1]; }
+  else if ((m = question.match(/\b(\d{1,2})\/(\d{1,2})\b/))) { mo = +m[1]; da = +m[2]; }
+  if (mo && da && mo <= 12 && da <= 31) {
+    for (const y of [year, year + 1]) {
+      const iso = `${y}-${String(mo).padStart(2, "0")}-${String(da).padStart(2, "0")}`;
       const off = Math.round((new Date(iso + "T12:00:00Z") - new Date(cur.date + "T12:00:00Z")) / 864e5);
       if (off >= 0 && off < 370) return { offset: off };
     }
@@ -531,7 +554,7 @@ export function answer(question, kb, options = {}) {
   const { intent, intents } = routeIntent(cleaned, kb);
   let { card, via } = routeService(cleaned, kb.cards, kb);
   // "Are you open Saturday?" with no service: answer for the department as a whole.
-  const contentLeft = norm(cleaned).split(" ").filter((w) => w && !STOP.has(w) && !/^(its|it's|they|their|them|hours?|open|close[sd]?|number|phone|call|address|located|location|where|when|time|times|today|tomorrow|now|please|horario|telefono|numero|direccion|abren|cierran)$/.test(w));
+  const contentLeft = norm(cleaned).split(" ").filter((w) => w && !STOP.has(w) && !/^(its|it's|they|their|them|hours?|open|close[sd]?|number|phone|call|address|located|location|where|when|time|times|today|tomorrow|now|please|horario|telefono|numero|direccion|abren|cierran|\d+(st|nd|rd|th)?|dec|december|jan|january|diciembre|enero|de|on|el)$/.test(w));
   if (!card && intent && ["where_when", "contact"].includes(intent) &&
       (/\b(you|ustedes|abiertos|abierto|office|oficina|health department|departamento de salud|doh)\b/.test(norm(cleaned)) || !contentLeft.length)) {
     card = kb.cards.find((c) => c.id === "general");
