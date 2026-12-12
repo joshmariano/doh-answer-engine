@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T03:37:22+00:00",
+ "generated_at": "2026-12-12T03:42:25+00:00",
  "crawl": {
   "documents": 52,
   "ok": 47,
@@ -16,6 +16,33 @@
    "priority": "high"
   },
   {
+   "service": "Report food poisoning or a disease outbreak (Epidemiology)",
+   "card": "disease_reporting",
+   "area": "clinic_services",
+   "field": "processing_time",
+   "label": "Processing time",
+   "why": "No page says what happens after a foodborne illness report or whether the reporter is contacted.",
+   "priority": "high"
+  },
+  {
+   "service": "HIV care (Sunshine Care Center)",
+   "card": "hiv_care",
+   "area": "clinic_services",
+   "field": "documents",
+   "label": "What to bring",
+   "why": "No page lists what new Sunshine Care patients need to bring for the Ryan White eligibility determination.",
+   "priority": "high"
+  },
+  {
+   "service": "Childbirth, new-parent and car seat classes",
+   "card": "parent_classes",
+   "area": "clinic_services",
+   "field": "phone",
+   "label": "Phone",
+   "why": "The page gives a phone number only for the dads' class; no general number for childbirth or car seat classes.",
+   "priority": "high"
+  },
+  {
    "service": "STD/STI testing clinic",
    "card": "std_clinic",
    "area": "clinic_services",
@@ -25,12 +52,48 @@
    "priority": "high"
   },
   {
+   "service": "Tuberculosis (TB) clinic",
+   "card": "tb_clinic",
+   "area": "clinic_services",
+   "field": "fee",
+   "label": "Cost",
+   "why": "The TB page describes the disease and clinic hours but not testing costs, whether a TB test needs an appointment, or what to bring.",
+   "priority": "high"
+  },
+  {
+   "service": "Tuberculosis (TB) clinic",
+   "card": "tb_clinic",
+   "area": "clinic_services",
+   "field": "appointment",
+   "label": "Appointment / walk-in policy",
+   "why": "No page says whether TB testing is walk-in or by appointment.",
+   "priority": "high"
+  },
+  {
    "service": "Public pools and spas",
    "card": "pools",
    "area": "environmental_health",
    "field": "how_to",
    "label": "How to do it",
    "why": "The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process.",
+   "priority": "high"
+  },
+  {
+   "service": "Animal bites and rabies",
+   "card": "rabies_bites",
+   "area": "environmental_health",
+   "field": "fee",
+   "label": "Cost",
+   "why": "No page says who pays for rabies shots after a bite or where to get them; the page says the program coordinates treatment.",
+   "priority": "high"
+  },
+  {
+   "service": "Sanitary nuisance complaints (sewage, waste, odors)",
+   "card": "sanitary_nuisance",
+   "area": "environmental_health",
+   "field": "processing_time",
+   "label": "Processing time",
+   "why": "The page says a notice gives 'a reasonable time for correction' but not how soon a complaint is investigated.",
    "priority": "high"
   },
   {
@@ -205,6 +268,15 @@
    "priority": "normal"
   },
   {
+   "service": "HIV care (Sunshine Care Center)",
+   "card": "hiv_care",
+   "area": "clinic_services",
+   "field": "appointment",
+   "label": "Appointment / walk-in policy",
+   "why": "No crawled page states the appointment / walk-in policy.",
+   "priority": "normal"
+  },
+  {
    "service": "Medical records copies (including form 687)",
    "card": "medical_records",
    "area": "clinic_services",
@@ -220,6 +292,15 @@
    "field": "languages",
    "label": "Language help",
    "why": "No crawled page states the language help.",
+   "priority": "normal"
+  },
+  {
+   "service": "Childbirth, new-parent and car seat classes",
+   "card": "parent_classes",
+   "area": "clinic_services",
+   "field": "hours",
+   "label": "Hours",
+   "why": "No crawled page states the hours.",
    "priority": "normal"
   },
   {
@@ -241,6 +322,15 @@
    "priority": "normal"
   },
   {
+   "service": "Tuberculosis (TB) clinic",
+   "card": "tb_clinic",
+   "area": "clinic_services",
+   "field": "documents",
+   "label": "What to bring",
+   "why": "No crawled page states the what to bring.",
+   "priority": "normal"
+  },
+  {
    "service": "Public pools and spas",
    "card": "pools",
    "area": "environmental_health",
@@ -256,6 +346,15 @@
    "field": "documents",
    "label": "What to bring",
    "why": "No crawled page states the what to bring.",
+   "priority": "normal"
+  },
+  {
+   "service": "Animal bites and rabies",
+   "card": "rabies_bites",
+   "area": "environmental_health",
+   "field": "location",
+   "label": "Where",
+   "why": "No crawled page states the where.",
    "priority": "normal"
   },
   {
@@ -502,6 +601,30 @@
    "explanation": "",
    "suggested_fix": "On the Birth Certificates page, add one sentence under Fees: “Ordering online through VitalChek costs more than ordering in person or by mail because VitalChek adds its own fees.”",
    "all_verified": true
+  },
+  {
+   "id": "tb_last_patient",
+   "service": "Tuberculosis clinic",
+   "field": "hours",
+   "title": "TB clinic: last patient at 3:30 p.m. or 4 p.m.?",
+   "sides": [
+    {
+     "page": "Tuberculosis page",
+     "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/tuberculosis/",
+     "quote": "The last patient will be seen at 3:30 p.m., Monday – Thursday",
+     "verified": false
+    },
+    {
+     "page": "Central Health Center location page",
+     "url": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+     "quote": "Monday – Thursday, the last patient will be seen at 4 p.m.",
+     "verified": true
+    }
+   ],
+   "impact": "Someone sent for a TB test who arrives at 3:45 may be turned away or not, depending on which page they read.",
+   "explanation": "",
+   "suggested_fix": "Use one cutoff on both pages: “TB Clinic: Monday–Friday, 8 a.m.–5 p.m. Last patient [time] Monday–Thursday and 11 a.m. Friday.”",
+   "all_verified": false
   }
  ],
  "staleness": [
@@ -1077,6 +1200,18 @@
    "service": null,
    "intent": "eligibility",
    "source": "eval set"
+  },
+  {
+   "question": "how much does a tb skin test cost",
+   "service": "tb_clinic",
+   "intent": "cost",
+   "source": "eval set"
+  },
+  {
+   "question": "how fast do you investigate a nuisance complaint",
+   "service": "sanitary_nuisance",
+   "intent": "timing",
+   "source": "eval set"
   }
  ],
  "fix_list": [
@@ -1197,14 +1332,15 @@
    "n": 9
   },
   {
-   "kind": "broken_link",
+   "kind": "conflict",
    "priority": 1,
-   "service": "",
-   "title": "Broken link",
-   "why": "Linked from https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/ but returns HTTP 404.",
-   "fix": "Fix or remove the link (the file returns 404).",
+   "service": "Tuberculosis clinic",
+   "title": "TB clinic: last patient at 3:30 p.m. or 4 p.m.?",
+   "why": "Someone sent for a TB test who arrives at 3:45 may be turned away or not, depending on which page they read.",
+   "fix": "Use one cutoff on both pages: “TB Clinic: Monday–Friday, 8 a.m.–5 p.m. Last patient [time] Monday–Thursday and 11 a.m. Friday.”",
    "pages": [
-    "https://www.floridahealth.gov/wp-content/uploads/2025/08/nds-eng-spa-hai.pdf"
+    "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+    "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/tuberculosis/"
    ],
    "n": 10
   },
@@ -1216,9 +1352,21 @@
    "why": "Linked from https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/ but returns HTTP 404.",
    "fix": "Fix or remove the link (the file returns 404).",
    "pages": [
-    "https://www.floridahealth.gov/wp-content/uploads/2025/08/language-assistance-poster.pdf"
+    "https://www.floridahealth.gov/wp-content/uploads/2025/08/nds-eng-spa-hai.pdf"
    ],
    "n": 11
+  },
+  {
+   "kind": "broken_link",
+   "priority": 1,
+   "service": "",
+   "title": "Broken link",
+   "why": "Linked from https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/ but returns HTTP 404.",
+   "fix": "Fix or remove the link (the file returns 404).",
+   "pages": [
+    "https://www.floridahealth.gov/wp-content/uploads/2025/08/language-assistance-poster.pdf"
+   ],
+   "n": 12
   },
   {
    "kind": "gap",
@@ -1228,7 +1376,7 @@
    "why": "No page says how to book a dental appointment. Residents asked this 2x in testing.",
    "fix": "Add: “To make an appointment, call [number]” and whether new patients are accepted.",
    "pages": [],
-   "n": 12
+   "n": 13
   },
   {
    "kind": "gap",
@@ -1238,7 +1386,7 @@
    "why": "No language-assistance information. Residents asked this 1x in testing.",
    "fix": "Add a line on free interpreter services at the STD clinic.",
    "pages": [],
-   "n": 13
+   "n": 14
   },
   {
    "kind": "gap",
@@ -1248,7 +1396,7 @@
    "why": "The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process. Residents asked this 3x in testing.",
    "fix": "Expand the Pools page: how to get or renew a pool operating permit, inspection schedule, fees, and how to report an unsafe public pool.",
    "pages": [],
-   "n": 14
+   "n": 15
   },
   {
    "kind": "gap",
@@ -1258,7 +1406,7 @@
    "why": "No septic permit or inspection fees on the county page (forms and fees are pointed to DEP). Residents asked this 3x in testing.",
    "fix": "Link or list current septic permit and inspection fees (or the DEP fee schedule) on the county page.",
    "pages": [],
-   "n": 15
+   "n": 16
   },
   {
    "kind": "gap",
@@ -1268,7 +1416,7 @@
    "why": "No list of what to submit with a permit application on the county page. Residents asked this 3x in testing.",
    "fix": "Add a checklist of what to submit with a septic permit application, or link DEP's application packet directly.",
    "pages": [],
-   "n": 16
+   "n": 17
   },
   {
    "kind": "gap",
@@ -1278,7 +1426,7 @@
    "why": "No turnaround time for well water test results. Residents asked this 1x in testing.",
    "fix": "Add how long well-water test results usually take.",
    "pages": [],
-   "n": 17
+   "n": 18
   },
   {
    "kind": "gap",
@@ -1288,7 +1436,7 @@
    "why": "The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children. Residents asked this 3x in testing.",
    "fix": "Add a short “Cost” section: Vaccines for Children (free for eligible kids), what insurance/Medicaid is accepted, and adult price list or “call for prices.”",
    "pages": [],
-   "n": 18
+   "n": 19
   },
   {
    "kind": "gap",
@@ -1298,7 +1446,7 @@
    "why": "No language-assistance information on the Immunizations page. Residents asked this 3x in testing.",
    "fix": "Add a line on free language help (interpreters, Spanish/Haitian Creole staff) at the clinic.",
    "pages": [],
-   "n": 19
+   "n": 20
   },
   {
    "kind": "gap",
@@ -1308,7 +1456,7 @@
    "why": "No page says whether a DH 680 is printed same-day at the clinic.",
    "fix": "Say whether the DH 680 is printed the same day at the appointment.",
    "pages": [],
-   "n": 20
+   "n": 21
   },
   {
    "kind": "gap",
@@ -1318,7 +1466,7 @@
    "why": "The main Immunizations page never mentions the DH 680; it appears only on the School Enrollment page and in a medical-records FAQ.",
    "fix": "On the main Immunizations page, add: “Need the school form (DH 680)? Bring your child's shot records to an appointment and we can print it. Call 407-723-5004.”",
    "pages": [],
-   "n": 21
+   "n": 22
   },
   {
    "kind": "gap",
@@ -1328,7 +1476,7 @@
    "why": "The adult immunization page says some vaccines 'may be considered for international travel', while the travel page says travel immunization is not provided. Worth one clarifying line.",
    "fix": "See the travel-vaccine conflict: one clarifying line on the Immunizations page.",
    "pages": [],
-   "n": 22
+   "n": 23
   },
   {
    "kind": "gap",
@@ -1338,7 +1486,7 @@
    "why": "No page says whether Vital Statistics takes walk-ins or needs an appointment. Residents asked this 10x in testing.",
    "fix": "Add: “Walk-ins welcome during office hours” or “Appointments required: call 407-858-1460.”",
    "pages": [],
-   "n": 23
+   "n": 24
   },
   {
    "kind": "gap",
@@ -1348,7 +1496,7 @@
    "why": "No page states how long an in-person, mail or VitalChek order takes. Residents asked this 10x in testing.",
    "fix": "Add: “In-person orders are usually ready [same day / within X minutes]. Mail orders take about [X] business days after we receive them. VitalChek orders: see VitalChek for shipping times.”",
    "pages": [],
-   "n": 24
+   "n": 25
   },
   {
    "kind": "gap",
@@ -1358,7 +1506,7 @@
    "why": "No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it. Residents asked this 10x in testing.",
    "fix": "Add a short “Who can order a birth certificate” list that matches Florida law (section 382.025, Florida Statutes) and what proof a relative or legal representative must bring. [Staff to confirm wording.]",
    "pages": [],
-   "n": 25
+   "n": 26
   },
   {
    "kind": "gap",
@@ -1368,7 +1516,7 @@
    "why": "The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions. Residents asked this 10x in testing.",
    "fix": "Add a “Mail your request to:” block with the full mailing address, who to make the check or money order payable to, and whether to include a self-addressed envelope.",
    "pages": [],
-   "n": 26
+   "n": 27
   },
   {
    "kind": "gap",
@@ -1378,7 +1526,7 @@
    "why": "No walk-in vs. appointment policy. Residents asked this 2x in testing.",
    "fix": "Add walk-in vs. appointment policy (same wording as Birth Certificates).",
    "pages": [],
-   "n": 27
+   "n": 28
   },
   {
    "kind": "gap",
@@ -1388,7 +1536,7 @@
    "why": "No processing time for any ordering method. Residents asked this 2x in testing.",
    "fix": "Add expected turnaround for in-person and mail orders.",
    "pages": [],
-   "n": 28
+   "n": 29
   },
   {
    "kind": "gap",
@@ -1398,7 +1546,7 @@
    "why": "Mail ordering is offered but no mailing address or payee is given. Residents asked this 2x in testing.",
    "fix": "Add the mailing address and payee for mailed death-certificate requests.",
    "pages": [],
-   "n": 29
+   "n": 30
   },
   {
    "kind": "old_document",
@@ -1410,7 +1558,7 @@
    "pages": [
     "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/APPL-FOR-BIRTH-CERT-2022-updated.pdf"
    ],
-   "n": 30
+   "n": 31
   },
   {
    "kind": "old_document",
@@ -1422,7 +1570,7 @@
    "pages": [
     "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/Bacteriological-Survey.pdf"
    ],
-   "n": 31
+   "n": 32
   },
   {
    "kind": "open_ended_closure",
@@ -1434,7 +1582,7 @@
    "pages": [
     "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/"
    ],
-   "n": 32
+   "n": 33
   },
   {
    "kind": "open_ended_closure",
@@ -1446,7 +1594,7 @@
    "pages": [
     "https://orange.floridahealth.gov/location/wic-central-health-center-building-3/"
    ],
-   "n": 33
+   "n": 34
   }
  ],
  "changes": {

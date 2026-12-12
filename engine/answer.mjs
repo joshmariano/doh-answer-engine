@@ -303,6 +303,7 @@ const INSURERS = /\b(aetna|cigna|humana|united ?healthcare|uhc|blue ?cross|flori
 const INTENT_PATTERNS = {
   timing: [/\bhow (long|soon|fast)\b/, /\bwhen will (i|we)\b/, /\bcuanto (tarda|tiempo)\b/],
   where_when: [/\bwhere (do|can|should|would) (i|we) (go|get|pick)\b/],
+  contact: [/\bafter[- ]hours\b|\bon[- ]call\b|\bemergency (number|line|contact)\b/],
   process: [/\b(email|e-mail|fax|text|mail|send)( (it|them))? (to )?me\b/, /\b(emailed|faxed|e-mailed|texted) (to )?(me|us)\b/, /\bby (email|e-mail|fax)\b/, /\bpay\b.{0,25}\b(bill|invoice|online)\b/, /\bschool (need|needs|require|requires)\b/, /\b(book|make|schedule|get) (an |a )?(appointment|cita)\b/],
   eligibility: [/\bcan (my|we|a|an|someone|another|anyone)\b.{0,40}\b(get|receive|order|have|use|pick)\b/,
     /\bexemptions?\b|\bexencion\b/,
@@ -530,7 +531,9 @@ export function answer(question, kb, options = {}) {
   const { intent, intents } = routeIntent(cleaned, kb);
   let { card, via } = routeService(cleaned, kb.cards, kb);
   // "Are you open Saturday?" with no service: answer for the department as a whole.
-  if (!card && intent && ["where_when", "contact"].includes(intent) && /\b(you|ustedes|abiertos|abierto|office|oficina|health department|departamento de salud|doh)\b/.test(norm(cleaned))) {
+  const contentLeft = norm(cleaned).split(" ").filter((w) => w && !STOP.has(w) && !/^(its|it's|they|their|them|hours?|open|close[sd]?|number|phone|call|address|located|location|where|when|time|times|today|tomorrow|now|please|horario|telefono|numero|direccion|abren|cierran)$/.test(w));
+  if (!card && intent && ["where_when", "contact"].includes(intent) &&
+      (/\b(you|ustedes|abiertos|abierto|office|oficina|health department|departamento de salud|doh)\b/.test(norm(cleaned)) || !contentLeft.length)) {
     card = kb.cards.find((c) => c.id === "general");
     via = "general";
   }

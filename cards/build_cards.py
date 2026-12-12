@@ -279,7 +279,7 @@ cards = [
     "id": "std_clinic", "area": "clinic_services",
     "name": "STD/STI testing clinic", "name_es": "Clínica de pruebas de ETS/ITS",
     "keywords": ["std", "stds", "sti", "stis", "std testing", "std test", "sti testing", "hiv test", "hiv testing", "chlamydia", "gonorrhea", "syphilis",
-                 "sexually transmitted", "ets", "its", "prueba de vih", "clinica de ets", "enfermedades de transmision sexual"],
+                 "sexually transmitted", "ets", "prueba de vih", "clinica de ets", "enfermedades de transmision sexual"],
     "fields": {
       "fee": F("Low- or no-cost testing for chlamydia, gonorrhea, syphilis and HIV. Fees are on a sliding scale, from $20 and up depending on services, clinician and medication. Cash, credit/debit, Medicaid and Medicare accepted.",
                "Clinic Fees range from $20 and up depending on the services provided and Clinician seen, and/or Medication provided if applicable.", STD,

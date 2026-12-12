@@ -27,6 +27,13 @@ FIELD_LABEL = {
 RELEVANT = {
     "general": [],
     "travel_vaccines": [],
+    # Round 3 cards: only the gaps residents actually ask about.
+    "tb_clinic": ["fee", "appointment", "documents"],
+    "rabies_bites": ["fee", "location"],
+    "sanitary_nuisance": ["processing_time"],
+    "hiv_care": ["documents", "appointment"],
+    "parent_classes": ["phone", "hours"],
+    "disease_reporting": ["processing_time"],
 }
 SKIP = {("immunizations", "processing_time")}  # not a meaningful question for a shot clinic
 PHONE_RE = re.compile(r"\b(?:1-)?(\d{3})[-.\s](\d{3})[-.\s](\d{4})\b")

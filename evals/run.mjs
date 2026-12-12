@@ -8,10 +8,11 @@ import { loadKB, ROOT } from "../engine/kb.mjs";
 
 const readQ = (f, split) => readFileSync(join(ROOT, "evals", f), "utf8").split("\n").filter(Boolean).map((l) => ({ split, ...JSON.parse(l) }));
 // dev = written first and used while building; heldout = written after the router was tuned, never tuned on.
-const questions = [...readQ("questions.jsonl", "dev"), ...readQ("questions_heldout.jsonl", "heldout"), ...readQ("questions_stress_v2.jsonl", "stress"), ...readQ("questions_blind_v3.jsonl", "blind")];
-const SPLITS = ["dev", "heldout", "stress", "blind"];
+const questions = [...readQ("questions.jsonl", "dev"), ...readQ("questions_heldout.jsonl", "heldout"), ...readQ("questions_stress_v2.jsonl", "stress"), ...readQ("questions_blind_v3.jsonl", "blind"), ...readQ("questions_new_services.jsonl", "new_services")];
+const SPLITS = ["dev", "heldout", "stress", "blind", "new_services"];
 const SPLIT_INFO = [
   { id: "blind", title: "Blind set v3 (frozen in git before the run)", note: "Realistic resident questions (scenarios, Spanish, emergencies, out-of-scope), committed before the engine saw them. First run: 82.9%. The fixes it prompted were general rules (emergency wording, insurer names, records 'on file'), not per-question answers, but this table now shows the post-fix score." },
+  { id: "new_services", title: "New services (TB, animal bites, nuisances, HIV care, classes, disease reporting)", note: "Written after authoring the six new cards but before running the engine on them." },
   { id: "stress", title: "Stress set v2", note: "Typos, slang, Spanglish, multi-part questions and prompt-injection. Frozen before router v2; first v2 run scored 91.6%. Later fixes used its misses, so it now overstates." },
   { id: "heldout", title: "Held-out set", note: "Written after round 1 tuning; some router v2 fixes were informed by its misses." },
   { id: "dev", title: "Dev set", note: "Used while building. Expect this to be high; it is a regression check, not a score." },
@@ -97,6 +98,7 @@ results.pending = [
 {
   const b = results.configs.find((c) => c.id === "cards").by_split.blind, base = results.configs.find((c) => c.id === "keyword_rag").by_split.blind;
   results.history.push({ version: "Router v2", set: "Blind v3 (frozen), first run", overall: 82.9, note: "The honest number: no tuning on these questions. Misses were mostly safety wording ('won't wake up'), insurer names and 'on file' record lookups." });
+  results.history.push({ version: "Router v2 + 6 new cards", set: "New services (23), first run", overall: 91.3, note: "Two misses: 'after hours' read as an hours question, and a pronoun-only question ('what are its hours')." });
   results.history.push({ version: "Router v2 + general fixes", set: "Blind v3, after fixes", overall: b.overall_accuracy, note: "Rules added from the first-run misses; now seen, so treat as an upper bound." });
   results.lede = `On ${b.n} questions written blind and frozen in git before the engine saw them, the full pipeline was right 82.9% of the time on its first run, against ${base.overall_accuracy}% for plain keyword search. Fixing the general patterns those misses exposed brought it to ${b.overall_accuracy}%. When the public pages don't say, it hands off to the right office instead of guessing (${b.false_answer_rate}% false answers), and every answer cites the page and exact quote it came from.`;
 }
