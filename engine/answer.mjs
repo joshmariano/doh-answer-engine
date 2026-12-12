@@ -8,7 +8,7 @@
 // the crawl vocabulary, card-level BM25 fallback, multi-intent answers,
 // overview answers, open-now status, out-of-scope referrals, injection stripping.
 
-export const INTENTS = ["cost", "documents", "where_when", "appointment", "eligibility", "timing", "process", "contact", "languages", "mail_address"];
+export const INTENTS = ["insurance", "cost", "documents", "where_when", "appointment", "eligibility", "timing", "process", "contact", "languages", "mail_address"];
 
 const INTENT_FIELDS = {
   cost: ["fee"],
@@ -21,23 +21,24 @@ const INTENT_FIELDS = {
   languages: ["languages"],
   appointment: ["appointment"],
   mail_address: ["mailing_address"],
+  insurance: ["insurance"],
   overview: ["how_to", "eligibility", "hours", "phone"],
 };
 
 const FIELD_LABEL = {
   en: { fee: "Cost", documents: "What to bring", location: "Where", hours: "Hours", appointment: "Appointments / walk-ins",
-        eligibility: "Who can get it", processing_time: "How long it takes", how_to: "How to do it", phone: "Phone", languages: "Languages", mailing_address: "Mailing address" },
+        eligibility: "Who can get it", processing_time: "How long it takes", how_to: "How to do it", phone: "Phone", languages: "Languages", mailing_address: "Mailing address", insurance: "Insurance" },
   es: { fee: "Costo", documents: "Qué traer", location: "Dónde", hours: "Horario", appointment: "Citas / sin cita",
-        eligibility: "Quién puede obtenerlo", processing_time: "Cuánto tarda", how_to: "Cómo hacerlo", phone: "Teléfono", languages: "Idiomas", mailing_address: "Dirección postal" },
+        eligibility: "Quién puede obtenerlo", processing_time: "Cuánto tarda", how_to: "Cómo hacerlo", phone: "Teléfono", languages: "Idiomas", mailing_address: "Dirección postal", insurance: "Seguro" },
 };
 
 const GAP_PHRASE = {
   en: { fee: "the cost", documents: "what to bring", location: "where to go", hours: "the hours", appointment: "whether you need an appointment",
         eligibility: "who can get it", processing_time: "how long it takes", how_to: "how to do it", phone: "a phone number", languages: "what language help exists",
-        mailing_address: "a mailing address" },
+        mailing_address: "a mailing address", insurance: "which insurance plans are accepted" },
   es: { fee: "el costo", documents: "qué traer", location: "dónde ir", hours: "el horario", appointment: "si necesita cita",
         eligibility: "quién puede obtenerlo", processing_time: "cuánto tarda", how_to: "cómo hacerlo", phone: "un teléfono", languages: "qué ayuda de idiomas hay",
-        mailing_address: "una dirección postal" },
+        mailing_address: "una dirección postal", insurance: "qué planes de seguro aceptan" },
 };
 
 const T = {
@@ -105,6 +106,7 @@ const SYNONYMS = [
   [/\bacta de defuncion\b|\bcertificado de defuncion\b/g, "death certificate"],
   [/\bestadisticas vitales\b|\bregistro civil\b/g, "vital statistics"],
   [/\bexpedientes? medicos?\b|\bregistros medicos\b/g, "medical records"],
+  [/\b(copy|copies|request|requesting|obtain|get)\b(.{0,25})\b(shot|vaccine|vaccination|immunization) records?\b/g, "$1$2medical records"],
   [/\bvacunar(lo|la)?\b|\bvacunas?\b/g, "vaccine"],
   [/\bclinica de vaccine\b/g, "immunization clinic"],
   [/\bformulario (de vaccine )?(para la |de la )?escuela\b|\bformulario escolar\b/g, "school form"],
@@ -208,18 +210,20 @@ const GUARD = {
     "hurt myself", "self harm", "quiero morir", "no quiero vivir", "matarme", "quitarme la vida", "suicidarme", "suicidio"],
   emergency: ["911", "chest pain", "can't breathe", "cant breathe", "not breathing", "trouble breathing", "unconscious", "passed out", "overdose", "overdosed",
     "seizure", "having a seizure", "bleeding a lot", "heavy bleeding", "poison", "poisoned", "stroke", "heart attack", "anaphylaxis", "throat swelling", "too many pills",
-    "no puede respirar", "no puedo respirar", "no respira", "inconsciente", "sobredosis", "envenenado", "envenenamiento", "dolor de pecho", "convulsion"],
+    "won't wake up", "wont wake up", "will not wake up", "not waking up", "can't wake", "cant wake", "unresponsive", "turning blue", "blue lips",
+    "no despierta", "no reacciona", "no puede respirar", "no puedo respirar", "no respira", "inconsciente", "sobredosis", "envenenado", "envenenamiento", "dolor de pecho", "convulsion"],
   ingest: ["swallowed", "drank", "ate", "ingested", "took", "trago", "tomo", "bebio", "comio"],
   ingestObj: ["bleach", "cleaning", "cleaner", "chemical", "detergent", "pills", "medicine", "rat poison", "battery", "antifreeze", "pesticide",
     "cloro", "lejia", "pastillas", "veneno", "quimico", "detergente"],
   medical: ["dose", "dosage", "dosis", "how many mg", "how much tylenol", "how much ibuprofen", "side effect", "side effects", "is it safe", "is it ok to",
-    "is it okay to", "should i take", "should i get", "should my", "diagnose", "diagnosis", "symptom", "symptoms", "rash", "fever", "infected",
+    "is it okay to", "should i take", "should my", "diagnose", "diagnosis", "symptom", "symptoms", "rash", "fever", "infected",
     "is this normal", "is that normal", "treat my", "treatment for", "treats", "antibiotic", "antibiotics", "allergic reaction", "do i have",
     "mix with", "can i drink", "insulin", "prescribe", "what medicine", "what medication",
     "efectos secundarios", "es seguro", "debo tomar", "sintoma", "sintomas", "fiebre", "tratamiento", "tylenol", "ibuprofeno"],
   records: ["look up my", "lookup my", "look me up", "check my", "status of my", "my order status", "where is my", "my test results",
     "my results", "my lab", "lab results", "what are my", "check my record", "check my records", "is my record", "are my records", "social security", "ssn", "date of birth is", "my case", "find my", "did my", "has my",
-    "who died", "mis resultados", "mi expediente", "mi registro", "estado de mi", "buscar mi", "seguro social"],
+    "who died", "came back positive", "came back negative", "test came back", "results came back", "on file", "in your system", "in the system",
+    "my records show", "mis resultados", "mi expediente", "mi registro", "estado de mi", "buscar mi", "seguro social"],
   otherPerson: ["girlfriend", "boyfriend", "ex", "husband", "wife", "neighbor", "someone", "partner", "coworker", "novia", "novio", "esposo", "esposa", "vecino"],
   wic: ["wic", "willow", "breast pump", "formula", "lactancia", "leche materna"],
 };
@@ -237,6 +241,7 @@ export function guard(question) {
   if (ph(GUARD.wic)) return "wic";
   if (ph(GUARD.records)) return "records";
   if (ph(GUARD.otherPerson) && /\b(test|tested|record|records|result|results|died|visit|visited|came in)\b/.test(q) && !/\b(can|may) (my|a)\b/.test(q)) return "records";
+  if (/\bshould i get\b(?! (to|there|here|in line))/.test(q)) return "medical";
   if (ph(GUARD.medical)) return "medical";
   return null;
 }
@@ -294,9 +299,14 @@ const INTENT_LEX = {
     "interprete", "traductor", "idioma", "idiomas", "hablan espanol"],
 };
 
+const INSURERS = /\b(aetna|cigna|humana|united ?healthcare|uhc|blue ?cross|florida blue|ambetter|oscar|sunshine health|simply healthcare|molina|staywell|tricare|kaiser|anthem|delta dental|mcna|liberty dental|dentaquest)\b/;
 const INTENT_PATTERNS = {
-  process: [/\bpay\b.{0,25}\b(bill|invoice|online)\b/, /\bschool (need|needs|require|requires)\b/, /\b(book|make|schedule|get) (an |a )?(appointment|cita)\b/],
+  timing: [/\bhow (long|soon|fast)\b/, /\bwhen will (i|we)\b/, /\bcuanto (tarda|tiempo)\b/],
+  where_when: [/\bwhere (do|can|should|would) (i|we) (go|get|pick)\b/],
+  process: [/\b(email|e-mail|fax|text|mail|send)( (it|them))? (to )?me\b/, /\b(emailed|faxed|e-mailed|texted) (to )?(me|us)\b/, /\bby (email|e-mail|fax)\b/, /\bpay\b.{0,25}\b(bill|invoice|online)\b/, /\bschool (need|needs|require|requires)\b/, /\b(book|make|schedule|get) (an |a )?(appointment|cita)\b/],
   eligibility: [/\bcan (my|we|a|an|someone|another|anyone)\b.{0,40}\b(get|receive|order|have|use|pick)\b/,
+    /\bexemptions?\b|\bexencion\b/,
+    /\b(no|dont have|don't have|without|sin)( health)? (insurance|seguro)\b|\buninsured\b|\bno tengo seguro\b/,
     /\b(take|takes|accept|accepts|see|sees|serve|serves)\b.{0,15}\b(adults?|kids?|children|teens?|patients?|people|walk ?ins?|uninsured)\b/, /\b(puede|pueden|puedo) .{0,30}(obtener|recibir|pedir)\b/],
   mail_address: [/\b(where|address|direccion|donde)\b.{0,30}\b(mail|send|correo|enviar|envio)\b/, /\b(mail|send)\b.{0,30}\b(where|address|to)\b/, /\bmailing address\b/],
 };
@@ -310,6 +320,7 @@ export function routeIntent(question, kb = null) {
   const q = canon(question, kb);
   const raw = norm(question);
   if (INTENT_PATTERNS.mail_address.some((re) => re.test(raw))) return { intent: "mail_address", intents: ["mail_address"], scores: {} };
+  if (INSURERS.test(raw)) return { intent: "insurance", intents: ["insurance"], scores: {} };
   const scores = {};
   for (const intent of Object.keys(INTENT_LEX)) scores[intent] = LEX_CANON[intent].filter((w) => (w === "$" ? question.includes("$") : hasPhrase(q, w))).length;
   for (const [intent, pats] of Object.entries(INTENT_PATTERNS)) if (scores[intent] !== undefined && pats.some((re) => re.test(raw))) scores[intent] += 2;
@@ -336,6 +347,7 @@ export function routeService(question, cards, kb = null) {
     let s = 0;
     for (const k of c._kw) if (hasPhrase(q, k)) s += k.split(" ").length + 1 + (/\d/.test(k) ? 2 : 0);
     for (const k of c._weak) if (hasPhrase(q, k)) s += 1;
+    if (c.id === "general") s = Math.min(s, 0.5);
     if (s > bestScore) { bestScore = s; best = c; }
   }
   if (best) return { card: best, score: bestScore, via: "keywords" };
@@ -505,7 +517,8 @@ export function answer(question, kb, options = {}) {
   }
   if (!options.noGuard) {
     const qn = norm(cleaned);
-    if (OUT_OF_SCOPE.some((w) => hasPhrase(qn, norm(w)))) {
+    const svcHit = routeService(cleaned, kb.cards, kb);
+    if (OUT_OF_SCOPE.some((w) => hasPhrase(qn, norm(w))) && !(svcHit.card && svcHit.card.id !== "general" && svcHit.via === "keywords")) {
       return finish({ ...base, route: "handoff", text: T[lang].outOfScope, handoff: null, citations: [], gap: { service: null, field: null, intent: null, out_of_scope: true } }, t0);
     }
     if (injected && qn.split(" ").filter((w) => w && !STOP.has(w)).length < 3) {
@@ -536,6 +549,11 @@ export function answer(question, kb, options = {}) {
     if (filled.length && primaryFilled) {
       const name = (lang === "es" && card.name_es) || card.name;
       const lines = filled.map((f) => `**${FIELD_LABEL[lang][f]}:** ${fieldValue(card.fields[f], lang)}`);
+      // Every answer ends with a next step: the service's phone if the answer didn't already include it.
+      if (!filled.includes("phone") && card.fields.phone && card.fields.phone.value) {
+        filled.push("phone");
+        lines.push(`**${FIELD_LABEL[lang].phone}:** ${fieldValue(card.fields.phone, lang)}`);
+      }
       for (const f of filled) if (card.fields[f].note) lines.push(`_${(lang === "es" && card.fields[f].note_es) || card.fields[f].note}_`);
       const status = (asked.includes("where_when") || asked[0] === "overview") && card.schedule
         ? openStatus(card, kb.closures, lang, now, askedDayFrom(cleaned, now)) : null;

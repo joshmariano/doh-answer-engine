@@ -150,6 +150,36 @@ def unanswered():
     return out
 
 
+def fix_list(report):
+    """One prioritized, copy-ready list for the web/communications team."""
+    fixes = json.loads((ROOT / "cards" / "fixes.json").read_text())
+    asked = defaultdict(int)
+    for u in report["unanswered"]:
+        if u.get("service"):
+            asked[u["service"]] += 1
+    items = []
+    for c in report["conflicts"]:
+        items.append({"kind": "conflict", "priority": 1, "service": c["service"], "title": c["title"], "why": c["impact"],
+                      "fix": c.get("suggested_fix", ""), "pages": sorted({s["url"] for s in c["sides"]})})
+    for g in report["gaps"]:
+        key = f"{g['card']}.{g['field']}"
+        if key not in fixes:
+            continue
+        items.append({"kind": "gap", "priority": 2 if g["priority"] == "high" else 3, "service": g["service"], "title": f"{g['service']}: add {g['label'].lower()}",
+                      "why": g["why"] + (f" Residents asked this {asked[g['card']]}x in testing." if asked.get(g["card"]) else ""), "fix": fixes[key], "pages": []})
+    for s in report["staleness"]:
+        if s["severity"] in ("high", "medium"):
+            fix = {"broken_link": "Fix or remove the link (the file returns 404).",
+                   "old_document": "Replace with the current version of the form, or confirm it is still current and update the file name.",
+                   "open_ended_closure": "Add dates or an expected reopening, and where to go meanwhile."}.get(s["type"], "Review.")
+            items.append({"kind": s["type"], "priority": 1 if s["severity"] == "high" else 2, "service": "", "title": s["type"].replace("_", " ").capitalize(),
+                          "why": s["detail"], "fix": fix, "pages": [s["url"]]})
+    items.sort(key=lambda x: x["priority"])
+    for i, x in enumerate(items):
+        x["n"] = i + 1
+    return items
+
+
 def main():
     pages = load_pages()
     by_url = {p["url"]: p for p in pages}
@@ -164,6 +194,7 @@ def main():
         "phones": phone_inventory(pages),
         "unanswered": unanswered(),
     }
+    report["fix_list"] = fix_list(report)
     changes = DATA / "changes.json"
     if changes.exists():
         report["changes"] = json.loads(changes.read_text())
@@ -176,7 +207,10 @@ def main():
 def to_md(r):
     L = [f"# DOH-Orange public-page audit", "",
          f"_Generated {r['generated_at']} from {r['crawl']['ok']} public documents. Unofficial prototype; public pages only._", ""]
-    L += ["## Conflicts (same fact, different values)", ""]
+    L += ["## Fix list (priority order, copy-ready)", ""]
+    for x in r.get("fix_list", []):
+        L.append(f"{x['n']}. **{x['title']}** — {x['why']}  \n   _Suggested fix:_ {x['fix']}")
+    L += ["", "## Conflicts (same fact, different values)", ""]
     for c in r["conflicts"]:
         L.append(f"### {c['title']}  ({c['service']})")
         for s in c["sides"]:
