@@ -305,6 +305,7 @@
   "name": "School shot form (DH 680) and exemptions",
   "name_es": "Formulario escolar de vacunas (DH 680) y exenciones",
   "keywords": [
+   "school",
    "dh 680",
    "dh680",
    "680",
@@ -416,6 +417,9 @@
   "name": "Travel vaccines",
   "name_es": "Vacunas para viajes",
   "keywords": [
+   "travel",
+   "traveling",
+   "trip abroad",
    "travel vaccine",
    "travel vaccines",
    "travel shots",
@@ -452,6 +456,12 @@
    "appointment": null,
    "processing_time": null,
    "languages": null
+  },
+  "notice": {
+   "value": "DOH-Orange's Immunization Program does not provide travel or international vaccines. The county page lists ORHS Health Services for Travelers (407-646-6821), DOH-Seminole (407-665-3281) and Passport Health (407-841-9582).",
+   "value_es": "El programa de vacunas de DOH-Orange no ofrece vacunas para viajes. La página del condado indica ORHS Health Services for Travelers (407-646-6821), DOH-Seminole (407-665-3281) y Passport Health (407-841-9582).",
+   "quote": "The Immunization Program does not provide travel and international immunization.",
+   "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/"
   },
   "gap_reasons": {
    "_page": "The adult immunization page says some vaccines 'may be considered for international travel', while the travel page says travel immunization is not provided. Worth one clarifying line."
@@ -1013,6 +1023,11 @@
   "area": "clinic_services",
   "name": "Medical records copies (including form 687)",
   "name_es": "Copias de expedientes médicos (incluido el formulario 687)",
+  "weak_keywords": [
+   "records",
+   "record",
+   "fax"
+  ],
   "keywords": [
    "medical records",
    "medical record",

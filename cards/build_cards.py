@@ -159,7 +159,7 @@ cards = [
   {
     "id": "school_immunization_form", "area": "immunizations",
     "name": "School shot form (DH 680) and exemptions", "name_es": "Formulario escolar de vacunas (DH 680) y exenciones",
-    "keywords": ["dh 680", "dh680", "680", "school shot", "school shots", "school form", "school immunization", "school enrollment", "enroll", "kindergarten",
+    "keywords": ["school", "dh 680", "dh680", "680", "school shot", "school shots", "school form", "school immunization", "school enrollment", "enroll", "kindergarten",
                  "school entry", "back to school", "exemption", "religious exemption", "dh 681", "681", "school-age", "school age", "school physical",
                  "formulario escolar", "escuela", "exencion", "matricula"],
     "fields": {
@@ -192,7 +192,7 @@ cards = [
   {
     "id": "travel_vaccines", "area": "immunizations",
     "name": "Travel vaccines", "name_es": "Vacunas para viajes",
-    "keywords": ["travel vaccine", "travel vaccines", "travel shots", "yellow fever", "typhoid", "international travel", "traveling abroad", "vacunas para viaje", "viaje"],
+    "keywords": ["travel", "traveling", "trip abroad", "travel vaccine", "travel vaccines", "travel shots", "yellow fever", "typhoid", "international travel", "traveling abroad", "vacunas para viaje", "viaje"],
     "fields": {
       "eligibility": F("DOH-Orange's Immunization Program does not provide travel and international immunizations. Options listed: ORHS Health Services for Travelers (407-646-6821), DOH-Seminole (407-665-3281), Passport Health (407-841-9582).",
                        "The Immunization Program does not provide travel and international immunization.", TRAVEL,
@@ -202,6 +202,9 @@ cards = [
                   "Comuníquese con uno de los proveedores indicados; los servicios de viaje son solo con cita."),
       "fee": GAP, "documents": GAP, "location": GAP, "hours": GAP, "appointment": GAP, "processing_time": GAP, "languages": GAP,
     },
+    "notice": F("DOH-Orange's Immunization Program does not provide travel or international vaccines. The county page lists ORHS Health Services for Travelers (407-646-6821), DOH-Seminole (407-665-3281) and Passport Health (407-841-9582).",
+                "The Immunization Program does not provide travel and international immunization.", TRAVEL,
+                "El programa de vacunas de DOH-Orange no ofrece vacunas para viajes. La página del condado indica ORHS Health Services for Travelers (407-646-6821), DOH-Seminole (407-665-3281) y Passport Health (407-841-9582)."),
     "gap_reasons": {"_page": "The adult immunization page says some vaccines 'may be considered for international travel', while the travel page says travel immunization is not provided. Worth one clarifying line."},
     "handoff": {"office": "Immunization Clinic", "phone": "407-723-5004", "url": TRAVEL},
   },
@@ -371,6 +374,7 @@ cards = [
   {
     "id": "medical_records", "area": "clinic_services",
     "name": "Medical records copies (including form 687)", "name_es": "Copias de expedientes médicos (incluido el formulario 687)",
+    "weak_keywords": ["records", "record", "fax"],
     "keywords": ["medical records", "medical record", "copy of records", "copies of records", "687", "dh3203", "health information management",
                  "expediente medico", "expedientes medicos", "copia de expediente"],
     "fields": {

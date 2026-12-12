@@ -26,7 +26,7 @@ def main():
     ok = bad = gaps = 0
     report = []
     for c in cards:
-        for field, f in c["fields"].items():
+        for field, f in list(c["fields"].items()) + ([("notice", c["notice"])] if c.get("notice") else []):
             if not f:
                 gaps += 1
                 continue

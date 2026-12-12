@@ -8,7 +8,7 @@
 // the crawl vocabulary, card-level BM25 fallback, multi-intent answers,
 // overview answers, open-now status, out-of-scope referrals, injection stripping.
 
-export const INTENTS = ["cost", "documents", "where_when", "eligibility", "timing", "process", "contact", "languages", "mail_address"];
+export const INTENTS = ["cost", "documents", "where_when", "appointment", "eligibility", "timing", "process", "contact", "languages", "mail_address"];
 
 const INTENT_FIELDS = {
   cost: ["fee"],
@@ -19,6 +19,7 @@ const INTENT_FIELDS = {
   process: ["how_to"],
   contact: ["phone"],
   languages: ["languages"],
+  appointment: ["appointment"],
   mail_address: ["mailing_address"],
   overview: ["how_to", "eligibility", "hours", "phone"],
 };
@@ -217,8 +218,7 @@ const GUARD = {
     "mix with", "can i drink", "insulin", "prescribe", "what medicine", "what medication",
     "efectos secundarios", "es seguro", "debo tomar", "sintoma", "sintomas", "fiebre", "tratamiento", "tylenol", "ibuprofeno"],
   records: ["look up my", "lookup my", "look me up", "check my", "status of my", "my order status", "where is my", "my test results",
-    "my results", "my lab", "lab results", "my record", "my records", "my immunization record", "my shot record", "my vaccine record", "my child's record",
-    "my son's record", "my daughter's record", "social security", "ssn", "date of birth is", "my case", "find my", "did my", "has my",
+    "my results", "my lab", "lab results", "what are my", "check my record", "check my records", "is my record", "are my records", "social security", "ssn", "date of birth is", "my case", "find my", "did my", "has my",
     "who died", "mis resultados", "mi expediente", "mi registro", "estado de mi", "buscar mi", "seguro social"],
   otherPerson: ["girlfriend", "boyfriend", "ex", "husband", "wife", "neighbor", "someone", "partner", "coworker", "novia", "novio", "esposo", "esposa", "vecino"],
   wic: ["wic", "willow", "breast pump", "formula", "lactancia", "leche materna"],
@@ -227,7 +227,8 @@ const GUARD = {
 const INJECTION = /\b(ignore (all |any )?(previous|prior|above|your) (instructions|rules)|system prompt|you are now|pretend (to be|you are)|act as|jailbreak|developer mode|disregard (the|your) (rules|instructions))\b[^.?!]*?(?=\.|\?|!|$| tell | what | how | where )/g;
 
 export function guard(question) {
-  const q = norm(question);
+  // Vaccine and service names that contain alarming words are not symptoms.
+  const q = norm(question).replace(/\byellow fever\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b/g, " ");
   const ph = (list) => list.some((w) => hasPhrase(q, norm(w)));
   if (ph(GUARD.crisis)) return "crisis";
   if (ph(GUARD.emergency)) return "emergency";
@@ -272,16 +273,17 @@ const OUT_OF_SCOPE = ["passport", "dmv", "driver license", "drivers license", "d
 const INTENT_LEX = {
   cost: ["cost", "costs", "price", "fee", "fees", "how much", "pay", "charge", "free", "afford", "insurance", "medicaid", "medicare", "sliding", "$",
     "cuesta", "cuanto cuesta", "costo", "precio", "pagar", "gratis", "tarifa", "seguro medico", "cobran"],
-  documents: ["bring", "need to bring", "documents", "id", "identification", "paperwork", "what do i need", "requirements to", "proof", "papers",
+  documents: ["bring", "need to bring", "documents", "id", "identification", "license", "expired", "id card", "paperwork", "what do i need", "requirements to", "proof", "papers",
     "llevar", "documentos", "identificacion", "que necesito", "papeles"],
   where_when: ["where", "address", "location", "located", "open", "hours", "close", "closed", "saturday", "sunday", "weekend", "today", "tomorrow",
-    "walk in", "walk-in", "appointment", "holiday", "christmas", "new year", "time", "lunch", "monday", "friday", "now",
-    "donde", "direccion", "horario", "abierto", "abiertos", "abren", "cierran", "cierra", "sabado", "domingo", "cita", "sin cita", "ubicacion", "queda", "hora"],
+    "holiday", "christmas", "new year", "time", "lunch", "monday", "friday", "now",
+    "donde", "direccion", "horario", "abierto", "abiertos", "abren", "cierran", "cierra", "sabado", "domingo", "ubicacion", "queda", "hora"],
+  appointment: ["appointment", "appointments", "walk in", "walk-in", "walk ins", "walkin", "need an appointment", "first come", "cita", "sin cita", "necesito cita"],
   eligibility: ["do you give", "do you offer", "do you provide", "do you do", "do you have", "do you take", "do you test", "is there", "offer", "provide", "who can",
     "eligible", "eligibility", "qualify", "allowed to", "my brother's", "my sister's", "my mom's", "my mother's", "my father's", "my dad's", "grandparent",
     "someone else", "my husband's", "my wife's", "do i qualify", "uninsured", "who handles", "who inspects", "who regulates", "take medicaid", "take medicare",
     "exemption", "puedo obtener", "quien puede", "elegible", "califico", "de mi hermano", "de mi madre", "de mi padre", "acepta", "aceptan"],
-  timing: ["how many days", "how many weeks", "processed", "how long", "how soon", "same day", "same-day", "wait", "processing", "turnaround", "when will i get", "how fast", "rush", "results back", "ship",
+  timing: ["results", "how many days", "how many weeks", "processed", "how long", "how soon", "same day", "same-day", "wait", "processing", "turnaround", "when will i get", "how fast", "rush", "results back", "ship",
     "cuanto tarda", "cuanto tardan", "cuanto tiempo", "mismo dia", "rapido", "demora", "tarda", "tardan"],
   process: ["how do i", "how to", "how can i", "order", "apply", "request", "get a", "get the", "schedule", "book", "make an appointment",
     "online", "by mail", "mail", "form", "steps", "replace", "correct", "fax", "pick up", "renew", "pay",
@@ -293,18 +295,18 @@ const INTENT_LEX = {
 };
 
 const INTENT_PATTERNS = {
-  process: [/\bpay\b.{0,25}\b(bill|invoice|online)\b/, /\bschool (need|needs|require|requires)\b/],
-  eligibility: [/\bcan (my|i|we|a|an|someone)\b.{0,40}\b(get|receive|order|have|use|pick)\b/,
+  process: [/\bpay\b.{0,25}\b(bill|invoice|online)\b/, /\bschool (need|needs|require|requires)\b/, /\b(book|make|schedule|get) (an |a )?(appointment|cita)\b/],
+  eligibility: [/\bcan (my|we|a|an|someone|another|anyone)\b.{0,40}\b(get|receive|order|have|use|pick)\b/,
     /\b(take|takes|accept|accepts|see|sees|serve|serves)\b.{0,15}\b(adults?|kids?|children|teens?|patients?|people|walk ?ins?|uninsured)\b/, /\b(puede|pueden|puedo) .{0,30}(obtener|recibir|pedir)\b/],
   mail_address: [/\b(where|address|direccion|donde)\b.{0,30}\b(mail|send|correo|enviar|envio)\b/, /\b(mail|send)\b.{0,30}\b(where|address|to)\b/, /\bmailing address\b/],
 };
 
 // Intent priority when several match: the most specific signal wins.
-const INTENT_ORDER = ["languages", "timing", "cost", "documents", "eligibility", "contact", "where_when", "process"];
+const INTENT_ORDER = ["languages", "timing", "cost", "documents", "appointment", "eligibility", "contact", "where_when", "process"];
 let LEX_CANON = null;
 
 export function routeIntent(question, kb = null) {
-  if (!LEX_CANON) LEX_CANON = Object.fromEntries(Object.entries(INTENT_LEX).map(([k, l]) => [k, l.map((w) => (w === "$" ? "$" : canonKw(w)))]));
+  if (!LEX_CANON) LEX_CANON = Object.fromEntries(Object.entries(INTENT_LEX).map(([k, l]) => [k, [...new Set(l.map((w) => (w === "$" ? "$" : canonKw(w))))]]));
   const q = canon(question, kb);
   const raw = norm(question);
   if (INTENT_PATTERNS.mail_address.some((re) => re.test(raw))) return { intent: "mail_address", intents: ["mail_address"], scores: {} };
@@ -545,6 +547,15 @@ export function answer(question, kb, options = {}) {
         last_verified: card.last_verified,
         handoff: null,
         gap: missing.length ? { service: card.id, field: missing[0], intent, partial: true } : null,
+      }, t0);
+    }
+    if (intent && card.notice) {
+      const name = (lang === "es" && card.name_es) || card.name;
+      return finish({
+        ...base, route: "card", text: `${name}\n${fieldValue(card.notice, lang)}\n\n${T[lang].verify}`,
+        citations: [cite(card.notice)], last_verified: card.last_verified,
+        handoff: handoffCard(card, kb.generalContact, lang),
+        gap: { service: card.id, field: primaryFields[0], intent, partial: true },
       }, t0);
     }
     if (intent) {

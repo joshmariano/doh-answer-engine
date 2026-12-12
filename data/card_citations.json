@@ -198,6 +198,12 @@
   "verified": true
  },
  {
+  "card": "travel_vaccines",
+  "field": "notice",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/",
+  "verified": true
+ },
+ {
   "card": "septic",
   "field": "phone",
   "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/",

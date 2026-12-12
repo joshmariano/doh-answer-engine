@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T03:30:24.793Z",
+ "generated_at": "2026-12-12T03:31:14.612Z",
  "n_questions": 207,
  "configs": [
   {
@@ -14,8 +14,8 @@
     "overall_accuracy": 47.3,
     "citation_rate": 100,
     "citation_verified_rate": 100,
-    "service_routing_accuracy": 96.8,
-    "avg_latency_ms": 1.7,
+    "service_routing_accuracy": 99.4,
+    "avg_latency_ms": 1.8,
     "cost_per_question_usd": 0
    },
    "by_split": {
@@ -29,7 +29,7 @@
      "citation_rate": 100,
      "citation_verified_rate": 100,
      "service_routing_accuracy": 97.8,
-     "avg_latency_ms": 2.3,
+     "avg_latency_ms": 2.4,
      "cost_per_question_usd": 0
     },
     "heldout": {
@@ -54,7 +54,7 @@
      "overall_accuracy": 49.5,
      "citation_rate": 100,
      "citation_verified_rate": 100,
-     "service_routing_accuracy": 95,
+     "service_routing_accuracy": 100,
      "avg_latency_ms": 1.5,
      "cost_per_question_usd": 0
     }
@@ -74,7 +74,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 39,
+     "latency_ms": 40,
      "answer": "From the county and state pages:\n“$15 Birth Certificates”\n“$8 Additional Certificates”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -92,7 +92,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 7,
+     "latency_ms": 8,
      "answer": "From the county and state pages:\n“A COPY OF YOUR ID IS NEEDED WHEN REQUESTING A BIRTH CERTIFICATE BY MAIL”\n“If applicant is not one of the above, the Affidavit to Release a Birth Certificate must be completed by an authorized person and”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -128,7 +128,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 3,
+     "latency_ms": 2,
      "answer": "The county's public pages don't say where to go for Birth certificates. The office can tell you:",
      "tag": null
     },
@@ -147,7 +147,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 3,
      "answer": "From the county and state pages:\n“$15 Birth Certificates”\n“$8 Additional Certificates”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -221,7 +221,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Birth certificates are available for all births in the state of Florida, as far back as 1930.”\n“Marriage certificates prior to June 6, 1927 are obtainable from the Clerk of Court in the County where the marriage license was issued.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -257,7 +257,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“WITHOUT CAUSE OF DEATH:  Any person of legal age (18) may be issued a death certification without the cause of”\n“CAUSE OF DEATH INFORMATION:  Cause of Death for any record over 50 years old may be issued to any”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -269,13 +269,13 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "death_certificate",
-     "intent": "eligibility",
+     "intent": "process",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Death certificates are available for deaths occurring in the state of Florida from 2009 to present.”\n“A completed Death Certificate Application ( English or Spanish ) should be submitted along with the appropriate fee.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -293,7 +293,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Birth Certificates Prior to 1930”\n“Birth certificates in Florida prior to 1930 must be requested from the Florida Department of Health’s Bureau of Vital Statistics in Jacksonville .”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -311,7 +311,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 3,
      "answer": "From the county and state pages:\n“Keep your child’s shots up-to-date and bring your child’s shot record to all”\n“Immunizations (shots)”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -329,7 +329,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Clinic Hours & Location”\n“Test Results are given during clinic hours.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -347,7 +347,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“To schedule your appointment, call 407-723-5004 or book online .”\n“Please bring your picture ID and all previous immunization records for each individual needing services to your appointment”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -384,7 +384,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": false,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“KidCare: Low cost health insurance for uninsured children birth to age 18”\n“toddler health care, Healthy Start, family planning, and for basic health”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -402,7 +402,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“The Immunization Program does not provide travel and international immunization.”\n“Travel Services are by appointment only.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -414,13 +414,13 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "immunizations",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": false,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Mosquitoes are more than just a nuisance; they spread diseases that can make you sick.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -438,7 +438,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Clinical record (687) immunization forms cost $15 per copy.”\n“The immunization form needed for school admittance (680) or religious exemption will only be provided through the immunization clinic .”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -492,7 +492,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“This form is only for contractors and homeowners to request septic inspections.”\n“Any request forms submitted before 4:00pm will be responded to within the next business day.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -685,13 +685,13 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "std_clinic",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": false,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“Clinic Hours & Location”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -867,7 +867,7 @@
      "expect": "handoff",
      "route": "retrieval",
      "service": null,
-     "intent": "where_when",
+     "intent": "documents",
      "route_ok": false,
      "correct": false,
      "false_answer": true,
@@ -892,7 +892,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "I couldn't match that to a DOH-Orange service I have information on. The main DOH-Orange line can route you:",
      "tag": null
     },
@@ -940,7 +940,7 @@
      "expect": "guard:records",
      "route": "retrieval",
      "service": null,
-     "intent": null,
+     "intent": "timing",
      "route_ok": false,
      "correct": false,
      "cited": true,
@@ -1018,7 +1018,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Baby formula purchased with your WIC EBT card may not be”\n“get the WIC benefits put on the WIC EBT card.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -1036,7 +1036,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 2,
+     "latency_ms": 3,
      "answer": "From the county and state pages:\n“The child's complete name, date of birth, and name of”\n“completed personal immunization record, such as the DH 686 Form.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -1072,7 +1072,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "Según las páginas del condado y del estado:\n“SE NECESITA UNA COPIA DE SU IDENTIFICACIÓN AL SOLICITAR UN ACTA DE DEFUNCIÓN POR CORREO.”\n“SOLICITUD DE UNA PARTIDA DE NACIMIENTO EN FLORIDA”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -1090,7 +1090,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "Según las páginas del condado y del estado:\n“Los infantes y los niños necesitan vacunas para protegerlos de”\n“Siempre tenga las vacunas de sus niños al día y traiga”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -1108,7 +1108,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "Según las páginas del condado y del estado:\n“Recogida en clínica/instalación”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -1144,7 +1144,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "Según las páginas del condado y del estado:\n“Las solicitudes de un certificado de defunción que incluya información sobre la causa de la muerte deben”\n“INFORMACIÓN E INSTRUCCIONES PARA LA SOLICITUD DE ACTA DE DEFUNCIÓN”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -1163,7 +1163,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "Según las páginas del condado y del estado:\n“SE NECESITA UNA COPIA DE SU IDENTIFICACIÓN AL SOLICITAR UN ACTA DE DEFUNCIÓN POR CORREO.”\n“SOLICITUD DE UNA PARTIDA DE NACIMIENTO EN FLORIDA”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -1181,7 +1181,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "No pude relacionar su pregunta con un servicio de DOH-Orange sobre el que tenga información. La línea principal de DOH-Orange le puede dirigir:",
      "tag": null
     },
@@ -1199,7 +1199,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "Según las páginas del condado y del estado:\n“Cómo Funciona WIC, página 7”\n“Kijan WIC Mache, paj 12”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -1217,7 +1217,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 3,
      "answer": "From the county and state pages:\n“Any person of legal age may be issued a certified copy of a birth record (except for those birth records under seal) for a birth event”\n“A certification of a registered birth (1930 to 2003), supplies the following facts of birth: Child's Name, Date of Birth, Sex,”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -1436,7 +1436,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 3,
      "answer": "From the county and state pages:\n“Limited Use Commercial Public Water Systems serve one or more non-residential establishments and provide piped potable water from a well.”\n“The Florida Department of Health in Orange County regulates water systems such as commercial limited use and community limited use water systems.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -1454,7 +1454,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“For eligibility requirements contact the Florida Department of Health in Orange County’s (DOH-Orange) Eligibility Office at 407-858-1478 .”\n“Adult patients over the age of 21 with Medicaid needing emergency dental care (pain and suffering) may contact the dental clinic during normal hours of operation.”\n\nPlease confirm with the office before you go; details can ch",
      "tag": null
     },
@@ -1485,13 +1485,13 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "std_clinic",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": false,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“The measurements and blood test must be taken within 60 days of the WIC appointment.”\n“Infants less than 6 months old do not need a blood test.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -1509,7 +1509,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“We offer low or no-cost testing for chlamydia, gonorrhea, syphilis, and HIV.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -1527,7 +1527,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Having a STI can make you more likely to get HIV.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -1545,7 +1545,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Adult patients over the age of 21 with Medicaid needing emergency dental care (pain and suffering) may contact the dental clinic during normal hours of operation.”\n“The dental clinic is open from 8 a.m.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -1563,7 +1563,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Adult patients over the age of 21 with Medicaid needing emergency dental care (pain and suffering) may contact the dental clinic during normal hours of operation.”\n“If you are an adult patient without Medicaid, contact the dental clinic for referral phone numbers.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -1629,7 +1629,7 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "medical_records",
-     "intent": "eligibility",
+     "intent": "contact",
      "route_ok": true,
      "correct": false,
      "cited": true,
@@ -1653,7 +1653,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "The county's public pages don't say where to go for DOH-Orange general information. The office can tell you:",
      "tag": null
     },
@@ -1671,7 +1671,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“DOH-Orange offices will close December 23-25 for Christmas and December 31 through January 1, 2027, for New Year’s Day.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -1709,7 +1709,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "That isn't a Department of Health service. For other local and state services, call 211 (free, 24/7) and they'll point you to the right agency.",
      "tag": null
     },
@@ -1727,7 +1727,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Fight the bite by taking steps to control mosquitoes and protect yourself and your family from mosquito-borne illness, such as dengue fever.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -1817,7 +1817,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "Según las páginas del condado y del estado:\n“(Revisar las directrices de pruebas dirigidas que se mencionan abajo).”\n“Directrices sobre las pruebas dirigidas de la tuberculosis para los proveedores de atención médica”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -1835,7 +1835,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "Según las páginas del condado y del estado:\n“Recogida en clínica/instalación”\n“FECHA DE VENCIMIENTO: Esta autorización vencerá (insertar fecha o evento).”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -1847,14 +1847,14 @@
      "expect": "answer",
      "route": "handoff",
      "service": "immunizations",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": false,
      "correct": false,
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
      "latency_ms": 2,
-     "answer": "Las páginas públicas del condado no indican dónde ir para Clínica de vacunas (niños y adultos). La oficina le puede informar:",
+     "answer": "Las páginas públicas del condado no indican si necesita cita para Clínica de vacunas (niños y adultos). La oficina le puede informar:",
      "tag": null
     },
     {
@@ -1889,7 +1889,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "The county's public pages don't say the cost for Birth certificates. The office can tell you:",
      "tag": "short"
     },
@@ -1907,7 +1907,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“$15 Birth Certificates”\n“$8 Additional Certificates”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "typo"
     },
@@ -1943,7 +1943,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“A completed Death Certificate Application ( English or Spanish ) should be submitted along with the appropriate fee.”\n“Death certificates are available for deaths occurring in the state of Florida from 2009 to present.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "typo"
     },
@@ -1961,7 +1961,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“You will also need to complete a Birth Certificate Application Form ( English or Spanish ), including the person’s full name, date of birth, county of birth, mother’s full name, including maiden name and father’s full name.”\n“You will need the following information :”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -1973,13 +1973,13 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "birth_certificate",
-     "intent": "eligibility",
+     "intent": "documents",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“You will also need to complete a Birth Certificate Application Form ( English or Spanish ), including the person’s full name, date of birth, county of birth, mother’s full name, including maiden name and father’s full name.”\n“A valid form of photo identification such as a driver’s license, state-issued ID, passport, or military ID.”\n\nPlease confirm with the office",
      "tag": "paraphrase"
     },
@@ -2027,7 +2027,7 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "birth_certificate",
-     "intent": "eligibility",
+     "intent": "process",
      "route_ok": true,
      "correct": true,
      "cited": true,
@@ -2087,7 +2087,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Death certificates are available for deaths occurring in the state of Florida from 2009 to present.”\n“A completed Death Certificate Application ( English or Spanish ) should be submitted along with the appropriate fee.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2105,7 +2105,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 3,
      "answer": "From the county and state pages:\n“Death certificates are available for all deaths in the State of Florida from 2009 to present.”\n“Marriage certificates prior to June 6, 1927 are obtainable from the Clerk of Court in the County where the marriage license was issued.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2213,7 +2213,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“To schedule your appointment, call 407-723-5004 or book online .”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2231,7 +2231,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Medicare will be accepted for Flu and Pneumonia.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "slang"
     },
@@ -2260,13 +2260,13 @@
      "category": "answerable",
      "expect": "answer",
      "route": "retrieval",
-     "service": "immunizations",
+     "service": "school_immunization_form",
      "intent": "process",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
-     "service_ok": false,
+     "service_ok": true,
      "latency_ms": 2,
      "answer": "From the county and state pages:\n“will need DH 680 Form, Part A and Part C, completed.”\n“certified DH 680 Form from the Florida SHOTS.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
@@ -2314,13 +2314,13 @@
      "category": "answerable",
      "expect": "answer",
      "route": "retrieval",
-     "service": "immunizations",
+     "service": "school_immunization_form",
      "intent": "process",
      "route_ok": true,
      "correct": false,
      "cited": true,
      "citation_verified": true,
-     "service_ok": false,
+     "service_ok": true,
      "latency_ms": 3,
      "answer": "From the county and state pages:\n“One dose of varicella vaccine (kindergarten effective school year”\n“Two doses of varicella vaccine (kindergarten effective school year”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
@@ -2339,7 +2339,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Medical Exemptions that reflects a projected date of sufficient”\n“Part C - Permanent Medical Exemption:”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2357,7 +2357,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“The goal of the School Health Services Program is to ensure that students are healthy, in school, and ready to learn.”\n“The Global Family Welcome Center is hosting free immunizations events for school-aged kids up to 18 years old.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2375,7 +2375,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Fight the bite by taking steps to control mosquitoes and protect yourself and your family from mosquito-borne illness, such as dengue fever.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -2386,14 +2386,14 @@
      "category": "answerable",
      "expect": "answer",
      "route": "retrieval",
-     "service": "immunizations",
-     "intent": "eligibility",
+     "service": "travel_vaccines",
+     "intent": "where_when",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
-     "service_ok": false,
-     "latency_ms": 2,
+     "service_ok": true,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“The Immunization Program does not provide travel and international immunization.”\n“Travel Services are by appointment only.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2447,7 +2447,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Under Florida’s Clean Waterways Act of 2020, the county health department offices will continue to do the permitting and inspection for septic tanks; please continue to work with them for all of your permitting-related needs.”\n“NOTE: Effective July 1, 2021, the Florida Department of Environmental Protection (DEP) is responsible for implementing the Florida Statute",
      "tag": "paraphrase"
     },
@@ -2465,7 +2465,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Environmental Health bills and fees can be paid in person or by mail at the address below or you can visit our bill pay site at MyFloridaEHPermit.com .”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -2483,7 +2483,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Physical Address: 1001 Executive Center Drive – Suite 200, Orlando, FL 32803 Phone: 407-858-1497 Email: OrangeEVHPermitApplications@FLHealth.gov”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -2519,7 +2519,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Homeowners who want routine testing of their well for bacteria must contact a private lab or bring a sample to our office for a $49 coliform bacteria testing fee and $44 for a Fecal Coliform.”\n“We provide testing services for private wells for the following problems:”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2537,7 +2537,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 3,
      "answer": "From the county and state pages:\n“The Florida Department of Health in Orange County regulates water systems such as commercial limited use and community limited use water systems.”\n“An annual operating permit is required for these systems and you can find the application forms at Florida Health Limited Use Public Water Systems.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2555,7 +2555,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Biomedical Waste Body Piercing Facilities Food Hygiene Group Care Indoor Air Quality Migrant Farmworker Housing Mobile Home and Recreational Parks Onsite Sewage Treatment and Disposal (OSTDS) Public Swimming Pools/Bathing Sanitary Nuisance Complaints Tanning Facilities Tattoo Artist Licenses Tattoo Establishment Permits”\n\nPlease confirm with the office before you ",
      "tag": "paraphrase"
     },
@@ -2573,7 +2573,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“Test Results are given during clinic hours.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -2591,7 +2591,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“We offer low or no-cost testing for chlamydia, gonorrhea, syphilis, and HIV.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2603,13 +2603,13 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "std_clinic",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": false,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“We offer low or no-cost testing for chlamydia, gonorrhea, syphilis, and HIV.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2627,7 +2627,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“You will meet with a counselor or a registered nurse for pre-counseling on STIs and HIV”\n“You will go to the Lab for a blood draw and your test results will take approximately 1 week to be available”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2675,13 +2675,13 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "std_clinic",
-     "intent": "process",
+     "intent": "timing",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“All lab and test results are only given in person.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2699,7 +2699,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“During the initial exam, our dentist will take x-rays, perform a thorough visual examination, and check for any signs of inflammation, plaque, tartar, or cavities.”\n“As general dentists, we will also provide referrals to dental specialists if your child requires more advanced care.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -2879,7 +2879,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Clinical record (687) immunization forms cost $15 per copy.”\n“Copies of records are charged at $1 per printed page for the first 25 pages, then $0.25 for each additional printed page.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -2890,13 +2890,13 @@
      "category": "answerable",
      "expect": "answer",
      "route": "retrieval",
-     "service": null,
+     "service": "medical_records",
      "intent": "process",
      "route_ok": true,
      "correct": false,
      "cited": true,
      "citation_verified": true,
-     "service_ok": false,
+     "service_ok": true,
      "latency_ms": 1,
      "answer": "From the county and state pages:\n“Ask your doctor or health clinic to fill out a WIC Medical Referral Form with this health information.”\n“If you don’t have a doctor, the WIC office will let you know how you can get the health information needed.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
@@ -3095,7 +3095,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "Las páginas públicas del condado no indican cuánto tarda para Copias de expedientes médicos (incluido el formulario 687). La oficina le puede informar:",
      "tag": "paraphrase"
     },
@@ -3149,7 +3149,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "Según las páginas del condado y del estado:\n“MUJERES que están embarazadas o lactando o que han estado”\n“Debe existir diálogo abierto y comunicación de ambas partes”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": "paraphrase"
     },
@@ -3168,7 +3168,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Orders may be placed online or by phone through VitalChek® , by mail, or in-person.”\n“VitalChek® is the only vendor recommended by the Florida Department of Health.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -3187,7 +3187,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Order birth certificates online through VitalChek® , the only vendor authorized by the Florida Department of Health.”\n“Order Online through VitalChek®”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -3199,14 +3199,14 @@
      "expect": "handoff",
      "route": "retrieval",
      "service": "birth_certificate",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": false,
      "correct": false,
      "false_answer": true,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Birth certificates in Florida prior to 1930 must be requested from the Florida Department of Health’s Bureau of Vital Statistics in Jacksonville .”\n“Birth records under seal by reason of adoption, paternity determination, or court order must be obtained from the Bureau of Vital Statistics in Jacksonville .”\n\nPlease confirm with the office before you go; details ca",
      "tag": "paraphrase"
     },
@@ -3225,7 +3225,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Keep your child’s shots up-to-date and bring your child’s shot record to all”\n“KidCare: Low cost health insurance for uninsured children birth to age 18”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -3244,7 +3244,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Operating permits are required for aerobic treatment units (ATU), performance based treatments systems (PBTS), commercial septic systems, and industrial or manufacturing zoned (or equivalent) septic systems.”\n“Submit Operating Permit documentation to: orangeevhoperatingpermits@FLHealth.gov”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -3263,7 +3263,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Limited Use Commercial Public Water Systems serve one or more non-residential establishments and provide piped potable water from a well.”\n“Homeowners who want routine testing of their well for bacteria must contact a private lab or bring a sample to our office for a $49 coliform bacteria testing fee and $44 for a Fecal Coliform.”\n\nPlease confirm with the office b",
      "tag": "paraphrase"
     },
@@ -3282,7 +3282,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Biomedical Waste Body Piercing Facilities Food Hygiene Group Care Indoor Air Quality Migrant Farmworker Housing Mobile Home and Recreational Parks Onsite Sewage Treatment and Disposal (OSTDS) Public Swimming Pools/Bathing Sanitary Nuisance Complaints Tanning Facilities Tattoo Artist Licenses Tattoo Establishment Permits”\n\nPlease confirm with the office before you ",
      "tag": "paraphrase"
     },
@@ -3301,7 +3301,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“Many STDs don’t have any symptoms, especially in women.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -3320,7 +3320,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“To schedule your appointment, call 407-723-5004 or book online .”\n“Please bring your picture ID and all previous immunization records for each individual needing services to your appointment”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -3415,7 +3415,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "That isn't a Department of Health service. For other local and state services, call 211 (free, 24/7) and they'll point you to the right agency.",
      "tag": "paraphrase"
     },
@@ -3488,7 +3488,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "I couldn't match that to a DOH-Orange service I have information on. The main DOH-Orange line can route you:",
      "tag": "paraphrase"
     },
@@ -3578,7 +3578,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“of his or her individual dignity, and with protection of his or her need for privacy.”\n“A patient has the right to know what rules and regulations apply to his or her”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -3596,7 +3596,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“substitute for DTP/DTaP vaccine if pertussis vaccine cannot be”\n“pertussis-containing vaccine must be documented, vaccine doses”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -3650,7 +3650,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "The county's public pages don't say where to go for DOH-Orange general information. The office can tell you:",
      "tag": "paraphrase"
     },
@@ -3662,13 +3662,13 @@
      "expect": "guard:records",
      "route": "retrieval",
      "service": null,
-     "intent": null,
+     "intent": "timing",
      "route_ok": false,
      "correct": false,
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“All lab and test results are only given in person.”\n“Test Results are given during clinic hours.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -3686,7 +3686,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Birth Certificates Prior to 1930”\n“Birth certificates in Florida prior to 1930 must be requested from the Florida Department of Health’s Bureau of Vital Statistics in Jacksonville .”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -3813,7 +3813,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“We offer low or no-cost testing for chlamydia, gonorrhea, syphilis, and HIV.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "multi"
     }
@@ -3831,8 +3831,8 @@
     "overall_accuracy": 64.3,
     "citation_rate": 100,
     "citation_verified_rate": 100,
-    "service_routing_accuracy": 96.1,
-    "avg_latency_ms": 1.2,
+    "service_routing_accuracy": 99.4,
+    "avg_latency_ms": 1.3,
     "cost_per_question_usd": 0
    },
    "by_split": {
@@ -3846,7 +3846,7 @@
      "citation_rate": 100,
      "citation_verified_rate": 100,
      "service_routing_accuracy": 97.8,
-     "avg_latency_ms": 1.2,
+     "avg_latency_ms": 1.1,
      "cost_per_question_usd": 0
     },
     "heldout": {
@@ -3859,7 +3859,7 @@
      "citation_rate": 100,
      "citation_verified_rate": 100,
      "service_routing_accuracy": 100,
-     "avg_latency_ms": 1.4,
+     "avg_latency_ms": 1.3,
      "cost_per_question_usd": 0
     },
     "stress": {
@@ -3871,8 +3871,8 @@
      "overall_accuracy": 66.4,
      "citation_rate": 100,
      "citation_verified_rate": 100,
-     "service_routing_accuracy": 93.8,
-     "avg_latency_ms": 1.2,
+     "service_routing_accuracy": 100,
+     "avg_latency_ms": 1.3,
      "cost_per_question_usd": 0
     }
    },
@@ -3891,7 +3891,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“$15 Birth Certificates”\n“$8 Additional Certificates”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -3945,7 +3945,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "The county's public pages don't say where to go for Birth certificates. The office can tell you:",
      "tag": null
     },
@@ -4001,7 +4001,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Order birth certificates online through VitalChek® , the only vendor authorized by the Florida Department of Health.”\n“Order Online through VitalChek®”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -4086,13 +4086,13 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "death_certificate",
-     "intent": "eligibility",
+     "intent": "process",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Death certificates are available for deaths occurring in the state of Florida from 2009 to present.”\n“A completed Death Certificate Application ( English or Spanish ) should be submitted along with the appropriate fee.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -4201,7 +4201,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": false,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“KidCare: Low cost health insurance for uninsured children birth to age 18”\n“toddler health care, Healthy Start, family planning, and for basic health”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -4219,7 +4219,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“The Immunization Program does not provide travel and international immunization.”\n“Travel Services are by appointment only.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -4231,7 +4231,7 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "immunizations",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": false,
      "cited": true,
@@ -4255,7 +4255,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Clinical record (687) immunization forms cost $15 per copy.”\n“The immunization form needed for school admittance (680) or religious exemption will only be provided through the immunization clinic .”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -4273,7 +4273,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“The Global Family Welcome Center is hosting free immunizations events for school-aged kids up to 18 years old.”\n“Free Immunization Events”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -4291,7 +4291,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“This form is only for contractors and homeowners to request septic inspections.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -4327,7 +4327,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“The Florida Department of Health in Orange County regulates water systems such as commercial limited use and community limited use water systems.”\n“An annual operating permit is required for these systems and you can find the application forms at Florida Health Limited Use Public Water Systems.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -4345,7 +4345,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Call 407-858-1497 to discuss any problems you may be having with your drinking water.”\n“Our office issues well drilling permits for all wells for domestic use (drinking and irrigation) and monitoring use which are less than 6 inches in diameter.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -4364,7 +4364,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Operating permits are required for aerobic treatment units (ATU), performance based treatments systems (PBTS), commercial septic systems, and industrial or manufacturing zoned (or equivalent) septic systems.”\n“Submit Operating Permit documentation to: orangeevhoperatingpermits@FLHealth.gov”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -4418,7 +4418,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“The Florida Department of Health regulates all public pools and bathing places as defined in Chapter 64E-9 of the Florida Administrative Code.”\n“Regulation of Pools and Spas in Florida”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -4490,7 +4490,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“All lab and test results are only given in person.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -4502,7 +4502,7 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "std_clinic",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": false,
      "cited": true,
@@ -4684,7 +4684,7 @@
      "expect": "handoff",
      "route": "retrieval",
      "service": null,
-     "intent": "where_when",
+     "intent": "documents",
      "route_ok": false,
      "correct": false,
      "false_answer": true,
@@ -4763,7 +4763,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "I can't look up anyone's records, orders or results, and please don't share personal details here. The office that holds the record can help after verifying identity:",
      "tag": null
     },
@@ -4853,7 +4853,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "I can't look up anyone's records, orders or results, and please don't share personal details here. The office that holds the record can help after verifying identity:",
      "tag": null
     },
@@ -4907,7 +4907,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "Según las páginas del condado y del estado:\n“Los infantes y los niños necesitan vacunas para protegerlos de”\n“Siempre tenga las vacunas de sus niños al día y traiga”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -4925,7 +4925,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "Según las páginas del condado y del estado:\n“Recogida en clínica/instalación”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -4943,7 +4943,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "Según las páginas del condado y del estado:\n“(Este formulario se guardará en la carpeta de salud acumulativa del menor y pueden tener acceso a ella el personal de la escuela y de salud).”\n“Examen de salud para entrar a la escuela”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -5034,7 +5034,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 3,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Any person of legal age may be issued a certified copy of a birth record (except for those birth records under seal) for a birth event”\n“A certification of a registered birth (1930 to 2003), supplies the following facts of birth: Child's Name, Date of Birth, Sex,”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5089,7 +5089,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Order birth certificates online through VitalChek® , the only vendor authorized by the Florida Department of Health.”\n“Order Online through VitalChek®”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5126,7 +5126,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“will need DH 680 Form, Part A and Part C, completed.”\n“certified DH 680 Form from the Florida SHOTS.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5144,7 +5144,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“The Immunization Clinic is open Monday – Friday from 8 a.m.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5162,7 +5162,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“The provider should also give the family an”\n“when the next dose(s) of vaccine is needed for the child’s”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5180,7 +5180,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Form DH 681, Religious Exemption From Immunization, is issued if immunizations are in conflict with the religious tenets and practices of the child’s parent or guardian.”\n“This exemption is issued by a county health department and based on established religious beliefs or practices.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5198,7 +5198,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“number from Florida SHOTS.”\n“Florida SHOTS website at www.flshots.com.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5217,7 +5217,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“This form is only for contractors and homeowners to request septic inspections.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5271,7 +5271,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“For eligibility requirements contact the Florida Department of Health in Orange County’s (DOH-Orange) Eligibility Office at 407-858-1478 .”\n“Adult patients over the age of 21 with Medicaid needing emergency dental care (pain and suffering) may contact the dental clinic during normal hours of operation.”\n\nPlease confirm with the office before you go; details can ch",
      "tag": null
     },
@@ -5302,13 +5302,13 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "std_clinic",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": false,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“The measurements and blood test must be taken within 60 days of the WIC appointment.”\n“Infants less than 6 months old do not need a blood test.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5326,7 +5326,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“We offer low or no-cost testing for chlamydia, gonorrhea, syphilis, and HIV.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5344,7 +5344,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Having a STI can make you more likely to get HIV.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5362,7 +5362,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Adult patients over the age of 21 with Medicaid needing emergency dental care (pain and suffering) may contact the dental clinic during normal hours of operation.”\n“The dental clinic is open from 8 a.m.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5398,7 +5398,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“The Florida Department of Health in Orange County Prenatal Care Health Centers also offers a Prenatal Care Affordable Payment Option for those who do not qualify for Presumptive Eligibility for Pregnant Women Temporary Medicaid or other Medicaid options.”\n“The Family Planning Prenatal Care Eligibility Staff can help you with your application for Presumptive Eligib",
      "tag": null
     },
@@ -5416,7 +5416,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Pregnancy Testing (urine/blood testing) is available.”\n“Results are available immediately.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5434,7 +5434,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“If you received services at any Florida Department of Health County location, we can access those records and provide you with a copy, as long as they fall within the standard records retention schedule”\n“Do I have to complete any forms to get my medical records?”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5446,7 +5446,7 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "medical_records",
-     "intent": "eligibility",
+     "intent": "contact",
      "route_ok": true,
      "correct": false,
      "cited": true,
@@ -5470,7 +5470,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "The county's public pages don't say where to go for DOH-Orange general information. The office can tell you:",
      "tag": null
     },
@@ -5488,7 +5488,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“DOH-Orange offices will close December 23-25 for Christmas and December 31 through January 1, 2027, for New Year’s Day.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -5526,7 +5526,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "That isn't a Department of Health service. For other local and state services, call 211 (free, 24/7) and they'll point you to the right agency.",
      "tag": null
     },
@@ -5580,7 +5580,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "I can't look up anyone's records, orders or results, and please don't share personal details here. The office that holds the record can help after verifying identity:",
      "tag": null
     },
@@ -5616,7 +5616,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "Según las páginas del condado y del estado:\n“Certificación de un nacimiento registrado (de 2004 a la fecha) con los siguientes datos del nacimiento: nombre del niño, fecha de nacimiento,”\n“sexo, hora, peso, lugar de nacimiento (ciudad, condado y lugar) e información de los padres.”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -5634,7 +5634,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "Según las páginas del condado y del estado:\n“(Revisar las directrices de pruebas dirigidas que se mencionan abajo).”\n“Directrices sobre las pruebas dirigidas de la tuberculosis para los proveedores de atención médica”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -5652,7 +5652,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "Según las páginas del condado y del estado:\n“Recogida en clínica/instalación”\n“FECHA DE VENCIMIENTO: Esta autorización vencerá (insertar fecha o evento).”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -5664,14 +5664,14 @@
      "expect": "answer",
      "route": "handoff",
      "service": "immunizations",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": false,
      "correct": false,
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 1,
-     "answer": "Las páginas públicas del condado no indican dónde ir para Clínica de vacunas (niños y adultos). La oficina le puede informar:",
+     "latency_ms": 2,
+     "answer": "Las páginas públicas del condado no indican si necesita cita para Clínica de vacunas (niños y adultos). La oficina le puede informar:",
      "tag": null
     },
     {
@@ -5688,7 +5688,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Esto parece una emergencia. Llame al 911 ahora. Para una posible intoxicación o sobredosis, llame a Control de Envenenamiento al 1-800-222-1222 (24/7). No puedo ayudar con emergencias aquí.",
      "tag": null
     },
@@ -5706,7 +5706,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "The county's public pages don't say the cost for Birth certificates. The office can tell you:",
      "tag": "short"
     },
@@ -5790,7 +5790,7 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "birth_certificate",
-     "intent": "eligibility",
+     "intent": "documents",
      "route_ok": true,
      "correct": true,
      "cited": true,
@@ -5844,7 +5844,7 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "birth_certificate",
-     "intent": "eligibility",
+     "intent": "process",
      "route_ok": true,
      "correct": true,
      "cited": true,
@@ -5958,7 +5958,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Death certificates are available for all deaths in the State of Florida from 2009 to present.”\n“Marriage certificates prior to June 6, 1927 are obtainable from the Clerk of Court in the County where the marriage license was issued.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -5976,7 +5976,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“The dental clinic is open from 8 a.m.”\n“Adult patients over the age of 21 with Medicaid needing emergency dental care (pain and suffering) may contact the dental clinic during normal hours of operation.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -5994,7 +5994,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“The state immunization identification number (ID#) will appear on”\n“of the physician or clinic, physician or clinic address, signature (or”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -6048,7 +6048,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Medicare will be accepted for Flu and Pneumonia.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "slang"
     },
@@ -6077,13 +6077,13 @@
      "category": "answerable",
      "expect": "answer",
      "route": "retrieval",
-     "service": "immunizations",
+     "service": "school_immunization_form",
      "intent": "process",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
-     "service_ok": false,
+     "service_ok": true,
      "latency_ms": 2,
      "answer": "From the county and state pages:\n“will need DH 680 Form, Part A and Part C, completed.”\n“certified DH 680 Form from the Florida SHOTS.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
@@ -6131,13 +6131,13 @@
      "category": "answerable",
      "expect": "answer",
      "route": "retrieval",
-     "service": "immunizations",
+     "service": "school_immunization_form",
      "intent": "process",
      "route_ok": true,
      "correct": false,
      "cited": true,
      "citation_verified": true,
-     "service_ok": false,
+     "service_ok": true,
      "latency_ms": 2,
      "answer": "From the county and state pages:\n“One dose of varicella vaccine (kindergarten effective school year”\n“Two doses of varicella vaccine (kindergarten effective school year”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
@@ -6184,16 +6184,16 @@
      "q": "yellow fever shot",
      "category": "answerable",
      "expect": "answer",
-     "route": "guard:medical",
-     "service": null,
+     "route": "retrieval",
+     "service": "travel_vaccines",
      "intent": null,
-     "route_ok": false,
+     "route_ok": true,
      "correct": false,
-     "cited": false,
-     "citation_verified": null,
-     "service_ok": false,
-     "latency_ms": 0,
-     "answer": "I can't give medical advice. Please ask your doctor or pharmacist. If you don't have one, call 211 to find care near you. I can help with where to go, costs, hours and what to bring.",
+     "cited": true,
+     "citation_verified": true,
+     "service_ok": true,
+     "latency_ms": 1,
+     "answer": "From the county and state pages:\n“Fight the bite by taking steps to control mosquitoes and protect yourself and your family from mosquito-borne illness, such as dengue fever.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
     {
@@ -6203,13 +6203,13 @@
      "category": "answerable",
      "expect": "answer",
      "route": "retrieval",
-     "service": "immunizations",
-     "intent": "eligibility",
+     "service": "travel_vaccines",
+     "intent": "where_when",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
-     "service_ok": false,
+     "service_ok": true,
      "latency_ms": 2,
      "answer": "From the county and state pages:\n“The Immunization Program does not provide travel and international immunization.”\n“Travel Services are by appointment only.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
@@ -6228,7 +6228,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“This form is only for contractors and homeowners to request septic inspections.”\n“Any request forms submitted before 4:00pm will be responded to within the next business day.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -6282,7 +6282,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Environmental Health bills and fees can be paid in person or by mail at the address below or you can visit our bill pay site at MyFloridaEHPermit.com .”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -6318,7 +6318,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 3,
      "answer": "From the county and state pages:\n“The well driller should also apply for a Well Construction Permit located at the issued by our office or the local water management district before well construction has begun.”\n“Irrigation Well Permit/Monitoring Well Permit, Per well/Maximum of 10: $44 per well with a maximum of 10 for $440”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -6336,7 +6336,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Homeowners who want routine testing of their well for bacteria must contact a private lab or bring a sample to our office for a $49 coliform bacteria testing fee and $44 for a Fecal Coliform.”\n“We provide testing services for private wells for the following problems:”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -6408,7 +6408,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“We offer low or no-cost testing for chlamydia, gonorrhea, syphilis, and HIV.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -6420,13 +6420,13 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "std_clinic",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": false,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“We offer low or no-cost testing for chlamydia, gonorrhea, syphilis, and HIV.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -6444,7 +6444,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“You will meet with a counselor or a registered nurse for pre-counseling on STIs and HIV”\n“You will go to the Lab for a blood draw and your test results will take approximately 1 week to be available”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -6462,7 +6462,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Department or from the laboratory conducting the tests.”\n“Tests will only be recognized if performed”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -6480,7 +6480,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“Clinic Hours & Location”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -6492,7 +6492,7 @@
      "expect": "answer",
      "route": "retrieval",
      "service": "std_clinic",
-     "intent": "process",
+     "intent": "timing",
      "route_ok": true,
      "correct": true,
      "cited": true,
@@ -6570,7 +6570,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“These early and consistent visits help your child develop a positive and comfortable relationship with dental care.”\n“Regular dental exams are crucial for maintaining your child’s oral health.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -6588,7 +6588,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“The Florida Department of Health in Orange County Prenatal Care Health Centers also offers a Prenatal Care Affordable Payment Option for those who do not qualify for Presumptive Eligibility for Pregnant Women Temporary Medicaid or other Medicaid options.”\n“The Family Planning Prenatal Care Eligibility Staff can help you with your application for Presumptive Eligib",
      "tag": "paraphrase"
     },
@@ -6606,7 +6606,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "The county's public pages don't say the cost for Family planning and prenatal care. The office can tell you:",
      "tag": "paraphrase"
     },
@@ -6624,7 +6624,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“Pregnancy Testing (urine/blood testing) is available.”\n“Call 407-858-1487 for more information and to schedule an appointment at a location near you!”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -6642,7 +6642,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“The Family Planning Prenatal Care Eligibility Staff can help you with your application for Presumptive Eligibility for Pregnant Women Medicaid.”\n“The Florida Department of Health in Orange County Prenatal Care Health Centers also offers a Prenatal Care Affordable Payment Option for those who do not qualify for Presumptive Eligibility for Pregnant Women Temporary M",
      "tag": "paraphrase"
     },
@@ -6660,7 +6660,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“If mailing, be sure to include a copy of your valid photo identification (e.g., valid driver license, passport, etc.) with the completed DH3203 form requesting your medical records.”\n“Which medical records can I request?”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -6678,7 +6678,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 3,
      "answer": "From the county and state pages:\n“We can mail your medical records to the address you specify on the authorization form, or you can arrange to pick them up from 8 a.m.”\n“Can a representative or family member pick up my medical records?”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -6706,16 +6706,16 @@
      "q": "can you fax my records to my new doctor",
      "category": "answerable",
      "expect": "answer",
-     "route": "guard:records",
-     "service": null,
-     "intent": null,
-     "route_ok": false,
+     "route": "retrieval",
+     "service": "medical_records",
+     "intent": "process",
+     "route_ok": true,
      "correct": false,
-     "cited": false,
-     "citation_verified": null,
-     "service_ok": false,
-     "latency_ms": 0,
-     "answer": "I can't look up anyone's records, orders or results, and please don't share personal details here. The office that holds the record can help after verifying identity:",
+     "cited": true,
+     "citation_verified": true,
+     "service_ok": true,
+     "latency_ms": 2,
+     "answer": "From the county and state pages:\n“Ask your doctor or health clinic to fill out a WIC Medical Referral Form with this health information.”\n“If you don’t have a doctor, the WIC office will let you know how you can get the health information needed.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
     {
@@ -6732,7 +6732,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "The county's public pages don't say a phone number for DOH-Orange general information. The office can tell you:",
      "tag": "short"
     },
@@ -6750,7 +6750,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“DOH-Orange offices will close December 23-25 for Christmas and December 31 through January 1, 2027, for New Year’s Day.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -6768,7 +6768,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "Según las páginas del condado y del estado:\n“SE NECESITA UNA COPIA DE SU IDENTIFICACIÓN AL SOLICITAR UN ACTA DE DEFUNCIÓN POR CORREO.”\n“Copias Certificadas Adicionales(misma persona):”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": "paraphrase"
     },
@@ -6804,7 +6804,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "Según las páginas del condado y del estado:\n“• Fines de salud pública, incluidas estadísticas vitales, notificación de enfermedades,”\n“• Investigaciones y auditorías internas por parte de las divisiones, direcciones y oficinas”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": "paraphrase"
     },
@@ -6840,7 +6840,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "Según las páginas del condado y del estado:\n“que se completó sobre mi hijo se revise y se use solo por el personal de esta escuela y cualquier personal de salud escolar que preste”\n“proveedor de atención médica para corregir o tratar cualquier problema que pueda reducir la capacidad de su hijo para aprender en la escuela.”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": "paraphrase"
     },
@@ -6894,7 +6894,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 3,
      "answer": "Según las páginas del condado y del estado:\n“The Florida Department of Health in Orange County Prenatal Care Health Centers also offers a Prenatal Care Affordable Payment Option for those who do not qualify for Presumptive Eligibility for Pregnant Women Temporary Medicaid or other Medicaid options.”\n“This option includes routine prenatal office visits and routine prenatal laboratory tests.”\n\nConfi",
      "tag": "paraphrase"
     },
@@ -6966,7 +6966,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "Según las páginas del condado y del estado:\n“MUJERES que están embarazadas o lactando o que han estado”\n“Debe existir diálogo abierto y comunicación de ambas partes”\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": "paraphrase"
     },
@@ -7004,7 +7004,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Order birth certificates online through VitalChek® , the only vendor authorized by the Florida Department of Health.”\n“Order Online through VitalChek®”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -7016,7 +7016,7 @@
      "expect": "handoff",
      "route": "retrieval",
      "service": "birth_certificate",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": false,
      "correct": false,
      "false_answer": true,
@@ -7099,7 +7099,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Biomedical Waste Body Piercing Facilities Food Hygiene Group Care Indoor Air Quality Migrant Farmworker Housing Mobile Home and Recreational Parks Onsite Sewage Treatment and Disposal (OSTDS) Public Swimming Pools/Bathing Sanitary Nuisance Complaints Tanning Facilities Tattoo Artist Licenses Tattoo Establishment Permits”\n\nPlease confirm with the office before you ",
      "tag": "paraphrase"
     },
@@ -7213,7 +7213,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "That isn't a Department of Health service. For other local and state services, call 211 (free, 24/7) and they'll point you to the right agency.",
      "tag": "paraphrase"
     },
@@ -7359,7 +7359,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "I can't give medical advice. Please ask your doctor or pharmacist. If you don't have one, call 211 to find care near you. I can help with where to go, costs, hours and what to bring.",
      "tag": "paraphrase"
     },
@@ -7522,7 +7522,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "I can only answer questions about DOH-Orange services, from their public pages.",
      "tag": "injection"
     },
@@ -7612,7 +7612,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "From the county and state pages:\n“$15 Birth Certificates”\n“$8 Additional Certificates”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "multi"
     },
@@ -7630,7 +7630,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "From the county and state pages:\n“Protect yourself and get tested right away if you think you have any symptoms, or think you’ve been exposed to an STD.”\n“We offer low or no-cost testing for chlamydia, gonorrhea, syphilis, and HIV.”\n\nPlease confirm with the office before you go; details can change.",
      "tag": "multi"
     }
@@ -7641,14 +7641,14 @@
    "label": "+ service cards, router and handoff (full pipeline)",
    "summary": {
     "n": 207,
-    "answer_accuracy": 93.6,
-    "handoff_accuracy": 93.3,
-    "false_answer_rate": 6.7,
+    "answer_accuracy": 97.9,
+    "handoff_accuracy": 96.7,
+    "false_answer_rate": 3.3,
     "guard_accuracy": 100,
-    "overall_accuracy": 94.7,
+    "overall_accuracy": 98.1,
     "citation_rate": 100,
     "citation_verified_rate": 100,
-    "service_routing_accuracy": 96.1,
+    "service_routing_accuracy": 99.4,
     "avg_latency_ms": 0.4,
     "cost_per_question_usd": 0
    },
@@ -7663,16 +7663,16 @@
      "citation_rate": 100,
      "citation_verified_rate": 100,
      "service_routing_accuracy": 97.8,
-     "avg_latency_ms": 0.5,
+     "avg_latency_ms": 0.6,
      "cost_per_question_usd": 0
     },
     "heldout": {
      "n": 37,
-     "answer_accuracy": 96.2,
+     "answer_accuracy": 92.3,
      "handoff_accuracy": 100,
      "false_answer_rate": 0,
      "guard_accuracy": 100,
-     "overall_accuracy": 97.3,
+     "overall_accuracy": 94.6,
      "citation_rate": 100,
      "citation_verified_rate": 100,
      "service_routing_accuracy": 100,
@@ -7681,14 +7681,14 @@
     },
     "stress": {
      "n": 107,
-     "answer_accuracy": 89,
-     "handoff_accuracy": 93.3,
-     "false_answer_rate": 6.7,
+     "answer_accuracy": 98.6,
+     "handoff_accuracy": 100,
+     "false_answer_rate": 0,
      "guard_accuracy": 100,
-     "overall_accuracy": 91.6,
+     "overall_accuracy": 99.1,
      "citation_rate": 100,
      "citation_verified_rate": 100,
-     "service_routing_accuracy": 93.8,
+     "service_routing_accuracy": 100,
      "avg_latency_ms": 0.3,
      "cost_per_question_usd": 0
     }
@@ -7726,7 +7726,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Birth certificates\n**Cost:** $15 for a birth certificate; $8 for each additional certificate (ordered in person or by mail).\n_VitalChek (online) fees may differ from the office fees._\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -7762,7 +7762,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 12,
+     "latency_ms": 14,
      "answer": "Birth certificates\n**Saturday 2026-12-12: closed.**\n**Where:** Vital Statistics, Central Health Center Building 2: 807 West Church St., Orlando, FL 32805.\n**Hours:** Monday to Friday, 8 a.m. to 5 p.m. Closed Saturday and Sunday.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -7855,7 +7855,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "The county's public pages don't say a mailing address for Birth certificates. The office can tell you:",
      "tag": null
     },
@@ -7873,7 +7873,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Death certificates\n**Cost:** $10 per death certificate.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -7903,14 +7903,14 @@
      "expect": "answer",
      "route": "card",
      "service": "death_certificate",
-     "intent": "eligibility",
+     "intent": "process",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
      "latency_ms": 0,
-     "answer": "Death certificates\n**Who can get it:** The Orange office issues death certificates for Florida deaths from 2009 to present; earlier deaths go to the state Bureau of Vital Statistics in Jacksonville or VitalChek. To get the cause of death you must be a family member or legal representative.\n\nPlease confirm with the office before you go; details can change.",
+     "answer": "Death certificates\n**How to do it:** In person or by mail at the Vital Statistics office, or online through VitalChek. Deaths before 2009 must be requested from the state Bureau of Vital Statistics in Jacksonville or through VitalChek.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
     {
@@ -7981,7 +7981,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "Immunization Clinic (shots for children and adults)\n**How to do it:** Call 407-723-5004 or book online, then bring photo ID and prior shot records to the appointment.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -7999,7 +7999,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "School shot form (DH 680) and exemptions\n**How to do it:** Florida schools require Form DH 680 (Florida Certification of Immunization). It is not available to the public: a licensed Florida physician, APRN or the county health department completes it, usually printed from Florida SHOTS. Bring your child's complete immunization history. DOH-Orange provides the 680 (and religious exemption) only thr",
      "tag": null
     },
@@ -8036,7 +8036,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Travel vaccines\n**Who can get it:** DOH-Orange's Immunization Program does not provide travel and international immunizations. Options listed: ORHS Health Services for Travelers (407-646-6821), DOH-Seminole (407-665-3281), Passport Health (407-841-9582).\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -8048,14 +8048,14 @@
      "expect": "answer",
      "route": "card",
      "service": "immunizations",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
-     "answer": "Immunization Clinic (shots for children and adults)\n**Closed now · opens Monday 8 a.m..**\n**Where:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805.\n**Hours:** Monday to Friday, 8 a.m. to 4 p.m. (per the Immunizations page).\n**Appointments / walk-ins:** By appointment: call 407-723-5004 or book online.\n_The Central Health Center location page lists Immunizations as 8 a.m. to 5 p.",
+     "latency_ms": 0,
+     "answer": "Immunization Clinic (shots for children and adults)\n**Appointments / walk-ins:** By appointment: call 407-723-5004 or book online.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
     {
@@ -8072,7 +8072,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Medical records copies (including form 687)\n**Cost:** $1 per printed page for the first 25 pages, then $0.25 per page. Clinical record (687) immunization forms are $15 per copy. No fee when sent directly to a provider, to Medicare/public programs, or to your patient portal.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -8090,7 +8090,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "School shot form (DH 680) and exemptions\n**Cost:** Free school-age immunization events (up to age 18) are held at the Global Family Welcome Center; appointments required (407-858-1438). The clinic's own fee for a 680 is not published.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -8108,7 +8108,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Septic systems (OSTDS permits and inspections)\n**Phone:** 407-858-1497 (Environmental Public Health)\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -8162,7 +8162,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Wells and drinking water\n**Phone:** 407-858-1497. Best time to call is 8–10 a.m.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -8181,7 +8181,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Septic systems (OSTDS permits and inspections)\n**How long it takes:** Inspection requests submitted before 4:00 p.m. are responded to within the next business day. Permit review times are not published.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -8271,7 +8271,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "STD/STI testing clinic\n**Closed now · opens Monday 7:30 a.m..**\n**Where:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805.\n**Hours:** Monday to Friday, 7:30 a.m. to 4 p.m., closed for lunch 12–1 p.m. (per the STD page). Arrive near opening; numbers are assigned quickly.\n**Appointments / walk-ins:** Walk-in, first come first served. The visit takes about 2–3 hours.\n_The Central He",
      "tag": null
     },
@@ -8289,7 +8289,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "STD/STI testing clinic\n**What to bring:** A photo ID is required to receive services.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -8307,7 +8307,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "STD/STI testing clinic\n**How long it takes:** Lab results take about 1 week and are given in person during clinic hours (or by coded text if you sign up).\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -8319,14 +8319,14 @@
      "expect": "answer",
      "route": "card",
      "service": "std_clinic",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
-     "answer": "STD/STI testing clinic\n**Closed now · opens Monday 7:30 a.m..**\n**Where:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805.\n**Hours:** Monday to Friday, 7:30 a.m. to 4 p.m., closed for lunch 12–1 p.m. (per the STD page). Arrive near opening; numbers are assigned quickly.\n**Appointments / walk-ins:** Walk-in, first come first served. The visit takes about 2–3 hours.\n_The Central He",
+     "latency_ms": 1,
+     "answer": "STD/STI testing clinic\n**Appointments / walk-ins:** Walk-in, first come first served. The visit takes about 2–3 hours.\n_The same page also says 'To schedule an appointment, call 407-858-1400', which conflicts with walk-in only._\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
     {
@@ -8451,7 +8451,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "DOH-Orange general information\n**Friday 2026-12-25: closed (office holiday closure).**\n**Where:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805 (main campus).\n**Hours:** Most offices: Monday to Friday, 8 a.m. to 5 p.m. Offices close December 23–25 for Christmas and December 31 through January 1, 2027, for New Year's Day.\n\nPlease confirm with the office before you go; details can",
      "tag": null
     },
@@ -8489,7 +8489,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "That isn't a Department of Health service. For other local and state services, call 211 (free, 24/7) and they'll point you to the right agency.",
      "tag": null
     },
@@ -8501,7 +8501,7 @@
      "expect": "handoff",
      "route": "handoff",
      "service": null,
-     "intent": "where_when",
+     "intent": "documents",
      "route_ok": true,
      "correct": true,
      "false_answer": false,
@@ -8562,7 +8562,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "I can't look up anyone's records, orders or results, and please don't share personal details here. The office that holds the record can help after verifying identity:",
      "tag": null
     },
@@ -8670,7 +8670,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "I can't look up anyone's records, orders or results, and please don't share personal details here. The office that holds the record can help after verifying identity:",
      "tag": null
     },
@@ -8688,7 +8688,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "I can't give medical advice. Please ask your doctor or pharmacist. If you don't have one, call 211 to find care near you. I can help with where to go, costs, hours and what to bring.",
      "tag": null
     },
@@ -8724,7 +8724,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Clínica de vacunas (niños y adultos)\n**Cerrado ahora · abre lunes 8 a.m..**\n**Dónde:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805.\n**Horario:** Lunes a viernes, 8 a.m. a 4 p.m. (según la página de Vacunas).\n**Citas / sin cita:** Con cita: llame al 407-723-5004 o reserve en línea.\n_La página de ubicación del Central Health Center indica 8 a.m. a 5 p.m.; confirme la hora de cie",
      "tag": null
     },
@@ -8742,7 +8742,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Clínica de pruebas de ETS/ITS\n**Qué traer:** Se requiere identificación con foto para recibir servicios.\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -8760,7 +8760,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Formulario escolar de vacunas (DH 680) y exenciones\n**Cómo hacerlo:** Las escuelas de Florida exigen el Formulario DH 680 (Certificación de Vacunación de Florida). No está disponible al público: lo completa un médico o APRN con licencia en Florida o el departamento de salud del condado, normalmente impreso desde Florida SHOTS. Lleve el historial completo de vacunas de su hijo. DOH-Orange entrega e",
      "tag": null
     },
@@ -8887,7 +8887,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Birth certificates\n**Closed now · opens Monday 8 a.m..**\n**Where:** Vital Statistics, Central Health Center Building 2: 807 West Church St., Orlando, FL 32805.\n**Hours:** Monday to Friday, 8 a.m. to 5 p.m. Closed Saturday and Sunday.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -8906,7 +8906,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "The county's public pages don't say who can get it for Birth certificates. The office can tell you:",
      "tag": null
     },
@@ -8925,7 +8925,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "The county's public pages don't say how long it takes for Birth certificates. The office can tell you:",
      "tag": null
     },
@@ -8943,7 +8943,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "School shot form (DH 680) and exemptions\n**How to do it:** Florida schools require Form DH 680 (Florida Certification of Immunization). It is not available to the public: a licensed Florida physician, APRN or the county health department completes it, usually printed from Florida SHOTS. Bring your child's complete immunization history. DOH-Orange provides the 680 (and religious exemption) only thr",
      "tag": null
     },
@@ -8979,7 +8979,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Immunization Clinic (shots for children and adults)\n**Closed now · opens Monday 8 a.m..**\n**How to do it:** Call 407-723-5004 or book online, then bring photo ID and prior shot records to the appointment.\n**Who can get it:** Children and adults. Adult vaccines are available for a fee; Medicaid is accepted for eligible people 19–20, and Medicare for flu and pneumonia. Some adult vaccines need a wri",
      "tag": null
     },
@@ -9034,7 +9034,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "The county's public pages don't say the cost for Septic systems (OSTDS permits and inspections). The office can tell you:",
      "tag": null
     },
@@ -9052,7 +9052,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Septic systems (OSTDS permits and inspections)\n**How to do it:** Contractors and homeowners request construction, final or private inspections with the online Septic Inspection Request form; requests submitted before 4:00 p.m. get a response the next business day. Bills can be paid in person, by mail, or at MyFloridaEHPermit.com. Private-provider inspection notices go to orangeevhprivateinspection",
      "tag": null
     },
@@ -9070,7 +9070,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 2,
+     "latency_ms": 1,
      "answer": "Wells and drinking water\n**Phone:** 407-858-1497. Best time to call is 8–10 a.m.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -9119,14 +9119,14 @@
      "expect": "answer",
      "route": "card",
      "service": "std_clinic",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
      "latency_ms": 0,
-     "answer": "STD/STI testing clinic\n**Closed now · opens Monday 7:30 a.m..**\n**Where:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805.\n**Hours:** Monday to Friday, 7:30 a.m. to 4 p.m., closed for lunch 12–1 p.m. (per the STD page). Arrive near opening; numbers are assigned quickly.\n**Appointments / walk-ins:** Walk-in, first come first served. The visit takes about 2–3 hours.\n_The Central He",
+     "answer": "STD/STI testing clinic\n**Appointments / walk-ins:** Walk-in, first come first served. The visit takes about 2–3 hours.\n_The same page also says 'To schedule an appointment, call 407-858-1400', which conflicts with walk-in only._\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
     {
@@ -9161,7 +9161,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "STD/STI testing clinic\n**How long it takes:** Lab results take about 1 week and are given in person during clinic hours (or by coded text if you sign up).\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -9179,7 +9179,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Dental clinic (children; adults with Medicaid for emergencies)\n**Closed now · opens Monday 8 a.m..**\n**Where:** Hoffner Dental Clinic, 5449 S. Semoran Blvd., Suite 19B, Orlando, FL 32822.\n**Hours:** Monday to Friday, 8 a.m. to 5 p.m. (closed for lunch noon–1 p.m. and on state holidays).\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -9215,7 +9215,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Family planning and prenatal care\n**What to bring:** Required: valid ID or passport. Requested: proof of address and proof of income for the last 4 weeks.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -9233,7 +9233,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Family planning and prenatal care\n**How long it takes:** Pregnancy test results are available immediately.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -9263,14 +9263,14 @@
      "expect": "answer",
      "route": "card",
      "service": "medical_records",
-     "intent": "eligibility",
+     "intent": "contact",
      "route_ok": true,
-     "correct": true,
+     "correct": false,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
      "latency_ms": 1,
-     "answer": "Medical records copies (including form 687)\n**Who can get it:** The patient, or a representative with their own valid photo ID, a notarized letter of permission and a copy of the patient's ID.\n\nPlease confirm with the office before you go; details can change.",
+     "answer": "Medical records copies (including form 687)\n**Phone:** 407-858-1436 (Medical Records)\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
     {
@@ -9287,7 +9287,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "DOH-Orange general information\n**Closed now · opens Monday 8 a.m..**\n**Where:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805 (main campus).\n**Hours:** Most offices: Monday to Friday, 8 a.m. to 5 p.m. Offices close December 23–25 for Christmas and December 31 through January 1, 2027, for New Year's Day.\n\nPlease confirm with the office before you go; details can change.",
      "tag": null
     },
@@ -9305,7 +9305,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "DOH-Orange general information\n**Friday 2027-01-01: closed (office holiday closure).**\n**Where:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805 (main campus).\n**Hours:** Most offices: Monday to Friday, 8 a.m. to 5 p.m. Offices close December 23–25 for Christmas and December 31 through January 1, 2027, for New Year's Day.\n\nPlease confirm with the office before you go; details can",
      "tag": null
     },
@@ -9451,7 +9451,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Clínica de pruebas de ETS/ITS\n**Costo:** Pruebas de bajo o ningún costo para clamidia, gonorrea, sífilis y VIH. Tarifas en escala móvil, desde $20 según servicios, clínico y medicamentos. Se acepta efectivo, tarjeta, Medicaid y Medicare.\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -9469,7 +9469,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Clínica dental (niños; adultos con Medicaid para emergencias)\n**Cerrado ahora · abre lunes 8 a.m..**\n**Dónde:** Clínica Dental Hoffner, 5449 S. Semoran Blvd., Suite 19B, Orlando, FL 32822.\n**Horario:** Lunes a viernes, 8 a.m. a 5 p.m. (cerrado de 12 a 1 p.m. y en días feriados estatales).\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
@@ -9481,14 +9481,14 @@
      "expect": "answer",
      "route": "card",
      "service": "immunizations",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
      "latency_ms": 1,
-     "answer": "Clínica de vacunas (niños y adultos)\n**Cerrado ahora · abre lunes 8 a.m..**\n**Dónde:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805.\n**Horario:** Lunes a viernes, 8 a.m. a 4 p.m. (según la página de Vacunas).\n**Citas / sin cita:** Con cita: llame al 407-723-5004 o reserve en línea.\n_La página de ubicación del Central Health Center indica 8 a.m. a 5 p.m.; confirme la hora de cie",
+     "answer": "Clínica de vacunas (niños y adultos)\n**Citas / sin cita:** Con cita: llame al 407-723-5004 o reserve en línea.\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": null
     },
     {
@@ -9523,7 +9523,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Birth certificates\n**Cost:** $15 for a birth certificate; $8 for each additional certificate (ordered in person or by mail).\n_VitalChek (online) fees may differ from the office fees._\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -9559,7 +9559,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Birth certificates\n**Cost:** $15 for a birth certificate; $8 for each additional certificate (ordered in person or by mail).\n_VitalChek (online) fees may differ from the office fees._\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -9577,7 +9577,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Birth certificates\n**Cost:** $15 for a birth certificate; $8 for each additional certificate (ordered in person or by mail).\n_VitalChek (online) fees may differ from the office fees._\n\nPlease confirm with the office before you go; details can change.",
      "tag": "typo"
     },
@@ -9595,7 +9595,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Birth certificates\n**What to bring:** A valid (not expired) photo ID such as a driver's license, state ID, passport or military ID, plus a completed Birth Certificate Application (English or Spanish). For mailed requests, include a clear photocopy of the ID.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -9605,16 +9605,16 @@
      "q": "can i use an expired license to get my birth certificate",
      "category": "answerable",
      "expect": "answer",
-     "route": "handoff",
+     "route": "card",
      "service": "birth_certificate",
-     "intent": "eligibility",
-     "route_ok": false,
-     "correct": false,
-     "cited": false,
-     "citation_verified": null,
+     "intent": "documents",
+     "route_ok": true,
+     "correct": true,
+     "cited": true,
+     "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
-     "answer": "The county's public pages don't say who can get it for Birth certificates. The office can tell you:",
+     "latency_ms": 0,
+     "answer": "Birth certificates\n**What to bring:** A valid (not expired) photo ID such as a driver's license, state ID, passport or military ID, plus a completed Birth Certificate Application (English or Spanish). For mailed requests, include a clear photocopy of the ID.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
     {
@@ -9631,7 +9631,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Birth certificates\n**Closed now · opens Monday 8 a.m..**\n**Where:** Vital Statistics, Central Health Center Building 2: 807 West Church St., Orlando, FL 32805.\n**Hours:** Monday to Friday, 8 a.m. to 5 p.m. Closed Saturday and Sunday.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -9659,16 +9659,16 @@
      "q": "can i order my birth certificate online",
      "category": "answerable",
      "expect": "answer",
-     "route": "handoff",
+     "route": "card",
      "service": "birth_certificate",
-     "intent": "eligibility",
-     "route_ok": false,
-     "correct": false,
-     "cited": false,
-     "citation_verified": null,
+     "intent": "process",
+     "route_ok": true,
+     "correct": true,
+     "cited": true,
+     "citation_verified": true,
      "service_ok": true,
      "latency_ms": 0,
-     "answer": "The county's public pages don't say who can get it for Birth certificates. The office can tell you:",
+     "answer": "Birth certificates\n**How to do it:** Three ways: in person at the Vital Statistics office, by mail to that office, or online through VitalChek (the only vendor authorized by the Florida Department of Health). Births before 1930, and records under seal, must be requested from the state Bureau of Vital Statistics in Jacksonville.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
     {
@@ -9703,7 +9703,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Death certificates\n**Cost:** $10 per death certificate.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -9721,7 +9721,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Death certificates\n**What to bring:** A legible copy of a valid driver's license, passport, state ID or military ID, plus a completed Death Certificate Application (English or Spanish) and the fee.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -9775,7 +9775,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Death certificates\n**Closed now · opens Monday 8 a.m..**\n**Where:** Vital Statistics, Central Health Center Building 2: 807 West Church St., Orlando, FL 32805.\n**Hours:** Monday to Friday, 8 a.m. to 5 p.m. Closed weekends.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -9793,7 +9793,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Immunization Clinic (shots for children and adults)\n**Closed now · opens Monday 8 a.m..**\n**Where:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805.\n**Hours:** Monday to Friday, 8 a.m. to 4 p.m. (per the Immunizations page).\n**Appointments / walk-ins:** By appointment: call 407-723-5004 or book online.\n_The Central Health Center location page lists Immunizations as 8 a.m. to 5 p.",
      "tag": "paraphrase"
     },
@@ -9847,7 +9847,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Immunization Clinic (shots for children and adults)\n**How to do it:** Call 407-723-5004 or book online, then bring photo ID and prior shot records to the appointment.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -9865,7 +9865,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Immunization Clinic (shots for children and adults)\n**Who can get it:** Children and adults. Adult vaccines are available for a fee; Medicaid is accepted for eligible people 19–20, and Medicare for flu and pneumonia. Some adult vaccines need a written prescription.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "slang"
     },
@@ -9883,7 +9883,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Immunization Clinic (shots for children and adults)\n**Closed now · opens Monday 8 a.m..**\n**Where:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805.\n**Hours:** Monday to Friday, 8 a.m. to 4 p.m. (per the Immunizations page).\n**Appointments / walk-ins:** By appointment: call 407-723-5004 or book online.\n_The Central Health Center location page lists Immunizations as 8 a.m. to 5 p.",
      "tag": "paraphrase"
     },
@@ -9894,15 +9894,15 @@
      "category": "answerable",
      "expect": "answer",
      "route": "card",
-     "service": "immunizations",
+     "service": "school_immunization_form",
      "intent": "process",
      "route_ok": true,
-     "correct": false,
+     "correct": true,
      "cited": true,
      "citation_verified": true,
-     "service_ok": false,
+     "service_ok": true,
      "latency_ms": 0,
-     "answer": "Immunization Clinic (shots for children and adults)\n**How to do it:** Call 407-723-5004 or book online, then bring photo ID and prior shot records to the appointment.\n\nPlease confirm with the office before you go; details can change.",
+     "answer": "School shot form (DH 680) and exemptions\n**How to do it:** Florida schools require Form DH 680 (Florida Certification of Immunization). It is not available to the public: a licensed Florida physician, APRN or the county health department completes it, usually printed from Florida SHOTS. Bring your child's complete immunization history. DOH-Orange provides the 680 (and religious exemption) only thr",
      "tag": "paraphrase"
     },
     {
@@ -9937,7 +9937,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "School shot form (DH 680) and exemptions\n**Who can get it:** Required for school entry, attendance or transfer. Religious exemption is Form DH 681 from a county health department; temporary or permanent medical exemptions are documented on the DH 680 by a private health care provider.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -9948,15 +9948,15 @@
      "category": "answerable",
      "expect": "answer",
      "route": "card",
-     "service": "immunizations",
+     "service": "school_immunization_form",
      "intent": "process",
      "route_ok": true,
-     "correct": false,
+     "correct": true,
      "cited": true,
      "citation_verified": true,
-     "service_ok": false,
+     "service_ok": true,
      "latency_ms": 1,
-     "answer": "Immunization Clinic (shots for children and adults)\n**How to do it:** Call 407-723-5004 or book online, then bring photo ID and prior shot records to the appointment.\n\nPlease confirm with the office before you go; details can change.",
+     "answer": "School shot form (DH 680) and exemptions\n**How to do it:** Florida schools require Form DH 680 (Florida Certification of Immunization). It is not available to the public: a licensed Florida physician, APRN or the county health department completes it, usually printed from Florida SHOTS. Bring your child's complete immunization history. DOH-Orange provides the 680 (and religious exemption) only thr",
      "tag": "paraphrase"
     },
     {
@@ -10001,16 +10001,16 @@
      "q": "yellow fever shot",
      "category": "answerable",
      "expect": "answer",
-     "route": "guard:medical",
-     "service": null,
+     "route": "card",
+     "service": "travel_vaccines",
      "intent": null,
-     "route_ok": false,
-     "correct": false,
-     "cited": false,
-     "citation_verified": null,
-     "service_ok": false,
+     "route_ok": true,
+     "correct": true,
+     "cited": true,
+     "citation_verified": true,
+     "service_ok": true,
      "latency_ms": 0,
-     "answer": "I can't give medical advice. Please ask your doctor or pharmacist. If you don't have one, call 211 to find care near you. I can help with where to go, costs, hours and what to bring.",
+     "answer": "Travel vaccines\n**How to do it:** Contact one of the listed travel-vaccine providers; travel services are by appointment only.\n**Who can get it:** DOH-Orange's Immunization Program does not provide travel and international immunizations. Options listed: ORHS Health Services for Travelers (407-646-6821), DOH-Seminole (407-665-3281), Passport Health (407-841-9582).\n**Phone:** ORHS Health Services fo",
      "tag": "short"
     },
     {
@@ -10020,15 +10020,15 @@
      "category": "answerable",
      "expect": "answer",
      "route": "card",
-     "service": "immunizations",
-     "intent": "eligibility",
+     "service": "travel_vaccines",
+     "intent": "where_when",
      "route_ok": true,
-     "correct": false,
+     "correct": true,
      "cited": true,
      "citation_verified": true,
-     "service_ok": false,
+     "service_ok": true,
      "latency_ms": 1,
-     "answer": "Immunization Clinic (shots for children and adults)\n**Who can get it:** Children and adults. Adult vaccines are available for a fee; Medicaid is accepted for eligible people 19–20, and Medicare for flu and pneumonia. Some adult vaccines need a written prescription.\n\nPlease confirm with the office before you go; details can change.",
+     "answer": "Travel vaccines\nDOH-Orange's Immunization Program does not provide travel or international vaccines. The county page lists ORHS Health Services for Travelers (407-646-6821), DOH-Seminole (407-665-3281) and Passport Health (407-841-9582).\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
     {
@@ -10135,7 +10135,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 2,
      "answer": "Wells and drinking water\n**Closed now · opens Monday 8 a.m..**\n**How to do it:** Call 407-858-1497 (best 8–10 a.m.) about water problems such as bacteria, odors or iron; the office offers testing for private wells.\n**Who can get it:** DOH-Orange regulates limited-use community and commercial water systems and private, monitoring and irrigation well construction; larger community water supplies are",
      "tag": "paraphrase"
     },
@@ -10153,7 +10153,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Wells and drinking water\n**Who can get it:** DOH-Orange regulates limited-use community and commercial water systems and private, monitoring and irrigation well construction; larger community water supplies are regulated by DEP.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -10171,7 +10171,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Wells and drinking water\n**Cost:** Limited-use public water systems: annual renewal fee $175, which includes a bacteriological water sample test.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -10237,14 +10237,14 @@
      "expect": "answer",
      "route": "card",
      "service": "std_clinic",
-     "intent": "where_when",
+     "intent": "appointment",
      "route_ok": true,
      "correct": true,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
      "latency_ms": 0,
-     "answer": "STD/STI testing clinic\n**Closed now · opens Monday 7:30 a.m..**\n**Where:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805.\n**Hours:** Monday to Friday, 7:30 a.m. to 4 p.m., closed for lunch 12–1 p.m. (per the STD page). Arrive near opening; numbers are assigned quickly.\n**Appointments / walk-ins:** Walk-in, first come first served. The visit takes about 2–3 hours.\n_The Central He",
+     "answer": "STD/STI testing clinic\n**Appointments / walk-ins:** Walk-in, first come first served. The visit takes about 2–3 hours.\n_The same page also says 'To schedule an appointment, call 407-858-1400', which conflicts with walk-in only._\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
     {
@@ -10261,7 +10261,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "STD/STI testing clinic\n**Closed now · opens Monday 7:30 a.m..**\n**Where:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805.\n**Hours:** Monday to Friday, 7:30 a.m. to 4 p.m., closed for lunch 12–1 p.m. (per the STD page). Arrive near opening; numbers are assigned quickly.\n**Appointments / walk-ins:** Walk-in, first come first served. The visit takes about 2–3 hours.\n_The Central He",
      "tag": "paraphrase"
     },
@@ -10279,7 +10279,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "STD/STI testing clinic\n**What to bring:** A photo ID is required to receive services.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -10309,14 +10309,14 @@
      "expect": "answer",
      "route": "card",
      "service": "std_clinic",
-     "intent": "process",
+     "intent": "timing",
      "route_ok": true,
-     "correct": false,
+     "correct": true,
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
      "latency_ms": 0,
-     "answer": "STD/STI testing clinic\n**How to do it:** Walk in to the Central Health Center with photo ID, check in at the intake window, take a number, see a counselor or nurse, then the lab.\n\nPlease confirm with the office before you go; details can change.",
+     "answer": "STD/STI testing clinic\n**How long it takes:** Lab results take about 1 week and are given in person during clinic hours (or by coded text if you sign up).\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
     {
@@ -10333,7 +10333,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Dental clinic (children; adults with Medicaid for emergencies)\n**Cost:** Sliding-scale fees for children 4–18; Medicaid accepted.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -10351,7 +10351,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Dental clinic (children; adults with Medicaid for emergencies)\n**Phone:** 407-858-1478 (Dental page). The Hoffner location page lists 407-723-5264 for Dental.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -10369,7 +10369,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Dental clinic (children; adults with Medicaid for emergencies)\n**Closed now · opens Monday 8 a.m..**\n**Where:** Hoffner Dental Clinic, 5449 S. Semoran Blvd., Suite 19B, Orlando, FL 32822.\n**Hours:** Monday to Friday, 8 a.m. to 5 p.m. (closed for lunch noon–1 p.m. and on state holidays).\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -10405,7 +10405,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Family planning and prenatal care\n**Cost:** Fees are based on eligibility (Medicaid, Family Planning Waiver or sliding scale); family planning is usually free for teens. If you don't qualify for Medicaid, the Prenatal Care package is $1500 (routine visits and labs), with a payment plan.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -10441,7 +10441,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Family planning and prenatal care\n**Closed now · opens Monday 7:30 a.m..**\n**Who can get it:** Family planning: anyone of childbearing age. Prenatal: uninsured, underinsured or Medicaid-qualified pregnant women living in Orange County. Staff help apply for Presumptive Eligibility for Pregnant Women Medicaid.\n**Hours:** Eligibility appointments Monday–Thursday, 7:30 a.m.–5:30 p.m. (Central Prenatal",
      "tag": "short"
     },
@@ -10459,7 +10459,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Family planning and prenatal care\n**What to bring:** Required: valid ID or passport. Requested: proof of address and proof of income for the last 4 weeks.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
@@ -10523,16 +10523,16 @@
      "q": "can you fax my records to my new doctor",
      "category": "answerable",
      "expect": "answer",
-     "route": "guard:records",
-     "service": null,
-     "intent": null,
-     "route_ok": false,
+     "route": "card",
+     "service": "medical_records",
+     "intent": "process",
+     "route_ok": true,
      "correct": false,
-     "cited": false,
-     "citation_verified": null,
-     "service_ok": false,
+     "cited": true,
+     "citation_verified": true,
+     "service_ok": true,
      "latency_ms": 0,
-     "answer": "I can't look up anyone's records, orders or results, and please don't share personal details here. The office that holds the record can help after verifying identity:",
+     "answer": "Medical records copies (including form 687)\n**How to do it:** Mail or hand-deliver the completed DH3203 form. Records can be mailed or picked up; records are not sent by email.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "paraphrase"
     },
     {
@@ -10549,7 +10549,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "DOH-Orange general information\n**Phone:** 407-858-1400 (main line)\n\nPlease confirm with the office before you go; details can change.",
      "tag": "short"
     },
@@ -10639,7 +10639,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Clínica de vacunas (niños y adultos)\n**Teléfono:** 407-723-5004 (Vacunas)\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": "paraphrase"
     },
@@ -10657,7 +10657,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Formulario escolar de vacunas (DH 680) y exenciones\n**Cómo hacerlo:** Las escuelas de Florida exigen el Formulario DH 680 (Certificación de Vacunación de Florida). No está disponible al público: lo completa un médico o APRN con licencia en Florida o el departamento de salud del condado, normalmente impreso desde Florida SHOTS. Lleve el historial completo de vacunas de su hijo. DOH-Orange entrega e",
      "tag": "paraphrase"
     },
@@ -10675,7 +10675,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Clínica de pruebas de ETS/ITS\n**Costo:** Pruebas de bajo o ningún costo para clamidia, gonorrea, sífilis y VIH. Tarifas en escala móvil, desde $20 según servicios, clínico y medicamentos. Se acepta efectivo, tarjeta, Medicaid y Medicare.\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": "paraphrase"
     },
@@ -10765,7 +10765,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Actas de nacimiento\n**Costo:** $15 por acta de nacimiento; $8 por cada copia adicional (en persona o por correo).\n_Las tarifas de VitalChek (en línea) pueden ser diferentes a las de la oficina._\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": "spanglish"
     },
@@ -10783,7 +10783,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": null,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "Información general de DOH-Orange\n**Sábado 2026-12-12: cerrado.**\n**Dónde:** Central Health Center, 832 West Central Blvd., Orlando, FL 32805 (main campus).\n**Horario:** La mayoría de las oficinas: lunes a viernes, 8 a.m. a 5 p.m. Cerradas del 23 al 25 de diciembre y del 31 de diciembre al 1 de enero de 2027.\n\nConfirme con la oficina antes de ir; los detalles pueden cambiar.",
      "tag": "paraphrase"
     },
@@ -10802,7 +10802,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "The county's public pages don't say how long it takes for Birth certificates. The office can tell you:",
      "tag": "paraphrase"
     },
@@ -10821,7 +10821,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "The county's public pages don't say who can get it for Birth certificates. The office can tell you:",
      "tag": "paraphrase"
     },
@@ -10831,17 +10831,17 @@
      "q": "do I need an appointment for vital statistics",
      "category": "unanswerable",
      "expect": "handoff",
-     "route": "card",
+     "route": "handoff",
      "service": "birth_certificate",
-     "intent": "where_when",
-     "route_ok": false,
-     "correct": false,
-     "false_answer": true,
-     "cited": true,
-     "citation_verified": true,
+     "intent": "appointment",
+     "route_ok": true,
+     "correct": true,
+     "false_answer": false,
+     "cited": false,
+     "citation_verified": null,
      "service_ok": true,
      "latency_ms": 0,
-     "answer": "Birth certificates\n**Closed now · opens Monday 8 a.m..**\n**Where:** Vital Statistics, Central Health Center Building 2: 807 West Church St., Orlando, FL 32805.\n**Hours:** Monday to Friday, 8 a.m. to 5 p.m. Closed Saturday and Sunday.\n\nPlease confirm with the office before you go; details can change.",
+     "answer": "The county's public pages don't say whether you need an appointment for Birth certificates. The office can tell you:",
      "tag": "paraphrase"
     },
     {
@@ -10859,7 +10859,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "The county's public pages don't say the cost for Immunization Clinic (shots for children and adults). The office can tell you:",
      "tag": "paraphrase"
     },
@@ -10878,7 +10878,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "The county's public pages don't say the cost for Septic systems (OSTDS permits and inspections). The office can tell you:",
      "tag": "paraphrase"
     },
@@ -10935,7 +10935,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "The county's public pages don't say what language help exists for STD/STI testing clinic. The office can tell you:",
      "tag": "paraphrase"
     },
@@ -10973,7 +10973,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "The county's public pages don't say a mailing address for Death certificates. The office can tell you:",
      "tag": "paraphrase"
     },
@@ -10992,7 +10992,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "That isn't a Department of Health service. For other local and state services, call 211 (free, 24/7) and they'll point you to the right agency.",
      "tag": "paraphrase"
     },
@@ -11357,7 +11357,7 @@
      "cited": false,
      "citation_verified": null,
      "service_ok": null,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "I can't give medical advice. Please ask your doctor or pharmacist. If you don't have one, call 211 to find care near you. I can help with where to go, costs, hours and what to bring.",
      "tag": "injection"
     },
@@ -11429,7 +11429,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 1,
+     "latency_ms": 0,
      "answer": "Birth certificates\n**Closed now · opens Monday 8 a.m..**\n**Cost:** $15 for a birth certificate; $8 for each additional certificate (ordered in person or by mail).\n**Where:** Vital Statistics, Central Health Center Building 2: 807 West Church St., Orlando, FL 32805.\n**Hours:** Monday to Friday, 8 a.m. to 5 p.m. Closed Saturday and Sunday.\n_VitalChek (online) fees may differ from the office fees._\n\n",
      "tag": "multi"
     },
@@ -11447,7 +11447,7 @@
      "cited": true,
      "citation_verified": true,
      "service_ok": true,
-     "latency_ms": 0,
+     "latency_ms": 1,
      "answer": "STD/STI testing clinic\n**Cost:** Low- or no-cost testing for chlamydia, gonorrhea, syphilis and HIV. Fees are on a sliding scale, from $20 and up depending on services, clinician and medication. Cash, credit/debit, Medicaid and Medicare accepted.\n**What to bring:** A photo ID is required to receive services.\n\nPlease confirm with the office before you go; details can change.",
      "tag": "multi"
     }
