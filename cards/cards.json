@@ -85,6 +85,17 @@
    "bring_es": "Identificación con foto vigente y la solicitud completada",
    "url": "https://orange.floridahealth.gov/certificates/birth-certificates/"
   },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "08:00",
+   "close": "17:00"
+  },
   "last_verified": "2026-12-11"
  },
  {
@@ -167,6 +178,17 @@
    "hours_es": "Lun–Vie 8 a.m.–5 p.m.",
    "address": "807 West Church St., Orlando, FL 32805",
    "url": "https://orange.floridahealth.gov/certificates/death-certificates/"
+  },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "08:00",
+   "close": "17:00"
   },
   "last_verified": "2026-12-11"
  },
@@ -263,6 +285,17 @@
    "bring": "Photo ID and all previous shot records",
    "bring_es": "Identificación con foto y todos los registros de vacunas",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/"
+  },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "08:00",
+   "close": "16:00"
   },
   "last_verified": "2026-12-11"
  },
@@ -363,6 +396,17 @@
    "bring": "Your child's full shot history and photo ID",
    "bring_es": "Historial completo de vacunas e identificación con foto",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/"
+  },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "08:00",
+   "close": "16:00"
   },
   "last_verified": "2026-12-11"
  },
@@ -501,6 +545,17 @@
    "address": "1001 Executive Center Drive, Suite 200, Orlando, FL 32803",
    "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/"
   },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "08:00",
+   "close": "17:00"
+  },
   "last_verified": "2026-12-11"
  },
  {
@@ -575,6 +630,17 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m. (best 8–10 a.m.)",
    "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
   },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "08:00",
+   "close": "17:00"
+  },
   "last_verified": "2026-12-11"
  },
  {
@@ -633,6 +699,17 @@
    "phone": "407-858-1497",
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/pools-and-spas/"
+  },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "08:00",
+   "close": "17:00"
   },
   "last_verified": "2026-12-11"
  },
@@ -736,6 +813,17 @@
    "bring_es": "Identificación con foto",
    "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/"
   },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "07:30",
+   "close": "16:00"
+  },
   "last_verified": "2026-12-11"
  },
  {
@@ -813,6 +901,17 @@
    "hours_es": "Lun–Vie 8 a.m.–5 p.m. (almuerzo 12–1)",
    "address": "5449 S. Semoran Blvd., Suite 19B, Orlando, FL 32822",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/"
+  },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "08:00",
+   "close": "17:00"
   },
   "last_verified": "2026-12-11"
  },
@@ -897,6 +996,16 @@
    "hours": "Mon–Thu 7:30 a.m.–5:30 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/"
   },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "open": "07:30",
+   "close": "17:30"
+  },
   "last_verified": "2026-12-11"
  },
  {
@@ -977,6 +1086,17 @@
    "address": "807 West Church St., Orlando, FL 32805",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
   },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "08:00",
+   "close": "17:00"
+  },
   "last_verified": "2026-12-11"
  },
  {
@@ -1036,6 +1156,29 @@
    "hours_es": "Lun–Vie 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/"
   },
+  "schedule": {
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "open": "08:00",
+   "close": "17:00"
+  },
+  "closures": [
+   {
+    "from": "2026-12-23",
+    "to": "2026-12-25",
+    "source": "https://orange.floridahealth.gov/"
+   },
+   {
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "source": "https://orange.floridahealth.gov/"
+   }
+  ],
   "last_verified": "2026-12-11"
  }
 ]

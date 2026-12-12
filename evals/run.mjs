@@ -8,7 +8,8 @@ import { loadKB, ROOT } from "../engine/kb.mjs";
 
 const readQ = (f, split) => readFileSync(join(ROOT, "evals", f), "utf8").split("\n").filter(Boolean).map((l) => ({ split, ...JSON.parse(l) }));
 // dev = written first and used while building; heldout = written after the router was tuned, never tuned on.
-const questions = [...readQ("questions.jsonl", "dev"), ...readQ("questions_heldout.jsonl", "heldout")];
+const questions = [...readQ("questions.jsonl", "dev"), ...readQ("questions_heldout.jsonl", "heldout"), ...readQ("questions_stress_v2.jsonl", "stress")];
+const SPLITS = ["dev", "heldout", "stress"];
 const citeCheck = JSON.parse(readFileSync(join(ROOT, "data", "card_citations.json"), "utf8"));
 const verifiedSources = new Set(citeCheck.filter((c) => c.verified).map((c) => c.source));
 
@@ -38,6 +39,7 @@ function grade(q, r) {
   out.service_ok = q.service ? r.service === q.service : null;
   out.latency_ms = r.latency_ms;
   out.answer = r.text.slice(0, 400);
+  out.tag = q.tag || null;
   return out;
 }
 
@@ -74,7 +76,7 @@ for (const cfg of CONFIGS) {
     return grade(q, r);
   });
   results.configs.push({ id: cfg.id, label: cfg.label, summary: summarize(rows),
-    by_split: { dev: summarize(rows.filter((r) => r.split === "dev")), heldout: summarize(rows.filter((r) => r.split === "heldout")) }, rows });
+    by_split: Object.fromEntries(SPLITS.map((sp) => [sp, summarize(rows.filter((r) => r.split === sp))])), rows });
 }
 results.pending = [
   { id: "vector", label: "Vector search (multilingual embeddings, pgvector)", needs: "embedding provider + Supabase" },
@@ -87,7 +89,7 @@ const stamp = results.generated_at.replace(/[:.]/g, "-");
 writeFileSync(join(ROOT, "evals", "results", `${stamp}.json`), JSON.stringify(results, null, 1));
 writeFileSync(join(ROOT, "evals", "results", "latest.json"), JSON.stringify(results, null, 1));
 
-for (const split of ["dev", "heldout"]) {
+for (const split of SPLITS) {
   console.log(`-- ${split}`);
   for (const c of results.configs) { const s = c.by_split[split]; console.log(c.id.padEnd(22), s.n, "ans", s.answer_accuracy, "handoff", s.handoff_accuracy, "guard", s.guard_accuracy, "overall", s.overall_accuracy, "svc", s.service_routing_accuracy); }
 }
@@ -98,4 +100,5 @@ for (const c of results.configs) {
     String(s.guard_accuracy).padEnd(5), String(s.overall_accuracy).padEnd(7), String(s.citation_rate).padEnd(5), s.service_routing_accuracy);
 }
 const full = results.configs.find((c) => c.id === "cards");
-for (const r of full.rows.filter((r) => !r.correct)) console.log("MISS", r.split, r.id, r.expect, "->", r.route, r.service, r.intent, "|", r.q, "|", r.answer.slice(0, 140).replace(/\n/g, " "));
+const showSplits = (process.env.SHOW || "dev,heldout").split(",");
+for (const r of full.rows.filter((r) => !r.correct && showSplits.includes(r.split))) console.log("MISS", r.split, r.id, r.expect, "->", r.route, r.service, r.intent, "|", r.q, "|", r.answer.slice(0, 140).replace(/\n/g, " "));

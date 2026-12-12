@@ -300,6 +300,36 @@ class Crawler:
                         self.fetch(u, [svc], via=seed)
             for legacy in spec.get("probe_legacy", []):
                 self.fetch(legacy, [svc], probe=True)
+        # Whole-site pass: every page in the sitemaps, tagged by URL path.
+        for sm in self.cfg.get("sitemaps", []):
+            host = urlparse(sm).netloc
+            self._wait(host)
+            try:
+                xml = self.client.get(sm).text
+            except Exception as e:
+                print(f"  sitemap failed {sm}: {e}", file=sys.stderr)
+                continue
+            for u in re.findall(r"<loc>([^<]+)</loc>", xml):
+                path = urlparse(u).path
+                if "/wp-content/" in path or any(path.startswith(x) or x in path for x in self.cfg.get("sitemap_skip", [])):
+                    continue
+                area = self.area_for(u)
+                rec = self.fetch(u, [area])
+                if not rec or rec.get("status") != 200 or rec.get("doc_type") != "html":
+                    continue
+                pdfs = 0
+                for link in rec.get("links", []):
+                    lu = link["url"]
+                    if lu.lower().endswith(".pdf") and urlparse(lu).netloc in self.cfg["follow_pdf_hosts"] and pdfs < self.cfg["max_pdfs_per_page"]:
+                        pdfs += 1
+                        self.fetch(lu, [area], via=u)
+
+    def area_for(self, url: str) -> str:
+        path = urlparse(url).path
+        for prefix, area in self.cfg.get("area_rules", []):
+            if prefix == "/" or prefix in path:
+                return area
+        return "general"
 
 
 def detect_changes(old: dict[str, dict], new: dict[str, dict]) -> dict:

@@ -415,6 +415,30 @@ cards = [
   },
 ]
 
+# Structured weekly schedule (from the hours fields above) for open-now status.
+WEEKDAYS = [1, 2, 3, 4, 5]
+SCHEDULES = {
+    "birth_certificate": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
+    "death_certificate": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
+    "immunizations": {"days": WEEKDAYS, "open": "08:00", "close": "16:00"},
+    "school_immunization_form": {"days": WEEKDAYS, "open": "08:00", "close": "16:00"},
+    "septic": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
+    "well_water": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
+    "pools": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
+    "std_clinic": {"days": WEEKDAYS, "open": "07:30", "close": "16:00"},
+    "dental": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
+    "prenatal": {"days": [1, 2, 3, 4], "open": "07:30", "close": "17:30"},
+    "medical_records": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
+    "general": {"days": WEEKDAYS, "open": "08:00", "close": "17:00"},
+}
+# Holiday closures from the homepage news item ("December 23-25 ... December 31 through January 1, 2027").
+CLOSURES = [{"from": "2026-12-23", "to": "2026-12-25", "source": HOME}, {"from": "2026-12-31", "to": "2027-01-01", "source": HOME}]
+
+for c in cards:
+    if c["id"] in SCHEDULES:
+        c["schedule"] = SCHEDULES[c["id"]]
+    if c["id"] == "general":
+        c["closures"] = CLOSURES
 for c in cards:
     c["last_verified"] = VERIFIED
     for f in FIELDS:

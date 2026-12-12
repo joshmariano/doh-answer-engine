@@ -11,7 +11,7 @@ export function loadKB() {
     // navigation-only sidebar chunks add noise to retrieval
     .filter((c) => c.path[c.path.length - 1] !== "Sidebar");
   const general = cards.find((c) => c.id === "general");
-  return { cards: cards.filter((c) => c.id !== "general").concat([general]), chunks, generalContact: general.handoff };
+  return { cards: cards.filter((c) => c.id !== "general").concat([general]), chunks, generalContact: general.handoff, closures: general.closures || [] };
 }
 
 export { ROOT };

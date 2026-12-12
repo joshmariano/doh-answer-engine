@@ -1,9 +1,16 @@
 {
   "county": "DOH-Orange (Florida Department of Health in Orange County)",
   "user_agent": "DOH-Answer-Engine-Prototype/0.1 (public-page research crawler; respects robots.txt)",
-  "allowed_hosts": ["orange.floridahealth.gov", "www.floridahealth.gov", "floridahealth.gov"],
-  "follow_pdf_hosts": ["orange.floridahealth.gov", "www.floridahealth.gov"],
-  "max_pdfs_per_page": 6,
+  "allowed_hosts": [
+    "orange.floridahealth.gov",
+    "www.floridahealth.gov",
+    "floridahealth.gov"
+  ],
+  "follow_pdf_hosts": [
+    "orange.floridahealth.gov",
+    "www.floridahealth.gov"
+  ],
+  "max_pdfs_per_page": 8,
   "services": {
     "vital_records": {
       "seeds": [
@@ -12,7 +19,9 @@
         "https://orange.floridahealth.gov/certificates/death-certificates/",
         "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/"
       ],
-      "follow_prefixes": ["https://www.floridahealth.gov/certificates/"]
+      "follow_prefixes": [
+        "https://www.floridahealth.gov/certificates/"
+      ]
     },
     "immunizations": {
       "seeds": [
@@ -22,7 +31,9 @@
         "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/",
         "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/"
       ],
-      "follow_prefixes": ["https://www.floridahealth.gov/programs-and-services/immunization/"]
+      "follow_prefixes": [
+        "https://www.floridahealth.gov/programs-and-services/immunization/"
+      ]
     },
     "environmental_health": {
       "seeds": [
@@ -68,5 +79,79 @@
       ],
       "follow_prefixes": []
     }
-  }
+  },
+  "sitemaps": [
+    "https://orange.floridahealth.gov/page-sitemap.xml",
+    "https://orange.floridahealth.gov/location-sitemap.xml"
+  ],
+  "sitemap_skip": [
+    "/events/",
+    "/site-map/",
+    "/contact-us/event-request/",
+    "/about-us/job-openings/",
+    "/about-us/human-resources/",
+    "/about-us/doh-orange-leadership-team/"
+  ],
+  "area_rules": [
+    [
+      "/certificates",
+      "vital_records"
+    ],
+    [
+      "/clinical-and-nutrition-services/wic",
+      "wic"
+    ],
+    [
+      "/location/wic-",
+      "wic"
+    ],
+    [
+      "/clinical-and-nutrition-services/immunizations",
+      "immunizations"
+    ],
+    [
+      "/clinical-and-nutrition-services/school-health",
+      "immunizations"
+    ],
+    [
+      "/environmental-public-health",
+      "environmental_health"
+    ],
+    [
+      "/location/environmental-public-health",
+      "environmental_health"
+    ],
+    [
+      "/location/ocoee-service-center",
+      "environmental_health"
+    ],
+    [
+      "/clinical-and-nutrition-services",
+      "clinic_services"
+    ],
+    [
+      "/infectious-disease-services",
+      "clinic_services"
+    ],
+    [
+      "/location/",
+      "clinic_services"
+    ],
+    [
+      "/wellness-programs",
+      "wellness"
+    ],
+    [
+      "/emergency-preparedness-and-response",
+      "emergency_prep"
+    ],
+    [
+      "/community-health-planning-and-statistics",
+      "general"
+    ],
+    [
+      "/",
+      "general"
+    ]
+  ]
 }
