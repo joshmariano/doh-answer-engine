@@ -280,6 +280,7 @@ cards = [
     "name": "STD/STI testing clinic", "name_es": "Clínica de pruebas de ETS/ITS",
     "keywords": ["std", "stds", "sti", "stis", "std testing", "std test", "sti testing", "hiv test", "hiv testing", "chlamydia", "gonorrhea", "syphilis",
                  "sexually transmitted", "ets", "prueba de vih", "clinica de ets", "enfermedades de transmision sexual"],
+    "weak_keywords": ["get tested", "get checked", "tested", "checked", "something from my ex", "caught something", "burning when i pee", "hacerme la prueba"],
     "fields": {
       "fee": F("Low- or no-cost testing for chlamydia, gonorrhea, syphilis and HIV. Fees are on a sliding scale, from $20 and up depending on services, clinician and medication. Cash, credit/debit, Medicaid and Medicare accepted.",
                "Clinic Fees range from $20 and up depending on the services provided and Clinician seen, and/or Medication provided if applicable.", STD,
@@ -473,7 +474,7 @@ NEW_CARDS = [
     "id": "sanitary_nuisance", "area": "environmental_health",
     "name": "Sanitary nuisance complaints (sewage, waste, odors)", "name_es": "Quejas de molestias sanitarias (aguas negras, basura, olores)",
     "keywords": ["sanitary nuisance", "nuisance", "raw sewage", "sewage", "sewage leak", "overflowing septic", "dead animal", "human waste", "foul odor", "bad smell",
-                 "breeding mosquitoes", "standing water", "mosquito", "mosquitoes", "flies", "mosquitos", "zancudos", "file a complaint", "complaint", "report my neighbor", "aguas negras", "malos olores", "queja"],
+                 "rats", "rat", "rodents", "roaches", "infestation", "trash piled", "piled up", "garbage piled", "ratas", "cucarachas", "breeding mosquitoes", "standing water", "mosquito", "mosquitoes", "flies", "mosquitos", "zancudos", "file a complaint", "complaint", "report my neighbor", "aguas negras", "malos olores", "queja"],
     "fields": {
       "how_to": F("Call Environmental Public Health at 407-858-1497 or email OrangeEPHSanitaryNuisance@FLHealth.gov. Staff investigate; if a nuisance is found, the owner gets a notice with time to fix it.",
                   "407-858-1497 Call if you have a concern about a possible sanitary nuisance.", NUISANCE,
@@ -543,6 +544,7 @@ NEW_CARDS = [
   {
     "id": "disease_reporting", "area": "clinic_services",
     "name": "Report food poisoning or a disease outbreak (Epidemiology)", "name_es": "Reportar intoxicación alimentaria o un brote (Epidemiología)",
+    "weak_keywords": ["restaurant", "restaurante", "diarrhea", "vomiting", "ate at", "sick after eating"],
     "keywords": ["food poisoning", "foodborne illness", "got sick after eating", "sick from a restaurant", "outbreak", "epidemiology", "reportable disease",
                  "report a disease", "dead bird", "sick bird", "restaurant complaint", "hotel complaint", "intoxicacion alimentaria", "brote"],
     "fields": {
@@ -638,6 +640,7 @@ NEW_CARDS += [
   {
     "id": "breast_cervical_screening", "area": "clinic_services",
     "name": "Free or low-cost mammograms and Pap tests", "name_es": "Mamografías y Papanicolaou gratis o de bajo costo",
+    "weak_keywords": ["breast", "lump", "seno", "mama"],
     "keywords": ["mammogram", "mammograms", "pap smear", "pap test", "breast cancer", "cervical cancer", "breast exam", "cancer screening", "pelvic exam",
                  "mamografia", "papanicolaou", "cancer de mama", "cancer de seno"],
     "fields": {

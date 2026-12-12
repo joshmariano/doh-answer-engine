@@ -747,6 +747,16 @@
    "clinica de ets",
    "enfermedades de transmision sexual"
   ],
+  "weak_keywords": [
+   "get tested",
+   "get checked",
+   "tested",
+   "checked",
+   "something from my ex",
+   "caught something",
+   "burning when i pee",
+   "hacerme la prueba"
+  ],
   "fields": {
    "fee": {
     "value": "Low- or no-cost testing for chlamydia, gonorrhea, syphilis and HIV. Fees are on a sliding scale, from $20 and up depending on services, clinician and medication. Cash, credit/debit, Medicaid and Medicare accepted.",
@@ -1269,6 +1279,16 @@
    "human waste",
    "foul odor",
    "bad smell",
+   "rats",
+   "rat",
+   "rodents",
+   "roaches",
+   "infestation",
+   "trash piled",
+   "piled up",
+   "garbage piled",
+   "ratas",
+   "cucarachas",
    "breeding mosquitoes",
    "standing water",
    "mosquito",
@@ -1512,6 +1532,14 @@
   "area": "clinic_services",
   "name": "Report food poisoning or a disease outbreak (Epidemiology)",
   "name_es": "Reportar intoxicación alimentaria o un brote (Epidemiología)",
+  "weak_keywords": [
+   "restaurant",
+   "restaurante",
+   "diarrhea",
+   "vomiting",
+   "ate at",
+   "sick after eating"
+  ],
   "keywords": [
    "food poisoning",
    "foodborne illness",
@@ -1810,6 +1838,12 @@
   "area": "clinic_services",
   "name": "Free or low-cost mammograms and Pap tests",
   "name_es": "Mamografías y Papanicolaou gratis o de bajo costo",
+  "weak_keywords": [
+   "breast",
+   "lump",
+   "seno",
+   "mama"
+  ],
   "keywords": [
    "mammogram",
    "mammograms",

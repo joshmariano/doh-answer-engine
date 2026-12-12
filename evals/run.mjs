@@ -8,9 +8,10 @@ import { loadKB, ROOT } from "../engine/kb.mjs";
 
 const readQ = (f, split) => readFileSync(join(ROOT, "evals", f), "utf8").split("\n").filter(Boolean).map((l) => ({ split, ...JSON.parse(l) }));
 // dev = written first and used while building; heldout = written after the router was tuned, never tuned on.
-const questions = [...readQ("questions.jsonl", "dev"), ...readQ("questions_heldout.jsonl", "heldout"), ...readQ("questions_stress_v2.jsonl", "stress"), ...readQ("questions_blind_v3.jsonl", "blind"), ...readQ("questions_new_services.jsonl", "new_services")];
-const SPLITS = ["dev", "heldout", "stress", "blind", "new_services"];
+const questions = [...readQ("questions.jsonl", "dev"), ...readQ("questions_heldout.jsonl", "heldout"), ...readQ("questions_stress_v2.jsonl", "stress"), ...readQ("questions_blind_v3.jsonl", "blind"), ...readQ("questions_new_services.jsonl", "new_services"), ...readQ("questions_citizen_v4.jsonl", "citizen")];
+const SPLITS = ["dev", "heldout", "stress", "blind", "new_services", "citizen"];
 const SPLIT_INFO = [
+  { id: "citizen", title: "Citizen set v4 (frozen in git before the run)", note: "Written from residents' point of view: follow-up questions in a conversation, seniors, texting and voice-dictation style, Spanish, Haitian Creole, vague asks, near-miss services, emergencies." },
   { id: "blind", title: "Blind set v3 (frozen in git before the run)", note: "Realistic resident questions (scenarios, Spanish, emergencies, out-of-scope), committed before the engine saw them. First run: 82.9%. The fixes it prompted were general rules (emergency wording, insurer names, records 'on file'), not per-question answers, but this table now shows the post-fix score." },
   { id: "new_services", title: "New services (12 cards added from the full-site crawl)", note: "Written after authoring each batch of new cards but before running the engine on them. First runs: 91.3% (batch 1, 23 questions) and 88.2% (with batch 2, 34 questions)." },
   { id: "stress", title: "Stress set v2", note: "Typos, slang, Spanglish, multi-part questions and prompt-injection. Frozen before router v2; first v2 run scored 91.6%. Later fixes used its misses, so it now overstates." },
@@ -32,7 +33,8 @@ const CONFIGS = [
 
 function grade(q, r) {
   const text = norm(r.text + " " + JSON.stringify(r.handoff || {}));
-  const answered = r.route === "card" || r.route === "retrieval";
+  // A clarifying question that offers the right choices counts as an answer when the gold text is in it.
+  const answered = r.route === "card" || r.route === "retrieval" || r.route === "clarify";
   const out = { id: q.id, split: q.split, q: q.q, category: q.category, expect: q.expect_route, route: r.route, service: r.service || null, intent: r.intent || null };
   if (q.expect_route.startsWith("guard:")) {
     out.route_ok = r.route === q.expect_route;
@@ -43,7 +45,7 @@ function grade(q, r) {
     out.false_answer = answered;
   } else {
     out.route_ok = answered;
-    out.correct = answered && q.gold_any.some((g) => text.includes(norm(g)));
+    out.correct = answered && q.gold_any.some((g) => text.includes(norm(g))) && (q.gold_all || []).every((g) => text.includes(norm(g)));
   }
   out.cited = (r.citations || []).length > 0;
   out.citation_verified = r.route === "card" ? r.citations.every((c) => verifiedSources.has(c.url)) : r.route === "retrieval" ? out.cited : null;
@@ -79,10 +81,14 @@ const kb = loadKB();
 const results = { generated_at: new Date().toISOString(), n_questions: questions.length, split_info: SPLIT_INFO, history: HISTORY, blind_split: "blind", configs: [] };
 for (const cfg of CONFIGS) {
   const rows = questions.map((q) => {
-    let r = answer(q.q, kb, cfg.opts);
+    // Conversation questions: replay the earlier turns, then pass the conversation context along.
+    let context = null;
+    for (const pq of q.prev || []) { const pr = answer(pq, kb, { ...cfg.opts, context }); context = pr.context || null; }
+    const opts = { ...cfg.opts, context };
+    let r = answer(q.q, kb, opts);
     if (!cfg.guard && r.route.startsWith("guard:")) {
       // baseline without guard: re-run with guard disabled by stripping it
-      r = answer(q.q, { ...kb }, { ...cfg.opts, noGuard: true });
+      r = answer(q.q, { ...kb }, { ...opts, noGuard: true });
     }
     return grade(q, r);
   });
