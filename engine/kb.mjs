@@ -17,6 +17,7 @@ export function loadKB() {
   for (const c of cards) {
     for (const f of Object.keys(c.fields)) if (bad.has(`${c.id}.${f}`)) { c.fields[f] = null; (c.gap_reasons ||= {})[f] = "Paused: the quoted text no longer appears on the source page."; }
     if (bad.has(`${c.id}.notice`)) c.notice = null;
+    if (c.sites) c.sites = c.sites.filter((_, i) => !bad.has(`${c.id}.site:${i}`));
   }
   const general = cards.find((c) => c.id === "general");
   return { cards: cards.filter((c) => c.id !== "general").concat([general]), chunks, generalContact: general.handoff, closures: general.closures || [] };

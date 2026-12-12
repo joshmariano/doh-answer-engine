@@ -27,6 +27,7 @@ FIELD_LABEL = {
 RELEVANT = {
     "general": [],
     "travel_vaccines": [],
+    "locations": [],
     # Round 3 cards: only the gaps residents actually ask about.
     "tb_clinic": ["fee", "appointment", "documents"],
     "rabies_bites": ["fee", "location"],

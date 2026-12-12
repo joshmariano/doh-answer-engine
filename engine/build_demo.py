@@ -24,6 +24,8 @@ def main():
                 c.setdefault("gap_reasons", {})[f] = "Paused: the quoted text no longer appears on the source page."
         if (c["id"], "notice") in bad:
             c["notice"] = None
+        if c.get("sites"):
+            c["sites"] = [x for i, x in enumerate(c["sites"]) if (c["id"], f"site:{i}") not in bad]
     cards = json.dumps(cards, ensure_ascii=False)
     chunks = [json.loads(l) for l in (ROOT / "data" / "chunks.jsonl").read_text().split("\n") if l.strip()]
     chunks = [{k: c[k] for k in ("id", "url", "title", "path", "text", "services")} for c in chunks if c["path"][-1] != "Sidebar"]

@@ -8,9 +8,10 @@ import { loadKB, ROOT } from "../engine/kb.mjs";
 
 const readQ = (f, split) => readFileSync(join(ROOT, "evals", f), "utf8").split("\n").filter(Boolean).map((l) => ({ split, ...JSON.parse(l) }));
 // dev = written first and used while building; heldout = written after the router was tuned, never tuned on.
-const questions = [...readQ("questions.jsonl", "dev"), ...readQ("questions_heldout.jsonl", "heldout"), ...readQ("questions_stress_v2.jsonl", "stress"), ...readQ("questions_blind_v3.jsonl", "blind"), ...readQ("questions_new_services.jsonl", "new_services"), ...readQ("questions_citizen_v4.jsonl", "citizen")];
-const SPLITS = ["dev", "heldout", "stress", "blind", "new_services", "citizen"];
+const questions = [...readQ("questions.jsonl", "dev"), ...readQ("questions_heldout.jsonl", "heldout"), ...readQ("questions_stress_v2.jsonl", "stress"), ...readQ("questions_blind_v3.jsonl", "blind"), ...readQ("questions_new_services.jsonl", "new_services"), ...readQ("questions_citizen_v4.jsonl", "citizen"), ...readQ("questions_citizen_v5.jsonl", "citizen2")];
+const SPLITS = ["dev", "heldout", "stress", "blind", "new_services", "citizen", "citizen2"];
 const SPLIT_INFO = [
+  { id: "citizen2", title: "Citizen set v5 (fresh check after the v4 fixes)", note: "45 new resident-style questions written after the v4 fixes and frozen before running, to check the fixes generalize." },
   { id: "citizen", title: "Citizen set v4 (frozen in git before the run)", note: "Written from residents' point of view: follow-up questions in a conversation, seniors, texting and voice-dictation style, Spanish, Haitian Creole, vague asks, near-miss services, emergencies." },
   { id: "blind", title: "Blind set v3 (frozen in git before the run)", note: "Realistic resident questions (scenarios, Spanish, emergencies, out-of-scope), committed before the engine saw them. First run: 82.9%. The fixes it prompted were general rules (emergency wording, insurer names, records 'on file'), not per-question answers, but this table now shows the post-fix score." },
   { id: "new_services", title: "New services (12 cards added from the full-site crawl)", note: "Written after authoring each batch of new cards but before running the engine on them. First runs: 91.3% (batch 1, 23 questions) and 88.2% (with batch 2, 34 questions)." },
@@ -38,6 +39,9 @@ function grade(q, r) {
   const out = { id: q.id, split: q.split, q: q.q, category: q.category, expect: q.expect_route, route: r.route, service: r.service || null, intent: r.intent || null };
   if (q.expect_route.startsWith("guard:")) {
     out.route_ok = r.route === q.expect_route;
+    out.correct = out.route_ok;
+  } else if (q.expect_route === "chat") {
+    out.route_ok = r.route === "chat";
     out.correct = out.route_ok;
   } else if (q.expect_route === "handoff") {
     out.route_ok = r.route === "handoff";

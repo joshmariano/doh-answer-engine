@@ -786,6 +786,72 @@
   "verified": true
  },
  {
+  "card": "locations",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/",
+  "verified": true
+ },
+ {
+  "card": "locations",
+  "field": "hours",
+  "source": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+  "verified": true
+ },
+ {
+  "card": "locations",
+  "field": "site:0",
+  "source": "https://orange.floridahealth.gov/location/central-health-center-building-1/",
+  "verified": true
+ },
+ {
+  "card": "locations",
+  "field": "site:1",
+  "source": "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/",
+  "verified": true
+ },
+ {
+  "card": "locations",
+  "field": "site:2",
+  "source": "https://orange.floridahealth.gov/location/south-side-health-center/",
+  "verified": true
+ },
+ {
+  "card": "locations",
+  "field": "site:3",
+  "source": "https://orange.floridahealth.gov/location/hoffner-health-center/",
+  "verified": true
+ },
+ {
+  "card": "locations",
+  "field": "site:4",
+  "source": "https://orange.floridahealth.gov/location/environmental-public-health/",
+  "verified": true
+ },
+ {
+  "card": "locations",
+  "field": "site:5",
+  "source": "https://orange.floridahealth.gov/location/ocoee-service-center/",
+  "verified": true
+ },
+ {
+  "card": "locations",
+  "field": "site:6",
+  "source": "https://orange.floridahealth.gov/location/apopka-health-center/",
+  "verified": true
+ },
+ {
+  "card": "locations",
+  "field": "site:7",
+  "source": "https://orange.floridahealth.gov/location/eastside-health-center/",
+  "verified": true
+ },
+ {
+  "card": "locations",
+  "field": "site:8",
+  "source": "https://orange.floridahealth.gov/location/lila-mitchell-health-center/",
+  "verified": true
+ },
+ {
   "card": "general",
   "field": "phone",
   "source": "https://orange.floridahealth.gov/",

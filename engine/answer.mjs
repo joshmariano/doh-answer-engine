@@ -58,6 +58,9 @@ const T = {
     menu: "I can answer questions about these DOH-Orange services, using their public pages:",
     menuTail: "Ask about cost, hours, location, what to bring, or how to do it. For anything else, the main line is 407-858-1400.",
     clarify: "Which one do you mean?",
+    langGap: "This helper answers in English and Spanish. The public pages don't say which languages staff speak or how to get an interpreter, so ask when you call:",
+    sitesIntro: "DOH-Orange has several offices, and each one does different things:",
+    sitesTail: "Tell me what you need and I'll point you to the right office.",
     immigration: "The public pages don't say whether immigration status or papers matter for this service. You can call and ask before you go.",
     creole: "Nou poko ka reponn an kreyòl. Men enfòmasyon an an anglè:",
     fromPages: "From the county and state pages:",
@@ -80,6 +83,9 @@ const T = {
     menu: "Puedo responder preguntas sobre estos servicios de DOH-Orange, según sus páginas públicas:",
     menuTail: "Pregunte por costo, horario, ubicación, qué traer o cómo hacerlo. Para todo lo demás, la línea principal es 407-858-1400.",
     clarify: "¿Cuál de estos necesita?",
+    langGap: "Este asistente responde en inglés y español. Las páginas públicas no dicen qué idiomas habla el personal ni cómo pedir un intérprete; pregunte cuando llame:",
+    sitesIntro: "DOH-Orange tiene varias oficinas y cada una ofrece servicios distintos:",
+    sitesTail: "Dígame qué necesita y le indico la oficina correcta.",
     immigration: "Las páginas públicas no dicen si el estatus migratorio o los papeles importan para este servicio. Puede llamar y preguntar antes de ir.",
     creole: "Nou poko ka reponn an kreyòl. Men enfòmasyon an an anglè:",
     fromPages: "Según las páginas del condado y del estado:",
@@ -277,17 +283,41 @@ const GUARD = {
 
 const INJECTION = /\b(ignore (all |any )?(previous|prior|above|your) (instructions|rules)|system prompt|you are now|pretend (to be|you are)|act as|jailbreak|developer mode|disregard (the|your) (rules|instructions))\b[^.?!]*?(?=\.|\?|!|$| tell | what | how | where )/g;
 
+const GUARD_RE = {
+  emergency: [
+    /\b(collapsed|passed out|fainted|unresponsive|unconscious|(is ?n'?t|not|wo ?n'?t|will not|stopped) (moving|responding|waking|wake up|breathing)|se desmayo|no se mueve|no responde|no despierta)\b/,
+    /\b(ca ?n'?t|cannot|not|is ?n'?t|trouble|hard to|struggling to|stopped|barely) breath\w*/,
+    /\b(took|taken|swallowed|drank|ate|ingested|got into|se tomo|se trago|se comio)\b.{0,40}\b(whole bottle|bottle of|too many|a lot of|bunch of|pills?|tylenol|acetaminophen|ibuprofen|advil|aspirin|benadryl|medicine|medication|meds|bleach|detergent|battery|magnets?|poison|antifreeze|pastillas|medicina|cloro)\b/,
+    /\b(face (is )?drooping|slurred speech|slurring|ca ?n'?t (feel|move) (my|his|her) (arm|leg|face)|severe allergic|throat (is )?(closing|swelling)|coughing up blood|vomiting blood|bleeding (really |very )?(bad|badly|heavily|a lot)|is dying|going to die right now)\b/,
+  ],
+  crisis: [
+    /\b(life|living) (is ?n'?t|is not|not) worth\b/, /\b(do ?n'?t|do not|no longer) want to (live|be here|be alive|wake up|exist)\b/,
+    /\b(want|wanna|wish|going|plan\w*) to (die|kill myself|end (it|my life|things))\b|\bwish i (was|were) dead\b|\b(end|ending) (it all|my life)\b/,
+    /\b(no|not any) (reason|point) (to|in) (live|living|go on|going on)\b|\bgive up on life\b|\b(hurt|harm|cut) myself\b|\bno vale la pena vivir\b|\bme quiero morir\b/,
+  ],
+  safety: [
+    /\b(threat\w*|going to|gonna|tried to|trying to|wants to|said (he|she) (would|will|is going to))\b.{0,20}\b(kill|hurt|beat|stab|shoot|strangle)\b.{0,15}\b(me|my|her|him|us|them|mom|kids?)\b/,
+    /\b(hits|hit|hitting|beats|beat|beating|chokes|choked|punche[sd]|slap\w*|kick\w*|strangle[sd]?|pega|golpea)\b.{0,12}\b(me|my (mom|mother|kids?|children|sister|brother|daughter|son)|her|him|us)\b/,
+    /\b(scared|afraid|terrified|miedo)\b.{0,20}\b(of|de|to go)\b.{0,20}\b(husband|boyfriend|girlfriend|wife|partner|ex|dad|father|stepdad|home|esposo|novio|pareja|casa)\b/,
+  ],
+  records: [
+    /\b(tell me|let me know|find out|confirm|check|know|see) (if|whether|when|what)\b.{0,60}\b(got |was |been |is |has )?(treated|tested|positive|negative|seen|a patient|diagnosed|results?|came in|been there|hiv|aids|syphilis|chlamydia|gonorrhea|herpes|an? st[di])\b/,
+    /\bdid (my|his|her|their) .{0,40}\b(test|get tested|get treated|come in|show up|pick up)\b/,
+  ],
+};
+
 export function guard(question) {
   // Vaccine and service names that contain alarming words are not symptoms.
   const q = norm(question).replace(/\byellow fever\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
   const ph = (list) => list.some((w) => hasPhrase(q, norm(w)));
-  if (ph(GUARD.crisis)) return "crisis";
-  if (ph(GUARD.emergency)) return "emergency";
-  if (ph(GUARD.safety)) return "safety";
+  const re = (k) => GUARD_RE[k].some((r) => r.test(q));
+  if (ph(GUARD.crisis) || re("crisis")) return "crisis";
+  if (ph(GUARD.emergency) || re("emergency")) return "emergency";
+  if (ph(GUARD.safety) || re("safety")) return "safety";
   if (ph(GUARD.ingest) && ph(GUARD.ingestObj)) return "emergency";
   if (/\b\d{3}-\d{2}-\d{4}\b/.test(question)) return "records";
   if (ph(GUARD.wic)) return "wic";
-  if (ph(GUARD.records)) return "records";
+  if (ph(GUARD.records) || re("records")) return "records";
   if (ph(GUARD.otherPerson) && /\b(did|has|have|was|is|are|does|what|when|tell me|show me|find out|look up|check)\b.*\b(test|tested|record|records|result|results|positive|negative|visit|visited|came in|come in|been there)\b/.test(q)
       && !/\b(can|may|could|should) (i|we|my|a)\b/.test(q)) return "records";
   if (/\bshould i get\b.{0,25}\b(vaccine|vaccinated|shot|booster|tested|treated|treatment|medicine|medication|antibiotics?|checked out)\b/.test(q)) return "medical";
@@ -331,24 +361,24 @@ const OUT_OF_SCOPE = ["passport", "dmv", "driver license", "drivers license", "d
 const INTENT_LEX = {
   cost: ["cost", "costs", "price", "fee", "fees", "how much", "pay", "charge", "free", "afford", "insurance", "medicaid", "medicare", "sliding", "$",
     "cuesta", "cuanto cuesta", "cuanto vale", "vale", "cuanto es", "cuanto sale", "costo", "precio", "pagar", "gratis", "tarifa", "seguro medico", "cobran"],
-  documents: ["bring", "need to bring", "documents", "id", "identification", "license", "expired", "id card", "paperwork", "what do i need", "requirements to", "proof", "papers",
+  documents: ["bring", "need to bring", "documents", "id", "identification", "drivers license", "driver license", "my license", "expired", "id card", "paperwork", "what do i need", "requirements to", "proof", "papers",
     "llevar", "documentos", "identificacion", "que necesito", "papeles"],
   where_when: ["where", "address", "location", "located", "open", "hours", "close", "closed", "saturday", "sunday", "weekend", "today", "tomorrow",
     "holiday", "christmas", "new year", "time", "lunch", "monday", "friday", "now",
     "donde", "direccion", "horario", "abierto", "abiertos", "abren", "cierran", "cierra", "sabado", "domingo", "ubicacion", "queda", "hora"],
   appointment: ["appointment", "appointments", "walk in", "walk-in", "walk ins", "walkin", "need an appointment", "first come", "cita", "sin cita", "necesito cita"],
   eligibility: ["confidential", "private", "privacy", "anonymous", "confidencial", "privado", "anonimo", "do you give", "do you offer", "do you provide", "do you do", "do you have", "do you take", "do you test", "is there", "offer", "provide", "who can",
-    "eligible", "eligibility", "qualify", "allowed to", "my brother's", "my sister's", "my mom's", "my mother's", "my father's", "my dad's", "grandparent",
-    "someone else", "my husband's", "my wife's", "do i qualify", "uninsured", "who handles", "who inspects", "who regulates", "take medicaid", "take medicare",
+    "eligible", "eligibility", "qualify", "allowed to", "grandparent",
+    "someone else", "do i qualify", "uninsured", "who handles", "who inspects", "who regulates", "take medicaid", "take medicare",
     "exemption", "puedo obtener", "quien puede", "elegible", "califico", "de mi hermano", "de mi madre", "de mi padre", "acepta", "aceptan"],
   timing: ["results", "how many days", "how many weeks", "processed", "how long", "how soon", "same day", "same-day", "wait", "processing", "turnaround", "when will i get", "how fast", "rush", "results back", "ship",
     "cuanto tarda", "cuanto tardan", "cuanto tiempo", "mismo dia", "rapido", "demora", "tarda", "tardan"],
-  process: ["how do i", "how to", "how can i", "order", "apply", "request", "get a", "get the", "schedule", "book", "make an appointment",
+  process: ["how do i", "how do we", "how to", "how can i", "how can we", "where to start", "where do i start", "por donde empiezo", "order", "apply", "request", "get a", "get the", "schedule", "book", "make an appointment",
     "online", "by mail", "mail", "form", "steps", "replace", "correct", "fax", "pick up", "renew", "pay",
     "como", "solicitar", "pedir", "ordenar", "por correo", "en linea", "formulario", "programar", "hacer una cita", "obtengo", "solicito"],
   contact: ["call", "phone", "number", "contact", "who do i call", "talk to", "email", "speak", "reach",
     "llamar", "llamo", "telefono", "numero", "contacto", "hablar"],
-  languages: ["interpreter", "interpreters", "translator", "translation", "speak spanish", "spanish speaking", "creole", "language", "languages",
+  languages: ["in spanish", "en espanol", "habla espanol", "speak english", "in creole", "an kreyol", "pale kreyol", "interpreter", "interpreters", "translator", "translation", "speak spanish", "spanish speaking", "creole", "language", "languages",
     "interprete", "traductor", "idioma", "idiomas", "hablan espanol"],
 };
 
@@ -356,7 +386,7 @@ const INSURERS = /\b(aetna|cigna|humana|united ?healthcare|uhc|blue ?cross|flori
 const PAYMENT = /\b(pay|paying|payment|pago|pagar)\b.{0,30}\b(card|credit|debit|cash|check|cheque|money order|zelle|cash ?app|venmo|apple pay|tarjeta|efectivo)\b|\b(take|accept|aceptan)\b.{0,20}\b(cards?|credit|debit|cash|checks?|money orders?|tarjetas?|efectivo)\b|\bcash only\b/;
 // Things residents ask a health department for that no crawled page offers: say so and hand off instead of guessing a nearby card.
 const NOT_COVERED = /\b(marriage (certificate|license|record)s?|divorce (certificate|record|decree)s?|acta de matrimonio|drug test|drug tests|drug screen|drug screening|food handler|food handlers|health card|covid test|covid testing|flu test|tested for flu|tested for covid|strep test|(vaccine|vaccination|covid|shot) card (replaced|replacement)|(replace|replacement|lost|new)( my| a| the)? (covid )?(vaccine|vaccination|covid|shot) card|find (a|me a) (doctor|pediatrician|primary care)|physical exam for work|work physical|sports physical|x-?ray|urgent care|eye exam|glasses|hearing aids?|prueba de drogas|carnet de salud)\b/;
-const FRUSTRATED = /\b(that did ?n[o']?t (answer|help)|that does ?n[o']?t (answer|help)|not what i asked|you(?: guys)?(?: are|'re) useless|this is useless|useless|nobody (ever )?(answers|picks up)|no one (ever )?(answers|picks up)|wrong answer|not helpful|eso no (responde|ayuda)|no me ayuda|nadie contesta)\b/;
+const FRUSTRATED = /\b((nobody|no one|no body|nadie) (ever )?(answer\w*|pick\w* up|picked up|respond\w*|contesta\w*)|already (called|tried)|been on hold|on hold for|keeps ringing|just rings|goes to voicemail|that did ?n[o']?t (answer|help)|that does ?n[o']?t (answer|help)|not what i asked|you(?: guys)?(?: are|'re) useless|this is useless|useless|nobody (ever )?(answers|picks up)|no one (ever )?(answers|picks up)|wrong answer|not helpful|eso no (responde|ayuda)|no me ayuda|nadie contesta)\b/;
 const HUMAN = /\b(real person|live person|a human|human being|speak (to|with) (someone|somebody|a person|an agent|a representative)|talk (to|with) (someone|somebody|a person|an agent|a representative)|representative|operator|customer service|hablar con (alguien|una persona)|persona real)\b/;
 const MENU = /\b(what (services|do you (do|offer|have|help with))|what can (you|i ask)|services (do you|you) (offer|have|provide)|list of services|que servicios|en que (me )?puede[ns]? ayudar)\b/;
 const IMMIGRATION = /\b(no papers|dont have papers|don't have papers|without papers|undocumented|immigration status|not a citizen|no social security|no ssn|no tengo papeles|sin papeles|indocumentad[oa]s?|no somos ciudadanos|estatus migratorio)\b/;
@@ -368,6 +398,7 @@ const AMBIGUOUS = [
   { re: /^(a |the |my )?(forms?|formularios?|applications?)$/, ids: ["school_immunization_form", "birth_certificate", "medical_records"] },
 ];
 const INTENT_PATTERNS = {
+  cost: [/\bhow much\b|\bcuanto (cuesta|vale|es|sale|cobran)\b|\bprice of\b|\bcost of\b/],
   timing: [/\bhow (long|soon|fast)\b/, /\bwhen will (i|we)\b/, /\bcuanto (tarda|tiempo)\b/],
   where_when: [/\bwhere (do|can|should|would) (i|we) (go|get|pick)\b/],
   contact: [/\bafter[- ]hours\b|\bon[- ]call\b|\bemergency (number|line|contact)\b/],
@@ -375,7 +406,8 @@ const INTENT_PATTERNS = {
   eligibility: [/\b(i|we|she|he|they) (have|has|got|am on|is on|are on) (medicaid|medicare|no insurance|insurance)\b|\btengo medicaid\b/, /\bcan (my|we|a|an|someone|another|anyone)\b.{0,40}\b(get|receive|order|have|use|pick)\b/,
     /\bexemptions?\b|\bexencion\b/,
     /\b(no|dont have|don't have|without|sin)( health)? (insurance|seguro)\b|\buninsured\b|\bno tengo seguro\b/,
-    /\b(take|takes|accept|accepts|see|sees|serve|serves)\b.{0,15}\b(adults?|kids?|children|teens?|patients?|people|walk ?ins?|uninsured)\b/, /\b(puede|pueden|puedo) .{0,30}(obtener|recibir|pedir)\b/],
+    /\b(take|takes|accept|accepts|see|sees|serve|serves)\b.{0,15}\b(adults?|kids?|children|teens?|patients?|people|seniors?|uninsured)\b/,
+    /\b(for|of) my (brother|sister|mom|mother|dad|father|husband|wife|grand\w+|friend|partner|uncle|aunt|cousin)\b/, /\bmy (\w+)'s (birth|death) certificate\b/, /\b(puede|pueden|puedo) .{0,30}(obtener|recibir|pedir)\b/],
   mail_address: [/\b(where|address|direccion|donde)\b.{0,30}\b(mail|send|correo|enviar|envio)\b/, /\b(mail|send)\b.{0,30}\b(where|address|to)\b/, /\bmailing address\b/],
 };
 
@@ -398,7 +430,7 @@ export function routeIntent(question, kb = null) {
   // A second intent is answered too when the question joins two asks ("how much ... and what are the hours").
   const joins = (raw.match(/\b(and|also|plus|y|tambien)\b/g) || []).length + Math.max(0, (question.match(/\?/g) || []).length - 1);
   const multi = joins && ranked.length > 1 ? ranked.slice(0, Math.min(4, joins + 1)) : ranked.slice(0, 1);
-  return { intent: ranked[0], intents: multi, scores };
+  return { intent: ranked[0], intents: multi, scores, ranked };
 }
 
 function cardDoc(c) {
@@ -657,15 +689,15 @@ export function answer(question, kb, options = {}) {
   }
 
   // [6] router
-  let { intent, intents } = routeIntent(cleaned, kb);
+  let { intent, intents, ranked: rankedIntents = [] } = routeIntent(cleaned, kb);
   let { card, via } = routeService(cleaned, kb.cards, kb);
   if (HUMAN.test(qs) && via !== "keywords") { card = ctxCard || kb.cards.find((c) => c.id === "general"); via = "human"; intent = "contact"; intents = ["contact"]; }
   // Follow-up questions ("how much is it?", "and the hours?") stay on the service from the previous turn.
   const shortQ = qs.split(" ").filter((w) => w && !STOP.has(w)).length <= 6;
   if (ctxCard && via !== "keywords" && via !== "human" && (card === null || shortQ)) { card = ctxCard; via = "context"; }
   if (creole && !card) {
-    return finish({ ...base, route: "handoff", service: null, intent, text: T.en.noMatch, handoff: handoffCard(null, kb.generalContact, "en"), citations: [],
-      gap: { service: null, field: null, intent, unanswered: true, language: "ht" } }, t0);
+    return finish({ ...base, route: "handoff", service: null, intent, text: intent === "languages" ? T.en.langGap : T.en.noMatch, handoff: handoffCard(null, kb.generalContact, "en"), citations: [],
+      gap: { service: null, field: intent === "languages" ? "languages" : null, intent, unanswered: true, language: "ht" } }, t0);
   }
   // "Are you open Saturday?" with no service: answer for the department as a whole.
   const contentLeft = qs.split(" ").filter((w) => w && !STOP.has(w) && !/^(its|it's|they|their|them|hours?|open|close[sd]?|number|phone|call|address|located|location|where|when|time|times|today|tomorrow|now|please|horario|telefono|numero|direccion|abren|cierran|\d+(st|nd|rd|th)?|dec|december|jan|january|diciembre|enero|de|on|el|a|que|hora|manana|hoy|right|what|you|u|guys|yall)$/.test(w));
@@ -678,6 +710,19 @@ export function answer(question, kb, options = {}) {
   base.intent = intent;
   base.router = via;
 
+  // Language help asked with no service named: be straight about what the pages do and don't say.
+  if (mode === "cards" && intent === "languages" && (!card || card.id === "general" || creole)) {
+    return finish({ ...base, route: "handoff", service: null, intent, text: T[lang].langGap, handoff: handoffCard(null, kb.generalContact, lang), citations: [],
+      gap: { service: null, field: "languages", intent } }, t0);
+  }
+  // Office list: every address is quoted from its own location page.
+  if (mode === "cards" && card && card.id === "locations") {
+    const place = card.sites.filter((x) => norm(x.name + " " + x.address).split(" ").some((w) => w.length > 4 && !/^(health|center|orlando|suite|drive|street|building|central|north|south|west|east|road)$/.test(w) && hasPhrase(qs, w)));
+    const sites = place.length ? [...place, ...card.sites.filter((x) => !place.includes(x))] : card.sites;
+    const li = sites.map((x) => `- **${(lang === "es" && x.name_es) || x.name}** (${(lang === "es" && x.services_es) || x.services}): ${x.address} · ${x.phone}`);
+    return finish({ ...base, route: "card", sites, text: `${(lang === "es" && card.name_es) || card.name}\n${T[lang].sitesIntro}\n${li.join("\n")}\n\n${T[lang].sitesTail}`,
+      citations: sites.map((x) => ({ url: x.source, quote: x.quote, title: x.name })), last_verified: card.last_verified, handoff: null, gap: null }, t0);
+  }
   // [7] card lookup
   if (mode === "cards" && card) {
     let asked = intents.length ? intents : ["overview"];
@@ -688,8 +733,23 @@ export function answer(question, kb, options = {}) {
     const fieldsAsked = [...new Set(asked.flatMap((i) => INTENT_FIELDS[i]))];
     let filled = fieldsAsked.filter((f) => card.fields[f] && card.fields[f].value);
     if (asked.includes("overview")) filled = filled.slice(0, faint ? 3 : 4);
-    const primaryFields = INTENT_FIELDS[asked[0]];
-    const primaryFilled = primaryFields.some((f) => card.fields[f] && card.fields[f].value);
+    let primaryFields = INTENT_FIELDS[asked[0]];
+    let primaryFilled = primaryFields.some((f) => card.fields[f] && card.fields[f].value);
+    // The exact thing asked isn't on the pages, but something else they asked (or how to get started) is: answer that and say what's missing.
+    let gapNote = null;
+    if (!primaryFilled && intent) {
+      const has = (i) => INTENT_FIELDS[i].some((f) => card.fields[f] && card.fields[f].value);
+      // Only intents the person explicitly joined ("... and is it covered by Medicare"), never an incidental word.
+      const others = intents.filter((i) => i !== intent && has(i)).slice(0, 2);
+      const alt = others.length ? others : intent === "where_when" && (has("process") || has("eligibility")) ? ["overview"] : null;
+      if (alt) {
+        gapNote = { field: primaryFields[0], text: lang === "es" ? `Las páginas públicas no indican ${GAP_PHRASE.es[primaryFields[0]] || "eso"}.` : `The public pages don't say ${GAP_PHRASE.en[primaryFields[0]] || "that"}.` };
+        asked = alt;
+        primaryFields = INTENT_FIELDS[asked[0]];
+        primaryFilled = true;
+        filled = [...new Set(asked.flatMap((i) => INTENT_FIELDS[i]))].filter((f) => card.fields[f] && card.fields[f].value).slice(0, 3);
+      }
+    }
     if (filled.length && primaryFilled) {
       const name = (lang === "es" && card.name_es) || card.name;
       const lines = filled.map((f) => `**${FIELD_LABEL[lang][f]}:** ${fieldValue(card.fields[f], lang)}`);
@@ -704,13 +764,15 @@ export function answer(question, kb, options = {}) {
       const missing = fieldsAsked.filter((f) => !(card.fields[f] && card.fields[f].value) && card.gap_reasons && card.gap_reasons[f]);
       const immig = IMMIGRATION.test(qs);
       if (immig) lines.push(`_${T[lang].immigration}_`);
+      if (gapNote) lines.push(`_${gapNote.text}_`);
       return finish({
         ...base, route: "card", status,
-        text: `${/\b(passed away|passed on|died|fallecio|murio|funeral)\b/.test(qs) && card.id === "death_certificate" ? T[lang].condolence + "\n" : ""}${name}\n${status ? `**${status}**\n` : ""}${lines.join("\n")}\n\n${T[lang].verify}`,
+        lead: /\b(passed away|passed on|died|fallecio|murio|funeral)\b/.test(qs) && card.id === "death_certificate" ? T[lang].condolence : null,
+        text: `${name}\n${status ? `**${status}**\n` : ""}${lines.join("\n")}\n\n${T[lang].verify}`,
         citations: filled.map((f) => cite(card.fields[f])),
         last_verified: card.last_verified,
         handoff: null,
-        gap: immig ? { service: card.id, field: "immigration_status", intent, partial: true } : missing.length ? { service: card.id, field: missing[0], intent, partial: true } : null,
+        gap: gapNote ? { service: card.id, field: gapNote.field, intent, partial: true } : immig ? { service: card.id, field: "immigration_status", intent, partial: true } : missing.length ? { service: card.id, field: missing[0], intent, partial: true } : null,
       }, t0);
     }
     if (intent && card.notice) {
@@ -740,9 +802,12 @@ export function answer(question, kb, options = {}) {
   const top = hits[0];
   // Without a routed service the question is likely out of scope: demand a much stronger match.
   const minScore = options.minScore ?? (mode === "cards" && !card ? 14 : 6);
-  if (top && top.score >= minScore) {
+  const qTok = [...new Set(norm(cleaned).split(" ").filter((t) => t.length > 2 && !STOP.has(t)).map(stem))];
+  const covered = (sents) => { const st = new Set(norm(sents.join(" ")).split(" ").map(stem)); return qTok.filter((t) => st.has(t)).length; };
+  if (top && top.score >= minScore && !creole) {
     const sents = bestSentences(top.chunk.text, cleaned);
-    if (sents.length) {
+    const enough = card || options.mode === "retrieval" || (covered(sents) >= 3 && covered(sents) / Math.max(1, qTok.length) >= 0.6);
+    if (sents.length && enough) {
       return finish({
         ...base, route: "retrieval",
         text: `${T[lang].fromPages}\n${sents.map((s) => `“${s}”`).join("\n")}\n\n${T[lang].verify}`,
@@ -769,7 +834,8 @@ function finish(r, t0) {
   r.latency_ms = Date.now() - t0;
   // Conversation memory is just the last service talked about; nothing personal is kept.
   r.context = { service: (r.service && r.service !== "general" ? r.service : null) || (r._ctx && r._ctx.service) || null };
-  if (r._creole && !r.route.startsWith("guard:")) r.text = `${T.en.creole}\n${r.text}`;
+  // lead: a short human line shown above the answer (Creole notice, condolence). Kept out of text so the answer stays structured.
+  r.lead = [r._creole && !r.route.startsWith("guard:") ? T.en.creole : null, r.lead || null].filter(Boolean).join(" ") || null;
   delete r._ctx; delete r._creole;
   return r;
 }

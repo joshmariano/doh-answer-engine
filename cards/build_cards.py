@@ -159,7 +159,7 @@ cards = [
   {
     "id": "school_immunization_form", "area": "immunizations",
     "name": "School shot form (DH 680) and exemptions", "name_es": "Formulario escolar de vacunas (DH 680) y exenciones",
-    "keywords": ["school", "dh 680", "dh680", "680", "school shot", "school shots", "school form", "school immunization", "school enrollment", "enroll", "kindergarten",
+    "keywords": ["school", "colegio", "papel azul", "blue form", "blue card", "blue paper", "tarjeta azul", "daycare", "day care", "guarderia", "dh 680", "dh680", "680", "school shot", "school shots", "school form", "school immunization", "school enrollment", "enroll", "kindergarten",
                  "school entry", "back to school", "exemption", "religious exemption", "dh 681", "681", "school-age", "school age", "school physical",
                  "formulario escolar", "escuela", "exencion", "matricula"],
     "fields": {
@@ -451,7 +451,7 @@ NEW_CARDS = [
   {
     "id": "rabies_bites", "area": "environmental_health",
     "name": "Animal bites and rabies", "name_es": "Mordeduras de animales y rabia",
-    "keywords": ["rabies", "animal bite", "dog bite", "cat bite", "bitten", "bit me", "bit my", "scratched by", "bat in", "raccoon", "stray dog", "stray cat",
+    "keywords": ["rabies", "animal bite", "dog bite", "cat bite", "bitten", "bit me", "bit my", "scratched by", "bat in", "bat", "bats", "murcielago", "raccoon", "stray dog", "stray cat",
                  "report a bite", "mordida", "mordedura", "me mordio", "rabia"],
     "fields": {
       "how_to": F("If you were bitten or scratched, get medical care right away. Then report it to Orange County Animal Services (407-836-3111) and DOH-Orange (407-858-1420). You can also file an online report.",
@@ -682,6 +682,50 @@ NEW_CARDS += [
   },
 ]
 cards[-1:-1] = NEW_CARDS[6:]
+
+# ---- Round 4: one card listing every office, each address quoted from its own location page ----
+def SITE(name, services, address, quote, slug, phone, name_es=None, services_es=None):
+    return {"name": name, "name_es": name_es or name, "services": services, "services_es": services_es or services, "address": address, "phone": phone,
+            "quote": quote, "source": f"{O}/location/{slug}/"}
+LOCATIONS = {
+    "id": "locations", "area": "general",
+    "name": "DOH-Orange offices and what each one does", "name_es": "Oficinas de DOH-Orange y qué hace cada una",
+    "keywords": ["locations", "all offices", "list of offices", "your offices", "all locations", "nearest office", "closest office", "nearest", "closest", "near me", "which office", "other locations", "other offices",
+                 "apopka", "ocoee", "eastside", "east orlando", "east colonial", "south side", "southside", "lake ellenor", "hoffner", "semoran", "lila mitchell", "winter garden",
+                 "oficinas", "ubicaciones", "mas cercana", "cerca de mi", "sucursales"],
+    "sites": [
+        SITE("Central Health Center, Building 1", "shots, STD testing, TB, HIV care, refugee health", "832 West Central Blvd., Orlando, FL 32805",
+             "Physical Address: 832 West Central Blvd., Orlando, FL 32805", "central-health-center-building-1", "407-858-1400",
+             services_es="vacunas, pruebas de ETS, TB, atención de VIH, salud de refugiados"),
+        SITE("Vital Statistics (Central Health Center, Building 2)", "birth and death certificates", "807 West Church St., Orlando, FL 32805",
+             "Physical Address: 807 West Church St., Orlando, FL 32805", "vital-statistics-central-health-center-building-2", "407-858-1460",
+             services_es="actas de nacimiento y defunción"),
+        SITE("South Side Health Center", "family planning and prenatal, epidemiology, WIC", "6101 Lake Ellenor Drive, Orlando, FL 32809",
+             "Physical Address: 6101 Lake Ellenor Drive, Orlando, FL 32809", "south-side-health-center", "407-858-1400",
+             services_es="planificación familiar y prenatal, epidemiología, WIC"),
+        SITE("Hoffner Health Center", "children's dental, WIC", "5449 South Semoran Blvd. (Dental Suite 19B, WIC Suite 18C), Orlando, FL 32822",
+             "Physical Address: 5449 South Semoran Blvd.", "hoffner-health-center", "407-858-1479", services_es="dental para niños, WIC"),
+        SITE("Environmental Public Health", "septic, wells, pools, complaints, permits", "1001 Executive Center Drive, Suite 200, Orlando, FL 32803",
+             "Physical Address: 1001 Executive Center Drive – Suite 200, Orlando, FL 32803", "environmental-public-health", "407-858-1497",
+             services_es="sépticos, pozos, piscinas, quejas, permisos"),
+        SITE("Ocoee Service Center", "environmental health services, parent classes", "475 Story Road, Suite 1, Ocoee, FL 34761",
+             "Physical Address: 475 Story Road, Suite-1, Ocoee, FL 34761", "ocoee-service-center", "407-723-5292",
+             services_es="servicios de salud ambiental, clases para padres"),
+        SITE("Apopka Health Center", "WIC only", "1111 North Rock Springs Road, Apopka, FL 32712",
+             "Physical Address: 1111 North Rock Springs Road, Apopka, FL 32712", "apopka-health-center", "407-858-1494", services_es="solo WIC"),
+        SITE("Eastside Health Center", "WIC only", "12050 East Colonial Drive, Building A, Orlando, FL 32826",
+             "Physical Address: 12050 East Colonial Drive – Building A, Orlando, FL 32826", "eastside-health-center", "407-858-1494", services_es="solo WIC"),
+        SITE("Lila Mitchell Health Center", "WIC only", "5151 Raleigh St., Suite B, Orlando, FL 32811",
+             "Physical Address: 5151 Raleigh St., Suite-B, Orlando, FL 32811", "lila-mitchell-health-center", "407-723-5004", services_es="solo WIC"),
+    ],
+    "fields": {
+        "phone": F("407-858-1400 (main line)", "407-858-1400", HOME, "407-858-1400 (línea principal)"),
+        "hours": F("Most offices: Monday to Friday, 8 a.m. to 5 p.m.", "Monday | 8 a.m. – 5 p.m.", CENTRAL, "La mayoría de las oficinas: lunes a viernes, 8 a.m. a 5 p.m."),
+    },
+    "gap_reasons": {},
+    "handoff": {"office": "DOH-Orange main line", "office_es": "Línea principal de DOH-Orange", "phone": "407-858-1400", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": f"{O}/locations/"},
+}
+cards[-1:-1] = [LOCATIONS]
 
 # Structured weekly schedule (from the hours fields above) for open-now status.
 WEEKDAYS = [1, 2, 3, 4, 5]

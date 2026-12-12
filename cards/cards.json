@@ -306,6 +306,15 @@
   "name_es": "Formulario escolar de vacunas (DH 680) y exenciones",
   "keywords": [
    "school",
+   "colegio",
+   "papel azul",
+   "blue form",
+   "blue card",
+   "blue paper",
+   "tarjeta azul",
+   "daycare",
+   "day care",
+   "guarderia",
    "dh 680",
    "dh680",
    "680",
@@ -1210,6 +1219,9 @@
    "bit my",
    "scratched by",
    "bat in",
+   "bat",
+   "bats",
+   "murcielago",
    "raccoon",
    "stray dog",
    "stray cat",
@@ -1981,6 +1993,167 @@
    ],
    "open": "08:00",
    "close": "17:00"
+  },
+  "last_verified": "2026-12-11"
+ },
+ {
+  "id": "locations",
+  "area": "general",
+  "name": "DOH-Orange offices and what each one does",
+  "name_es": "Oficinas de DOH-Orange y qué hace cada una",
+  "keywords": [
+   "locations",
+   "all offices",
+   "list of offices",
+   "your offices",
+   "all locations",
+   "nearest office",
+   "closest office",
+   "nearest",
+   "closest",
+   "near me",
+   "which office",
+   "other locations",
+   "other offices",
+   "apopka",
+   "ocoee",
+   "eastside",
+   "east orlando",
+   "east colonial",
+   "south side",
+   "southside",
+   "lake ellenor",
+   "hoffner",
+   "semoran",
+   "lila mitchell",
+   "winter garden",
+   "oficinas",
+   "ubicaciones",
+   "mas cercana",
+   "cerca de mi",
+   "sucursales"
+  ],
+  "sites": [
+   {
+    "name": "Central Health Center, Building 1",
+    "name_es": "Central Health Center, Building 1",
+    "services": "shots, STD testing, TB, HIV care, refugee health",
+    "services_es": "vacunas, pruebas de ETS, TB, atención de VIH, salud de refugiados",
+    "address": "832 West Central Blvd., Orlando, FL 32805",
+    "phone": "407-858-1400",
+    "quote": "Physical Address: 832 West Central Blvd., Orlando, FL 32805",
+    "source": "https://orange.floridahealth.gov/location/central-health-center-building-1/"
+   },
+   {
+    "name": "Vital Statistics (Central Health Center, Building 2)",
+    "name_es": "Vital Statistics (Central Health Center, Building 2)",
+    "services": "birth and death certificates",
+    "services_es": "actas de nacimiento y defunción",
+    "address": "807 West Church St., Orlando, FL 32805",
+    "phone": "407-858-1460",
+    "quote": "Physical Address: 807 West Church St., Orlando, FL 32805",
+    "source": "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/"
+   },
+   {
+    "name": "South Side Health Center",
+    "name_es": "South Side Health Center",
+    "services": "family planning and prenatal, epidemiology, WIC",
+    "services_es": "planificación familiar y prenatal, epidemiología, WIC",
+    "address": "6101 Lake Ellenor Drive, Orlando, FL 32809",
+    "phone": "407-858-1400",
+    "quote": "Physical Address: 6101 Lake Ellenor Drive, Orlando, FL 32809",
+    "source": "https://orange.floridahealth.gov/location/south-side-health-center/"
+   },
+   {
+    "name": "Hoffner Health Center",
+    "name_es": "Hoffner Health Center",
+    "services": "children's dental, WIC",
+    "services_es": "dental para niños, WIC",
+    "address": "5449 South Semoran Blvd. (Dental Suite 19B, WIC Suite 18C), Orlando, FL 32822",
+    "phone": "407-858-1479",
+    "quote": "Physical Address: 5449 South Semoran Blvd.",
+    "source": "https://orange.floridahealth.gov/location/hoffner-health-center/"
+   },
+   {
+    "name": "Environmental Public Health",
+    "name_es": "Environmental Public Health",
+    "services": "septic, wells, pools, complaints, permits",
+    "services_es": "sépticos, pozos, piscinas, quejas, permisos",
+    "address": "1001 Executive Center Drive, Suite 200, Orlando, FL 32803",
+    "phone": "407-858-1497",
+    "quote": "Physical Address: 1001 Executive Center Drive – Suite 200, Orlando, FL 32803",
+    "source": "https://orange.floridahealth.gov/location/environmental-public-health/"
+   },
+   {
+    "name": "Ocoee Service Center",
+    "name_es": "Ocoee Service Center",
+    "services": "environmental health services, parent classes",
+    "services_es": "servicios de salud ambiental, clases para padres",
+    "address": "475 Story Road, Suite 1, Ocoee, FL 34761",
+    "phone": "407-723-5292",
+    "quote": "Physical Address: 475 Story Road, Suite-1, Ocoee, FL 34761",
+    "source": "https://orange.floridahealth.gov/location/ocoee-service-center/"
+   },
+   {
+    "name": "Apopka Health Center",
+    "name_es": "Apopka Health Center",
+    "services": "WIC only",
+    "services_es": "solo WIC",
+    "address": "1111 North Rock Springs Road, Apopka, FL 32712",
+    "phone": "407-858-1494",
+    "quote": "Physical Address: 1111 North Rock Springs Road, Apopka, FL 32712",
+    "source": "https://orange.floridahealth.gov/location/apopka-health-center/"
+   },
+   {
+    "name": "Eastside Health Center",
+    "name_es": "Eastside Health Center",
+    "services": "WIC only",
+    "services_es": "solo WIC",
+    "address": "12050 East Colonial Drive, Building A, Orlando, FL 32826",
+    "phone": "407-858-1494",
+    "quote": "Physical Address: 12050 East Colonial Drive – Building A, Orlando, FL 32826",
+    "source": "https://orange.floridahealth.gov/location/eastside-health-center/"
+   },
+   {
+    "name": "Lila Mitchell Health Center",
+    "name_es": "Lila Mitchell Health Center",
+    "services": "WIC only",
+    "services_es": "solo WIC",
+    "address": "5151 Raleigh St., Suite B, Orlando, FL 32811",
+    "phone": "407-723-5004",
+    "quote": "Physical Address: 5151 Raleigh St., Suite-B, Orlando, FL 32811",
+    "source": "https://orange.floridahealth.gov/location/lila-mitchell-health-center/"
+   }
+  ],
+  "fields": {
+   "phone": {
+    "value": "407-858-1400 (main line)",
+    "value_es": "407-858-1400 (línea principal)",
+    "quote": "407-858-1400",
+    "source": "https://orange.floridahealth.gov/"
+   },
+   "hours": {
+    "value": "Most offices: Monday to Friday, 8 a.m. to 5 p.m.",
+    "value_es": "La mayoría de las oficinas: lunes a viernes, 8 a.m. a 5 p.m.",
+    "quote": "Monday | 8 a.m. – 5 p.m.",
+    "source": "https://orange.floridahealth.gov/location/central-health-center-building-1/"
+   },
+   "eligibility": null,
+   "documents": null,
+   "fee": null,
+   "location": null,
+   "appointment": null,
+   "processing_time": null,
+   "how_to": null,
+   "languages": null
+  },
+  "gap_reasons": {},
+  "handoff": {
+   "office": "DOH-Orange main line",
+   "office_es": "Línea principal de DOH-Orange",
+   "phone": "407-858-1400",
+   "hours": "Mon–Fri 8 a.m.–5 p.m.",
+   "url": "https://orange.floridahealth.gov/locations/"
   },
   "last_verified": "2026-12-11"
  },
