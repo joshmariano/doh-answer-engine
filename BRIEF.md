@@ -4,13 +4,13 @@
 
 ## The problem it targets
 
-Residents call the main line for answers that are already on the website, or that the website gets wrong. A crawl of orange.floridahealth.gov found **10 places where two public pages disagree** (for example, the STD clinic closes at 4 p.m. on its program page and 6 p.m. on its location page; the dental page lists three different phone numbers), **broken links**, a **2022 birth-certificate application** still posted, and common questions no page answers (how long a birth certificate takes, a mailing address for mail-in orders, whether Vital Statistics takes walk-ins).
+Residents call the main line for answers that are already on the website, or that the website gets wrong. A crawl of orange.floridahealth.gov found **10 places where two public pages disagree** (for example, the STD clinic closes at 4 p.m. on its program page and 6 p.m. on its location page; the dental page lists three different phone numbers), **4 broken links**, **23 posted PDFs that are 3 or more years old** (including the 2022 birth-certificate application), and common questions no page answers (how long a birth certificate takes, a mailing address for mail-in orders, whether Vital Statistics takes walk-ins).
 
 ## What it is
 
 Two tools in one static web page:
 
-1. **For residents: an answer helper.** Ask in English or Spanish ("how much is a birth certificate", "mi hijo necesita el formulario de vacunas para la escuela"). It answers from 18 service cards, each fact quoted word for word from a public page with a link to that page, plus a live "open now / closes at" badge that knows the holiday closures. When the pages don't say, it **does not guess**: it names the right office and number. Emergencies go to 911 and Poison Control, crisis to 988, medical-advice questions to a clinician, personal record lookups to the right office, WIC to Willow.
+1. **For residents: an answer helper.** Ask in English or Spanish ("how much is a birth certificate", "mi hijo necesita el formulario de vacunas para la escuela"). It answers from 24 service cards (birth and death certificates, shots and school forms, STD, TB and HIV care, dental, prenatal, records, septic, wells, pools, animal bites, health hazards, needle disposal, mammograms, refugee health and more), each fact quoted word for word from a public page with a link to that page, plus a live "open now / closes at" badge that knows the holiday closures. When the pages don't say, it **does not guess**: it names the right office and number. Emergencies go to 911 and Poison Control, crisis to 988, medical-advice questions to a clinician, personal record lookups to the right office, WIC to Willow.
 2. **For staff: a website fix list.** A prioritized, printable list (with CSV download) of the conflicts, gaps and stale pages, each with the exact quotes and suggested replacement text. This is useful even if the helper is never published.
 
 ## How well it works
@@ -19,7 +19,7 @@ On 70 realistic questions written and locked in before the helper ever saw them,
 
 ## What it costs and needs
 
-- **Hosting:** one static file (about 1 MB). No server, database, cookies, accounts or tracking. Can live on the existing site or any static host; a one-line script adds an "Ask a question" button to any page.
+- **Hosting:** one static file (about 2 MB). No server, database, cookies, accounts or tracking. Can live on the existing site or any static host; a one-line script adds an "Ask a question" button to any page.
 - **Upkeep:** a weekly job re-crawls the public pages (honoring the site's robots.txt), re-checks every quote, and opens a review item when a cited page changes. Any answer whose quote no longer matches is paused automatically until staff confirm it.
 - **Cost per question:** $0 (no AI model in the answer path). An optional AI step for unusual questions exists but is off by default.
 

@@ -113,6 +113,9 @@ def staleness(pages):
             if p.get("probe"):
                 out.append({"type": "legacy_url_gone", "severity": "info", "url": url,
                             "detail": f"Old URL tree returns {p.get('status')}: the parallel pre-migration path is no longer live (good)."})
+            elif p.get("status") is None:
+                out.append({"type": "fetch_failed", "severity": "info", "url": url,
+                            "detail": "Could not be fetched during the crawl (timeout or connection error); re-checked next run."})
             else:
                 out.append({"type": "broken_link", "severity": "high", "url": url,
                             "detail": f"Linked from {p.get('discovered_via') or 'a seed page'} but returns HTTP {p.get('status')}."})
@@ -180,7 +183,16 @@ def fix_list(report):
             continue
         items.append({"kind": "gap", "priority": 2 if g["priority"] == "high" else 3, "service": g["service"], "title": f"{g['service']}: add {g['label'].lower()}",
                       "why": g["why"] + (f" Residents asked this {asked[g['card']]}x in testing." if asked.get(g["card"]) else ""), "fix": fixes[key], "pages": []})
+    old = [s for s in report["staleness"] if s["type"] == "old_document" and s["severity"] == "medium"]
+    if old:
+        items.append({"kind": "old_document", "priority": 2, "service": "", "title": f"{len(old)} posted PDFs are 3+ years old",
+                      "why": "Old versions of forms and reports get printed and mailed in. Oldest: " + "; ".join(
+                          s["url"].rsplit("/", 1)[-1] + " (" + s["detail"].split("modified ")[1][:4] + ")" for s in sorted(old, key=lambda s: s["detail"].split("modified ")[1][:10])[:5]) + ".",
+                      "fix": "For each file: replace with the current version, or confirm it is current and re-save it so its date reflects that. Retire data reports that are superseded.",
+                      "pages": [s["url"] for s in old]})
     for s in report["staleness"]:
+        if s["type"] == "old_document":
+            continue
         if s["severity"] in ("high", "medium"):
             fix = {"broken_link": "Fix or remove the link (the file returns 404).",
                    "old_document": "Replace with the current version of the form, or confirm it is still current and update the file name.",

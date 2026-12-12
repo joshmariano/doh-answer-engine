@@ -11,7 +11,7 @@ Unofficial student prototype. Public pages only. No patient data, no logins, no 
 ```
 [1] engine/crawl.py         public pages + linked PDFs, robots.txt and its 10s Crawl-delay respected, change detection
 [2] engine/chunk.py         heading-aware chunks with section paths
-[3] cards/build_cards.py    19 service cards (18 services + general); every field = value + exact quote + source URL; blank = GAP
+[3] cards/build_cards.py    25 service cards (24 services + general); every field = value + exact quote + source URL; blank = GAP
     engine/verify_cards.py  fails if any quote is not found verbatim on its page
 [4-9] engine/answer.mjs     guard -> language -> router -> card lookup -> retrieval -> handoff
     engine/llm.mjs          optional: Claude + Citations for long-tail questions (needs credentials)

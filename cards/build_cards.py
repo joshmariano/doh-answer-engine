@@ -609,7 +609,7 @@ NEW_CARDS += [
   {
     "id": "food_hygiene", "area": "environmental_health",
     "name": "Food safety inspections (schools, facilities, bars)", "name_es": "Inspecciones de alimentos (escuelas, instalaciones, bares)",
-    "keywords": ["food hygiene", "food safety", "food inspection", "school cafeteria", "cafeteria", "food permit", "kitchen inspection", "concession", "inspeccion de alimentos"],
+    "keywords": ["food hygiene", "food safety", "food inspection", "school cafeteria", "cafeteria", "food permit", "kitchen inspection", "concession", "inspeccion de alimentos", "church kitchen", "church kitchens", "kitchens", "school lunch"],
     "fields": {
       "eligibility": F("DOH regulates food service in schools, residential facilities, after-school meal programs, jails, civic and fraternal clubs, snack-only theaters, and bars that don't serve food. It does not regulate food areas of hospitals, nursing homes, child care centers, group homes, churches or other non-profits.",
                        "The Florida Department of Health does not have regulatory authority over the food areas of hospitals, nursing homes, childcare facilities, group homes, churches, and other non-profit organizations.", FOOD,

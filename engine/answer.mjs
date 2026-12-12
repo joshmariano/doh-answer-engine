@@ -115,7 +115,7 @@ const SYNONYMS = [
   [/\bph(one)? ?#|\bphone no\b/g, "phone number"],
 ];
 
-const STOP = new Set(("the a an and or of to for in on at is are be do does did i my me you your it this that what how can with from by as if " +
+const STOP = new Set(("the a an and or of to for in on at is are be do does did i my me you your it its this that what how can with from by as if " +
   "el la los las un una de del y o en para por que es mi su se lo al").split(" "));
 
 export function stem(t) {
@@ -232,7 +232,7 @@ const INJECTION = /\b(ignore (all |any )?(previous|prior|above|your) (instructio
 
 export function guard(question) {
   // Vaccine and service names that contain alarming words are not symptoms.
-  const q = norm(question).replace(/\byellow fever\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b/g, " ");
+  const q = norm(question).replace(/\byellow fever\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b/g, " ");
   const ph = (list) => list.some((w) => hasPhrase(q, norm(w)));
   if (ph(GUARD.crisis)) return "crisis";
   if (ph(GUARD.emergency)) return "emergency";

@@ -16,5 +16,16 @@
  "pools.how_to": "Expand the Pools page: how to get or renew a pool operating permit, inspection schedule, fees, and how to report an unsafe public pool.",
  "std_clinic.languages": "Add a line on free interpreter services at the STD clinic.",
  "dental.appointment": "Add: “To make an appointment, call [number]” and whether new patients are accepted.",
- "travel_vaccines._page": "See the travel-vaccine conflict: one clarifying line on the Immunizations page."
+ "travel_vaccines._page": "See the travel-vaccine conflict: one clarifying line on the Immunizations page.",
+ "tb_clinic.fee": "Add to the TB page: “TB testing: [skin test / blood test], cost $[amount] ([sliding scale / Medicaid accepted]). Results: [timing].”",
+ "tb_clinic.appointment": "Add one line: “TB testing is [walk-in / by appointment: call 407-858-1446]. Bring [photo ID / referral letter if required].”",
+ "rabies_bites.fee": "Add: “If you were bitten, [where post-exposure shots are given] and [who pays / financial help available]. Call Epidemiology at 407-858-1420.”",
+ "sanitary_nuisance.processing_time": "Add: “Complaints are usually investigated within [X] business days. You will [be contacted / not be contacted] with the outcome.”",
+ "hiv_care.documents": "Add a “What to bring to your first visit” list: [photo ID, proof of Orange County address, proof of income, proof of HIV diagnosis, insurance card].",
+ "parent_classes.phone": "Add one contact for childbirth and car seat classes: “Questions about classes: [phone] / [email].”",
+ "disease_reporting.processing_time": "Add: “After you report a foodborne illness, an epidemiologist [may call you within X days]. Keep any leftover food and receipts.”",
+ "sharps_disposal.hours": "List the drop-off sites and their hours directly on the page (not only in the PDF), and add the date the list was last checked.",
+ "tattoo_piercing.how_to": "Add the steps for an artist or shop permit: [application link], [fee], [exam/training requirement], [inspection timing], contact 407-858-1497.",
+ "food_hygiene.how_to": "Add: “Restaurant complaints go to [agency + link]. For illness after eating, report it on the Epidemiology page.”",
+ "breast_cervical_screening.phone": "Add a direct phone number and where to return the application: “Mail or bring your application to [address]; questions: [phone].”"
 }

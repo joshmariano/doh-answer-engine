@@ -1,6 +1,6 @@
 # DOH-Orange public-page audit
 
-_Generated 2026-12-12T03:43:21+00:00 from 81 public documents. Unofficial prototype; public pages only._
+_Generated 2026-12-12T03:55:08+00:00 from 172 public documents. Unofficial prototype; public pages only._
 
 ## Fix list (priority order, copy-ready)
 
@@ -28,49 +28,73 @@ _Generated 2026-12-12T03:43:21+00:00 from 81 public documents. Unofficial protot
    _Suggested fix:_ Fix or remove the link (the file returns 404).
 12. **Broken link** — Linked from https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/ but returns HTTP 404.  
    _Suggested fix:_ Fix or remove the link (the file returns 404).
-13. **Dental clinic (children; adults with Medicaid for emergencies): add appointment / walk-in policy** — No page says how to book a dental appointment. Residents asked this 2x in testing.  
+13. **Broken link** — Linked from https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/resources/ but returns HTTP 404.  
+   _Suggested fix:_ Fix or remove the link (the file returns 404).
+14. **Broken link** — Linked from https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/tuberculosis/providers-and-professionals/ but returns HTTP 404.  
+   _Suggested fix:_ Fix or remove the link (the file returns 404).
+15. **Free or low-cost mammograms and Pap tests: add phone** — The program page has no direct phone number or address for returning the application; only the main line appears.  
+   _Suggested fix:_ Add a direct phone number and where to return the application: “Mail or bring your application to [address]; questions: [phone].”
+16. **Dental clinic (children; adults with Medicaid for emergencies): add appointment / walk-in policy** — No page says how to book a dental appointment. Residents asked this 2x in testing.  
    _Suggested fix:_ Add: “To make an appointment, call [number]” and whether new patients are accepted.
-14. **STD/STI testing clinic: add language help** — No language-assistance information. Residents asked this 1x in testing.  
+17. **Report food poisoning or a disease outbreak (Epidemiology): add processing time** — No page says what happens after a foodborne illness report or whether the reporter is contacted.  
+   _Suggested fix:_ Add: “After you report a foodborne illness, an epidemiologist [may call you within X days]. Keep any leftover food and receipts.”
+18. **HIV care (Sunshine Care Center): add what to bring** — No page lists what new Sunshine Care patients need to bring for the Ryan White eligibility determination.  
+   _Suggested fix:_ Add a “What to bring to your first visit” list: [photo ID, proof of Orange County address, proof of income, proof of HIV diagnosis, insurance card].
+19. **Childbirth, new-parent and car seat classes: add phone** — The page gives a phone number only for the dads' class; no general number for childbirth or car seat classes.  
+   _Suggested fix:_ Add one contact for childbirth and car seat classes: “Questions about classes: [phone] / [email].”
+20. **STD/STI testing clinic: add language help** — No language-assistance information. Residents asked this 1x in testing.  
    _Suggested fix:_ Add a line on free interpreter services at the STD clinic.
-15. **Public pools and spas: add how to do it** — The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process. Residents asked this 3x in testing.  
+21. **Tuberculosis (TB) clinic: add cost** — The TB page describes the disease and clinic hours but not testing costs, whether a TB test needs an appointment, or what to bring. Residents asked this 1x in testing.  
+   _Suggested fix:_ Add to the TB page: “TB testing: [skin test / blood test], cost $[amount] ([sliding scale / Medicaid accepted]). Results: [timing].”
+22. **Tuberculosis (TB) clinic: add appointment / walk-in policy** — No page says whether TB testing is walk-in or by appointment. Residents asked this 1x in testing.  
+   _Suggested fix:_ Add one line: “TB testing is [walk-in / by appointment: call 407-858-1446]. Bring [photo ID / referral letter if required].”
+23. **Food safety inspections (schools, facilities, bars): add how to do it** — The Food Hygiene page lists what DOH regulates but not who handles restaurants or how to file a food complaint (that link is on the Epidemiology page).  
+   _Suggested fix:_ Add: “Restaurant complaints go to [agency + link]. For illness after eating, report it on the Epidemiology page.”
+24. **Public pools and spas: add how to do it** — The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process. Residents asked this 3x in testing.  
    _Suggested fix:_ Expand the Pools page: how to get or renew a pool operating permit, inspection schedule, fees, and how to report an unsafe public pool.
-16. **Septic systems (OSTDS permits and inspections): add cost** — No septic permit or inspection fees on the county page (forms and fees are pointed to DEP). Residents asked this 3x in testing.  
+25. **Animal bites and rabies: add cost** — No page says who pays for rabies shots after a bite or where to get them; the page says the program coordinates treatment.  
+   _Suggested fix:_ Add: “If you were bitten, [where post-exposure shots are given] and [who pays / financial help available]. Call Epidemiology at 407-858-1420.”
+26. **Sanitary nuisance complaints (sewage, waste, odors): add processing time** — The page says a notice gives 'a reasonable time for correction' but not how soon a complaint is investigated. Residents asked this 1x in testing.  
+   _Suggested fix:_ Add: “Complaints are usually investigated within [X] business days. You will [be contacted / not be contacted] with the outcome.”
+27. **Septic systems (OSTDS permits and inspections): add cost** — No septic permit or inspection fees on the county page (forms and fees are pointed to DEP). Residents asked this 3x in testing.  
    _Suggested fix:_ Link or list current septic permit and inspection fees (or the DEP fee schedule) on the county page.
-17. **Septic systems (OSTDS permits and inspections): add what to bring** — No list of what to submit with a permit application on the county page. Residents asked this 3x in testing.  
+28. **Septic systems (OSTDS permits and inspections): add what to bring** — No list of what to submit with a permit application on the county page. Residents asked this 3x in testing.  
    _Suggested fix:_ Add a checklist of what to submit with a septic permit application, or link DEP's application packet directly.
-18. **Wells and drinking water: add processing time** — No turnaround time for well water test results. Residents asked this 1x in testing.  
+29. **Disposing of used needles (sharps): add hours** — Drop-off hours vary by site and are only in the PDF list, not on the page.  
+   _Suggested fix:_ List the drop-off sites and their hours directly on the page (not only in the PDF), and add the date the list was last checked.
+30. **Tattoo and body-piercing permits and inspections: add how to do it** — The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state). Residents asked this 1x in testing.  
+   _Suggested fix:_ Add the steps for an artist or shop permit: [application link], [fee], [exam/training requirement], [inspection timing], contact 407-858-1497.
+31. **Wells and drinking water: add processing time** — No turnaround time for well water test results. Residents asked this 1x in testing.  
    _Suggested fix:_ Add how long well-water test results usually take.
-19. **Immunization Clinic (shots for children and adults): add cost** — The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children. Residents asked this 3x in testing.  
+32. **Immunization Clinic (shots for children and adults): add cost** — The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children. Residents asked this 3x in testing.  
    _Suggested fix:_ Add a short “Cost” section: Vaccines for Children (free for eligible kids), what insurance/Medicaid is accepted, and adult price list or “call for prices.”
-20. **Immunization Clinic (shots for children and adults): add language help** — No language-assistance information on the Immunizations page. Residents asked this 3x in testing.  
+33. **Immunization Clinic (shots for children and adults): add language help** — No language-assistance information on the Immunizations page. Residents asked this 3x in testing.  
    _Suggested fix:_ Add a line on free language help (interpreters, Spanish/Haitian Creole staff) at the clinic.
-21. **School shot form (DH 680) and exemptions: add processing time** — No page says whether a DH 680 is printed same-day at the clinic.  
+34. **School shot form (DH 680) and exemptions: add processing time** — No page says whether a DH 680 is printed same-day at the clinic.  
    _Suggested fix:_ Say whether the DH 680 is printed the same day at the appointment.
-22. **School shot form (DH 680) and exemptions: add page structure** — The main Immunizations page never mentions the DH 680; it appears only on the School Enrollment page and in a medical-records FAQ.  
+35. **School shot form (DH 680) and exemptions: add page structure** — The main Immunizations page never mentions the DH 680; it appears only on the School Enrollment page and in a medical-records FAQ.  
    _Suggested fix:_ On the main Immunizations page, add: “Need the school form (DH 680)? Bring your child's shot records to an appointment and we can print it. Call 407-723-5004.”
-23. **Travel vaccines: add page structure** — The adult immunization page says some vaccines 'may be considered for international travel', while the travel page says travel immunization is not provided. Worth one clarifying line.  
+36. **Travel vaccines: add page structure** — The adult immunization page says some vaccines 'may be considered for international travel', while the travel page says travel immunization is not provided. Worth one clarifying line.  
    _Suggested fix:_ See the travel-vaccine conflict: one clarifying line on the Immunizations page.
-24. **Birth certificates: add appointment / walk-in policy** — No page says whether Vital Statistics takes walk-ins or needs an appointment. Residents asked this 10x in testing.  
+37. **Birth certificates: add appointment / walk-in policy** — No page says whether Vital Statistics takes walk-ins or needs an appointment. Residents asked this 10x in testing.  
    _Suggested fix:_ Add: “Walk-ins welcome during office hours” or “Appointments required: call 407-858-1460.”
-25. **Birth certificates: add processing time** — No page states how long an in-person, mail or VitalChek order takes. Residents asked this 10x in testing.  
+38. **Birth certificates: add processing time** — No page states how long an in-person, mail or VitalChek order takes. Residents asked this 10x in testing.  
    _Suggested fix:_ Add: “In-person orders are usually ready [same day / within X minutes]. Mail orders take about [X] business days after we receive them. VitalChek orders: see VitalChek for shipping times.”
-26. **Birth certificates: add who can get it** — No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it. Residents asked this 10x in testing.  
+39. **Birth certificates: add who can get it** — No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it. Residents asked this 10x in testing.  
    _Suggested fix:_ Add a short “Who can order a birth certificate” list that matches Florida law (section 382.025, Florida Statutes) and what proof a relative or legal representative must bring. [Staff to confirm wording.]
-27. **Birth certificates: add mailing address** — The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions. Residents asked this 10x in testing.  
+40. **Birth certificates: add mailing address** — The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions. Residents asked this 10x in testing.  
    _Suggested fix:_ Add a “Mail your request to:” block with the full mailing address, who to make the check or money order payable to, and whether to include a self-addressed envelope.
-28. **Death certificates: add appointment / walk-in policy** — No walk-in vs. appointment policy. Residents asked this 2x in testing.  
+41. **Death certificates: add appointment / walk-in policy** — No walk-in vs. appointment policy. Residents asked this 2x in testing.  
    _Suggested fix:_ Add walk-in vs. appointment policy (same wording as Birth Certificates).
-29. **Death certificates: add processing time** — No processing time for any ordering method. Residents asked this 2x in testing.  
+42. **Death certificates: add processing time** — No processing time for any ordering method. Residents asked this 2x in testing.  
    _Suggested fix:_ Add expected turnaround for in-person and mail orders.
-30. **Death certificates: add mailing address** — Mail ordering is offered but no mailing address or payee is given. Residents asked this 2x in testing.  
+43. **Death certificates: add mailing address** — Mail ordering is offered but no mailing address or payee is given. Residents asked this 2x in testing.  
    _Suggested fix:_ Add the mailing address and payee for mailed death-certificate requests.
-31. **Old document** — PDF last modified 2022-08-01 (4 years old).  
-   _Suggested fix:_ Replace with the current version of the form, or confirm it is still current and update the file name.
-32. **Old document** — PDF last modified 2009-05-27 (17 years old).  
-   _Suggested fix:_ Replace with the current version of the form, or confirm it is still current and update the file name.
-33. **Open ended closure** — “Temporarily closed for renovations” with no dates or reopening estimate.  
+44. **23 posted PDFs are 3+ years old** — Old versions of forms and reports get printed and mailed in. Oldest: 64D-3_11242008.pdf (2008); Bacteriological-Survey.pdf (2009); DH3040_State_of_Florida_SchoolEntry_Health_Exam_form_07-2013.pdf (2013); 24-animal-bite-report-2013.pdf (2013); hiv-aids-cumulative-sep14.pdf (2015).  
+   _Suggested fix:_ For each file: replace with the current version, or confirm it is current and re-save it so its date reflects that. Retire data reports that are superseded.
+45. **Open ended closure** — “Temporarily closed for renovations” with no dates or reopening estimate.  
    _Suggested fix:_ Add dates or an expected reopening, and where to go meanwhile.
-34. **Open ended closure** — “Temporarily closed due to renovations” with no dates or reopening estimate.  
+46. **Open ended closure** — “Temporarily closed due to renovations” with no dates or reopening estimate.  
    _Suggested fix:_ Add dates or an expected reopening, and where to go meanwhile.
 
 ## Conflicts (same fact, different values)
@@ -130,6 +154,7 @@ _Generated 2026-12-12T03:43:21+00:00 from 81 public documents. Unofficial protot
 
 ## Gaps (fields residents ask about that no page answers)
 
+- **Free or low-cost mammograms and Pap tests → Phone**: The program page has no direct phone number or address for returning the application; only the main line appears.
 - **Dental clinic (children; adults with Medicaid for emergencies) → Appointment / walk-in policy**: No page says how to book a dental appointment.
 - **Report food poisoning or a disease outbreak (Epidemiology) → Processing time**: No page says what happens after a foodborne illness report or whether the reporter is contacted.
 - **HIV care (Sunshine Care Center) → What to bring**: No page lists what new Sunshine Care patients need to bring for the Ryan White eligibility determination.
@@ -137,11 +162,14 @@ _Generated 2026-12-12T03:43:21+00:00 from 81 public documents. Unofficial protot
 - **STD/STI testing clinic → Language help**: No language-assistance information.
 - **Tuberculosis (TB) clinic → Cost**: The TB page describes the disease and clinic hours but not testing costs, whether a TB test needs an appointment, or what to bring.
 - **Tuberculosis (TB) clinic → Appointment / walk-in policy**: No page says whether TB testing is walk-in or by appointment.
+- **Food safety inspections (schools, facilities, bars) → How to do it**: The Food Hygiene page lists what DOH regulates but not who handles restaurants or how to file a food complaint (that link is on the Epidemiology page).
 - **Public pools and spas → How to do it**: The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process.
 - **Animal bites and rabies → Cost**: No page says who pays for rabies shots after a bite or where to get them; the page says the program coordinates treatment.
 - **Sanitary nuisance complaints (sewage, waste, odors) → Processing time**: The page says a notice gives 'a reasonable time for correction' but not how soon a complaint is investigated.
 - **Septic systems (OSTDS permits and inspections) → Cost**: No septic permit or inspection fees on the county page (forms and fees are pointed to DEP).
 - **Septic systems (OSTDS permits and inspections) → What to bring**: No list of what to submit with a permit application on the county page.
+- **Disposing of used needles (sharps) → Hours**: Drop-off hours vary by site and are only in the PDF list, not on the page.
+- **Tattoo and body-piercing permits and inspections → How to do it**: The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state).
 - **Wells and drinking water → Processing time**: No turnaround time for well water test results.
 - **Immunization Clinic (shots for children and adults) → Cost**: The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children.
 - **Immunization Clinic (shots for children and adults) → Language help**: No language-assistance information on the Immunizations page.
@@ -169,58 +197,180 @@ _Generated 2026-12-12T03:43:21+00:00 from 81 public documents. Unofficial protot
 - **Public pools and spas → Cost**: No crawled page states the cost.
 - **Public pools and spas → What to bring**: No crawled page states the what to bring.
 - **Animal bites and rabies → Where**: No crawled page states the where.
+- **Tattoo and body-piercing permits and inspections → Cost**: No crawled page states the cost.
 - **Wells and drinking water → What to bring**: No crawled page states the what to bring.
 
 ## Staleness and broken links
 
 - [high] broken link: Linked from https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/ but returns HTTP 404. (https://www.floridahealth.gov/wp-content/uploads/2025/08/nds-eng-spa-hai.pdf)
 - [high] broken link: Linked from https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/ but returns HTTP 404. (https://www.floridahealth.gov/wp-content/uploads/2025/08/language-assistance-poster.pdf)
+- [high] broken link: Linked from https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/resources/ but returns HTTP 404. (https://orange.floridahealth.gov/programs-and-services/school-health/_documents/Notice-of-Privacy-Practices-02-2022-Spanish.pdf)
+- [high] broken link: Linked from https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/tuberculosis/providers-and-professionals/ but returns HTTP 404. (https://www.floridahealth.gov/diseases-and-conditions/tuberculosis/tb-professionals/_documents/TBLabServicesandGuidancedoc.pdf)
 - [medium] old document: PDF last modified 2022-08-01 (4 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/APPL-FOR-BIRTH-CERT-2022-updated.pdf)
 - [medium] old document: PDF last modified 2009-05-27 (17 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/Bacteriological-Survey.pdf)
 - [medium] open ended closure: “Temporarily closed for renovations” with no dates or reopening estimate. (https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/)
 - [medium] open ended closure: “Temporarily closed due to renovations” with no dates or reopening estimate. (https://orange.floridahealth.gov/location/wic-central-health-center-building-3/)
+- [medium] old document: PDF last modified 2017-08-28 (9 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/guidelines-health-care.pdf)
+- [medium] old document: PDF last modified 2023-04-24 (3 years old); filename references 2021. (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/Practitioners_List_of_Reportable_Diseases_Orange_County_2021.pdf)
+- [medium] old document: PDF last modified 2017-08-24 (9 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/guidelines-lab-2016.pdf)
+- [medium] old document: PDF last modified 2021-09-16 (5 years old); filename references 2021. (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/Laboratories_List_of_Reportable_Diseases_Orange_County_2021.pdf)
+- [medium] old document: PDF last modified 2019-12-02 (7 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/DH3203-SSG-09-2017-Authorization-to-Disclose-Confidential-Information-5-24.pdf)
+- [medium] old document: PDF last modified 2023-05-08 (3 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/Notice-of-Privacy-Practices-02-2022-English.pdf)
+- [medium] old document: PDF last modified 2022-04-21 (4 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/Notice-of-Privacy-Practices-02-2022-Spanish.pdf)
+- [medium] old document: PDF last modified 2013-08-05 (13 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/24-animal-bite-report-2013.pdf)
+- [medium] old document: PDF last modified 2008-11-26 (18 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/64D-3_11242008.pdf)
+- [medium] old document: PDF last modified 2022-09-08 (4 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/BCCEDPWebsiteEnglishApp.pdf)
+- [medium] old document: PDF last modified 2022-09-08 (4 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/BCCEDPWebsiteCreoleApp.pdf)
+- [medium] old document: PDF last modified 2022-09-08 (4 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/BCCEDPWebsiteSpanishApp.pdf)
+- [medium] old document: PDF last modified 2022-03-07 (4 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2026/02/medical-referral-form-mdwic.pdf)
+- [medium] old document: PDF last modified 2013-06-21 (13 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/DH3040_State_of_Florida_SchoolEntry_Health_Exam_form_07-2013.pdf)
+- [medium] old document: PDF last modified 2023-09-21 (3 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/PROVIDERS_LIST_FOR_SCHOOL_ENTRY_PHYSICAL_092023-1.pdf)
+- [medium] old document: PDF last modified 2023-05-03 (3 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/Notice-of-Privacy-Practices-02-2022-Portuguese-Brasil.pdf)
+- [medium] old document: PDF last modified 2016-08-02 (10 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/kara-cr.pdf)
+- [medium] old document: PDF last modified 2016-10-20 (10 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/data-report-jan-jun2016.pdf)
+- [medium] old document: PDF last modified 2015-03-12 (11 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/hiv-aids-cumulative-sep14.pdf)
+- [medium] old document: PDF last modified 2017-02-14 (9 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/area7-perinatal-data-report-2015-2016.pdf)
+- [medium] old document: PDF last modified 2018-07-11 (8 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/Closed-POD-Registration-Form_Final.pdf)
 - [low] old document: PDF last modified 2013-06-21 (13 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/school-health-entry-exam-form-dh3040-chp-07-2013.pdf)
 - [low] old document: PDF last modified 2013-06-21 (13 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/school-health-entry-exam-dh3040-chp-07-2013-instructions.pdf)
 - [low] old document: PDF last modified 2013-06-20 (13 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/school-guide.pdf)
-- [low] banner no year: Site-wide banner has dates without a year: “DOH-Orange offices will be closed December 23-25 and December 31 - January 1. Learn more” Shown on 65 crawled pages; the homepage news item does include 2027. (https://orange.floridahealth.gov/certificates/)
+- [low] old document: PDF last modified 2022-12-07 (4 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/better_sleep.pdf)
+- [low] old document: PDF last modified 2022-12-07 (4 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/better_sleep_SP.pdf)
+- [low] old document: PDF last modified 2022-12-07 (4 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/better_sleep_CRE.pdf)
+- [low] old document: PDF last modified 2022-12-07 (4 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/bonding_baby.pdf)
+- [low] old document: PDF last modified 2022-12-07 (4 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/bonding_baby_SP.pdf)
+- [low] old document: PDF last modified 2022-12-07 (4 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/bonding_baby_CRE.pdf)
+- [low] old document: Filename references 2023. (https://www.floridahealth.gov/wp-content/uploads/2025/07/2023SummaryStatusSheet.pdf)
+- [low] old document: PDF last modified 2023-05-04 (3 years old); filename references 2022 (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/2022SummaryStatusSheet.pdf)
+- [low] old document: PDF last modified 2022-06-15 (4 years old); filename references 2021 (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/07/2021Summary.pdf)
+- [low] old document: PDF last modified 2004-02-26 (22 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/08/migrantframworkerenglish.pdf)
+- [low] old document: PDF last modified 2003-06-05 (23 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/08/migrantframwokerspanish.pdf)
+- [low] old document: PDF last modified 2013-05-22 (13 years old); filename references 2008 (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2026/07/MigrantLaborCampInspectionForm4060_2008.pdf)
+- [low] old document: PDF last modified 2013-10-10 (13 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/08/migrant-emergency-preparedness-english.pdf)
+- [low] old document: PDF last modified 2013-10-10 (13 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/08/migrant-emergency-preparedness.pdf)
+- [low] old document: PDF last modified 2016-03-05 (10 years old) (state-hosted form; may simply be the current official revision). (https://www.floridahealth.gov/wp-content/uploads/2025/08/Protect-Yourself-from-Mosquito-Bites-English.pdf)
+- [low] banner no year: Site-wide banner has dates without a year: “DOH-Orange offices will be closed December 23-25 and December 31 - January 1. Learn more” Shown on 82 crawled pages; the homepage news item does include 2027. (https://orange.floridahealth.gov/certificates/)
 - [info] legacy url gone: Old URL tree returns 404: the parallel pre-migration path is no longer live (good). (https://orange.floridahealth.gov/programs-and-services/environmental-health/index.html)
 - [info] legacy url gone: Old URL tree returns 404: the parallel pre-migration path is no longer live (good). (https://orange.floridahealth.gov/programs-and-services/environmental-health/)
 - [info] legacy url gone: Old URL tree returns 404: the parallel pre-migration path is no longer live (good). (https://orange.floridahealth.gov/programs-and-services/environmental-health/onsite-sewage/index.html)
+- [info] fetch failed: Could not be fetched during the crawl (timeout or connection error); re-checked next run. (https://orange.floridahealth.gov/programs-and-services/wellness-programs/healthy-orange-loop/)
 
 ## Phone numbers on the public pages
 
-- 407-858-1494: 7 page(s)
-- 407-858-1497: 6 page(s)
-- 407-858-1400: 6 page(s)
-- 407-723-5004: 5 page(s)
-- 407-228-1467: 4 page(s)
-- 407-228-1468: 4 page(s)
+- 407-858-1400: 26 page(s)
+- 407-858-1497: 16 page(s)
+- 407-228-1467: 14 page(s)
+- 407-228-1468: 14 page(s)
+- 407-858-1494: 10 page(s)
+- 407-723-5004: 7 page(s)
+- 407-858-1487: 5 page(s)
+- 407-723-5066: 5 page(s)
 - 407-858-1460: 3 page(s)
-- 407-858-1487: 3 page(s)
+- 407-858-1438: 3 page(s)
+- 407-858-1478: 3 page(s)
+- 407-858-1437: 3 page(s)
+- 407-858-1445: 3 page(s)
+- 407-858-1446: 3 page(s)
+- 800-342-3556: 3 page(s)
+- 407-858-1420: 3 page(s)
+- 407-858-1498: 3 page(s)
 - 407-858-1436: 2 page(s)
-- 407-858-1478: 2 page(s)
+- 850-245-4465: 2 page(s)
+- 407-858-1439: 2 page(s)
+- 407-845-6136: 2 page(s)
 - 407-845-6141: 2 page(s)
+- 407-723-5292: 2 page(s)
+- 407-845-6134: 2 page(s)
 - 407-646-6821: 1 page(s)
 - 407-665-3281: 1 page(s)
 - 407-841-9582: 1 page(s)
-- 850-245-4465: 1 page(s)
-- 407-858-1438: 1 page(s)
 - 407-659-4800: 1 page(s)
 - 877-254-1055: 1 page(s)
-- 407-858-1439: 1 page(s)
-- 407-845-6136: 1 page(s)
-- 407-858-1437: 1 page(s)
-- 407-858-1445: 1 page(s)
-- 407-858-1446: 1 page(s)
 - 407-254-1071: 1 page(s)
 - 407-858-1479: 1 page(s)
 - 407-723-5264: 1 page(s)
-- 407-723-5292: 1 page(s)
 - 866-629-1095: 1 page(s)
 - 407-845-6143: 1 page(s)
 - 407-845-6142: 1 page(s)
 - 407-723-4298: 1 page(s)
-- 800-342-3556: 1 page(s)
+- 407-752-2060: 1 page(s)
+- 407-276-6816: 1 page(s)
+- 407-836-3111: 1 page(s)
+- 321-230-7410: 1 page(s)
+- 407-858-5985: 1 page(s)
+- 407-836-2639: 1 page(s)
+- 407-858-5517: 1 page(s)
+- 407-858-1418: 1 page(s)
+- 407-254-9400: 1 page(s)
+- 407-751-7906: 1 page(s)
+- 407-254-1960: 1 page(s)
+- 407-294-3519: 1 page(s)
+- 407-207-1684: 1 page(s)
+- 689-688-1683: 1 page(s)
+- 844-234-9307: 1 page(s)
+- 407-858-1458: 1 page(s)
+- 800-662-4357: 1 page(s)
+- 800-366-8288: 1 page(s)
+- 800-799-7233: 1 page(s)
+- 800-931-2237: 1 page(s)
+- 888-373-7888: 1 page(s)
+- 407-254-9415: 1 page(s)
+- 407-483-7386: 1 page(s)
+- 321-972-4465: 1 page(s)
+- 866-331-9474: 1 page(s)
+- 800-500-1119: 1 page(s)
+- 800-963-5337: 1 page(s)
+- 850-245-4455: 1 page(s)
+- 850-245-4350: 1 page(s)
+- 561-266-6632: 1 page(s)
+- 850-412-4402: 1 page(s)
+- 850-921-9906: 1 page(s)
+- 407-723-5065: 1 page(s)
+- 321-639-5802: 1 page(s)
+- 407-723-5056: 1 page(s)
+- 352-334-7930: 1 page(s)
+- 954-467-4700: 1 page(s)
+- 239-252-5530: 1 page(s)
+- 386-758-1058: 1 page(s)
+- 941-861-3310: 1 page(s)
+- 904-253-2579: 1 page(s)
+- 904-253-2422: 1 page(s)
+- 850-227-1276: 1 page(s)
+- 352-541-6108: 1 page(s)
+- 813-559-4401: 1 page(s)
+- 813-559-4377: 1 page(s)
+- 772-794-7445: 1 page(s)
+- 772-794-7400: 1 page(s)
+- 352-609-6264: 1 page(s)
+- 239-690-2121: 1 page(s)
+- 239-690-2117: 1 page(s)
+- 850-895-8363: 1 page(s)
+- 941-714-7585: 1 page(s)
+- 772-221-4090: 1 page(s)
+- 305-623-3500: 1 page(s)
+- 305-623-3574: 1 page(s)
+- 305-676-3908: 1 page(s)
+- 305-676-3941: 1 page(s)
+- 904-548-1830: 1 page(s)
+- 850-833-9240: 1 page(s)
+- 850-689-7859: 1 page(s)
+- 863-462-5760: 1 page(s)
+- 407-289-9715: 1 page(s)
+- 407-742-8608: 1 page(s)
+- 561-837-5974: 1 page(s)
+- 727-507-4336: 1 page(s)
+- 941-861-6134: 1 page(s)
+- 407-665-3611: 1 page(s)
+- 407-665-3619: 1 page(s)
+- 772-873-4927: 1 page(s)
+- 772-873-4903: 1 page(s)
+- 352-569-3131: 1 page(s)
+- 386-274-0691: 1 page(s)
+- 850-845-5102: 1 page(s)
+- 850-487-1395: 1 page(s)
+- 850-245-4288: 1 page(s)
+- 800-543-8279: 1 page(s)
+- 877-888-7468: 1 page(s)
 
 ## Unanswered questions
 
@@ -265,3 +415,4 @@ _Generated 2026-12-12T03:43:21+00:00 from 81 public documents. Unofficial protot
 - is there parking at the central health center (no service matched, eval set)
 - how much does a tb skin test cost (tb_clinic, eval set)
 - how fast do you investigate a nuisance complaint (sanitary_nuisance, eval set)
+- how do i get a tattoo artist license in orlando (tattoo_piercing, eval set)

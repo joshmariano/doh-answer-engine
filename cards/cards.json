@@ -1713,7 +1713,11 @@
    "food permit",
    "kitchen inspection",
    "concession",
-   "inspeccion de alimentos"
+   "inspeccion de alimentos",
+   "church kitchen",
+   "church kitchens",
+   "kitchens",
+   "school lunch"
   ],
   "fields": {
    "eligibility": {
