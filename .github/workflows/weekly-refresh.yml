@@ -4,8 +4,9 @@
 # opens an issue for staff review instead of silently changing answers.
 name: weekly-refresh
 on:
-  schedule:
-    - cron: "0 9 * * 1"   # Mondays 09:00 UTC (5 a.m. Eastern)
+  # Off by default. Uncomment to run by itself every week.
+  # schedule:
+  #   - cron: "0 9 * * 1"   # Mondays 09:00 UTC (5 a.m. Eastern)
   workflow_dispatch: {}
 permissions:
   contents: write
