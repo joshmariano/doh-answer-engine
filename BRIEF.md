@@ -37,4 +37,4 @@ Every test set is written and locked in before the helper sees it, and I report 
 2. Someone to review the fix list: confirming the correct STD hours, dental number and TB cutoff would immediately help callers, whether or not the helper goes live.
 3. If yes: permission to show it as a pilot on one page (Vital Statistics or Immunizations are the highest-volume candidates), with the "unofficial" notice until it is reviewed.
 
-Contact: Joshua, [email]. The code, data and test questions are all available for review.
+Contact: Joshua. The code, data and test questions are all available for review.

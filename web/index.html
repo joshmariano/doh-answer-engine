@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orange County Health Services Helper (prototype)</title>
+<meta name="claude:search" content="Unofficial student prototype: a question-and-answer helper built from the public web pages of the health department in Orange County, Florida. Ask in English or Spanish about certificates, shots, clinics and inspections and get an answer with quoted sources. Also has a website fix list, audit tables, service cards and test results. A light page with a search box, topic tiles and tabs.">
 <style>
   :root { --ink:#17202c; --muted:#5a6474; --line:#e2e6ed; --bg:#f6f7f9; --card:#fff; --accent:#245b8f; --accent-2:#e8f0f8; --ok:#23714a; --ok-bg:#e4f3ea;
           --warn:#9a5800; --warn-bg:#fdf1de; --bad:#b0251b; --bad-bg:#fbe7e5; --chip:#eef1f5; --radius:14px; }
@@ -106,6 +107,7 @@
   .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
   .stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; } .stat b { display:block; font-size:26px; line-height:1.1; } .stat span { color:var(--muted); font-size:13px; }
   .fix { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; display:grid; grid-template-columns:34px 1fr; gap:10px; }
+  .fix > * { min-width:0; overflow-wrap:anywhere; }
   .fix .n { font-weight:700; color:var(--muted); font-size:14px; }
   .fix .t { font-weight:650; } .fix .why { color:var(--muted); font-size:13.5px; margin:3px 0 8px; }
   .fix .sug { background:#f4f8fc; border-left:3px solid var(--accent); padding:8px 10px; border-radius:6px; font-size:14px; }
@@ -180,7 +182,7 @@
     <h2>Fix list for the web team</h2>
     <p class="lede">Every item comes from the public pages and is re-checked on each crawl. Suggested text uses [brackets] where staff need to fill in the real value; nothing in brackets is a claim.</p>
     <div class="stats" id="fixStats"></div>
-    <div class="toolbar"><button id="csv">Download CSV</button><button onclick="window.print()">Print</button></div>
+    <div class="toolbar"><button id="csvCopy">Copy as CSV</button><button id="csv">Download CSV</button><button id="print">Print</button></div>
     <div id="fixList"></div>
   </section>
 
@@ -4056,7 +4058,7 @@ const I18N = {
         placeholder: "e.g. How much is a birth certificate?", ask_btn: "Ask", ask_label: "Your question",
         notice: "Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Built only from public pages crawled on {date}. Don't enter personal information. In an emergency call 911.",
         call: "Call", directions: "Directions", page: "Official page", sources: "Sources", verified: "verified", helpful: "Helpful", wrong: "Wrong", wrongsrc: "Wrong source",
-        was: "Was this right?", thanks: "Thanks, logged for staff.", bring: "Bring", willow: "Chat with Willow (WhatsApp)", r_card: "From the service card", r_retrieval: "From the pages",
+        was: "Was this right?", thanks: "Thanks. Saved only in this browser.", bring: "Bring", willow: "Chat with Willow (WhatsApp)", r_card: "From the service card", r_retrieval: "From the pages",
         r_handoff: "Best to call", r_guard: "Safety", r_clarify: "Quick question",
         skip: "Skip to the question box", hint: "Ask in your own words, in English or Spanish. Don't type names, birth dates or other personal details.", topics: "Browse topics", reset: "Start over", more: "Also ask:", text: "Text",
         dv: "Florida Domestic Violence Hotline", dv_nat: "National Domestic Violence Hotline", traffick: "Human Trafficking Hotline", abuse: "Report abuse", you_asked: "You asked:",
@@ -4065,7 +4067,7 @@ const I18N = {
         placeholder: "p. ej. ¿Cuánto cuesta un acta de nacimiento?", ask_btn: "Preguntar", ask_label: "Su pregunta",
         notice: "Prototipo estudiantil no oficial, sin afiliación ni respaldo del Departamento de Salud de Florida. Creado solo con páginas públicas revisadas el {date}. No escriba información personal. En una emergencia llame al 911.",
         call: "Llamar", directions: "Cómo llegar", page: "Página oficial", sources: "Fuentes", verified: "verificado", helpful: "Útil", wrong: "Incorrecto", wrongsrc: "Fuente incorrecta",
-        was: "¿Fue correcto?", thanks: "Gracias, se registró para el personal.", bring: "Traiga", willow: "Hablar con Willow (WhatsApp)", r_card: "De la ficha del servicio", r_retrieval: "De las páginas",
+        was: "¿Fue correcto?", thanks: "Gracias. Se guardó solo en este navegador.", bring: "Traiga", willow: "Hablar con Willow (WhatsApp)", r_card: "De la ficha del servicio", r_retrieval: "De las páginas",
         r_handoff: "Mejor llamar", r_guard: "Seguridad", r_clarify: "Una pregunta",
         skip: "Ir al cuadro de pregunta", hint: "Pregunte con sus propias palabras, en español o inglés. No escriba nombres, fechas de nacimiento ni otros datos personales.", topics: "Ver temas", reset: "Empezar de nuevo", more: "También pregunte:", text: "Enviar texto al",
         dv: "Línea de Violencia Doméstica de Florida", dv_nat: "Línea Nacional de Violencia Doméstica", traffick: "Línea contra la Trata de Personas", abuse: "Reportar abuso", you_asked: "Usted preguntó:",
@@ -4119,7 +4121,7 @@ document.querySelectorAll("[data-lang]").forEach((b) => b.onclick = () => { LANG
 document.querySelectorAll("[role=tab]").forEach((b) => b.onclick = () => {
   document.querySelectorAll("[role=tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
   document.querySelectorAll("[role=tabpanel]").forEach((s) => s.classList.toggle("on", s.id === b.dataset.tab));
-  history.replaceState(null, "", "#" + b.dataset.tab); window.scrollTo(0, 0);
+  try { history.replaceState(null, "", "#" + b.dataset.tab); } catch {} window.scrollTo(0, 0);
 });
 $("nav[role=tablist]").addEventListener("keydown", (e) => {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -4318,9 +4320,20 @@ $("#resetBtn").onclick = resetChat;
     <div class="t">${esc(x.title)}</div><div class="why">${esc(x.why)}</div><div class="sug">${esc(x.fix)}</div>
     <div class="row"><span class="pill p${x.priority}">${["", "fix first", "next", "later"][x.priority]}</span><span class="pill ${kindCls(x.kind)}">${esc(x.kind.replace(/_/g, " "))}</span>
     ${x.pages.slice(0, 3).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace("https://orange.floridahealth.gov", "").replace(/^https:\/\//, "") || "/")}</a>`).join(" ")}</div></div></div>`).join("");
-  $("#csv").onclick = () => {
+  // Hosts that show this page in a sandboxed frame block downloads and printing, so only Copy is offered there.
+  if (window.self !== window.top) { $("#csv").hidden = true; $("#print").hidden = true; }
+  $("#print").onclick = () => window.print();
+  const toCsv = () => {
     const rows = [["#", "priority", "type", "service", "issue", "why", "suggested fix", "pages"]].concat(F.map((x) => [x.n, x.priority, x.kind, x.service, x.title, x.why, x.fix, x.pages.join(" ")]));
-    const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    return rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+  };
+  $("#csvCopy").onclick = async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(toCsv()); b.textContent = "Copied"; } catch { b.textContent = "Copy was blocked"; }
+    setTimeout(() => { b.textContent = "Copy as CSV"; }, 2000);
+  };
+  $("#csv").onclick = () => {
+    const csv = toCsv();
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "doh-orange-fix-list.csv"; a.click();
   };
 })();
@@ -4334,7 +4347,8 @@ $("#resetBtn").onclick = resetChat;
   $("#gaps").innerHTML = `<table><tr><th>Service</th><th>Missing</th><th>Note</th></tr>${A.gaps.map((g) => `<tr><td>${esc(g.service)}</td><td>${esc(g.label)}</td><td>${esc(g.why)}</td></tr>`).join("")}</table>`;
   $("#stale").innerHTML = `<table><tr><th>Severity</th><th>Issue</th><th>Detail</th></tr>${A.staleness.map((s) => `<tr><td class="sev-${s.severity}">${s.severity}</td><td>${esc(s.type.replace(/_/g, " "))}</td><td>${esc(s.detail)}<br><a class="small" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></td></tr>`).join("")}</table>`;
   $("#phones").innerHTML = `<details><summary>${A.phones.length} numbers, most-repeated first</summary><div class="tablewrap"><table><tr><th>Number</th><th class="num">Pages</th><th>Where</th></tr>${A.phones.map((p) => `<tr><td>${esc(p.phone)}</td><td class="num">${p.count}</td><td class="small">${p.pages.map((u) => esc(u.replace("https://orange.floridahealth.gov", ""))).join(", ")}</td></tr>`).join("")}</table></div></details>`;
-  const fb = JSON.parse(localStorage.getItem("doh_feedback") || "[]").filter((f) => f.rating !== "helpful");
+  let fb = [];
+  try { fb = JSON.parse(localStorage.getItem("doh_feedback") || "[]").filter((f) => f.rating !== "helpful"); } catch {}
   const un = A.unanswered.concat(fb.map((f) => ({ question: f.question, service: f.service, source: "this browser: " + f.rating })));
   $("#unanswered").innerHTML = `<table><tr><th>Question</th><th>Service</th><th>Source</th></tr>${un.map((u) => `<tr><td>${esc(u.question)}</td><td>${esc(u.service || "no service matched")}</td><td class="small">${esc(u.source)}</td></tr>`).join("")}</table>`;
 })();
