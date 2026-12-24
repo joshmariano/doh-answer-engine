@@ -2,9 +2,13 @@
 
 Turns the public pages of the Florida Department of Health in Orange County into structured, cited **service cards**, answers residents from those cards (or hands them to the right office), and gives staff an **audit** of what the pages are missing or contradict.
 
-Unofficial student prototype. Public pages only. No patient data, no logins, no internal systems.
+**[Try the live demo](https://joshmariano.github.io/doh-answer-engine/)** · [One-page brief](BRIEF.md) · [Results](RESULTS.md)
 
-**Open `web/index.html` in any browser** for the demo: Ask (English/Spanish, follow-up questions, clarifying choices, office finder, open-now badges, tap-to-call, directions, sources; add `?debug=1` to see routing details), Staff fix list (CSV, print), Audit details, Service cards, Evals, Embed. `BRIEF.md` is the one-page summary for DOH. It is one self-contained file, so it works offline and can be emailed or put on any static host. See `RESULTS.md` for the findings and numbers.
+![The helper's home screen: a question box and topic tiles](docs/screenshot-home.png)
+
+Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Public pages only. No patient data, no logins, no internal systems.
+
+**Or open `web/index.html` in any browser** to run it locally: Ask (English/Spanish, follow-up questions, clarifying choices, office finder, open-now badges, tap-to-call, directions, sources; add `?debug=1` to see routing details), Staff fix list (CSV, print), Audit details, Service cards, Evals, Embed. `BRIEF.md` is the one-page summary for DOH. It is one self-contained file, so it works offline and can be emailed or put on any static host. See `RESULTS.md` for the findings and numbers.
 
 ## Pipeline
 
@@ -20,7 +24,7 @@ Unofficial student prototype. Public pages only. No patient data, no logins, no 
      evals/run.mjs          441 questions in 7 sets (dev, held-out, stress, blind v3, new services, citizen v4, citizen v5), results JSON; evals/questions_guard_v6.jsonl is a separate frozen safety check
      engine/review_changes.py   weekly staff review: changed cited pages, quotes that stopped matching
      web/widget.js          one-line "Ask a question" button for any page (iframe panel, no cookies)
-     .github/workflows/weekly-refresh.yml   weekly re-crawl, re-verify, rebuild, open a review issue
+     .github/workflows/weekly-refresh.yml   re-crawl, re-verify, rebuild, open a review issue (manual; weekly schedule is off by default)
      engine/build_demo.py   builds web/index.html
 ```
 
