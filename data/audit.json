@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T15:16:48+00:00",
+ "generated_at": "2026-12-29T15:28:10+00:00",
  "crawl": {
   "documents": 180,
   "ok": 172,
@@ -2479,7 +2479,7 @@
    "priority": 2,
    "service": "Dental clinic (children; adults with Medicaid for emergencies)",
    "title": "Dental clinic (children; adults with Medicaid for emergencies): add appointment / walk-in policy",
-   "why": "No page says how to book a dental appointment. Came up 3x in my test questions.",
+   "why": "No page says how to book a dental appointment. The Dental clinic came up 3x in my unanswered test questions.",
    "fix": "Add: “To make an appointment, call [number]” and whether new patients are accepted.",
    "pages": [],
    "n": 16
@@ -2489,7 +2489,7 @@
    "priority": 2,
    "service": "Report food poisoning or a disease outbreak (Epidemiology)",
    "title": "Report food poisoning or a disease outbreak (Epidemiology): add processing time",
-   "why": "No page says what happens after a foodborne illness report or whether the reporter is contacted. Came up 1x in my test questions.",
+   "why": "No page says what happens after a foodborne illness report or whether the reporter is contacted. Reporting food poisoning or a disease outbreak came up 1x in my unanswered test questions.",
    "fix": "Add: “After you report a foodborne illness, an epidemiologist [may call you within X days]. Keep any leftover food and receipts.”",
    "pages": [],
    "n": 17
@@ -2519,7 +2519,7 @@
    "priority": 2,
    "service": "STD/STI testing clinic",
    "title": "STD/STI testing clinic: add language help",
-   "why": "No language-assistance information. Came up 4x in my test questions.",
+   "why": "No language-assistance information. The STD/STI testing clinic came up 4x in my unanswered test questions.",
    "fix": "Add a line on free interpreter services at the STD clinic.",
    "pages": [],
    "n": 20
@@ -2529,7 +2529,7 @@
    "priority": 2,
    "service": "Tuberculosis (TB) clinic",
    "title": "Tuberculosis (TB) clinic: add cost",
-   "why": "The TB page describes the disease and clinic hours but not testing costs, whether a TB test needs an appointment, or what to bring. Came up 1x in my test questions.",
+   "why": "The TB page describes the disease and clinic hours but not testing costs, whether a TB test needs an appointment, or what to bring. Tuberculosis came up 1x in my unanswered test questions.",
    "fix": "Add to the TB page: “TB testing: [skin test / blood test], cost $[amount] ([sliding scale / Medicaid accepted]). Results: [timing].”",
    "pages": [],
    "n": 21
@@ -2539,7 +2539,7 @@
    "priority": 2,
    "service": "Tuberculosis (TB) clinic",
    "title": "Tuberculosis (TB) clinic: add appointment / walk-in policy",
-   "why": "No page says whether TB testing is walk-in or by appointment. Came up 1x in my test questions.",
+   "why": "No page says whether TB testing is walk-in or by appointment. Tuberculosis came up 1x in my unanswered test questions.",
    "fix": "Add one line: “TB testing is [walk-in / by appointment: call 407-858-1446]. Bring [photo ID / referral letter if required].”",
    "pages": [],
    "n": 22
@@ -2559,7 +2559,7 @@
    "priority": 2,
    "service": "Public pools and spas",
    "title": "Public pools and spas: add how to do it",
-   "why": "The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process. Came up 3x in my test questions.",
+   "why": "The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process. Public pools and spas came up 3x in my unanswered test questions.",
    "fix": "Expand the Pools page: how to get or renew a pool operating permit, inspection schedule, fees, and how to report an unsafe public pool.",
    "pages": [],
    "n": 24
@@ -2579,7 +2579,7 @@
    "priority": 2,
    "service": "Sanitary nuisance complaints (sewage, waste, odors)",
    "title": "Sanitary nuisance complaints (sewage, waste, odors): add processing time",
-   "why": "The page says a notice gives 'a reasonable time for correction' but not how soon a complaint is investigated. Came up 1x in my test questions.",
+   "why": "The page says a notice gives 'a reasonable time for correction' but not how soon a complaint is investigated. Sanitary nuisance complaints came up 1x in my unanswered test questions.",
    "fix": "Add: “Complaints are usually investigated within [X] business days. You will [be contacted / not be contacted] with the outcome.”",
    "pages": [],
    "n": 26
@@ -2589,7 +2589,7 @@
    "priority": 2,
    "service": "Septic systems (OSTDS permits and inspections)",
    "title": "Septic systems (OSTDS permits and inspections): add cost",
-   "why": "No septic permit or inspection fees on the county page (forms and fees are pointed to DEP). Came up 3x in my test questions.",
+   "why": "No septic permit or inspection fees on the county page (forms and fees are pointed to DEP). Septic systems came up 3x in my unanswered test questions.",
    "fix": "Link or list current septic permit and inspection fees (or the DEP fee schedule) on the county page.",
    "pages": [],
    "n": 27
@@ -2599,7 +2599,7 @@
    "priority": 2,
    "service": "Septic systems (OSTDS permits and inspections)",
    "title": "Septic systems (OSTDS permits and inspections): add what to bring",
-   "why": "No list of what to submit with a permit application on the county page. Came up 3x in my test questions.",
+   "why": "No list of what to submit with a permit application on the county page. Septic systems came up 3x in my unanswered test questions.",
    "fix": "Add a checklist of what to submit with a septic permit application, or link DEP's application packet directly.",
    "pages": [],
    "n": 28
@@ -2619,7 +2619,7 @@
    "priority": 2,
    "service": "Tattoo and body-piercing permits and inspections",
    "title": "Tattoo and body-piercing permits and inspections: add how to do it",
-   "why": "The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state). Came up 1x in my test questions.",
+   "why": "The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state). Tattoo and body-piercing permits and inspections came up 1x in my unanswered test questions.",
    "fix": "Add the steps for an artist or shop permit: [application link], [fee], [exam/training requirement], [inspection timing], contact 407-858-1497.",
    "pages": [],
    "n": 30
@@ -2629,7 +2629,7 @@
    "priority": 2,
    "service": "Wells and drinking water",
    "title": "Wells and drinking water: add processing time",
-   "why": "No turnaround time for well water test results. Came up 1x in my test questions.",
+   "why": "No turnaround time for well water test results. Wells and drinking water came up 1x in my unanswered test questions.",
    "fix": "Add how long well-water test results usually take.",
    "pages": [],
    "n": 31
@@ -2639,7 +2639,7 @@
    "priority": 2,
    "service": "Immunization Clinic (shots for children and adults)",
    "title": "Immunization Clinic (shots for children and adults): add cost",
-   "why": "The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children. Came up 4x in my test questions.",
+   "why": "The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children. The Immunization Clinic came up 4x in my unanswered test questions.",
    "fix": "Add a short “Cost” section: Vaccines for Children (free for eligible kids), what insurance/Medicaid is accepted, and adult price list or “call for prices.”",
    "pages": [],
    "n": 32
@@ -2649,7 +2649,7 @@
    "priority": 2,
    "service": "Immunization Clinic (shots for children and adults)",
    "title": "Immunization Clinic (shots for children and adults): add language help",
-   "why": "No language-assistance information on the Immunizations page. Came up 4x in my test questions.",
+   "why": "No language-assistance information on the Immunizations page. The Immunization Clinic came up 4x in my unanswered test questions.",
    "fix": "Add a line on free language help (interpreters, Spanish/Haitian Creole staff) at the clinic.",
    "pages": [],
    "n": 33
@@ -2689,7 +2689,7 @@
    "priority": 2,
    "service": "Birth certificates",
    "title": "Birth certificates: add appointment / walk-in policy",
-   "why": "No page says whether Vital Statistics takes walk-ins or needs an appointment. Came up 16x in my test questions.",
+   "why": "No page says whether Vital Statistics takes walk-ins or needs an appointment. Birth certificates came up 16x in my unanswered test questions.",
    "fix": "Add: “Walk-ins welcome during office hours” or “Appointments required: call 407-858-1460.”",
    "pages": [],
    "n": 37
@@ -2699,7 +2699,7 @@
    "priority": 2,
    "service": "Birth certificates",
    "title": "Birth certificates: add processing time",
-   "why": "No page states how long an in-person, mail or VitalChek order takes. Came up 16x in my test questions.",
+   "why": "No page states how long an in-person, mail or VitalChek order takes. Birth certificates came up 16x in my unanswered test questions.",
    "fix": "Add: “In-person orders are usually ready [same day / within X minutes]. Mail orders take about [X] business days after we receive them. VitalChek orders: see VitalChek for shipping times.”",
    "pages": [],
    "n": 38
@@ -2709,7 +2709,7 @@
    "priority": 2,
    "service": "Birth certificates",
    "title": "Birth certificates: add who can get it",
-   "why": "No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it. Came up 16x in my test questions.",
+   "why": "No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it. Birth certificates came up 16x in my unanswered test questions.",
    "fix": "Add a short “Who can order a birth certificate” list that matches Florida law (section 382.025, Florida Statutes) and what proof a relative or legal representative must bring. [Staff to confirm wording.]",
    "pages": [],
    "n": 39
@@ -2719,7 +2719,7 @@
    "priority": 2,
    "service": "Birth certificates",
    "title": "Birth certificates: add mailing address",
-   "why": "The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions. Came up 16x in my test questions.",
+   "why": "The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions. Birth certificates came up 16x in my unanswered test questions.",
    "fix": "Add a “Mail your request to:” block with the full mailing address, who to make the check or money order payable to, and whether to include a self-addressed envelope.",
    "pages": [],
    "n": 40
@@ -2729,7 +2729,7 @@
    "priority": 2,
    "service": "Death certificates",
    "title": "Death certificates: add appointment / walk-in policy",
-   "why": "No walk-in vs. appointment policy. Came up 2x in my test questions.",
+   "why": "No walk-in vs. appointment policy. Death certificates came up 2x in my unanswered test questions.",
    "fix": "Add walk-in vs. appointment policy (same wording as Birth Certificates).",
    "pages": [],
    "n": 41
@@ -2739,7 +2739,7 @@
    "priority": 2,
    "service": "Death certificates",
    "title": "Death certificates: add processing time",
-   "why": "No processing time for any ordering method. Came up 2x in my test questions.",
+   "why": "No processing time for any ordering method. Death certificates came up 2x in my unanswered test questions.",
    "fix": "Add expected turnaround for in-person and mail orders.",
    "pages": [],
    "n": 42
@@ -2749,7 +2749,7 @@
    "priority": 2,
    "service": "Death certificates",
    "title": "Death certificates: add mailing address",
-   "why": "Mail ordering is offered but no mailing address or payee is given. Came up 2x in my test questions.",
+   "why": "Mail ordering is offered but no mailing address or payee is given. Death certificates came up 2x in my unanswered test questions.",
    "fix": "Add the mailing address and payee for mailed death-certificate requests.",
    "pages": [],
    "n": 43

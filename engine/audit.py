@@ -167,6 +167,14 @@ def unanswered():
     return out
 
 
+def short_name(service):
+    """Service name for use at the start of a sentence: no parenthetical."""
+    name = service.split(" (")[0]
+    if name.startswith("Report "):
+        return "Reporting " + name[7:]
+    return "The " + name if name.lower().endswith("clinic") else name
+
+
 def fix_list(report):
     """One prioritized, copy-ready list for the web/communications team."""
     fixes = json.loads((ROOT / "cards" / "fixes.json").read_text())
@@ -183,7 +191,7 @@ def fix_list(report):
         if key not in fixes:
             continue
         items.append({"kind": "gap", "priority": 2 if g["priority"] == "high" else 3, "service": g["service"], "title": f"{g['service']}: add {g['label'].lower()}",
-                      "why": g["why"] + (f" Came up {asked[g['card']]}x in my test questions." if asked.get(g["card"]) else ""), "fix": fixes[key], "pages": []})
+                      "why": g["why"] + (f" {short_name(g['service'])} came up {asked[g['card']]}x in my unanswered test questions." if asked.get(g["card"]) else ""), "fix": fixes[key], "pages": []})
     old = [s for s in report["staleness"] if s["type"] == "old_document" and s["severity"] == "medium"]
     if old:
         items.append({"kind": "old_document", "priority": 2, "service": "", "title": f"{len(old)} posted PDFs are 3+ years old",
