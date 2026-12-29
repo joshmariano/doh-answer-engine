@@ -3,6 +3,7 @@
 
 Usage: python -m engine.build_demo
 """
+import base64
 import json
 import re
 from pathlib import Path
@@ -32,7 +33,9 @@ def main():
     audit = (ROOT / "data" / "audit.json").read_text()
     evals = json.loads((ROOT / "evals" / "results" / "latest.json").read_text())
     safe = lambda s: s.replace("</", "<\\/")
-    out = (tpl.replace("/*CARDS*/null", safe(cards))
+    font = base64.b64encode((ROOT / "web" / "fonts" / "mona-sans-latin.woff2").read_bytes()).decode()
+    out = (tpl.replace("/*FONT*/", font)
+              .replace("/*CARDS*/null", safe(cards))
               .replace("/*CHUNKS*/null", safe(json.dumps(chunks, ensure_ascii=False)))
               .replace("/*AUDIT*/null", safe(audit))
               .replace("/*EVALS*/null", safe(json.dumps(evals, ensure_ascii=False)))
