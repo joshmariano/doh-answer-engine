@@ -37,6 +37,8 @@
   nav button:hover { border-bottom-color:var(--line); } nav button[aria-selected=true] { border-bottom-color:var(--teal); font-weight:700; }
   .notice { background:var(--sky); color:#111; font-size:14px; font-weight:600; line-height:1.45; } .notice div { padding:9px var(--gut); }
 
+  .credit { background:#fff; font-size:14.5px; } .credit p { margin:0; padding:10px var(--gut); } .credit a, .foot .by a { font-weight:700; } .foot .by a { color:#fff; }
+
   main { padding:0 var(--gut); flex:1 0 auto; width:100%; }
   section[role=tabpanel] { display:none; padding-bottom:56px; } section[role=tabpanel].on { display:block; }
   h2 { font-size:clamp(34px, 5vw, 56px); line-height:1; font-weight:700; margin:0; color:var(--navy); text-wrap:balance; }
@@ -135,8 +137,8 @@
     .composer { padding-top:10px; } .composer-tools { margin-top:8px; }
     .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .cardgrid, .foot { grid-template-columns:minmax(0,1fr); } .fix { grid-template-columns:minmax(0,1fr); gap:12px; padding:16px; } .fix .n { width:40px; height:40px; font-size:20px; } }
   @media (pointer:coarse) { .quick button, .choice, .actions a, .fb button, nav button, .lang button, .composer-tools button, .toolbar button, details.src summary { min-height:44px; } .fb { gap:8px; } .fb button { padding:8px 14px; } details.src summary { padding:10px 0; } .util a { min-height:44px; } }
-  @media print { header, .notice, .toolbar, .fb, .foot { display:none; } section[role=tabpanel] { display:none !important; } section.on { display:block !important; } .band { background:none; padding:0 0 16px; } .band h2, .lede { color:#111; } .fix { break-inside:avoid; } }
-  .embed { --gut:14px; } .embed .bar, .embed .foot { display:none; } .embed header { position:static; } .embed .band { padding:18px var(--gut); } .embed .band h2 { font-size:28px; } .embed .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .embed .notice { font-size:13px; font-weight:500; }
+  @media print { header, .notice, .toolbar, .fb, .credit, .foot { display:none; } section[role=tabpanel] { display:none !important; } section.on { display:block !important; } .band { background:none; padding:0 0 16px; } .band h2, .lede { color:#111; } .fix { break-inside:avoid; } }
+  .embed { --gut:14px; } .embed .bar, .embed .credit, .embed .foot { display:none; } .embed header { position:static; } .embed .band { padding:18px var(--gut); } .embed .band h2 { font-size:28px; } .embed .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .embed .notice { font-size:13px; font-weight:500; }
 </style>
 </head>
 <body>
@@ -161,6 +163,7 @@
   </div>
 </header>
   <div class="notice"><div data-i18n="notice">Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Built only from public pages crawled on {date}. Don't enter personal information. In an emergency call 911.</div></div>
+  <div class="credit"><p><span data-i18n="by">Built by</span> <a href="https://www.linkedin.com/in/joshua-mariano-472198288/" target="_blank" rel="noopener">Josh Mariano</a>, UCF. <a href="#evals" data-goto="evals" data-i18n="score">82.9% right on 70 questions it had never seen</a> <span data-i18n="score_kw">(keyword search: 47.1%).</span> <a href="https://github.com/joshmariano/doh-answer-engine" target="_blank" rel="noopener" data-i18n="code">Code</a></p></div>
 <main>
   <section id="ask" role="tabpanel" class="on">
     <div class="hero">
@@ -234,7 +237,7 @@
   </section>
 </main>
 <footer class="foot">
-  <div><h2 data-i18n="foot_h">About this prototype</h2><p data-i18n="foot_p"></p></div>
+  <div><h2 data-i18n="foot_h">About this prototype</h2><p data-i18n="foot_p"></p><p class="by"><span data-i18n="by">Built by</span> <a href="https://www.linkedin.com/in/joshua-mariano-472198288/" target="_blank" rel="noopener">Josh Mariano</a>, UCF. <a href="#evals" data-goto="evals" data-i18n="score">82.9% right on 70 questions it had never seen</a> <span data-i18n="score_kw">(keyword search: 47.1%).</span> <a href="https://github.com/joshmariano/doh-answer-engine" target="_blank" rel="noopener" data-i18n="code">Code</a></p></div>
   <div><h2 data-i18n="foot_l">Official pages</h2><ul>
     <li><a href="https://orange.floridahealth.gov/" target="_blank" rel="noopener" data-i18n="foot_1">DOH-Orange home</a></li>
     <li><a href="https://orange.floridahealth.gov/certificates/" target="_blank" rel="noopener" data-i18n="foot_2">Certificates</a></li>
@@ -261,7 +264,8 @@ let LANG = PARAMS.get("lang") === "es" || PARAMS.get("lang") === "en" ? PARAMS.g
 if (PARAMS.get("embed") === "1") document.documentElement.classList.add("embed");
 
 const I18N = {
-  en: { proto: "Unofficial student prototype", official: "Official DOH-Orange site", foot_h: "About this prototype", foot_l: "Official pages", foot_1: "DOH-Orange home", foot_2: "Certificates", foot_3: "Main line: 407-858-1400",
+  en: { by: "Built by", score: "82.9% right on 70 questions it had never seen", score_kw: "(keyword search: 47.1%).", code: "Code",
+        proto: "Unofficial student prototype", official: "Official DOH-Orange site", foot_h: "About this prototype", foot_l: "Official pages", foot_1: "DOH-Orange home", foot_2: "Certificates", foot_3: "Main line: 407-858-1400",
         foot_p: "A student project that answers questions from DOH-Orange's public pages and links every source. It is not run, reviewed or endorsed by the Florida Department of Health. Pages last read on {date}; confirm details with the office before you go.",
         tab_ask: "Ask", hero: "What do you need from the health department?",
         placeholder: "e.g. How much is a birth certificate?", ask_btn: "Ask", ask_label: "Your question",
@@ -272,7 +276,8 @@ const I18N = {
         skip: "Skip to the question box", hint: "Ask in your own words, in English or Spanish. Don't type names, birth dates or other personal details.", topics: "Browse topics", reset: "Start over", more: "Also ask:", text: "Text",
         dv: "Florida Domestic Violence Hotline", dv_nat: "National Domestic Violence Hotline", traffick: "Human Trafficking Hotline", abuse: "Report abuse", you_asked: "You asked:",
         oops: "Something went wrong on this page. Please call the main line:" },
-  es: { proto: "Prototipo estudiantil no oficial", official: "Sitio oficial de DOH-Orange", foot_h: "Sobre este prototipo", foot_l: "Páginas oficiales", foot_1: "Inicio de DOH-Orange", foot_2: "Certificados", foot_3: "Línea principal: 407-858-1400",
+  es: { by: "Creado por", score: "82.9% de aciertos en 70 preguntas que nunca había visto", score_kw: "(búsqueda por palabras clave: 47.1%).", code: "Código",
+        proto: "Prototipo estudiantil no oficial", official: "Sitio oficial de DOH-Orange", foot_h: "Sobre este prototipo", foot_l: "Páginas oficiales", foot_1: "Inicio de DOH-Orange", foot_2: "Certificados", foot_3: "Línea principal: 407-858-1400",
         foot_p: "Un proyecto estudiantil que responde preguntas con las páginas públicas de DOH-Orange y enlaza cada fuente. No está administrado, revisado ni respaldado por el Departamento de Salud de Florida. Páginas leídas por última vez el {date}; confirme los detalles con la oficina antes de ir.",
         tab_ask: "Preguntar", hero: "¿Qué necesita del departamento de salud?",
         placeholder: "p. ej. ¿Cuánto cuesta un acta de nacimiento?", ask_btn: "Preguntar", ask_label: "Su pregunta",
@@ -334,6 +339,7 @@ document.querySelectorAll("[role=tab]").forEach((b) => b.onclick = () => {
   document.querySelectorAll("[role=tabpanel]").forEach((s) => s.classList.toggle("on", s.id === b.dataset.tab));
   try { history.replaceState(null, "", "#" + b.dataset.tab); } catch {} window.scrollTo(0, 0);
 });
+document.querySelectorAll("[data-goto]").forEach((a) => a.onclick = (e) => { e.preventDefault(); const t = document.querySelector(`[data-tab="${a.dataset.goto}"]`); t.click(); t.focus({ preventScroll: true }); });
 $("nav[role=tablist]").addEventListener("keydown", (e) => {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
   const tabs = [...document.querySelectorAll("[role=tab]")]; const i = tabs.indexOf(document.activeElement); if (i < 0) return;
@@ -412,6 +418,7 @@ const SHOWN = { fee: /^\*\*(Cost|Costo):/m, hours: /^\*\*(Hours|Horario):/m, doc
 
 let CTX = null;          // the service the conversation is about, so "how much?" works as a follow-up
 let TURN = 0;
+let SOURCES_SHOWN = false; // the first answer with sources opens them; later ones stay folded
 const DEBUG = PARAMS.get("debug") === "1";
 const coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
 
@@ -425,7 +432,7 @@ function startChat() {
   $("#topicsBtn").setAttribute("aria-expanded", "false");
 }
 function resetChat() {
-  CTX = null; TURN = 0;
+  CTX = null; TURN = 0; SOURCES_SHOWN = false;
   $("#log").innerHTML = "";
   $("#ask").classList.remove("chatting", "topics-open");
   $("#heroForm").appendChild($("#askForm"));
@@ -500,8 +507,9 @@ function ask(q, opts = {}) {
     if (more.length) h += `<div class="more"><span>${esc(L.more)}</span>${more.map((f) => `<button type="button" class="choice" data-ask="${esc(FOLLOW[r.lang][f][1])}">${esc(FOLLOW[r.lang][f][0])}</button>`).join("")}</div>`;
   }
   if (r.citations?.length) {
-    h += `<details class="src"><summary>${esc(L.sources)} (${r.citations.length})${r.last_verified ? ` · ${esc(L.verified)} ${esc(r.last_verified)}` : ""}</summary><ul>` +
+    h += `<details class="src"${SOURCES_SHOWN ? "" : " open"}><summary>${esc(L.sources)} (${r.citations.length})${r.last_verified ? ` · ${esc(L.verified)} ${esc(r.last_verified)}` : ""}</summary><ul>` +
       r.citations.map((c) => `<li><q>${esc(c.quote)}</q><br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url.replace(/^https:\/\//, ""))}</a></li>`).join("") + "</ul></details>";
+    SOURCES_SHOWN = true;
   }
   const id = "t" + (++TURN);
   const wantsFb = ["card", "retrieval", "handoff"].includes(kind) && !r.menu;

@@ -1,6 +1,6 @@
 # DOH-Orange public-page audit
 
-_Generated 2026-12-12T20:58:55+00:00 from 172 public documents. Unofficial prototype; public pages only._
+_Generated 2026-12-29T15:16:48+00:00 from 172 public documents. Unofficial prototype; public pages only._
 
 ## Fix list (priority order, copy-ready)
 
@@ -34,41 +34,41 @@ _Generated 2026-12-12T20:58:55+00:00 from 172 public documents. Unofficial proto
    _Suggested fix:_ Fix or remove the link (the file returns 404).
 15. **Free or low-cost mammograms and Pap tests: add phone** — The program page has no direct phone number or address for returning the application; only the main line appears.  
    _Suggested fix:_ Add a direct phone number and where to return the application: “Mail or bring your application to [address]; questions: [phone].”
-16. **Dental clinic (children; adults with Medicaid for emergencies): add appointment / walk-in policy** — No page says how to book a dental appointment. Residents asked this 3x in testing.  
+16. **Dental clinic (children; adults with Medicaid for emergencies): add appointment / walk-in policy** — No page says how to book a dental appointment. Came up 3x in my test questions.  
    _Suggested fix:_ Add: “To make an appointment, call [number]” and whether new patients are accepted.
-17. **Report food poisoning or a disease outbreak (Epidemiology): add processing time** — No page says what happens after a foodborne illness report or whether the reporter is contacted. Residents asked this 1x in testing.  
+17. **Report food poisoning or a disease outbreak (Epidemiology): add processing time** — No page says what happens after a foodborne illness report or whether the reporter is contacted. Came up 1x in my test questions.  
    _Suggested fix:_ Add: “After you report a foodborne illness, an epidemiologist [may call you within X days]. Keep any leftover food and receipts.”
 18. **HIV care (Sunshine Care Center): add what to bring** — No page lists what new Sunshine Care patients need to bring for the Ryan White eligibility determination.  
    _Suggested fix:_ Add a “What to bring to your first visit” list: [photo ID, proof of Orange County address, proof of income, proof of HIV diagnosis, insurance card].
 19. **Childbirth, new-parent and car seat classes: add phone** — The page gives a phone number only for the dads' class; no general number for childbirth or car seat classes.  
    _Suggested fix:_ Add one contact for childbirth and car seat classes: “Questions about classes: [phone] / [email].”
-20. **STD/STI testing clinic: add language help** — No language-assistance information. Residents asked this 4x in testing.  
+20. **STD/STI testing clinic: add language help** — No language-assistance information. Came up 4x in my test questions.  
    _Suggested fix:_ Add a line on free interpreter services at the STD clinic.
-21. **Tuberculosis (TB) clinic: add cost** — The TB page describes the disease and clinic hours but not testing costs, whether a TB test needs an appointment, or what to bring. Residents asked this 1x in testing.  
+21. **Tuberculosis (TB) clinic: add cost** — The TB page describes the disease and clinic hours but not testing costs, whether a TB test needs an appointment, or what to bring. Came up 1x in my test questions.  
    _Suggested fix:_ Add to the TB page: “TB testing: [skin test / blood test], cost $[amount] ([sliding scale / Medicaid accepted]). Results: [timing].”
-22. **Tuberculosis (TB) clinic: add appointment / walk-in policy** — No page says whether TB testing is walk-in or by appointment. Residents asked this 1x in testing.  
+22. **Tuberculosis (TB) clinic: add appointment / walk-in policy** — No page says whether TB testing is walk-in or by appointment. Came up 1x in my test questions.  
    _Suggested fix:_ Add one line: “TB testing is [walk-in / by appointment: call 407-858-1446]. Bring [photo ID / referral letter if required].”
 23. **Food safety inspections (schools, facilities, bars): add how to do it** — The Food Hygiene page lists what DOH regulates but not who handles restaurants or how to file a food complaint (that link is on the Epidemiology page).  
    _Suggested fix:_ Add: “Restaurant complaints go to [agency + link]. For illness after eating, report it on the Epidemiology page.”
-24. **Public pools and spas: add how to do it** — The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process. Residents asked this 3x in testing.  
+24. **Public pools and spas: add how to do it** — The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process. Came up 3x in my test questions.  
    _Suggested fix:_ Expand the Pools page: how to get or renew a pool operating permit, inspection schedule, fees, and how to report an unsafe public pool.
 25. **Animal bites and rabies: add cost** — No page says who pays for rabies shots after a bite or where to get them; the page says the program coordinates treatment.  
    _Suggested fix:_ Add: “If you were bitten, [where post-exposure shots are given] and [who pays / financial help available]. Call Epidemiology at 407-858-1420.”
-26. **Sanitary nuisance complaints (sewage, waste, odors): add processing time** — The page says a notice gives 'a reasonable time for correction' but not how soon a complaint is investigated. Residents asked this 1x in testing.  
+26. **Sanitary nuisance complaints (sewage, waste, odors): add processing time** — The page says a notice gives 'a reasonable time for correction' but not how soon a complaint is investigated. Came up 1x in my test questions.  
    _Suggested fix:_ Add: “Complaints are usually investigated within [X] business days. You will [be contacted / not be contacted] with the outcome.”
-27. **Septic systems (OSTDS permits and inspections): add cost** — No septic permit or inspection fees on the county page (forms and fees are pointed to DEP). Residents asked this 3x in testing.  
+27. **Septic systems (OSTDS permits and inspections): add cost** — No septic permit or inspection fees on the county page (forms and fees are pointed to DEP). Came up 3x in my test questions.  
    _Suggested fix:_ Link or list current septic permit and inspection fees (or the DEP fee schedule) on the county page.
-28. **Septic systems (OSTDS permits and inspections): add what to bring** — No list of what to submit with a permit application on the county page. Residents asked this 3x in testing.  
+28. **Septic systems (OSTDS permits and inspections): add what to bring** — No list of what to submit with a permit application on the county page. Came up 3x in my test questions.  
    _Suggested fix:_ Add a checklist of what to submit with a septic permit application, or link DEP's application packet directly.
 29. **Disposing of used needles (sharps): add hours** — Drop-off hours vary by site and are only in the PDF list, not on the page.  
    _Suggested fix:_ List the drop-off sites and their hours directly on the page (not only in the PDF), and add the date the list was last checked.
-30. **Tattoo and body-piercing permits and inspections: add how to do it** — The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state). Residents asked this 1x in testing.  
+30. **Tattoo and body-piercing permits and inspections: add how to do it** — The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state). Came up 1x in my test questions.  
    _Suggested fix:_ Add the steps for an artist or shop permit: [application link], [fee], [exam/training requirement], [inspection timing], contact 407-858-1497.
-31. **Wells and drinking water: add processing time** — No turnaround time for well water test results. Residents asked this 1x in testing.  
+31. **Wells and drinking water: add processing time** — No turnaround time for well water test results. Came up 1x in my test questions.  
    _Suggested fix:_ Add how long well-water test results usually take.
-32. **Immunization Clinic (shots for children and adults): add cost** — The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children. Residents asked this 4x in testing.  
+32. **Immunization Clinic (shots for children and adults): add cost** — The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children. Came up 4x in my test questions.  
    _Suggested fix:_ Add a short “Cost” section: Vaccines for Children (free for eligible kids), what insurance/Medicaid is accepted, and adult price list or “call for prices.”
-33. **Immunization Clinic (shots for children and adults): add language help** — No language-assistance information on the Immunizations page. Residents asked this 4x in testing.  
+33. **Immunization Clinic (shots for children and adults): add language help** — No language-assistance information on the Immunizations page. Came up 4x in my test questions.  
    _Suggested fix:_ Add a line on free language help (interpreters, Spanish/Haitian Creole staff) at the clinic.
 34. **School shot form (DH 680) and exemptions: add processing time** — No page says whether a DH 680 is printed same-day at the clinic.  
    _Suggested fix:_ Say whether the DH 680 is printed the same day at the appointment.
@@ -76,19 +76,19 @@ _Generated 2026-12-12T20:58:55+00:00 from 172 public documents. Unofficial proto
    _Suggested fix:_ On the main Immunizations page, add: “Need the school form (DH 680)? Bring your child's shot records to an appointment and we can print it. Call 407-723-5004.”
 36. **Travel vaccines: add page structure** — The adult immunization page says some vaccines 'may be considered for international travel', while the travel page says travel immunization is not provided. Worth one clarifying line.  
    _Suggested fix:_ See the travel-vaccine conflict: one clarifying line on the Immunizations page.
-37. **Birth certificates: add appointment / walk-in policy** — No page says whether Vital Statistics takes walk-ins or needs an appointment. Residents asked this 16x in testing.  
+37. **Birth certificates: add appointment / walk-in policy** — No page says whether Vital Statistics takes walk-ins or needs an appointment. Came up 16x in my test questions.  
    _Suggested fix:_ Add: “Walk-ins welcome during office hours” or “Appointments required: call 407-858-1460.”
-38. **Birth certificates: add processing time** — No page states how long an in-person, mail or VitalChek order takes. Residents asked this 16x in testing.  
+38. **Birth certificates: add processing time** — No page states how long an in-person, mail or VitalChek order takes. Came up 16x in my test questions.  
    _Suggested fix:_ Add: “In-person orders are usually ready [same day / within X minutes]. Mail orders take about [X] business days after we receive them. VitalChek orders: see VitalChek for shipping times.”
-39. **Birth certificates: add who can get it** — No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it. Residents asked this 16x in testing.  
+39. **Birth certificates: add who can get it** — No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it. Came up 16x in my test questions.  
    _Suggested fix:_ Add a short “Who can order a birth certificate” list that matches Florida law (section 382.025, Florida Statutes) and what proof a relative or legal representative must bring. [Staff to confirm wording.]
-40. **Birth certificates: add mailing address** — The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions. Residents asked this 16x in testing.  
+40. **Birth certificates: add mailing address** — The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions. Came up 16x in my test questions.  
    _Suggested fix:_ Add a “Mail your request to:” block with the full mailing address, who to make the check or money order payable to, and whether to include a self-addressed envelope.
-41. **Death certificates: add appointment / walk-in policy** — No walk-in vs. appointment policy. Residents asked this 2x in testing.  
+41. **Death certificates: add appointment / walk-in policy** — No walk-in vs. appointment policy. Came up 2x in my test questions.  
    _Suggested fix:_ Add walk-in vs. appointment policy (same wording as Birth Certificates).
-42. **Death certificates: add processing time** — No processing time for any ordering method. Residents asked this 2x in testing.  
+42. **Death certificates: add processing time** — No processing time for any ordering method. Came up 2x in my test questions.  
    _Suggested fix:_ Add expected turnaround for in-person and mail orders.
-43. **Death certificates: add mailing address** — Mail ordering is offered but no mailing address or payee is given. Residents asked this 2x in testing.  
+43. **Death certificates: add mailing address** — Mail ordering is offered but no mailing address or payee is given. Came up 2x in my test questions.  
    _Suggested fix:_ Add the mailing address and payee for mailed death-certificate requests.
 44. **23 posted PDFs are 3+ years old** — Old versions of forms and reports get printed and mailed in. Oldest: 64D-3_11242008.pdf (2008); Bacteriological-Survey.pdf (2009); DH3040_State_of_Florida_SchoolEntry_Health_Exam_form_07-2013.pdf (2013); 24-animal-bite-report-2013.pdf (2013); hiv-aids-cumulative-sep14.pdf (2015).  
    _Suggested fix:_ For each file: replace with the current version, or confirm it is current and re-save it so its date reflects that. Retire data reports that are superseded.
