@@ -580,7 +580,7 @@ NEW_CARDS = [
     "id": "disease_reporting", "area": "clinic_services",
     "name": "Report food poisoning or a disease outbreak (Epidemiology)", "name_es": "Reportar intoxicación alimentaria o un brote (Epidemiología)",
     "weak_keywords": ["restaurant", "restaurante", "diarrhea", "vomiting", "ate at", "sick after eating"],
-    "keywords": ["food poisoning", "foodborne illness", "got sick after eating", "sick from a restaurant", "outbreak", "epidemiology", "reportable disease",
+    "keywords": ["food poisoning", "foodborne illness", "got sick after eating", "sick from a restaurant", "outbreak", "pink eye", "hand foot and mouth", "strep throat", "lots of kids sick", "epidemiology", "reportable disease",
                  "report a disease", "dead bird", "sick bird", "restaurant complaint", "hotel complaint", "intoxicacion alimentaria", "brote"],
     "fields": {
       "how_to": F("Use the online forms on the Epidemiology page. There is one to report food poisoning, one for a complaint about a health care facility, one for a hotel or restaurant, and one for a sick or dead bird.",

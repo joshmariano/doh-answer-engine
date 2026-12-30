@@ -2,7 +2,9 @@
 
 A logistic regression over two views of the question: averaged word vectors
 (so "file" is near "records") and TF-IDF words and word pairs. Training data is
-cards/examples.json plus each card's keywords. No evaluation question is used.
+cards/examples.json plus each card's keywords. Some examples repeat questions from
+older evaluation sets, so only a set written after the last training run gives an
+honest score.
 Runs in the page as plain arithmetic (engine/answer.mjs, predictService).
 
 Usage: python -m engine.train_matcher      (needs numpy and scikit-learn)

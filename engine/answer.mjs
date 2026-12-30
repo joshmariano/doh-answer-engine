@@ -332,7 +332,13 @@ const GUARD_RE = {
 
 export function guard(question) {
   // Vaccine and service names that contain alarming words are not symptoms.
-  const q = norm(question).replace(/\bis it (ok|okay|safe) to (throw|toss|dispose|put)\b/g, " ").replace(/\brash\b(?=.*\b(inspect|private|privates|genital|genitals|down there))/, " ").replace(/\byellow fever\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\btakes? insulin\b(?=.*\bneedles?\b)|\bcheck my (baby'?s?|kid'?s?|child'?s?|son'?s?|daughter'?s?)? ?(car seat|booster)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
+  const q = norm(question)
+    // Asking where to be treated for something the clinics treat, reporting a shop, losing one's own papers, and well water for formula are service questions.
+    .replace(/(?<!\b(should|if|do i)\b.*)\b(need|get|getting|where|want)\b(.{0,25})\btreatment for (?=(my |an? )?(std|sti|syphilis|gonorrhea|chlamydia|herpes|hiv|tb|tuberculosis)\b)/g, "$2$3 ")
+    .replace(/\binfected\b(?=.*\b(licen[sc]ed?|inspect\w*|report|complain\w*)\b)(?<=\b(tattoo|piercing)\b.*)/g, " ")
+    .replace(/\b(ca ?n'?t|cannot|can not|could ?n'?t|never) find my (?=.{0,20}\b(certificate|form|papers|card)\b)/g, "lost ")
+    .replace(/\bformula\b(?=.*\b(well|water)\b)|(?<=\b(well|water)\b.*)\bformula\b/g, " ")
+    .replace(/\bis it (ok|okay|safe) to (throw|toss|dispose|put)\b/g, " ").replace(/\brash\b(?=.*\b(inspect|private|privates|genital|genitals|down there))/, " ").replace(/\byellow fever\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\btakes? insulin\b(?=.*\bneedles?\b)|\bcheck my (baby'?s?|kid'?s?|child'?s?|son'?s?|daughter'?s?)? ?(car seat|booster)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
   const ph = (list) => list.some((w) => hasPhrase(q, norm(w)));
   const re = (k) => GUARD_RE[k].some((r) => r.test(q));
   if (ph(GUARD.crisis) || re("crisis")) return "crisis";
@@ -517,7 +523,7 @@ export function routeService(question, cards, kb = null) {
   }
   if (kw.card.id === "general") return a.id && a.p >= ML.overrule ? picked() : kw;
   // One thin keyword ("fill", "near me") loses when the whole question clearly points elsewhere.
-  if (kw.score <= 3 && a.id !== kw.card.id && a.p >= (a.id ? ML.overrule : kw.card.id === "locations" ? 0.5 : 0.8) && (ps.find((x) => x.id === kw.card.id) || { p: 0 }).p <= 0.2) return picked();
+  if (kw.score <= 4 && a.id !== kw.card.id && a.p >= (a.id ? ML.overrule : kw.card.id === "locations" ? 0.5 : 0.8) && (ps.find((x) => x.id === kw.card.id) || { p: 0 }).p <= 0.2) return picked();
   return kw;
 }
 
