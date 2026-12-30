@@ -1,0 +1,54 @@
+{"id":"u001","q":"how long does it take to get a birth certificate","service":"birth_certificate","kind":"gap"}
+{"id":"u002","q":"can i just walk in for my birth certificate","service":"birth_certificate","kind":"gap"}
+{"id":"u003","q":"can my sister pick up my birth certificate","service":"birth_certificate","kind":"gap"}
+{"id":"u004","q":"how much are vaccines for my kid","service":"immunizations","kind":"gap"}
+{"id":"u005","q":"how do i book a dentist appointment for my daughter","service":"dental","kind":"gap"}
+{"id":"u006","q":"how much is a tb test","service":"tb_clinic","kind":"gap"}
+{"id":"u007","q":"septic permit cost","service":"septic","kind":"gap"}
+{"id":"u008","q":"how long until water test results come back","service":"well_water","kind":"gap"}
+{"id":"u009","q":"how do I get a tattoo license","service":"tattoo_piercing","kind":"gap"}
+{"id":"u010","q":"what do i bring to the hiv clinic","service":"hiv_care","kind":"gap"}
+{"id":"u011","q":"my landlord won't fix the mold in my apartment","service":"indoor_air","kind":"match"}
+{"id":"u012","q":"there is black stuff growing on my bathroom ceiling","service":"indoor_air","kind":"match"}
+{"id":"u013","q":"my kid starts kindergarten next month what does he need","service":"school_immunization_form","kind":"match"}
+{"id":"u014","q":"i lost my social security card and need proof i was born here","service":"birth_certificate","kind":"match"}
+{"id":"u015","q":"a raccoon scratched me","service":"rabies_bites","kind":"match"}
+{"id":"u016","q":"a stray cat bit my son","service":"rabies_bites","kind":"match"}
+{"id":"u017","q":"got sick after eating at a restaurant","service":"disease_reporting","kind":"match"}
+{"id":"u018","q":"where can i throw away my insulin syringes","service":"sharps_disposal","kind":"match"}
+{"id":"u019","q":"i think i might have caught something from my ex","service":"std_clinic","kind":"match"}
+{"id":"u020","q":"it burns when i pee where can i get checked","service":"std_clinic","kind":"match"}
+{"id":"u021","q":"i need the pill","service":"prenatal","kind":"match"}
+{"id":"u022","q":"i just found out im having a baby and have no insurance","service":"prenatal","kind":"match"}
+{"id":"u023","q":"my neighbor's toilet water is running into my yard","service":"sanitary_nuisance","kind":"match"}
+{"id":"u024","q":"my tooth is killing me","service":"dental","kind":"match"}
+{"id":"u025","q":"i have a lump in my breast and no insurance","service":"breast_cervical_screening","kind":"match"}
+{"id":"u026","q":"going to brazil do i need yellow fever","service":"travel_vaccines","kind":"match"}
+{"id":"u027","q":"how do i get a free car seat","service":"parent_classes","kind":"match"}
+{"id":"u028","q":"does the well at my new house need to be tested","service":"well_water","kind":"match"}
+{"id":"u029","q":"hotel pool looks green and nasty","service":"pools","kind":"match"}
+{"id":"u030","q":"i want to open a tattoo shop","service":"tattoo_piercing","kind":"match"}
+{"id":"u031","q":"necesito los papeles de mi mama que murio","service":"death_certificate","kind":"match"}
+{"id":"u032","q":"mi hijo empieza la escuela, que necesita","service":"school_immunization_form","kind":"match"}
+{"id":"u033","q":"me mordio un perro","service":"rabies_bites","kind":"match"}
+{"id":"u034","q":"me duele una muela","service":"dental","kind":"match"}
+{"id":"u035","q":"estoy embarazada y no tengo seguro","service":"prenatal","kind":"match"}
+{"id":"u036","q":"cuanto tarda el acta de nacimiento","service":"birth_certificate","kind":"gap"}
+{"id":"u037","q":"we just arrived as refugees where do we get a checkup","service":"refugee_health","kind":"match"}
+{"id":"u038","q":"been coughing for weeks and night sweats, where do i get tested","service":"tb_clinic","kind":"match"}
+{"id":"u039","q":"flu shot near me","service":"immunizations","kind":"match"}
+{"id":"u040","q":"need my shot history for a new job","service":"medical_records","kind":"match"}
+{"id":"u041","q":"where do i get a copy of my chart","service":"medical_records","kind":"match"}
+{"id":"u042","q":"school cafeteria is dirty who do i tell","service":"food_hygiene","kind":"match"}
+{"id":"u043","q":"where can i get prep","service":"hiv_care","kind":"match"}
+{"id":"u044","q":"the condom broke","service":"std_clinic","also":["prenatal"],"kind":"match"}
+{"id":"u045","q":"how do i renew my car registration","service":null,"kind":"refuse"}
+{"id":"u046","q":"who won the magic game last night","service":null,"kind":"refuse"}
+{"id":"u047","q":"can you write my essay","service":null,"kind":"refuse"}
+{"id":"u048","q":"my landlord is evicting me","service":null,"kind":"refuse"}
+{"id":"u049","q":"pothole on my street","service":null,"kind":"refuse"}
+{"id":"u050","q":"do you have jobs open","service":null,"kind":"refuse"}
+{"id":"u051","q":"i need a lawyer","service":null,"kind":"refuse"}
+{"id":"u052","q":"my cat is sick","service":null,"kind":"refuse"}
+{"id":"u053","q":"how do i get a new social security card","service":null,"kind":"refuse"}
+{"id":"u054","q":"where can i get a covid test","service":null,"kind":"refuse"}
