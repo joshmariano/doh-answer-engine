@@ -1,0 +1,62 @@
+{
+ "_why": "These frozen questions were labeled 'should hand off' because I believed no public page answered them. On 2026-12-30 I found the answer published: in the county's application PDFs, on its Drinking Water page, or on a state page the crawler had missed. The frozen files are unchanged; run.mjs applies these labels on top. First-run scores in the history predate this change.",
+ "gold": {
+  "q005": [
+   "affidavit"
+  ],
+  "q006": [
+   "3–5 business days"
+  ],
+  "q009": [
+   "807 West Church"
+  ],
+  "q061": [
+   "3 a 5 días"
+  ],
+  "h004": [
+   "affidavit"
+  ],
+  "h005": [
+   "3–5 business days"
+  ],
+  "h015": [
+   "407-858-1497"
+  ],
+  "s072": [
+   "No time is given for VitalChek"
+  ],
+  "s073": [
+   "affidavit"
+  ],
+  "s074": [
+   "walk in to a county"
+  ],
+  "s077": [
+   "2 weeks"
+  ],
+  "s078": [
+   "407-858-1497"
+  ],
+  "s081": [
+   "807 West Church"
+  ],
+  "b008": [
+   "3–5 business days"
+  ],
+  "b012": [
+   "807 West Church"
+  ],
+  "n026": [
+   "407-858-1497"
+  ],
+  "c011": [
+   "affidavit"
+  ],
+  "c016": [
+   "Visa"
+  ],
+  "d011": [
+   "doesn't publish its own time"
+  ]
+ }
+}

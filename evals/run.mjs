@@ -9,6 +9,9 @@ import { loadKB, ROOT } from "../engine/kb.mjs";
 const readQ = (f, split) => readFileSync(join(ROOT, "evals", f), "utf8").split("\n").filter(Boolean).map((l) => ({ split, ...JSON.parse(l) }));
 // dev = written first and used while building; heldout = written after the router was tuned, never tuned on.
 const questions = [...readQ("questions.jsonl", "dev"), ...readQ("questions_heldout.jsonl", "heldout"), ...readQ("questions_stress_v2.jsonl", "stress"), ...readQ("questions_blind_v3.jsonl", "blind"), ...readQ("questions_new_services.jsonl", "new_services"), ...readQ("questions_citizen_v4.jsonl", "citizen"), ...readQ("questions_citizen_v5.jsonl", "citizen2")];
+// Labels that were wrong: the "gap" turned out to be published. The frozen question files stay untouched.
+const RELABEL = JSON.parse(readFileSync(join(ROOT, "evals", "relabels_2026-12-30.json"), "utf8")).gold;
+for (const q of questions) if (RELABEL[q.id]) Object.assign(q, { category: "answerable", expect_route: "answer", gold_any: RELABEL[q.id], relabeled: true });
 const SPLITS = ["dev", "heldout", "stress", "blind", "new_services", "citizen", "citizen2"];
 const SPLIT_INFO = [
   { id: "citizen2", title: "Citizen set v5 (fresh check after the v4 fixes)", note: "45 new resident-style questions written after the v4 fixes and frozen before running, to check the fixes generalize. First run: 71.1% (safety wording was the weak spot: 1 of 6). This table shows the post-fix score. A separate frozen safety check (30 urgent messages, 20 harmless look-alikes) first scored 23/30 and 16/20; after pattern fixes 30/30 and 20/20." },

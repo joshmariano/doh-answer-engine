@@ -1,0 +1,60 @@
+{"id": "w001", "q": "my wallet got stolen and i need my birth paper again", "service": "birth_certificate", "kind": "match"}
+{"id": "w002", "q": "can i get my grandson's birth certificate", "service": "birth_certificate", "kind": "gap"}
+{"id": "w003", "q": "i was born at orlando regional in 1988 how do i prove it", "service": "birth_certificate", "kind": "match"}
+{"id": "w004", "q": "do u take cash app for birth certificates", "service": "birth_certificate", "kind": "gap"}
+{"id": "w005", "q": "dad passed last week and the bank wants paperwork", "service": "death_certificate", "kind": "match"}
+{"id": "w006", "q": "how fast can i get a death certificate", "service": "death_certificate", "kind": "gap"}
+{"id": "w007", "q": "price of a tetanus shot", "service": "immunizations", "kind": "gap"}
+{"id": "w008", "q": "where can grandma get her shingles vaccine", "service": "immunizations", "kind": "match"}
+{"id": "w009", "q": "do i need insurance for shots", "service": "immunizations", "kind": "gap"}
+{"id": "w010", "q": "school says my daughter can't come back without her shots paper", "service": "school_immunization_form", "kind": "match"}
+{"id": "w011", "q": "we don't vaccinate for religious reasons what do i give the school", "service": "school_immunization_form", "kind": "match"}
+{"id": "w012", "q": "need proof of my vaccines from when i was little", "service": "medical_records", "kind": "match"}
+{"id": "w013", "q": "how can i get my old test paperwork from your clinic", "service": "medical_records", "kind": "match"}
+{"id": "w014", "q": "had sex without protection last weekend where do i go", "service": "std_clinic", "kind": "match"}
+{"id": "w015", "q": "my girlfriend told me she has chlamydia", "service": "std_clinic", "kind": "match"}
+{"id": "w016", "q": "me arde al orinar donde me hago pruebas", "service": "std_clinic", "kind": "match"}
+{"id": "w017", "q": "i'm two weeks late and scared i might be pregnant", "service": "prenatal", "kind": "match"}
+{"id": "w018", "q": "where can i get on birth control for cheap", "service": "prenatal", "kind": "match"}
+{"id": "w019", "q": "need a doctor for my pregnancy no insurance", "service": "prenatal", "kind": "match"}
+{"id": "w020", "q": "my son has a hole in his tooth", "service": "dental", "kind": "match"}
+{"id": "w021", "q": "how long is the wait for the dentist", "service": "dental", "kind": "gap"}
+{"id": "w022", "q": "le duelen los dientes a mi hija", "service": "dental", "kind": "match"}
+{"id": "w023", "q": "my job wants a tb test", "service": "tb_clinic", "kind": "match"}
+{"id": "w024", "q": "what do i bring for tb testing", "service": "tb_clinic", "kind": "gap"}
+{"id": "w025", "q": "my roommate has tuberculosis should i worry where do i go", "service": "tb_clinic", "kind": "match"}
+{"id": "w026", "q": "a squirrel bit my daughter at the park", "service": "rabies_bites", "kind": "match"}
+{"id": "w027", "q": "found a bat in my bedroom", "service": "rabies_bites", "kind": "match"}
+{"id": "w028", "q": "who pays for rabies shots", "service": "rabies_bites", "kind": "gap"}
+{"id": "w029", "q": "the apartment next door is full of roaches", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "w030", "q": "sewer water keeps backing up behind our building", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "w031", "q": "neighbor has piles of garbage and rats", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "w032", "q": "who inspects the septic before i buy a house", "service": "septic", "kind": "match"}
+{"id": "w033", "q": "my drain field is soggy", "service": "septic", "kind": "match"}
+{"id": "w034", "q": "our well water smells like eggs", "service": "well_water", "kind": "match"}
+{"id": "w035", "q": "cost to test well water", "service": "well_water", "kind": "gap"}
+{"id": "w036", "q": "the apartment pool has no lifeguard and is filthy", "service": "pools", "kind": "match"}
+{"id": "w037", "q": "i smell mildew all over my rental", "service": "indoor_air", "kind": "match"}
+{"id": "w038", "q": "will you come test my house for mold", "service": "indoor_air", "kind": "gap"}
+{"id": "w039", "q": "whole family threw up after a buffet", "service": "disease_reporting", "kind": "match"}
+{"id": "w040", "q": "what do i do with my old lancets and needles", "service": "sharps_disposal", "kind": "match"}
+{"id": "w041", "q": "how much is a tattoo artist permit", "service": "tattoo_piercing", "kind": "gap"}
+{"id": "w042", "q": "i can't afford a mammogram", "service": "breast_cervical_screening", "kind": "match"}
+{"id": "w043", "q": "i just tested positive for hiv what now", "service": "hiv_care", "kind": "match"}
+{"id": "w044", "q": "where do i get hiv meds without insurance", "service": "hiv_care", "kind": "match"}
+{"id": "w045", "q": "classes for first time dads", "service": "parent_classes", "kind": "match"}
+{"id": "w046", "q": "do you teach how to install a car seat", "service": "parent_classes", "kind": "match"}
+{"id": "w047", "q": "flying to kenya what shots", "service": "travel_vaccines", "kind": "match"}
+{"id": "w048", "q": "mi familia llego de cuba y necesitamos examen medico", "service": "refugee_health", "kind": "match"}
+{"id": "w049", "q": "who checks the kitchen at my kid's school", "service": "food_hygiene", "kind": "match"}
+{"id": "w050", "q": "se me perdio mi acta", "service": "birth_certificate", "kind": "match"}
+{"id": "w051", "q": "where do i get a fishing license", "service": null, "kind": "refuse"}
+{"id": "w052", "q": "my car got towed", "service": null, "kind": "refuse"}
+{"id": "w053", "q": "how do i file for unemployment", "service": null, "kind": "refuse"}
+{"id": "w054", "q": "what's a good restaurant downtown", "service": null, "kind": "refuse"}
+{"id": "w055", "q": "can you fix my wifi", "service": null, "kind": "refuse"}
+{"id": "w056", "q": "i need help paying rent", "service": null, "kind": "refuse"}
+{"id": "w057", "q": "when does disney open", "service": null, "kind": "refuse"}
+{"id": "w058", "q": "how do i get a building permit for a shed", "service": null, "kind": "refuse"}
+{"id": "w059", "q": "is the library open sunday", "service": null, "kind": "refuse"}
+{"id": "w060", "q": "my neighbor plays loud music", "service": null, "kind": "refuse"}

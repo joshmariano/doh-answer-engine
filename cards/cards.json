@@ -16,7 +16,14 @@
    "partida de nacimiento",
    "nacimiento",
    "before 1930",
-   "vitalchek"
+   "vitalchek",
+   "born here",
+   "born in florida",
+   "born in orlando",
+   "proof of birth",
+   "proof i was born",
+   "papers from when i was born",
+   "acta de mi hijo"
   ],
   "fields": {
    "fee": {
@@ -51,10 +58,36 @@
     "quote": "407-858-1460",
     "source": "https://orange.floridahealth.gov/certificates/birth-certificates/"
    },
-   "appointment": null,
-   "processing_time": null,
-   "eligibility": null,
-   "mailing_address": null,
+   "appointment": {
+    "value": "Walk-in orders are accepted: the state says you can mail in or walk in to a county health department for Florida birth records from 1917 on. The county page doesn't mention appointments.",
+    "value_es": "Se aceptan pedidos sin cita: el estado indica que puede ir en persona o enviar por correo su pedido a un departamento de salud del condado para actas de Florida desde 1917. La página del condado no menciona citas.",
+    "quote": "Mail-in or walk-in to a local county health department for Florida birth records from 1917 to present.",
+    "source": "https://www.floridahealth.gov/certificates-records/birth-certificates/"
+   },
+   "processing_time": {
+    "value": "The Orange office doesn't publish its own time, so call 407-858-1460 to check. If you mail your order to the state office in Jacksonville instead, normal processing is 3–5 business days plus shipping. No time is given for VitalChek orders.",
+    "value_es": "La oficina de Orange no publica cuánto tarda; llame al 407-858-1460 para confirmar. Si envía su pedido por correo a la oficina estatal en Jacksonville, el trámite normal es de 3 a 5 días hábiles más el envío. No se indica cuánto tardan los pedidos por VitalChek.",
+    "quote": "Normal processing time for computer-generated birth certificates is 3-5 business days, not including shipping time.",
+    "source": "https://www.floridahealth.gov/certificates-records/birth-certificates/"
+   },
+   "eligibility": {
+    "value": "Only the person on the record (18 or older), a parent listed on it, a legal guardian (with guardianship papers), their legal representative, or someone with a court order. Anyone else, like a sibling, grandparent or friend, needs a notarized Affidavit to Release a Birth Certificate from one of those people, plus copies of both photo IDs.",
+    "value_es": "Solo la persona nombrada en el acta (18 años o más), un padre o madre que figure en ella, un tutor legal (con documentos de tutela), su representante legal, o alguien con orden judicial. Cualquier otra persona, como un hermano, abuelo o amigo, necesita una declaración jurada notarizada (Affidavit to Release a Birth Certificate) de una de esas personas y copias de ambas identificaciones con foto.",
+    "quote": "Birth certificates can be issued only to:",
+    "source": "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/APPL-FOR-BIRTH-CERT-2022-updated.pdf"
+   },
+   "mailing_address": {
+    "value": "Vital Statistics Department, 807 West Church Street, Bldg. #2, Orlando, FL 32805. Include the completed application, a copy of your photo ID, payment and a self-addressed stamped envelope.",
+    "value_es": "Vital Statistics Department, 807 West Church Street, Bldg. #2, Orlando, FL 32805. Incluya la solicitud completada, una copia de su identificación con foto, el pago y un sobre con su dirección y estampilla.",
+    "quote": "Vital Statistics Department 807 West Church Street, Bldg. #2 Orlando, FL 32805",
+    "source": "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/APPL-FOR-BIRTH-CERT-2022-updated.pdf"
+   },
+   "payment": {
+    "value": "For mailed orders: American Express, Visa, Discover, Mastercard or money order. No personal checks. The pages don't list payment types for in-person orders.",
+    "value_es": "Para pedidos por correo: American Express, Visa, Discover, Mastercard o giro postal (money order). No se aceptan cheques personales. Las páginas no indican las formas de pago en persona.",
+    "quote": "AMERICAN EXPRESS, VISA, DISCOVER, MASTERCARD OR MONEY ORDER ONLY",
+    "source": "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/APPL-FOR-BIRTH-CERT-2022-updated.pdf"
+   },
    "how_to": {
     "value": "Three ways: in person at the Vital Statistics office, by mail to that office, or online through VitalChek (the only vendor authorized by the Florida Department of Health). Births before 1930, and records under seal, must be requested from the state Bureau of Vital Statistics in Jacksonville.",
     "value_es": "Tres formas: en persona en la oficina de Estadísticas Vitales, por correo a esa oficina, o en línea por VitalChek (el único proveedor autorizado). Los nacimientos antes de 1930 y los registros sellados se piden a la Oficina Estatal de Estadísticas Vitales en Jacksonville.",
@@ -68,11 +101,11 @@
     "source": "https://orange.floridahealth.gov/certificates/birth-certificates/"
    }
   },
-  "gap_reasons": {
-   "processing_time": "No page states how long an in-person, mail or VitalChek order takes.",
-   "eligibility": "No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it.",
-   "appointment": "No page says whether Vital Statistics takes walk-ins or needs an appointment.",
-   "mailing_address": "The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions."
+  "buried": {
+   "processing_time": "The county page gives no processing time. Only the state office's time (3-5 business days) is published, on the state site.",
+   "eligibility": "The birth certificate page never says who may order. The rule is only on page 2 of the application PDF.",
+   "appointment": "The county page doesn't say whether Vital Statistics takes walk-ins. Only the state site says county offices do.",
+   "mailing_address": "The page says you can mail your request but gives no mailing address. It is only on page 2 of the application PDF."
   },
   "handoff": {
    "office": "Vital Statistics (birth and death certificates)",
@@ -110,7 +143,14 @@
    "cause of death",
    "certificado de defuncion",
    "acta de defuncion",
-   "defuncion"
+   "defuncion",
+   "mama que murio",
+   "papa que murio",
+   "esposo que murio",
+   "esposa que murio",
+   "proof of death",
+   "proof he died",
+   "proof she died"
   ],
   "fields": {
    "fee": {
@@ -155,9 +195,24 @@
     "quote": "Any death prior to 2009 must be requested from the Florida Department of Health’s Bureau of Vital Statistics in Jacksonville or through VitalChek® .",
     "source": "https://orange.floridahealth.gov/certificates/death-certificates/"
    },
-   "appointment": null,
-   "processing_time": null,
-   "mailing_address": null,
+   "appointment": {
+    "value": "Walk-in orders are accepted: the state says you can mail in or walk in to a county health department for deaths from 2009 on. The county page doesn't mention appointments.",
+    "value_es": "Se aceptan pedidos sin cita: el estado indica que puede ir en persona o enviar por correo su pedido a un departamento de salud del condado para muertes desde 2009. La página del condado no menciona citas.",
+    "quote": "Mail-in or Walk-in to a local county health department in Florida for deaths occurring from 2009 to present only.",
+    "source": "https://www.floridahealth.gov/certificates-records/death-certificates/"
+   },
+   "processing_time": {
+    "value": "The Orange office doesn't publish its own time, so call 407-858-1460 to check. If you mail your order to the state office in Jacksonville instead, normal processing is 3–5 business days plus shipping for deaths from 2009 on, and longer for older records.",
+    "value_es": "La oficina de Orange no publica cuánto tarda; llame al 407-858-1460 para confirmar. Si envía su pedido por correo a la oficina estatal en Jacksonville, el trámite normal es de 3 a 5 días hábiles más el envío para muertes desde 2009, y más para registros anteriores.",
+    "quote": "Normal processing time for death certificates from 2009 to present is 3-5 business days not including shipping time.",
+    "source": "https://www.floridahealth.gov/certificates-records/death-certificates/"
+   },
+   "mailing_address": {
+    "value": "Vital Statistics Department, 807 West Church Street, Bldg. #2, Orlando, FL 32805. Include the completed application, a copy of your photo ID, payment and a self-addressed stamped envelope.",
+    "value_es": "Vital Statistics Department, 807 West Church Street, Bldg. #2, Orlando, FL 32805. Incluya la solicitud completada, una copia de su identificación con foto, el pago y un sobre con su dirección y estampilla.",
+    "quote": "Vital Statistics Department 807 West Church Street, Bldg. #2 Orlando, FL 32805",
+    "source": "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/FILLABLE-DH-1961-June-2013-12-24.pdf"
+   },
    "languages": {
     "value": "Application available in English and Spanish.",
     "value_es": "Solicitud disponible en inglés y español.",
@@ -165,10 +220,10 @@
     "source": "https://orange.floridahealth.gov/certificates/death-certificates/"
    }
   },
-  "gap_reasons": {
-   "processing_time": "No processing time for any ordering method.",
-   "appointment": "No walk-in vs. appointment policy.",
-   "mailing_address": "Mail ordering is offered but no mailing address or payee is given."
+  "buried": {
+   "processing_time": "The county page gives no processing time. Only the state office's time (3-5 business days) is published, on the state site.",
+   "appointment": "The county page doesn't say whether Vital Statistics takes walk-ins. Only the state site says county offices do.",
+   "mailing_address": "The page offers mail ordering but gives no mailing address. It is only on page 2 of the application PDF."
   },
   "handoff": {
    "office": "Vital Statistics",
@@ -337,7 +392,12 @@
    "formulario escolar",
    "escuela",
    "exencion",
-   "matricula"
+   "matricula",
+   "starts school",
+   "starting school",
+   "pre-k",
+   "prek",
+   "vpk"
   ],
   "fields": {
    "how_to": {
@@ -437,7 +497,12 @@
    "international travel",
    "traveling abroad",
    "vacunas para viaje",
-   "viaje"
+   "viaje",
+   "going abroad",
+   "traveling to",
+   "travelling",
+   "going to africa",
+   "malaria"
   ],
   "fields": {
    "eligibility": {
@@ -507,7 +572,9 @@
    "invoice",
    "septico",
    "tanque septico",
-   "fosa septica"
+   "fosa septica",
+   "cesspool",
+   "drain field smell"
   ],
   "fields": {
    "phone": {
@@ -596,7 +663,15 @@
    "well construction",
    "pozo",
    "agua potable",
-   "prueba de agua"
+   "prueba de agua",
+   "water smells",
+   "water tastes",
+   "water is brown",
+   "brown water",
+   "tap water",
+   "test my water",
+   "water tested",
+   "sulfur smell"
   ],
   "fields": {
    "phone": {
@@ -606,9 +681,15 @@
     "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
    },
    "fee": {
-    "value": "Limited-use public water systems: annual renewal fee $175, which includes a bacteriological water sample test.",
-    "value_es": "Sistemas de agua de uso limitado: renovación anual $175, incluye una prueba bacteriológica.",
-    "quote": "The annual renewal fee is $175.",
+    "value": "Private well tests when you bring a sample to the office: $49 for coliform bacteria, $44 for fecal coliform, $51 for lead, $62 for nitrate. Small shared or business water systems pay a $175 annual renewal fee, which includes a bacteria test.",
+    "value_es": "Pruebas de pozos privados si lleva una muestra a la oficina: $49 bacterias coliformes, $44 coliformes fecales, $51 plomo, $62 nitrato. Los sistemas de agua compartidos o de negocios pagan una renovación anual de $175, que incluye una prueba de bacterias.",
+    "quote": "bring a sample to our office for a $49 coliform bacteria testing fee and $44 for a Fecal Coliform.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
+   },
+   "processing_time": {
+    "value": "Lead and nitrate results take 2 weeks. The page doesn't give a time for bacteria results.",
+    "value_es": "Los resultados de plomo y nitrato tardan 2 semanas. La página no indica cuánto tardan los de bacterias.",
+    "quote": "The test results take 2 weeks to complete.",
     "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
    },
    "eligibility": {
@@ -637,11 +718,10 @@
    },
    "documents": null,
    "appointment": null,
-   "processing_time": null,
    "languages": null
   },
-  "gap_reasons": {
-   "processing_time": "No turnaround time for well water test results."
+  "buried": {
+   "processing_time": "The page gives a turnaround for lead and nitrate tests (2 weeks) but not for bacteria tests."
   },
   "handoff": {
    "office": "Environmental Public Health (water)",
@@ -679,6 +759,12 @@
    "piscinas"
   ],
   "fields": {
+   "how_to": {
+    "value": "Call Environmental Public Health at 407-858-1497 to report a health or safety problem at a public pool, get a copy or the status of a permit, renew it, or ask for a re-inspection. Pool inspection results can also be searched online on the state site.",
+    "value_es": "Llame a Salud Pública Ambiental al 407-858-1497 para reportar un problema de salud o seguridad en una piscina pública, pedir copia o estado de un permiso, renovarlo o solicitar una reinspección. Los resultados de inspecciones también se pueden buscar en el sitio del estado.",
+    "quote": "Reporting health or safety violation",
+    "source": "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   },
    "eligibility": {
     "value": "The Florida Department of Health regulates all public pools and bathing places under Chapter 64E-9, Florida Administrative Code.",
     "value_es": "El Departamento de Salud de Florida regula todas las piscinas públicas según el Capítulo 64E-9 del Código Administrativo de Florida.",
@@ -707,12 +793,12 @@
    "documents": null,
    "appointment": null,
    "processing_time": null,
-   "how_to": null,
    "languages": null
   },
-  "gap_reasons": {
-   "how_to": "The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process."
+  "buried": {
+   "how_to": "The county Pools page has no permit steps or complaint process. Those are only on the state site."
   },
+  "gap_reasons": {},
   "handoff": {
    "office": "Environmental Public Health",
    "phone": "407-858-1497",
@@ -754,7 +840,17 @@
    "ets",
    "prueba de vih",
    "clinica de ets",
-   "enfermedades de transmision sexual"
+   "enfermedades de transmision sexual",
+   "condom broke",
+   "condom",
+   "unprotected sex",
+   "herpes",
+   "genital",
+   "hooked up",
+   "burns when i pee",
+   "hurts to pee",
+   "se rompio el condon",
+   "sin proteccion"
   ],
   "weak_keywords": [
    "get tested",
@@ -872,7 +968,15 @@
    "dentista",
    "dientes",
    "muela",
-   "dental clinic"
+   "dental clinic",
+   "cavity",
+   "cavities",
+   "gums",
+   "wisdom tooth",
+   "braces",
+   "root canal",
+   "caries",
+   "dolor de muela"
   ],
   "fields": {
    "eligibility": {
@@ -962,7 +1066,24 @@
    "prenatal",
    "embarazo",
    "prueba de embarazo",
-   "embarazada"
+   "embarazada",
+   "having a baby",
+   "expecting a baby",
+   "missed my period",
+   "missed period",
+   "late period",
+   "the pill",
+   "birth control pill",
+   "iud",
+   "depo",
+   "plan b",
+   "morning after",
+   "morning-after",
+   "ultrasound",
+   "obgyn",
+   "ob-gyn",
+   "voy a tener un bebe",
+   "pastillas anticonceptivas"
   ],
   "fields": {
    "fee": {
@@ -1056,7 +1177,20 @@
    "health information management",
    "expediente medico",
    "expedientes medicos",
-   "copia de expediente"
+   "copia de expediente",
+   "shot history",
+   "my shot record",
+   "my shot records",
+   "my vaccine records",
+   "my immunization records",
+   "lost my shot records",
+   "vaccine history",
+   "immunization history",
+   "my chart",
+   "copy of my chart",
+   "records sent",
+   "historial de vacunas",
+   "historial medico"
   ],
   "fields": {
    "fee": {
@@ -1149,7 +1283,14 @@
    "latent tb",
    "tuberculosis clinic",
    "pulmonology",
-   "tuberculosis test"
+   "tuberculosis test",
+   "coughing for weeks",
+   "cough for weeks",
+   "coughing for a month",
+   "night sweats",
+   "chest xray for tb",
+   "tb shot",
+   "tos por semanas"
   ],
   "fields": {
    "phone": {
@@ -1229,7 +1370,16 @@
    "mordida",
    "mordedura",
    "me mordio",
-   "rabia"
+   "rabia",
+   "dog bit",
+   "cat bit",
+   "got bit",
+   "got bitten",
+   "animal bit",
+   "squirrel",
+   "possum",
+   "scratched me",
+   "mordio"
   ],
   "fields": {
    "how_to": {
@@ -1313,7 +1463,21 @@
    "report my neighbor",
    "aguas negras",
    "malos olores",
-   "queja"
+   "queja",
+   "toilet water",
+   "neighbor's toilet",
+   "sewer",
+   "sewer water",
+   "sewage smell",
+   "smells terrible",
+   "hoarding",
+   "roach",
+   "bed bugs",
+   "bedbugs",
+   "maggots",
+   "neighbor's yard",
+   "chinches",
+   "huele mal"
   ],
   "fields": {
    "how_to": {
@@ -1400,7 +1564,12 @@
    "prep",
    "pep",
    "atencion de vih",
-   "tratamiento de vih"
+   "tratamiento de vih",
+   "hiv clinic",
+   "truvada",
+   "descovy",
+   "exposed to hiv",
+   "clinica de vih"
   ],
   "fields": {
    "eligibility": {
@@ -1522,18 +1691,23 @@
     "quote": "Register for English Class Register for Spanish Class",
     "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/bellies-babies-and-beyond-bbb/"
    },
-   "phone": null,
+   "phone": {
+    "value": "407-723-5292 (Bellies, Babies, and Beyond program)",
+    "value_es": "407-723-5292 (programa Bellies, Babies, and Beyond)",
+    "quote": "407-723-5292 Call for more information about the BBB Program.",
+    "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/"
+   },
    "documents": null,
    "hours": null,
    "processing_time": null
   },
-  "gap_reasons": {
-   "phone": "The page gives a phone number only for the dads' class; no general number for childbirth or car seat classes."
+  "buried": {
+   "phone": "The classes page gives a phone number only for the dads' class. The program's main number is on a different page."
   },
   "handoff": {
-   "office": "DOH-Orange main line",
-   "office_es": "Línea principal de DOH-Orange",
-   "phone": "407-858-1400",
+   "office": "Bellies, Babies, and Beyond program",
+   "office_es": "Programa Bellies, Babies, and Beyond",
+   "phone": "407-723-5292",
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/bellies-babies-and-beyond-bbb/"
   },
@@ -1566,7 +1740,12 @@
    "restaurant complaint",
    "hotel complaint",
    "intoxicacion alimentaria",
-   "brote"
+   "brote",
+   "got food poisoning",
+   "sick after a restaurant",
+   "bad food",
+   "made me sick",
+   "everyone got sick"
   ],
   "fields": {
    "how_to": {
@@ -1622,7 +1801,13 @@
    "sharps container",
    "dispose of needles",
    "agujas",
-   "jeringas"
+   "jeringas",
+   "insulin syringes",
+   "throw away needles",
+   "old needles",
+   "lancets",
+   "epipen",
+   "found a needle"
   ],
   "fields": {
    "how_to": {
@@ -1686,6 +1871,12 @@
    "perforaciones"
   ],
   "fields": {
+   "how_to": {
+    "value": "Contact your county health department for tattoo licensing and permits: Environmental Public Health, 407-858-1497. Florida licenses both artists and shops. The state tattooing page links the requirements for each, the required courses and guest-artist registration.",
+    "value_es": "Para licencias y permisos de tatuaje, comuníquese con Salud Pública Ambiental al 407-858-1497. Florida exige licencia para artistas y para estudios. La página estatal enlaza los requisitos, los cursos obligatorios y el registro de artistas invitados.",
+    "quote": "For licensing and permits, contact your local county health department.",
+    "source": "https://www.floridahealth.gov/licensing-regulations/regulated-professions/tattooing/"
+   },
    "eligibility": {
     "value": "DOH-Orange permits and inspects tattoo facilities and permits tattoo artists in Orange County; body-piercing salons are inspected every year and piercers need annual safety and sterilization training.",
     "value_es": "DOH-Orange otorga permisos e inspecciona establecimientos de tatuajes y da permisos a tatuadores en el condado de Orange; los salones de perforación se inspeccionan cada año y los perforadores necesitan capacitación anual.",
@@ -1710,16 +1901,16 @@
     "quote": "Monday | 8 a.m. – 5 p.m.",
     "source": "https://orange.floridahealth.gov/location/environmental-public-health/"
    },
-   "how_to": null,
    "fee": null,
    "documents": null,
    "appointment": null,
    "processing_time": null,
    "languages": null
   },
-  "gap_reasons": {
-   "how_to": "The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state)."
+  "buried": {
+   "how_to": "The county tattoo page has no application steps, fees or course requirements. They are only linked from the state site."
   },
+  "gap_reasons": {},
   "handoff": {
    "office": "Environmental Public Health",
    "phone": "407-858-1497",
@@ -1757,7 +1948,9 @@
    "church kitchen",
    "church kitchens",
    "kitchens",
-   "school lunch"
+   "school lunch",
+   "cafeteria food",
+   "school kitchen"
   ],
   "fields": {
    "eligibility": {
@@ -1812,7 +2005,14 @@
    "carbon monoxide",
    "moho",
    "hongos",
-   "calidad del aire"
+   "calidad del aire",
+   "black stuff growing",
+   "black spots on the wall",
+   "black spots",
+   "mildew",
+   "musty",
+   "fungus on the wall",
+   "humedad"
   ],
   "fields": {
    "eligibility": {
@@ -1869,7 +2069,11 @@
    "mamografia",
    "papanicolaou",
    "cancer de mama",
-   "cancer de seno"
+   "cancer de seno",
+   "lump in my breast",
+   "breast lump",
+   "pap",
+   "bulto en el seno"
   ],
   "fields": {
    "eligibility": {
@@ -1932,7 +2136,10 @@
    "haitian entrant",
    "refugiado",
    "refugiados",
-   "asilo"
+   "asilo",
+   "just arrived in the country",
+   "humanitarian parole",
+   "asylum seeker"
   ],
   "fields": {
    "eligibility": {

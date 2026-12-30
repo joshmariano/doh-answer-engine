@@ -479,6 +479,7 @@ function ask(q, opts = {}) {
     if (confirm.length) h += `<p class="confirm">${esc(confirm[0])}</p>`;
   } else {
     h += `<div class="body">${rich(r.text)}</div>`;
+    if (r.options) h += `<div class="choices">${r.options.map((o) => `<button type="button" class="choice" data-service="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</div>`;
   }
 
   // actions

@@ -31,6 +31,36 @@
  },
  {
   "card": "birth_certificate",
+  "field": "appointment",
+  "source": "https://www.floridahealth.gov/certificates-records/birth-certificates/",
+  "verified": true
+ },
+ {
+  "card": "birth_certificate",
+  "field": "processing_time",
+  "source": "https://www.floridahealth.gov/certificates-records/birth-certificates/",
+  "verified": true
+ },
+ {
+  "card": "birth_certificate",
+  "field": "eligibility",
+  "source": "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/APPL-FOR-BIRTH-CERT-2022-updated.pdf",
+  "verified": true
+ },
+ {
+  "card": "birth_certificate",
+  "field": "mailing_address",
+  "source": "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/APPL-FOR-BIRTH-CERT-2022-updated.pdf",
+  "verified": true
+ },
+ {
+  "card": "birth_certificate",
+  "field": "payment",
+  "source": "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/APPL-FOR-BIRTH-CERT-2022-updated.pdf",
+  "verified": true
+ },
+ {
+  "card": "birth_certificate",
   "field": "how_to",
   "source": "https://orange.floridahealth.gov/certificates/birth-certificates/",
   "verified": true
@@ -81,6 +111,24 @@
   "card": "death_certificate",
   "field": "how_to",
   "source": "https://orange.floridahealth.gov/certificates/death-certificates/",
+  "verified": true
+ },
+ {
+  "card": "death_certificate",
+  "field": "appointment",
+  "source": "https://www.floridahealth.gov/certificates-records/death-certificates/",
+  "verified": true
+ },
+ {
+  "card": "death_certificate",
+  "field": "processing_time",
+  "source": "https://www.floridahealth.gov/certificates-records/death-certificates/",
+  "verified": true
+ },
+ {
+  "card": "death_certificate",
+  "field": "mailing_address",
+  "source": "https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/03/FILLABLE-DH-1961-June-2013-12-24.pdf",
   "verified": true
  },
  {
@@ -253,6 +301,12 @@
  },
  {
   "card": "well_water",
+  "field": "processing_time",
+  "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
+  "verified": true
+ },
+ {
+  "card": "well_water",
   "field": "eligibility",
   "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
   "verified": true
@@ -273,6 +327,12 @@
   "card": "well_water",
   "field": "how_to",
   "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
+  "verified": true
+ },
+ {
+  "card": "pools",
+  "field": "how_to",
+  "source": "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/",
   "verified": true
  },
  {
@@ -630,6 +690,12 @@
   "verified": true
  },
  {
+  "card": "parent_classes",
+  "field": "phone",
+  "source": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/",
+  "verified": true
+ },
+ {
   "card": "disease_reporting",
   "field": "how_to",
   "source": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/epidemiology/",
@@ -669,6 +735,12 @@
   "card": "sharps_disposal",
   "field": "location",
   "source": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/",
+  "verified": true
+ },
+ {
+  "card": "tattoo_piercing",
+  "field": "how_to",
+  "source": "https://www.floridahealth.gov/licensing-regulations/regulated-professions/tattooing/",
   "verified": true
  },
  {

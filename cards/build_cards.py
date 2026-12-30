@@ -1,4 +1,4 @@
-"""[3a] Service cards, hand-extracted from the Dec 11, 2026 crawl.
+"""[3a] Service cards, hand-extracted from the Dec 11, 2026 crawl (four state pages added Dec 30).
 
 Every filled field carries the exact supporting quote and the source URL; the
 verifier (engine/verify_cards.py) fails if a quote is not found verbatim in the
@@ -15,6 +15,13 @@ from pathlib import Path
 O = "https://orange.floridahealth.gov"
 BIRTH = f"{O}/certificates/birth-certificates/"
 DEATH = f"{O}/certificates/death-certificates/"
+BIRTH_APP = f"{O}/wp-content/uploads/sites/50/2025/03/APPL-FOR-BIRTH-CERT-2022-updated.pdf"
+DEATH_APP = f"{O}/wp-content/uploads/sites/50/2025/03/FILLABLE-DH-1961-June-2013-12-24.pdf"
+STATE = "https://www.floridahealth.gov"
+STATE_BIRTH = f"{STATE}/certificates-records/birth-certificates/"
+STATE_DEATH = f"{STATE}/certificates-records/death-certificates/"
+STATE_POOLS = f"{STATE}/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+STATE_TATTOO = f"{STATE}/licensing-regulations/regulated-professions/tattooing/"
 CERTS = f"{O}/certificates/"
 VITAL_LOC = f"{O}/location/vital-statistics-central-health-center-building-2/"
 IMM = f"{O}/programs-and-services/clinical-and-nutrition-services/immunizations/"
@@ -74,21 +81,32 @@ cards = [
                  "Monday | 8 a.m. – 5 p.m.", VITAL_LOC,
                  "Lunes a viernes, 8 a.m. a 5 p.m. Cerrado sábado y domingo."),
       "phone": F("407-858-1460 (Vital Statistics)", "407-858-1460", BIRTH, "407-858-1460 (Estadísticas Vitales)"),
-      "appointment": GAP,
-      "processing_time": GAP,
-      "eligibility": GAP,
-      "mailing_address": GAP,
+      "appointment": F("Walk-in orders are accepted: the state says you can mail in or walk in to a county health department for Florida birth records from 1917 on. The county page doesn't mention appointments.",
+                       "Mail-in or walk-in to a local county health department for Florida birth records from 1917 to present.", STATE_BIRTH,
+                       "Se aceptan pedidos sin cita: el estado indica que puede ir en persona o enviar por correo su pedido a un departamento de salud del condado para actas de Florida desde 1917. La página del condado no menciona citas."),
+      "processing_time": F("The Orange office doesn't publish its own time, so call 407-858-1460 to check. If you mail your order to the state office in Jacksonville instead, normal processing is 3–5 business days plus shipping. No time is given for VitalChek orders.",
+                           "Normal processing time for computer-generated birth certificates is 3-5 business days, not including shipping time.", STATE_BIRTH,
+                           "La oficina de Orange no publica cuánto tarda; llame al 407-858-1460 para confirmar. Si envía su pedido por correo a la oficina estatal en Jacksonville, el trámite normal es de 3 a 5 días hábiles más el envío. No se indica cuánto tardan los pedidos por VitalChek."),
+      "eligibility": F("Only the person on the record (18 or older), a parent listed on it, a legal guardian (with guardianship papers), their legal representative, or someone with a court order. Anyone else, like a sibling, grandparent or friend, needs a notarized Affidavit to Release a Birth Certificate from one of those people, plus copies of both photo IDs.",
+                       "Birth certificates can be issued only to:", BIRTH_APP,
+                       "Solo la persona nombrada en el acta (18 años o más), un padre o madre que figure en ella, un tutor legal (con documentos de tutela), su representante legal, o alguien con orden judicial. Cualquier otra persona, como un hermano, abuelo o amigo, necesita una declaración jurada notarizada (Affidavit to Release a Birth Certificate) de una de esas personas y copias de ambas identificaciones con foto."),
+      "mailing_address": F("Vital Statistics Department, 807 West Church Street, Bldg. #2, Orlando, FL 32805. Include the completed application, a copy of your photo ID, payment and a self-addressed stamped envelope.",
+                           "Vital Statistics Department 807 West Church Street, Bldg. #2 Orlando, FL 32805", BIRTH_APP,
+                           "Vital Statistics Department, 807 West Church Street, Bldg. #2, Orlando, FL 32805. Incluya la solicitud completada, una copia de su identificación con foto, el pago y un sobre con su dirección y estampilla."),
+      "payment": F("For mailed orders: American Express, Visa, Discover, Mastercard or money order. No personal checks. The pages don't list payment types for in-person orders.",
+                   "AMERICAN EXPRESS, VISA, DISCOVER, MASTERCARD OR MONEY ORDER ONLY", BIRTH_APP,
+                   "Para pedidos por correo: American Express, Visa, Discover, Mastercard o giro postal (money order). No se aceptan cheques personales. Las páginas no indican las formas de pago en persona."),
       "how_to": F("Three ways: in person at the Vital Statistics office, by mail to that office, or online through VitalChek (the only vendor authorized by the Florida Department of Health). Births before 1930, and records under seal, must be requested from the state Bureau of Vital Statistics in Jacksonville.",
                   "Orders may be placed online, by mail, or in-person.", BIRTH,
                   "Tres formas: en persona en la oficina de Estadísticas Vitales, por correo a esa oficina, o en línea por VitalChek (el único proveedor autorizado). Los nacimientos antes de 1930 y los registros sellados se piden a la Oficina Estatal de Estadísticas Vitales en Jacksonville."),
       "languages": F("Application available in English and Spanish.", "Birth Certificate Application Form ( English or Spanish )", BIRTH,
                      "Solicitud disponible en inglés y español."),
     },
-    "gap_reasons": {
-      "processing_time": "No page states how long an in-person, mail or VitalChek order takes.",
-      "eligibility": "No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it.",
-      "appointment": "No page says whether Vital Statistics takes walk-ins or needs an appointment.",
-      "mailing_address": "The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions.",
+    "buried": {
+      "processing_time": "The county page gives no processing time. Only the state office's time (3-5 business days) is published, on the state site.",
+      "eligibility": "The birth certificate page never says who may order. The rule is only on page 2 of the application PDF.",
+      "appointment": "The county page doesn't say whether Vital Statistics takes walk-ins. Only the state site says county offices do.",
+      "mailing_address": "The page says you can mail your request but gives no mailing address. It is only on page 2 of the application PDF.",
     },
     "handoff": {"office": "Vital Statistics (birth and death certificates)", "office_es": "Estadísticas Vitales (actas de nacimiento y defunción)",
                 "phone": "407-858-1460", "hours": "Mon–Fri 8 a.m.–5 p.m.", "hours_es": "Lun–Vie 8 a.m.–5 p.m.",
@@ -114,12 +132,20 @@ cards = [
       "how_to": F("In person or by mail at the Vital Statistics office, or online through VitalChek. Deaths before 2009 must be requested from the state Bureau of Vital Statistics in Jacksonville or through VitalChek.",
                   "Any death prior to 2009 must be requested from the Florida Department of Health’s Bureau of Vital Statistics in Jacksonville or through VitalChek® .", DEATH,
                   "En persona o por correo en la oficina de Estadísticas Vitales, o en línea por VitalChek. Las muertes antes de 2009 se piden a la Oficina Estatal en Jacksonville o por VitalChek."),
-      "appointment": GAP, "processing_time": GAP, "mailing_address": GAP,
+      "appointment": F("Walk-in orders are accepted: the state says you can mail in or walk in to a county health department for deaths from 2009 on. The county page doesn't mention appointments.",
+                       "Mail-in or Walk-in to a local county health department in Florida for deaths occurring from 2009 to present only.", STATE_DEATH,
+                       "Se aceptan pedidos sin cita: el estado indica que puede ir en persona o enviar por correo su pedido a un departamento de salud del condado para muertes desde 2009. La página del condado no menciona citas."),
+      "processing_time": F("The Orange office doesn't publish its own time, so call 407-858-1460 to check. If you mail your order to the state office in Jacksonville instead, normal processing is 3–5 business days plus shipping for deaths from 2009 on, and longer for older records.",
+                           "Normal processing time for death certificates from 2009 to present is 3-5 business days not including shipping time.", STATE_DEATH,
+                           "La oficina de Orange no publica cuánto tarda; llame al 407-858-1460 para confirmar. Si envía su pedido por correo a la oficina estatal en Jacksonville, el trámite normal es de 3 a 5 días hábiles más el envío para muertes desde 2009, y más para registros anteriores."),
+      "mailing_address": F("Vital Statistics Department, 807 West Church Street, Bldg. #2, Orlando, FL 32805. Include the completed application, a copy of your photo ID, payment and a self-addressed stamped envelope.",
+                           "Vital Statistics Department 807 West Church Street, Bldg. #2 Orlando, FL 32805", DEATH_APP,
+                           "Vital Statistics Department, 807 West Church Street, Bldg. #2, Orlando, FL 32805. Incluya la solicitud completada, una copia de su identificación con foto, el pago y un sobre con su dirección y estampilla."),
       "languages": F("Application available in English and Spanish.", "Death Certificate Application ( English or Spanish )", DEATH, "Solicitud disponible en inglés y español."),
     },
-    "gap_reasons": {"processing_time": "No processing time for any ordering method.",
-                    "appointment": "No walk-in vs. appointment policy.",
-                    "mailing_address": "Mail ordering is offered but no mailing address or payee is given."},
+    "buried": {"processing_time": "The county page gives no processing time. Only the state office's time (3-5 business days) is published, on the state site.",
+               "appointment": "The county page doesn't say whether Vital Statistics takes walk-ins. Only the state site says county offices do.",
+               "mailing_address": "The page offers mail ordering but gives no mailing address. It is only on page 2 of the application PDF."},
     "handoff": {"office": "Vital Statistics", "office_es": "Estadísticas Vitales", "phone": "407-858-1460", "hours": "Mon–Fri 8 a.m.–5 p.m.",
                 "hours_es": "Lun–Vie 8 a.m.–5 p.m.", "address": "807 West Church St., Orlando, FL 32805", "url": DEATH},
   },
@@ -244,8 +270,11 @@ cards = [
     "fields": {
       "phone": F("407-858-1497. Best time to call is 8–10 a.m.", "Call 407-858-1497 to discuss any problems you may be having with your drinking water.", WATER,
                  "407-858-1497. El mejor horario para llamar es 8–10 a.m."),
-      "fee": F("Limited-use public water systems: annual renewal fee $175, which includes a bacteriological water sample test.", "The annual renewal fee is $175.", WATER,
-               "Sistemas de agua de uso limitado: renovación anual $175, incluye una prueba bacteriológica."),
+      "fee": F("Private well tests when you bring a sample to the office: $49 for coliform bacteria, $44 for fecal coliform, $51 for lead, $62 for nitrate. Small shared or business water systems pay a $175 annual renewal fee, which includes a bacteria test.",
+               "bring a sample to our office for a $49 coliform bacteria testing fee and $44 for a Fecal Coliform.", WATER,
+               "Pruebas de pozos privados si lleva una muestra a la oficina: $49 bacterias coliformes, $44 coliformes fecales, $51 plomo, $62 nitrato. Los sistemas de agua compartidos o de negocios pagan una renovación anual de $175, que incluye una prueba de bacterias."),
+      "processing_time": F("Lead and nitrate results take 2 weeks. The page doesn't give a time for bacteria results.", "The test results take 2 weeks to complete.", WATER,
+                           "Los resultados de plomo y nitrato tardan 2 semanas. La página no indica cuánto tardan los de bacterias."),
       "eligibility": F("DOH-Orange oversees small shared and business water systems, and the building of private, monitoring and irrigation wells. Larger community water supplies are overseen by the state DEP.",
                        "We also regulate private, monitoring, and irrigation well construction.", WATER,
                        "DOH-Orange regula sistemas de agua de uso limitado y la construcción de pozos privados; los sistemas comunitarios grandes los regula el DEP."),
@@ -254,9 +283,9 @@ cards = [
       "how_to": F("Call 407-858-1497 (best 8–10 a.m.) about water problems such as bacteria, odors or iron; the office offers testing for private wells.",
                   "We provide testing services for private wells for the following problems:", WATER,
                   "Llame al 407-858-1497 (mejor 8–10 a.m.) por problemas de agua; la oficina ofrece pruebas para pozos privados."),
-      "documents": GAP, "appointment": GAP, "processing_time": GAP, "languages": GAP,
+      "documents": GAP, "appointment": GAP, "languages": GAP,
     },
-    "gap_reasons": {"processing_time": "No turnaround time for well water test results."},
+    "buried": {"processing_time": "The page gives a turnaround for lead and nitrate tests (2 weeks) but not for bacteria tests."},
     "handoff": {"office": "Environmental Public Health (water)", "phone": "407-858-1497", "hours": "Mon–Fri 8 a.m.–5 p.m. (best 8–10 a.m.)", "url": WATER},
   },
   {
@@ -264,15 +293,19 @@ cards = [
     "name": "Public pools and spas", "name_es": "Piscinas y spas públicos",
     "keywords": ["pool", "pools", "spa", "spas", "swimming pool", "public pool", "bathing", "piscina", "piscinas"],
     "fields": {
+      "how_to": F("Call Environmental Public Health at 407-858-1497 to report a health or safety problem at a public pool, get a copy or the status of a permit, renew it, or ask for a re-inspection. Pool inspection results can also be searched online on the state site.",
+                  "Reporting health or safety violation", STATE_POOLS,
+                  "Llame a Salud Pública Ambiental al 407-858-1497 para reportar un problema de salud o seguridad en una piscina pública, pedir copia o estado de un permiso, renovarlo o solicitar una reinspección. Los resultados de inspecciones también se pueden buscar en el sitio del estado."),
       "eligibility": F("The Florida Department of Health regulates all public pools and bathing places under Chapter 64E-9, Florida Administrative Code.",
                        "The Florida Department of Health regulates all public pools and bathing places as defined in Chapter 64E-9 of the Florida Administrative Code.", POOLS,
                        "El Departamento de Salud de Florida regula todas las piscinas públicas según el Capítulo 64E-9 del Código Administrativo de Florida."),
       "phone": F("407-858-1497 (Environmental Public Health)", "407-858-1497", EPH, "407-858-1497 (Salud Pública Ambiental)"),
       "location": F("Environmental Public Health: 1001 Executive Center Drive, Suite 200, Orlando, FL 32803.", "1001 Executive Center Drive – Suite 200, Orlando, FL 32803", EPH_LOC),
       "hours": F("Monday to Friday, 8 a.m. to 5 p.m.", "Monday | 8 a.m. – 5 p.m.", EPH_LOC, "Lunes a viernes, 8 a.m. a 5 p.m."),
-      "fee": GAP, "documents": GAP, "appointment": GAP, "processing_time": GAP, "how_to": GAP, "languages": GAP,
+      "fee": GAP, "documents": GAP, "appointment": GAP, "processing_time": GAP, "languages": GAP,
     },
-    "gap_reasons": {"how_to": "The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process."},
+    "buried": {"how_to": "The county Pools page has no permit steps or complaint process. Those are only on the state site."},
+    "gap_reasons": {},
     "handoff": {"office": "Environmental Public Health", "phone": "407-858-1497", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": POOLS},
   },
   {
@@ -427,6 +460,7 @@ NUISANCE = f"{O}/programs-and-services/environmental-public-health/sanitary-nuis
 HIV = f"{O}/programs-and-services/infectious-disease-services/area-7-hiv-aids-program/"
 SUNSHINE = f"{O}/programs-and-services/infectious-disease-services/area-7-hiv-aids-program/sunshine-care-center/"
 BBB = f"{O}/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/bellies-babies-and-beyond-bbb/"
+BBB_HOME = f"{O}/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/"
 EPI = f"{O}/programs-and-services/infectious-disease-services/epidemiology/"
 NEW_CARDS = [
   {
@@ -536,10 +570,11 @@ NEW_CARDS = [
                     "Las clases se dan en varios lugares del condado."),
       "languages": F("The one-day Saturday childbirth class and the car seat class are offered in English and Spanish.", "Register for English Class Register for Spanish Class", BBB,
                      "La clase de parto de un sábado y la clase de asientos de auto se ofrecen en inglés y español."),
-      "phone": GAP, "documents": GAP, "hours": GAP, "processing_time": GAP,
+      "phone": F("407-723-5292 (Bellies, Babies, and Beyond program)", "407-723-5292 Call for more information about the BBB Program.", BBB_HOME, "407-723-5292 (programa Bellies, Babies, and Beyond)"),
+      "documents": GAP, "hours": GAP, "processing_time": GAP,
     },
-    "gap_reasons": {"phone": "The page gives a phone number only for the dads' class; no general number for childbirth or car seat classes."},
-    "handoff": {"office": "DOH-Orange main line", "office_es": "Línea principal de DOH-Orange", "phone": "407-858-1400", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": BBB},
+    "buried": {"phone": "The classes page gives a phone number only for the dads' class. The program's main number is on a different page."},
+    "handoff": {"office": "Bellies, Babies, and Beyond program", "office_es": "Programa Bellies, Babies, and Beyond", "phone": "407-723-5292", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": BBB},
   },
   {
     "id": "disease_reporting", "area": "clinic_services",
@@ -597,15 +632,19 @@ NEW_CARDS += [
     "name": "Tattoo and body-piercing permits and inspections", "name_es": "Permisos e inspecciones de tatuajes y perforaciones",
     "keywords": ["tattoo", "tattoos", "tattoo license", "tattoo artist", "tattoo shop", "body piercing", "piercing", "piercing shop", "tatuaje", "tatuajes", "perforaciones"],
     "fields": {
+      "how_to": F("Contact your county health department for tattoo licensing and permits: Environmental Public Health, 407-858-1497. Florida licenses both artists and shops. The state tattooing page links the requirements for each, the required courses and guest-artist registration.",
+                  "For licensing and permits, contact your local county health department.", STATE_TATTOO,
+                  "Para licencias y permisos de tatuaje, comuníquese con Salud Pública Ambiental al 407-858-1497. Florida exige licencia para artistas y para estudios. La página estatal enlaza los requisitos, los cursos obligatorios y el registro de artistas invitados."),
       "eligibility": F("DOH-Orange permits and inspects tattoo facilities and permits tattoo artists in Orange County; body-piercing salons are inspected every year and piercers need annual safety and sterilization training.",
                        "The Florida Department of Health in Orange County conducts permitting and inspections of tattooing facilities in Orange County and permitting of tattoo artists to prevent the spread of bloodborne disease.", TATTOO,
                        "DOH-Orange otorga permisos e inspecciona establecimientos de tatuajes y da permisos a tatuadores en el condado de Orange; los salones de perforación se inspeccionan cada año y los perforadores necesitan capacitación anual."),
       "phone": F("407-858-1497 (Environmental Public Health)", "407-858-1497", TATTOO, "407-858-1497 (Salud Pública Ambiental)"),
       "location": F("Environmental Public Health: 1001 Executive Center Drive, Suite 200, Orlando, FL 32803.", "1001 Executive Center Drive – Suite 200, Orlando, FL 32803", EPH_LOC),
       "hours": F("Monday to Friday, 8 a.m. to 5 p.m.", "Monday | 8 a.m. – 5 p.m.", EPH_LOC, "Lunes a viernes, 8 a.m. a 5 p.m."),
-      "how_to": GAP, "fee": GAP, "documents": GAP, "appointment": GAP, "processing_time": GAP, "languages": GAP,
+      "fee": GAP, "documents": GAP, "appointment": GAP, "processing_time": GAP, "languages": GAP,
     },
-    "gap_reasons": {"how_to": "The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state)."},
+    "buried": {"how_to": "The county tattoo page has no application steps, fees or course requirements. They are only linked from the state site."},
+    "gap_reasons": {},
     "handoff": {"office": "Environmental Public Health", "phone": "407-858-1497", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": TATTOO},
   },
   {
@@ -726,6 +765,197 @@ LOCATIONS = {
     "handoff": {"office": "DOH-Orange main line", "office_es": "Línea principal de DOH-Orange", "phone": "407-858-1400", "hours": "Mon–Fri 8 a.m.–5 p.m.", "url": f"{O}/locations/"},
 }
 cards[-1:-1] = [LOCATIONS]
+
+# Everyday wording residents use for each service, on top of the names on the pages.
+EVERYDAY = {
+ "birth_certificate": [
+  "born here",
+  "born in florida",
+  "born in orlando",
+  "proof of birth",
+  "proof i was born",
+  "papers from when i was born",
+  "acta de mi hijo"
+ ],
+ "death_certificate": [
+  "mama que murio",
+  "papa que murio",
+  "esposo que murio",
+  "esposa que murio",
+  "proof of death",
+  "proof he died",
+  "proof she died"
+ ],
+ "school_immunization_form": [
+  "starts school",
+  "starting school",
+  "pre-k",
+  "prek",
+  "vpk"
+ ],
+ "medical_records": [
+  "shot history",
+  "my shot record",
+  "my shot records",
+  "my vaccine records",
+  "my immunization records",
+  "lost my shot records",
+  "vaccine history",
+  "immunization history",
+  "my chart",
+  "copy of my chart",
+  "records sent",
+  "historial de vacunas",
+  "historial medico"
+ ],
+ "septic": [
+  "cesspool",
+  "drain field smell"
+ ],
+ "well_water": [
+  "water smells",
+  "water tastes",
+  "water is brown",
+  "brown water",
+  "tap water",
+  "test my water",
+  "water tested",
+  "sulfur smell"
+ ],
+ "std_clinic": [
+  "condom broke",
+  "condom",
+  "unprotected sex",
+  "herpes",
+  "genital",
+  "hooked up",
+  "burns when i pee",
+  "hurts to pee",
+  "se rompio el condon",
+  "sin proteccion"
+ ],
+ "dental": [
+  "cavity",
+  "cavities",
+  "gums",
+  "wisdom tooth",
+  "braces",
+  "root canal",
+  "caries",
+  "dolor de muela"
+ ],
+ "prenatal": [
+  "having a baby",
+  "expecting a baby",
+  "missed my period",
+  "missed period",
+  "late period",
+  "the pill",
+  "birth control pill",
+  "iud",
+  "depo",
+  "plan b",
+  "morning after",
+  "morning-after",
+  "ultrasound",
+  "obgyn",
+  "ob-gyn",
+  "voy a tener un bebe",
+  "pastillas anticonceptivas"
+ ],
+ "tb_clinic": [
+  "coughing for weeks",
+  "cough for weeks",
+  "coughing for a month",
+  "night sweats",
+  "chest xray for tb",
+  "tb shot",
+  "tos por semanas"
+ ],
+ "sanitary_nuisance": [
+  "toilet water",
+  "neighbor's toilet",
+  "sewer",
+  "sewer water",
+  "sewage smell",
+  "smells terrible",
+  "hoarding",
+  "roach",
+  "bed bugs",
+  "bedbugs",
+  "maggots",
+  "neighbor's yard",
+  "chinches",
+  "huele mal"
+ ],
+ "rabies_bites": [
+  "dog bit",
+  "cat bit",
+  "got bit",
+  "got bitten",
+  "animal bit",
+  "squirrel",
+  "possum",
+  "scratched me",
+  "me mordio",
+  "mordio"
+ ],
+ "hiv_care": [
+  "hiv clinic",
+  "truvada",
+  "descovy",
+  "exposed to hiv",
+  "clinica de vih"
+ ],
+ "disease_reporting": [
+  "got food poisoning",
+  "sick after a restaurant",
+  "bad food",
+  "made me sick",
+  "everyone got sick"
+ ],
+ "sharps_disposal": [
+  "insulin syringes",
+  "throw away needles",
+  "old needles",
+  "lancets",
+  "epipen",
+  "found a needle"
+ ],
+ "indoor_air": [
+  "black stuff growing",
+  "black spots on the wall",
+  "black spots",
+  "mildew",
+  "musty",
+  "fungus on the wall",
+  "humedad"
+ ],
+ "breast_cervical_screening": [
+  "lump in my breast",
+  "breast lump",
+  "pap",
+  "bulto en el seno"
+ ],
+ "travel_vaccines": [
+  "going abroad",
+  "traveling to",
+  "travelling",
+  "going to africa",
+  "malaria"
+ ],
+ "refugee_health": [
+  "just arrived in the country",
+  "humanitarian parole",
+  "asylum seeker"
+ ],
+ "food_hygiene": [
+  "cafeteria food",
+  "school kitchen"
+ ]
+}
+for _c in cards:
+    _c["keywords"] = _c["keywords"] + [w for w in EVERYDAY.get(_c["id"], []) if w not in _c["keywords"]]
 
 # Structured weekly schedule (from the hours fields above) for open-now status.
 WEEKDAYS = [1, 2, 3, 4, 5]

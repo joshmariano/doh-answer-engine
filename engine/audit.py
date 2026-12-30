@@ -67,6 +67,10 @@ def gaps(cards):
         relevant = RELEVANT.get(c["id"])
         for f, v in c["fields"].items():
             if v:
+                # Published somewhere, but not on the page where residents look for it.
+                if c.get("buried", {}).get(f):
+                    out.append({"service": c["name"], "card": c["id"], "area": c["area"], "field": f, "label": FIELD_LABEL.get(f, f),
+                                "why": c["buried"][f], "priority": "high", "buried": True})
                 continue
             if (relevant is not None and f not in relevant) or (c["id"], f) in SKIP:
                 continue

@@ -17,10 +17,12 @@
         "https://orange.floridahealth.gov/certificates/",
         "https://orange.floridahealth.gov/certificates/birth-certificates/",
         "https://orange.floridahealth.gov/certificates/death-certificates/",
-        "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/"
+        "https://orange.floridahealth.gov/location/vital-statistics-central-health-center-building-2/",
+        "https://www.floridahealth.gov/certificates-records/birth-certificates/",
+        "https://www.floridahealth.gov/certificates-records/death-certificates/"
       ],
       "follow_prefixes": [
-        "https://www.floridahealth.gov/certificates/"
+        "https://www.floridahealth.gov/certificates-records/"
       ]
     },
     "immunizations": {
@@ -42,6 +44,8 @@
         "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/septic-inspection-request/",
         "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/",
         "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/pools-and-spas/",
+        "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/",
+        "https://www.floridahealth.gov/licensing-regulations/regulated-professions/tattooing/",
         "https://orange.floridahealth.gov/location/environmental-public-health/"
       ],
       "follow_prefixes": [],

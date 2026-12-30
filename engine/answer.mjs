@@ -36,18 +36,29 @@ const FIELD_LABEL = {
 const GAP_PHRASE = {
   en: { fee: "the cost", documents: "what to bring", location: "where to go", hours: "the hours", appointment: "whether you need an appointment",
         eligibility: "who can get or order it", processing_time: "how long it takes", how_to: "how to do it", phone: "a phone number", languages: "what language help exists",
-        mailing_address: "a mailing address", insurance: "which insurance plans are accepted", payment: "which payment methods are accepted" },
+        mailing_address: "a mailing address", insurance: "which insurance plans are accepted", payment: "which payment methods are accepted", access: "anything about parking or wheelchair access" },
   es: { fee: "el costo", documents: "qué traer", location: "dónde ir", hours: "el horario", appointment: "si necesita cita",
         eligibility: "quién puede obtenerlo", processing_time: "cuánto tarda", how_to: "cómo hacerlo", phone: "un teléfono", languages: "qué ayuda de idiomas hay",
-        mailing_address: "una dirección postal", insurance: "qué planes de seguro aceptan", payment: "qué formas de pago aceptan" },
+        mailing_address: "una dirección postal", insurance: "qué planes de seguro aceptan", payment: "qué formas de pago aceptan", access: "nada sobre estacionamiento o acceso en silla de ruedas" },
+};
+
+// When the exact fact isn't published, these are the next most useful fields for that question.
+const RELATED_FIELDS = {
+  fee: ["payment", "eligibility", "how_to"], documents: ["how_to", "appointment", "eligibility"], processing_time: ["how_to", "hours", "appointment"],
+  appointment: ["how_to", "hours", "location"], eligibility: ["documents", "how_to"], how_to: ["eligibility", "location", "hours"],
+  languages: ["how_to", "hours"], mailing_address: ["location", "how_to"], insurance: ["fee", "eligibility"], payment: ["fee", "how_to"],
+  location: ["how_to", "eligibility"], hours: ["how_to", "location"], phone: ["how_to", "location"], access: ["location", "hours"],
 };
 
 const T = {
   en: {
     verify: "Please confirm with the office before you go; details can change.",
     gap: (field, svc) => `${svc}: the public pages don't say ${GAP_PHRASE.en[field] || "that"}. This office can tell you:`,
+    gapWith: (field, svc) => `${svc}: the public pages don't say ${GAP_PHRASE.en[field] || "that"}. Here's what they do say:`,
+    gapTail: "This office can tell you the rest:",
     condolence: "I'm sorry for your loss.",
     handoffTitle: "Talk to the right office",
+    near: "I'm not sure I understood. Is it one of these? If not, say it another way, or call the main line and a person will route you:",
     noMatch: "I'm not sure which service that is. Try naming what you need, like “birth certificate”, “shots for school” or “STD testing”. Or call the main line and a person will route you:",
     hello: "Hi! Ask me about a DOH-Orange service: what it costs, where to go, hours, what to bring. For example: “How much is a birth certificate?”",
     welcome: "You're welcome. Anything else I can look up?",
@@ -72,8 +83,11 @@ const T = {
   es: {
     verify: "Confirme con la oficina antes de ir; los detalles pueden cambiar.",
     gap: (field, svc) => `${svc}: las páginas públicas no indican ${GAP_PHRASE.es[field] || "eso"}. Esta oficina le puede informar:`,
+    gapWith: (field, svc) => `${svc}: las páginas públicas no indican ${GAP_PHRASE.es[field] || "eso"}. Esto es lo que sí dicen:`,
+    gapTail: "Esta oficina le puede informar el resto:",
     condolence: "Lamento mucho su pérdida.",
     handoffTitle: "Hable con la oficina correcta",
+    near: "No estoy seguro de haber entendido. ¿Es uno de estos? Si no, dígalo de otra forma, o llame a la línea principal y una persona le orientará:",
     noMatch: "No estoy seguro de qué servicio es. Intente nombrar lo que necesita, como “acta de nacimiento”, “vacunas para la escuela” o “prueba de ETS”. O llame a la línea principal y una persona le orientará:",
     hello: "¡Hola! Pregúnteme sobre un servicio de DOH-Orange: cuánto cuesta, dónde ir, horario, qué traer. Por ejemplo: “¿Cuánto cuesta un acta de nacimiento?”",
     welcome: "De nada. ¿Algo más que pueda buscar?",
@@ -199,7 +213,12 @@ function vocab(kb) {
   const known = new Set(targets);
   for (const ch of kb.chunks || []) for (const t of norm(ch.text).split(" ")) known.add(t);
   ("hello please thanks thank need want get got have has had would could should will just also like know tell give find much many where when who why which " +
-   "yall gonna kid kids son daughter mom dad baby toddler").split(" ").forEach((t) => known.add(t));
+   "yall gonna kid kids son daughter mom dad baby toddler " +
+   // ordinary words that sit one letter away from a service or safety word
+   "hunting fishing hiking boating parking parks park paint painting plane train trains bus ticket tickets gun guns game games music movie movies store shop shopping market bank loan rent house " +
+   "homes room rooms door window roof floor kitchen garden grass tree trees road roads street bridge car cars truck bike phone laptop computer internet website password email cable power light lights " +
+   "gas oil fire police sheriff court judge jail lawyer legal divorce marry marriage wedding visa green passport flight hotel beach lake river rain storm hurricane weather news sports team score player " +
+   "book books library class classes teacher college university job jobs work hire hiring boss coach church money taxes stamp stamps package mail puppy kitten horse chicken bird birds fish").split(" ").forEach((t) => known.add(t));
   kb._vocab = { targets: [...targets], known };
   return kb._vocab;
 }
@@ -360,6 +379,8 @@ const GUARD_REPLY = {
 // Not DOH services: answer with a 211 referral instead of a wrong card.
 const OUT_OF_SCOPE = ["passport", "dmv", "driver license", "drivers license", "driver's license", "license plate", "tag renewal", "food stamp", "food stamps", "snap benefit",
   "ebt", "tax", "taxes", "vote", "voting", "weather", "marriage license", "divorce", "jury", "court date", "unemployment", "housing voucher", "section 8",
+  "hunting license", "fishing license", "business license", "gun license", "gun permit", "building permit", "traffic ticket", "parking ticket", "social security card", "new social security", "social security office", "car registration", "evicting me", "evicted", "eviction", "lawyer", "attorney", "pothole", "potholes", "power bill", "electric bill", "rent assistance",
+  "tarjeta de seguro social", "desalojo", "abogado",
   "pasaporte", "licencia de conducir", "cupones de alimentos", "impuestos", "votar", "clima", "adopt a dog", "adopt a pet", "animal shelter", "trash pickup", "garbage"];
 
 // ------------------------------------------------------------------ [6] router
@@ -395,6 +416,7 @@ const RISK = /\b(blood|bleeding|blue|limp|unresponsive|overdos\w*|seizure|suicid
 const FRUSTRATED = /\b((nobody|no one|no body|nadie) (ever )?(answer\w*|pick\w* up|picked up|respond\w*|contesta\w*)|already (called|tried)|been on hold|on hold for|keeps ringing|just rings|goes to voicemail|that did ?n[o']?t (answer|help)|that does ?n[o']?t (answer|help)|not what i asked|you(?: guys)?(?: are|'re) useless|this is useless|useless|nobody (ever )?(answers|picks up)|no one (ever )?(answers|picks up)|wrong answer|not helpful|eso no (responde|ayuda)|no me ayuda|nadie contesta)\b/;
 const HUMAN = /\b(real person|live person|a human|human being|speak (to|with) (someone|somebody|a person|an agent|a representative)|talk (to|with) (someone|somebody|a person|an agent|a representative)|representative|operator|customer service|hablar con (alguien|una persona)|persona real)\b/;
 const MENU = /\b(what (services|do you (do|offer|have|help with))|what can (you|i ask)|services (do you|you) (offer|have|provide)|list of services|que servicios|en que (me )?puede[ns]? ayudar)\b/;
+const ACCESS = /\b(parking|place to park|where (do|can) i park|wheelchair|handicap(ped)?|ada accessible|elevator|estacionamiento|estacionar|silla de ruedas)\b/;
 const IMMIGRATION = /\b(no papers|dont have papers|don't have papers|without papers|undocumented|immigration status|not a citizen|no social security|no ssn|no tengo papeles|sin papeles|indocumentad[oa]s?|no somos ciudadanos|estatus migratorio)\b/;
 // One bare word that fits several services: ask instead of guessing.
 const AMBIGUOUS = [
@@ -613,6 +635,22 @@ function handoffCard(card, generalContact, lang) {
   };
 }
 
+// "The pages don't say X" is never the whole answer: add up to two related facts, each with its source.
+function gapAnswer(card, field, lang) {
+  const name = (lang === "es" && card.name_es) || card.name;
+  const extra = [...new Set([...(RELATED_FIELDS[field] || []), "hours", "location"])].filter((f) => f !== field && card.fields[f] && card.fields[f].value).slice(0, 2);
+  if (!extra.length) return { text: T[lang].gap(field, name), citations: [] };
+  const lines = extra.map((f) => `- **${FIELD_LABEL[lang][f]}:** ${fieldValue(card.fields[f], lang)}`);
+  return { text: `${T[lang].gapWith(field, name)}\n${lines.join("\n")}\n\n${T[lang].gapTail}`, citations: extra.map((f) => cite(card.fields[f])), last_verified: card.last_verified };
+}
+
+// Closest services when nothing matched outright, offered as buttons rather than answered as fact.
+function nearServices(question, kb, lang) {
+  if (!kb._near) kb._near = new BM25(kb.cards.filter((c) => c.id !== "general" && c.id !== "locations").map((c) => ({ id: c.id, path: [], card: c,
+    text: `${cardDoc(c)} ${Object.values(c.fields).filter(Boolean).map((f) => f.value).join(" ")}` })));
+  return kb._near.search(canon(question, kb), 3).filter((h) => h.score >= 3).map((h) => ({ id: h.chunk.id, name: (lang === "es" && h.chunk.card.name_es) || h.chunk.card.name }));
+}
+
 const cite = (f) => ({ url: f.source, quote: f.quote, title: f.source_title || null });
 
 /**
@@ -732,6 +770,10 @@ export function answer(question, kb, options = {}) {
     return finish({ ...base, route: "card", sites, text: `${(lang === "es" && card.name_es) || card.name}\n${T[lang].sitesIntro}\n${li.join("\n")}\n\n${T[lang].sitesTail}`,
       citations: sites.map((x) => ({ url: x.source, quote: x.quote, title: x.name })), last_verified: card.last_verified, handoff: null, gap: null }, t0);
   }
+  if (mode === "cards" && ACCESS.test(qs)) {
+    const c = card || kb.cards.find((x) => x.id === "general");
+    return finish({ ...base, route: "handoff", service: c.id, ...gapAnswer(c, "access", lang), handoff: handoffCard(card, kb.generalContact, lang), gap: { service: c.id, field: "access", intent } }, t0);
+  }
   // [7] card lookup
   if (mode === "cards" && card) {
     let asked = intents.length ? intents : ["overview"];
@@ -794,10 +836,9 @@ export function answer(question, kb, options = {}) {
       }, t0);
     }
     if (intent) {
-      const name = (lang === "es" && card.name_es) || card.name;
       return finish({
-        ...base, route: "handoff", text: T[lang].gap(primaryFields[0], name),
-        handoff: handoffCard(card, kb.generalContact, lang), citations: [],
+        ...base, route: "handoff", ...gapAnswer(card, primaryFields[0], lang),
+        handoff: handoffCard(card, kb.generalContact, lang),
         gap: { service: card.id, field: primaryFields[0], intent },
       }, t0);
     }
@@ -830,11 +871,13 @@ export function answer(question, kb, options = {}) {
 
   // [9] handoff
   const risky = !card && !options.noGuard && RISK.test(qs);
+  const near = !card && !risky && mode === "cards" ? nearServices(cleaned, kb, lang) : [];
   return finish({
     ...base, route: "handoff", safety_net: risky || undefined, lead: risky ? T[lang].safetyNet : null,
-    text: card ? T[lang].gap(INTENT_FIELDS[intent || "contact"][0], (lang === "es" && card.name_es) || card.name) : T[lang].noMatch,
-    handoff: handoffCard(card, kb.generalContact, lang),
     citations: [],
+    ...(card ? gapAnswer(card, INTENT_FIELDS[intent || "contact"][0], lang) : { text: near.length ? T[lang].near : T[lang].noMatch }),
+    options: near.length ? near : undefined,
+    handoff: handoffCard(card, kb.generalContact, lang),
     retrieved: hits.map((h) => ({ id: h.chunk.id, url: h.chunk.url, score: +h.score.toFixed(2) })),
     gap: { service: card ? card.id : null, field: intent ? INTENT_FIELDS[intent][0] : null, intent, unanswered: true },
   }, t0);
