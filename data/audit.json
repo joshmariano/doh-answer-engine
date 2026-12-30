@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-29T15:28:10+00:00",
+ "generated_at": "2026-12-30T02:56:38+00:00",
  "crawl": {
-  "documents": 180,
-  "ok": 172,
-  "crawled_at": "2026-12-12T03:52:22+00:00"
+  "documents": 184,
+  "ok": 176,
+  "crawled_at": "2026-12-30T02:52:07+00:00"
  },
  "gaps": [
   {
@@ -48,8 +48,9 @@
    "area": "clinic_services",
    "field": "phone",
    "label": "Phone",
-   "why": "The page gives a phone number only for the dads' class; no general number for childbirth or car seat classes.",
-   "priority": "high"
+   "why": "The classes page gives a phone number only for the dads' class. The program's main number is on a different page.",
+   "priority": "high",
+   "buried": true
   },
   {
    "service": "STD/STI testing clinic",
@@ -93,8 +94,9 @@
    "area": "environmental_health",
    "field": "how_to",
    "label": "How to do it",
-   "why": "The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process.",
-   "priority": "high"
+   "why": "The county Pools page has no permit steps or complaint process. Those are only on the state site.",
+   "priority": "high",
+   "buried": true
   },
   {
    "service": "Animal bites and rabies",
@@ -147,8 +149,9 @@
    "area": "environmental_health",
    "field": "how_to",
    "label": "How to do it",
-   "why": "The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state).",
-   "priority": "high"
+   "why": "The county tattoo page has no application steps, fees or course requirements. They are only linked from the state site.",
+   "priority": "high",
+   "buried": true
   },
   {
    "service": "Wells and drinking water",
@@ -156,8 +159,9 @@
    "area": "environmental_health",
    "field": "processing_time",
    "label": "Processing time",
-   "why": "No turnaround time for well water test results.",
-   "priority": "high"
+   "why": "The page gives a turnaround for lead and nitrate tests (2 weeks) but not for bacteria tests.",
+   "priority": "high",
+   "buried": true
   },
   {
    "service": "Immunization Clinic (shots for children and adults)",
@@ -219,8 +223,9 @@
    "area": "vital_records",
    "field": "appointment",
    "label": "Appointment / walk-in policy",
-   "why": "No page says whether Vital Statistics takes walk-ins or needs an appointment.",
-   "priority": "high"
+   "why": "The county page doesn't say whether Vital Statistics takes walk-ins. Only the state site says county offices do.",
+   "priority": "high",
+   "buried": true
   },
   {
    "service": "Birth certificates",
@@ -228,8 +233,9 @@
    "area": "vital_records",
    "field": "processing_time",
    "label": "Processing time",
-   "why": "No page states how long an in-person, mail or VitalChek order takes.",
-   "priority": "high"
+   "why": "The county page gives no processing time. Only the state office's time (3-5 business days) is published, on the state site.",
+   "priority": "high",
+   "buried": true
   },
   {
    "service": "Birth certificates",
@@ -237,8 +243,9 @@
    "area": "vital_records",
    "field": "eligibility",
    "label": "Who can get it",
-   "why": "No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it.",
-   "priority": "high"
+   "why": "The birth certificate page never says who may order. The rule is only on page 2 of the application PDF.",
+   "priority": "high",
+   "buried": true
   },
   {
    "service": "Birth certificates",
@@ -246,8 +253,9 @@
    "area": "vital_records",
    "field": "mailing_address",
    "label": "Mailing address",
-   "why": "The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions.",
-   "priority": "high"
+   "why": "The page says you can mail your request but gives no mailing address. It is only on page 2 of the application PDF.",
+   "priority": "high",
+   "buried": true
   },
   {
    "service": "Death certificates",
@@ -255,8 +263,9 @@
    "area": "vital_records",
    "field": "appointment",
    "label": "Appointment / walk-in policy",
-   "why": "No walk-in vs. appointment policy.",
-   "priority": "high"
+   "why": "The county page doesn't say whether Vital Statistics takes walk-ins. Only the state site says county offices do.",
+   "priority": "high",
+   "buried": true
   },
   {
    "service": "Death certificates",
@@ -264,8 +273,9 @@
    "area": "vital_records",
    "field": "processing_time",
    "label": "Processing time",
-   "why": "No processing time for any ordering method.",
-   "priority": "high"
+   "why": "The county page gives no processing time. Only the state office's time (3-5 business days) is published, on the state site.",
+   "priority": "high",
+   "buried": true
   },
   {
    "service": "Death certificates",
@@ -273,8 +283,9 @@
    "area": "vital_records",
    "field": "mailing_address",
    "label": "Mailing address",
-   "why": "Mail ordering is offered but no mailing address or payee is given.",
-   "priority": "high"
+   "why": "The page offers mail ordering but gives no mailing address. It is only on page 2 of the application PDF.",
+   "priority": "high",
+   "buried": true
   },
   {
    "service": "Dental clinic (children; adults with Medicaid for emergencies)",
@@ -1037,9 +1048,10 @@
     "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/rabies-surveillance/",
     "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/sanitary-nuisances/",
     "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/tanning-facilities/",
-    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/tattoo-establishment-and-artists/"
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/tattoo-establishment-and-artists/",
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
    ],
-   "count": 16
+   "count": 17
   },
   {
    "phone": "407-228-1467",
@@ -1266,6 +1278,102 @@
    "pages": [
     "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/",
     "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/reporting-guidelines-for-providers-and-professionals/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "352-334-7930",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/",
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "239-252-5530",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/",
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "386-758-1058",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/",
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "941-861-3310",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/",
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "850-227-1276",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/",
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "305-623-3500",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/",
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "305-676-3941",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/",
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "727-507-4336",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/",
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "352-569-3131",
+   "pages": [
+    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/",
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "877-550-7330",
+   "pages": [
+    "https://www.floridahealth.gov/certificates-records/birth-certificates/",
+    "https://www.floridahealth.gov/certificates-records/death-certificates/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "615-372-6800",
+   "pages": [
+    "https://www.floridahealth.gov/certificates-records/birth-certificates/",
+    "https://www.floridahealth.gov/certificates-records/death-certificates/"
+   ],
+   "count": 2
+  },
+  {
+   "phone": "904-359-6900",
+   "pages": [
+    "https://www.floridahealth.gov/certificates-records/birth-certificates/",
+    "https://www.floridahealth.gov/certificates-records/death-certificates/"
    ],
    "count": 2
   },
@@ -1599,35 +1707,7 @@
    "count": 1
   },
   {
-   "phone": "352-334-7930",
-   "pages": [
-    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
-   ],
-   "count": 1
-  },
-  {
    "phone": "954-467-4700",
-   "pages": [
-    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
-   ],
-   "count": 1
-  },
-  {
-   "phone": "239-252-5530",
-   "pages": [
-    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
-   ],
-   "count": 1
-  },
-  {
-   "phone": "386-758-1058",
-   "pages": [
-    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
-   ],
-   "count": 1
-  },
-  {
-   "phone": "941-861-3310",
    "pages": [
     "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
    ],
@@ -1642,13 +1722,6 @@
   },
   {
    "phone": "904-253-2422",
-   "pages": [
-    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
-   ],
-   "count": 1
-  },
-  {
-   "phone": "850-227-1276",
    "pages": [
     "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
    ],
@@ -1732,13 +1805,6 @@
    "count": 1
   },
   {
-   "phone": "305-623-3500",
-   "pages": [
-    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
-   ],
-   "count": 1
-  },
-  {
    "phone": "305-623-3574",
    "pages": [
     "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
@@ -1747,13 +1813,6 @@
   },
   {
    "phone": "305-676-3908",
-   "pages": [
-    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
-   ],
-   "count": 1
-  },
-  {
-   "phone": "305-676-3941",
    "pages": [
     "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
    ],
@@ -1809,13 +1868,6 @@
    "count": 1
   },
   {
-   "phone": "727-507-4336",
-   "pages": [
-    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
-   ],
-   "count": 1
-  },
-  {
    "phone": "941-861-6134",
    "pages": [
     "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
@@ -1845,13 +1897,6 @@
   },
   {
    "phone": "772-873-4903",
-   "pages": [
-    "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
-   ],
-   "count": 1
-  },
-  {
-   "phone": "352-569-3131",
    "pages": [
     "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
    ],
@@ -1898,27 +1943,380 @@
     "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/provider-resources/"
    ],
    "count": 1
+  },
+  {
+   "phone": "904-557-9150",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-481-4812",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "321-633-2100",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "954-412-7335",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-214-5005",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "941-624-7200",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "352-513-6100",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "904-278-3784",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "863-231-6483",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "352-498-1360",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "904-253-1280",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-595-6700",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "386-313-7123",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-323-6017",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-743-6077",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "352-463-3120",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "863-302-6066",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "863-773-4161",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "352-540-6812",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "863-382-7341",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "813-307-8059",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-547-8500",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "772-794-7440",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-482-9227",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-342-0170",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "386-339-6091",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "352-253-6130",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "239-690-2100",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-895-8360",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "352-486-5300",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-973-5000",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "941-714-7596",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "352-644-2754",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "772-219-4091",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-833-9247",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "863-824-4384",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-742-8606",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "561-837-5900",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "727-841-4425",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "863-519-8330",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "386-326-7189",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "904-209-3250",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "772-873-4931",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-564-2301",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "407-665-3604",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-584-5087",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "386-274-0694",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-926-0400",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-892-8021",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-638-6240",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-901-6517",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-901-6493",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
+  },
+  {
+   "phone": "850-245-4250",
+   "pages": [
+    "https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/public-swimming-pools/"
+   ],
+   "count": 1
   }
  ],
  "unanswered": [
-  {
-   "question": "Can I get my brother's birth certificate?",
-   "service": "birth_certificate",
-   "intent": "eligibility",
-   "source": "eval set"
-  },
-  {
-   "question": "How long does it take to get a birth certificate?",
-   "service": "birth_certificate",
-   "intent": "timing",
-   "source": "eval set"
-  },
-  {
-   "question": "Where do I mail my birth certificate application?",
-   "service": "birth_certificate",
-   "intent": "mail_address",
-   "source": "eval set"
-  },
   {
    "question": "How much do shots cost at the health department?",
    "service": "immunizations",
@@ -1940,37 +2338,13 @@
   {
    "question": "Where do I get a hunting license?",
    "service": null,
-   "intent": "where_when",
-   "source": "eval set"
-  },
-  {
-   "question": "¿Cuánto tarda un acta de nacimiento?",
-   "service": "birth_certificate",
-   "intent": "timing",
-   "source": "eval set"
-  },
-  {
-   "question": "Can my aunt order my birth certificate for me?",
-   "service": "birth_certificate",
-   "intent": "eligibility",
-   "source": "eval set"
-  },
-  {
-   "question": "how many days until my mailed birth certificate request is processed",
-   "service": "birth_certificate",
-   "intent": "timing",
+   "intent": null,
    "source": "eval set"
   },
   {
    "question": "is there a fee for a septic inspection",
    "service": "septic",
    "intent": "cost",
-   "source": "eval set"
-  },
-  {
-   "question": "How do I report a dirty public pool?",
-   "service": "pools",
-   "intent": "process",
    "source": "eval set"
   },
   {
@@ -1986,24 +2360,6 @@
    "source": "eval set"
   },
   {
-   "question": "how long does vitalchek take to ship",
-   "service": "birth_certificate",
-   "intent": "timing",
-   "source": "eval set"
-  },
-  {
-   "question": "can a grandparent order a birth certificate",
-   "service": "birth_certificate",
-   "intent": "eligibility",
-   "source": "eval set"
-  },
-  {
-   "question": "do I need an appointment for vital statistics",
-   "service": "birth_certificate",
-   "intent": "appointment",
-   "source": "eval set"
-  },
-  {
    "question": "how much does the flu shot cost",
    "service": "immunizations",
    "intent": "cost",
@@ -2016,18 +2372,6 @@
    "source": "eval set"
   },
   {
-   "question": "how long do well water test results take",
-   "service": "well_water",
-   "intent": "timing",
-   "source": "eval set"
-  },
-  {
-   "question": "how do I get a pool permit",
-   "service": "pools",
-   "intent": "process",
-   "source": "eval set"
-  },
-  {
    "question": "do you have interpreters at the std clinic",
    "service": "std_clinic",
    "intent": "languages",
@@ -2037,12 +2381,6 @@
    "question": "how do I book a dental appointment",
    "service": "dental",
    "intent": "process",
-   "source": "eval set"
-  },
-  {
-   "question": "what's the mailing address for death certificate requests",
-   "service": "death_certificate",
-   "intent": "mail_address",
    "source": "eval set"
   },
   {
@@ -2076,18 +2414,6 @@
    "source": "eval set"
   },
   {
-   "question": "how long does it take to get a birth certificate by mail",
-   "service": "birth_certificate",
-   "intent": "timing",
-   "source": "eval set"
-  },
-  {
-   "question": "what's the address to mail a death certificate request",
-   "service": "death_certificate",
-   "intent": "mail_address",
-   "source": "eval set"
-  },
-  {
    "question": "what languages do the vaccine nurses speak",
    "service": "immunizations",
    "intent": "languages",
@@ -2097,12 +2423,6 @@
    "question": "how much is a septic permit",
    "service": "septic",
    "intent": "cost",
-   "source": "eval set"
-  },
-  {
-   "question": "how do I report a dirty pool at my HOA",
-   "service": "pools",
-   "intent": "process",
    "source": "eval set"
   },
   {
@@ -2131,7 +2451,7 @@
   },
   {
    "question": "is there parking at the central health center",
-   "service": null,
+   "service": "general",
    "intent": "eligibility",
    "source": "eval set"
   },
@@ -2148,27 +2468,9 @@
    "source": "eval set"
   },
   {
-   "question": "how do i get a tattoo artist license in orlando",
-   "service": "tattoo_piercing",
-   "intent": "process",
-   "source": "eval set"
-  },
-  {
-   "question": "I am 78 years old and I lost my birth certificate, I need it for social security. Can my daughter pick it up for me?",
-   "service": "birth_certificate",
-   "intent": "eligibility",
-   "source": "eval set"
-  },
-  {
    "question": "Is there a place to park and is it wheelchair accessible at vital statistics",
    "service": "birth_certificate",
    "intent": "eligibility",
-   "source": "eval set"
-  },
-  {
-   "question": "can i pay with a card for a birth certificate",
-   "service": "birth_certificate",
-   "intent": "payment",
    "source": "eval set"
   },
   {
@@ -2221,7 +2523,7 @@
   },
   {
    "question": "you guys are useless nobody ever answers the phone",
-   "service": null,
+   "service": "dental",
    "intent": null,
    "source": "eval set"
   },
@@ -2250,12 +2552,6 @@
    "source": "eval set"
   },
   {
-   "question": "can i get a birth certificate same day if i come in",
-   "service": "birth_certificate",
-   "intent": "timing",
-   "source": "eval set"
-  },
-  {
    "question": "i dont know who to call",
    "service": null,
    "intent": "contact",
@@ -2275,7 +2571,7 @@
   },
   {
    "question": "how do i get a handicap parking permit",
-   "service": null,
+   "service": "general",
    "intent": "process",
    "source": "eval set"
   },
@@ -2479,7 +2775,7 @@
    "priority": 2,
    "service": "Dental clinic (children; adults with Medicaid for emergencies)",
    "title": "Dental clinic (children; adults with Medicaid for emergencies): add appointment / walk-in policy",
-   "why": "No page says how to book a dental appointment. The Dental clinic came up 3x in my unanswered test questions.",
+   "why": "No page says how to book a dental appointment. The Dental clinic came up 4x in my unanswered test questions.",
    "fix": "Add: “To make an appointment, call [number]” and whether new patients are accepted.",
    "pages": [],
    "n": 16
@@ -2509,7 +2805,7 @@
    "priority": 2,
    "service": "Childbirth, new-parent and car seat classes",
    "title": "Childbirth, new-parent and car seat classes: add phone",
-   "why": "The page gives a phone number only for the dads' class; no general number for childbirth or car seat classes.",
+   "why": "The classes page gives a phone number only for the dads' class. The program's main number is on a different page.",
    "fix": "Add one contact for childbirth and car seat classes: “Questions about classes: [phone] / [email].”",
    "pages": [],
    "n": 19
@@ -2559,7 +2855,7 @@
    "priority": 2,
    "service": "Public pools and spas",
    "title": "Public pools and spas: add how to do it",
-   "why": "The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process. Public pools and spas came up 3x in my unanswered test questions.",
+   "why": "The county Pools page has no permit steps or complaint process. Those are only on the state site.",
    "fix": "Expand the Pools page: how to get or renew a pool operating permit, inspection schedule, fees, and how to report an unsafe public pool.",
    "pages": [],
    "n": 24
@@ -2619,7 +2915,7 @@
    "priority": 2,
    "service": "Tattoo and body-piercing permits and inspections",
    "title": "Tattoo and body-piercing permits and inspections: add how to do it",
-   "why": "The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state). Tattoo and body-piercing permits and inspections came up 1x in my unanswered test questions.",
+   "why": "The county tattoo page has no application steps, fees or course requirements. They are only linked from the state site.",
    "fix": "Add the steps for an artist or shop permit: [application link], [fee], [exam/training requirement], [inspection timing], contact 407-858-1497.",
    "pages": [],
    "n": 30
@@ -2629,8 +2925,8 @@
    "priority": 2,
    "service": "Wells and drinking water",
    "title": "Wells and drinking water: add processing time",
-   "why": "No turnaround time for well water test results. Wells and drinking water came up 1x in my unanswered test questions.",
-   "fix": "Add how long well-water test results usually take.",
+   "why": "The page gives a turnaround for lead and nitrate tests (2 weeks) but not for bacteria tests.",
+   "fix": "Add how long bacteria test results take (lead and nitrate already say 2 weeks).",
    "pages": [],
    "n": 31
   },
@@ -2689,7 +2985,7 @@
    "priority": 2,
    "service": "Birth certificates",
    "title": "Birth certificates: add appointment / walk-in policy",
-   "why": "No page says whether Vital Statistics takes walk-ins or needs an appointment. Birth certificates came up 16x in my unanswered test questions.",
+   "why": "The county page doesn't say whether Vital Statistics takes walk-ins. Only the state site says county offices do. Birth certificates came up 3x in my unanswered test questions.",
    "fix": "Add: “Walk-ins welcome during office hours” or “Appointments required: call 407-858-1460.”",
    "pages": [],
    "n": 37
@@ -2699,7 +2995,7 @@
    "priority": 2,
    "service": "Birth certificates",
    "title": "Birth certificates: add processing time",
-   "why": "No page states how long an in-person, mail or VitalChek order takes. Birth certificates came up 16x in my unanswered test questions.",
+   "why": "The county page gives no processing time. Only the state office's time (3-5 business days) is published, on the state site. Birth certificates came up 3x in my unanswered test questions.",
    "fix": "Add: “In-person orders are usually ready [same day / within X minutes]. Mail orders take about [X] business days after we receive them. VitalChek orders: see VitalChek for shipping times.”",
    "pages": [],
    "n": 38
@@ -2709,8 +3005,8 @@
    "priority": 2,
    "service": "Birth certificates",
    "title": "Birth certificates: add who can get it",
-   "why": "No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it. Birth certificates came up 16x in my unanswered test questions.",
-   "fix": "Add a short “Who can order a birth certificate” list that matches Florida law (section 382.025, Florida Statutes) and what proof a relative or legal representative must bring. [Staff to confirm wording.]",
+   "why": "The birth certificate page never says who may order. The rule is only on page 2 of the application PDF. Birth certificates came up 3x in my unanswered test questions.",
+   "fix": "Copy the “Birth certificates can be issued only to” list from page 2 of the application PDF onto the Birth Certificates page, including the notarized affidavit option for everyone else.",
    "pages": [],
    "n": 39
   },
@@ -2719,8 +3015,8 @@
    "priority": 2,
    "service": "Birth certificates",
    "title": "Birth certificates: add mailing address",
-   "why": "The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions. Birth certificates came up 16x in my unanswered test questions.",
-   "fix": "Add a “Mail your request to:” block with the full mailing address, who to make the check or money order payable to, and whether to include a self-addressed envelope.",
+   "why": "The page says you can mail your request but gives no mailing address. It is only on page 2 of the application PDF. Birth certificates came up 3x in my unanswered test questions.",
+   "fix": "Copy the mailing address from page 2 of the application PDF onto the page: “Mail your request to: Vital Statistics Department, 807 West Church Street, Bldg. #2, Orlando, FL 32805.” Say how to pay and to include a stamped, self-addressed envelope.",
    "pages": [],
    "n": 40
   },
@@ -2729,7 +3025,7 @@
    "priority": 2,
    "service": "Death certificates",
    "title": "Death certificates: add appointment / walk-in policy",
-   "why": "No walk-in vs. appointment policy. Death certificates came up 2x in my unanswered test questions.",
+   "why": "The county page doesn't say whether Vital Statistics takes walk-ins. Only the state site says county offices do.",
    "fix": "Add walk-in vs. appointment policy (same wording as Birth Certificates).",
    "pages": [],
    "n": 41
@@ -2739,7 +3035,7 @@
    "priority": 2,
    "service": "Death certificates",
    "title": "Death certificates: add processing time",
-   "why": "No processing time for any ordering method. Death certificates came up 2x in my unanswered test questions.",
+   "why": "The county page gives no processing time. Only the state office's time (3-5 business days) is published, on the state site.",
    "fix": "Add expected turnaround for in-person and mail orders.",
    "pages": [],
    "n": 42
@@ -2749,8 +3045,8 @@
    "priority": 2,
    "service": "Death certificates",
    "title": "Death certificates: add mailing address",
-   "why": "Mail ordering is offered but no mailing address or payee is given. Death certificates came up 2x in my unanswered test questions.",
-   "fix": "Add the mailing address and payee for mailed death-certificate requests.",
+   "why": "The page offers mail ordering but gives no mailing address. It is only on page 2 of the application PDF.",
+   "fix": "Copy the mailing address from page 2 of the application PDF onto the Death Certificates page.",
    "pages": [],
    "n": 43
   },

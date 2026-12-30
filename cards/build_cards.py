@@ -769,6 +769,8 @@ cards[-1:-1] = [LOCATIONS]
 # Everyday wording residents use for each service, on top of the names on the pages.
 EVERYDAY = {
  "birth_certificate": [
+  "mi acta",
+  "perdi mi acta",
   "born here",
   "born in florida",
   "born in orlando",
@@ -778,6 +780,16 @@ EVERYDAY = {
   "acta de mi hijo"
  ],
  "death_certificate": [
+  "dad passed",
+  "mom passed",
+  "father passed",
+  "mother passed",
+  "husband passed",
+  "wife passed",
+  "grandma passed",
+  "grandpa passed",
+  "brother passed",
+  "sister passed",
   "mama que murio",
   "papa que murio",
   "esposo que murio",
@@ -794,6 +806,11 @@ EVERYDAY = {
   "vpk"
  ],
  "medical_records": [
+  "proof of my vaccine",
+  "proof of vaccination",
+  "old test paperwork",
+  "my old records",
+  "my old test",
   "shot history",
   "my shot record",
   "my shot records",
@@ -823,6 +840,11 @@ EVERYDAY = {
   "sulfur smell"
  ],
  "std_clinic": [
+  "without protection",
+  "without a condom",
+  "had sex",
+  "arde al orinar",
+  "ardor al orinar",
   "condom broke",
   "condom",
   "unprotected sex",
@@ -901,6 +923,10 @@ EVERYDAY = {
   "mordio"
  ],
  "hiv_care": [
+  "positive for hiv",
+  "hiv meds",
+  "hiv medicine",
+  "medicina para el vih",
   "hiv clinic",
   "truvada",
   "descovy",
@@ -908,6 +934,10 @@ EVERYDAY = {
   "clinica de vih"
  ],
  "disease_reporting": [
+  "threw up after",
+  "throwing up after",
+  "sick after a buffet",
+  "sick after dinner",
   "got food poisoning",
   "sick after a restaurant",
   "bad food",
@@ -938,6 +968,9 @@ EVERYDAY = {
   "bulto en el seno"
  ],
  "travel_vaccines": [
+  "flying to",
+  "trip to",
+  "vacation to",
   "going abroad",
   "traveling to",
   "travelling",
@@ -945,11 +978,21 @@ EVERYDAY = {
   "malaria"
  ],
  "refugee_health": [
+  "llego de cuba",
+  "llegue de cuba",
+  "llegamos de cuba",
+  "llego de haiti",
+  "llego de venezuela",
+  "arrived from cuba",
+  "arrived from haiti",
+  "arrived from venezuela",
   "just arrived in the country",
   "humanitarian parole",
   "asylum seeker"
  ],
  "food_hygiene": [
+  "the kitchen",
+  "kitchen at",
   "cafeteria food",
   "school kitchen"
  ]

@@ -24,7 +24,7 @@ Unofficial prototype built only from public DOH-Orange and floridahealth.gov pag
 
 {conf}
 
-**Gaps that drive calls** (fields residents ask about that no page answers):
+**Gaps that drive calls** (facts residents ask about that no page answers, or that are only in a PDF or on another site):
 
 {gaps}
 
@@ -35,7 +35,7 @@ Unofficial prototype built only from public DOH-Orange and floridahealth.gov pag
 **{len(a['phones'])} distinct phone and fax numbers** appear across the crawled pages.
 
 Corrections to the Dec 11 plan, from the crawl itself:
-- Vital Statistics hours *are* published (Mon–Fri 8–5, on the location page), just not on the birth-certificate page. Processing time, who may order, walk-in policy and a mailing address are still missing.
+- Vital Statistics hours *are* published (Mon–Fri 8–5, on the location page), just not on the birth-certificate page. Corrected Dec 30: who may order and the mailing address are published, but only on page 2 of the application PDF; walk-ins and the state office's processing time are only on the state site. The county's own processing time is still missing.
 - The DH 680 school form is explained on the county's School Enrollment Requirements page; the gap is that the main Immunizations page never mentions it.
 - The old `/environmental-health/` URL trees now return 404, so the duplicate-tree finding is resolved. The 2022 birth-certificate application and two broken WIC PDFs are the live staleness issues.
 - Septic inspection requests do have a published turnaround (next business day if submitted before 4 p.m.).

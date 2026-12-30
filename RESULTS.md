@@ -1,8 +1,8 @@
-# Results summary (crawl of 2026-12-12)
+# Results summary (crawl of 2026-12-30)
 
 Unofficial prototype built only from public DOH-Orange and floridahealth.gov pages. No patient data, no internal access.
 
-## What the audit found on 172 public documents
+## What the audit found on 176 public documents
 
 **10 conflicts** (same fact, different values; every quote re-verified against the crawl):
 
@@ -17,38 +17,38 @@ Unofficial prototype built only from public DOH-Orange and floridahealth.gov pag
 9. **VitalChek: 'authorized' vs 'recommended', and fee differences** “the only vendor authorized by the Florida Department of Health.” (Birth Certificates page) vs. “Fees charged by VitalChek® may be different than fees charged when ordering directly through your local health department office.” (Certificates hub)
 10. **TB clinic: last patient at 3:30 p.m. or 4 p.m.?** “The last patient will be seen at 3:30 p.m., Monday – Thursday” (Tuberculosis page) vs. “Monday – Thursday, the last patient will be seen at 4 p.m.” (Central Health Center location page)
 
-**Gaps that drive calls** (fields residents ask about that no page answers):
+**Gaps that drive calls** (facts residents ask about that no page answers, or that are only in a PDF or on another site):
 
 - Free or low-cost mammograms and Pap tests: phone. The program page has no direct phone number or address for returning the application; only the main line appears.
 - Dental clinic (children; adults with Medicaid for emergencies): appointment / walk-in policy. No page says how to book a dental appointment.
 - Report food poisoning or a disease outbreak (Epidemiology): processing time. No page says what happens after a foodborne illness report or whether the reporter is contacted.
 - HIV care (Sunshine Care Center): what to bring. No page lists what new Sunshine Care patients need to bring for the Ryan White eligibility determination.
-- Childbirth, new-parent and car seat classes: phone. The page gives a phone number only for the dads' class; no general number for childbirth or car seat classes.
+- Childbirth, new-parent and car seat classes: phone. The classes page gives a phone number only for the dads' class. The program's main number is on a different page.
 - STD/STI testing clinic: language help. No language-assistance information.
 - Tuberculosis (TB) clinic: cost. The TB page describes the disease and clinic hours but not testing costs, whether a TB test needs an appointment, or what to bring.
 - Tuberculosis (TB) clinic: appointment / walk-in policy. No page says whether TB testing is walk-in or by appointment.
 - Food safety inspections (schools, facilities, bars): how to do it. The Food Hygiene page lists what DOH regulates but not who handles restaurants or how to file a food complaint (that link is on the Epidemiology page).
-- Public pools and spas: how to do it. The Pools page is two sentences: no permit steps, fees, inspection schedule or complaint process.
+- Public pools and spas: how to do it. The county Pools page has no permit steps or complaint process. Those are only on the state site.
 - Animal bites and rabies: cost. No page says who pays for rabies shots after a bite or where to get them; the page says the program coordinates treatment.
 - Sanitary nuisance complaints (sewage, waste, odors): processing time. The page says a notice gives 'a reasonable time for correction' but not how soon a complaint is investigated.
 - Septic systems (OSTDS permits and inspections): cost. No septic permit or inspection fees on the county page (forms and fees are pointed to DEP).
 - Septic systems (OSTDS permits and inspections): what to bring. No list of what to submit with a permit application on the county page.
 - Disposing of used needles (sharps): hours. Drop-off hours vary by site and are only in the PDF list, not on the page.
-- Tattoo and body-piercing permits and inspections: how to do it. The tattoo page is one paragraph: no application steps, fees or exam requirements for an artist license (it links to the state).
-- Wells and drinking water: processing time. No turnaround time for well water test results.
+- Tattoo and body-piercing permits and inspections: how to do it. The county tattoo page has no application steps, fees or course requirements. They are only linked from the state site.
+- Wells and drinking water: processing time. The page gives a turnaround for lead and nitrate tests (2 weeks) but not for bacteria tests.
 - Immunization Clinic (shots for children and adults): cost. The Immunizations page lists no prices, no Vaccines for Children (VFC) information and no insurance guidance for children.
 - Immunization Clinic (shots for children and adults): language help. No language-assistance information on the Immunizations page.
 - School shot form (DH 680) and exemptions: processing time. No page says whether a DH 680 is printed same-day at the clinic.
 - School shot form (DH 680) and exemptions: language help. Not stated.
 - School shot form (DH 680) and exemptions: page structure. The main Immunizations page never mentions the DH 680; it appears only on the School Enrollment page and in a medical-records FAQ.
 - Travel vaccines: page structure. The adult immunization page says some vaccines 'may be considered for international travel', while the travel page says travel immunization is not provided. Worth one clarifying line.
-- Birth certificates: appointment / walk-in policy. No page says whether Vital Statistics takes walk-ins or needs an appointment.
-- Birth certificates: processing time. No page states how long an in-person, mail or VitalChek order takes.
-- Birth certificates: who can get it. No page says who may order a birth certificate (self, parent, sibling, legal representative), though the application asks for it.
-- Birth certificates: mailing address. The page says you can mail your request, but only a physical address is published; no mailing address, payee or return-envelope instructions.
-- Death certificates: appointment / walk-in policy. No walk-in vs. appointment policy.
-- Death certificates: processing time. No processing time for any ordering method.
-- Death certificates: mailing address. Mail ordering is offered but no mailing address or payee is given.
+- Birth certificates: appointment / walk-in policy. The county page doesn't say whether Vital Statistics takes walk-ins. Only the state site says county offices do.
+- Birth certificates: processing time. The county page gives no processing time. Only the state office's time (3-5 business days) is published, on the state site.
+- Birth certificates: who can get it. The birth certificate page never says who may order. The rule is only on page 2 of the application PDF.
+- Birth certificates: mailing address. The page says you can mail your request but gives no mailing address. It is only on page 2 of the application PDF.
+- Death certificates: appointment / walk-in policy. The county page doesn't say whether Vital Statistics takes walk-ins. Only the state site says county offices do.
+- Death certificates: processing time. The county page gives no processing time. Only the state office's time (3-5 business days) is published, on the state site.
+- Death certificates: mailing address. The page offers mail ordering but gives no mailing address. It is only on page 2 of the application PDF.
 
 **Staleness and broken links:**
 
@@ -82,17 +82,17 @@ Unofficial prototype built only from public DOH-Orange and floridahealth.gov pag
 - PDF last modified 2017-02-14 (9 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/area7-perinatal-data-report-2015-2016.pdf)
 - PDF last modified 2018-07-11 (8 years old). (https://orange.floridahealth.gov/wp-content/uploads/sites/50/2025/06/Closed-POD-Registration-Form_Final.pdf)
 
-**114 distinct phone and fax numbers** appear across the crawled pages.
+**170 distinct phone and fax numbers** appear across the crawled pages.
 
 Corrections to the Dec 11 plan, from the crawl itself:
-- Vital Statistics hours *are* published (Mon–Fri 8–5, on the location page), just not on the birth-certificate page. Processing time, who may order, walk-in policy and a mailing address are still missing.
+- Vital Statistics hours *are* published (Mon–Fri 8–5, on the location page), just not on the birth-certificate page. Corrected Dec 30: who may order and the mailing address are published, but only on page 2 of the application PDF; walk-ins and the state office's processing time are only on the state site. The county's own processing time is still missing.
 - The DH 680 school form is explained on the county's School Enrollment Requirements page; the gap is that the main Immunizations page never mentions it.
 - The old `/environmental-health/` URL trees now return 404, so the duplicate-tree finding is resolved. The 2022 birth-certificate application and two broken WIC PDFs are the live staleness issues.
 - Septic inspection requests do have a published turnaround (next business day if submitted before 4 p.m.).
 
 ## Answer quality (441 test questions in 7 sets)
 
-Each test set is written and frozen in git before the engine sees it, and the first-run score is reported next to the score after fixes. On 70 blind questions the first run was 82.9% (plain keyword search: 47.1%). A harder set of 85 questions written the way residents really type (follow-ups, texting, vague asks) first scored 51.8%; after general fixes it scores 97.6%, and a fresh set of 45 written afterwards first scored 71.1%. Expect a new unseen question to land between the first-run and post-fix numbers. When the public pages don't say, it hands off to the right office instead of guessing, and every answer cites the page and exact quote it came from. Known limit: rule-based safety routing caught about 3 in 4 urgent messages worded in ways it had not seen, so a small model-based safety check is the first thing to add before any public launch.
+Each test set is written and frozen in git before the engine sees it, and the first-run score is reported next to the score after fixes. On 70 blind questions the first run was 82.9% (plain keyword search at the time: 47.1%). A harder set of 85 questions written the way residents really type (follow-ups, texting, vague asks) first scored 51.8%; after general fixes it scores 97.6%, and a fresh set of 45 written afterwards first scored 71.1%. Expect a new unseen question to land between the first-run and post-fix numbers. When the public pages don't say, it hands off to the right office instead of guessing, and every answer cites the page and exact quote it came from. Known limit: rule-based safety routing caught about 3 in 4 urgent messages worded in ways it had not seen, so a small model-based safety check is the first thing to add before any public launch.
 
 **History on frozen sets (first runs are the honest numbers):**
 
@@ -103,21 +103,23 @@ Each test set is written and frozen in git before the engine sees it, and the fi
 | Router v2 | Blind v3 (frozen), first run | 82.9 | The honest number: no tuning on these questions. Misses were mostly safety wording ('won't wake up'), insurer names and 'on file' record lookups. |
 | Router v2 + 6 new cards | New services (23), first run | 91.3 | Two misses: 'after hours' read as an hours question, and a pronoun-only question ('what are its hours'). |
 | Router v2 + 12 new cards | New services (34), first run | 88.2 | Misses: 'insulin needles' tripped the medical-advice guard, 'church kitchens' had no keyword, a Spanish 'free mammogram' answered with cost only. |
-| Router v2 + general fixes | Blind v3, after fixes | 98.6 | Rules added from the first-run misses; now seen, so treat as an upper bound. |
+| Router v2 + general fixes | Blind v3, after fixes | 100 | Rules added from the first-run misses; now seen, so treat as an upper bound. |
 | Round 4, first run | Citizen v4 (frozen) | 51.8 | First test of follow-ups, texting style, Creole, vague asks. 97.6 after adding conversation memory, clarifying questions, an office finder and safety routes. |
 | Round 4, first run | Citizen v5 (frozen) | 71.1 | Fresh questions after the v4 fixes. Most misses were urgent messages worded in new ways. 100 after fixes, which is an upper bound. |
+| Dead-end check, before | Unsure v8 (60, frozen) | 56.7 | Counts a bare 'the pages don't say' as a failure, unlike the older sets. Old engine: 34 of 60. |
+| Dead-end fix, first run | Unsure v8 (60, frozen) | 78.3 | 47 of 60 on the first try. Filled in facts that were published but missed, added related facts to every 'not published' answer, and widened everyday wording. 19 older labels were corrected at the same time (evals/relabels_2026-12-30.json). |
 
 **Current scores by set** (full pipeline vs. plain keyword search):
 
 | Set | Questions | Full pipeline overall % | Keyword search overall % | Answers when it shouldn't % | Safety routing % |
 |---|---|---|---|---|---|
 | Citizen set v5 (fresh check after the v4 fixes) | 45 | **100** | 33.3 | 0 | 100 |
-| Citizen set v4 (frozen in git before the run) | 85 | **97.6** | 34.1 | 6.3 | 100 |
-| Blind set v3 (frozen in git before the run) | 70 | **98.6** | 47.1 | 0 | 100 |
+| Citizen set v4 (frozen in git before the run) | 85 | **97.6** | 35.3 | 7.1 | 100 |
+| Blind set v3 (frozen in git before the run) | 70 | **100** | 48.6 | 0 | 100 |
 | New services (12 cards added from the full-site crawl) | 34 | **97.1** | 41.2 | 0 | 100 |
-| Stress set v2 | 107 | **99.1** | 48.6 | 0 | 100 |
-| Held-out set | 37 | **100** | 43.2 | 0 | 100 |
-| Dev set | 63 | **98.4** | 42.9 | 11.1 | 100 |
+| Stress set v2 | 107 | **99.1** | 49.5 | 0 | 100 |
+| Held-out set | 37 | **100** | 45.9 | 0 | 100 |
+| Dev set | 63 | **98.4** | 44.4 | 20 | 100 |
 
 Every card answer cites a quote verified verbatim against its source page. Cost per question is $0 and latency is about a millisecond because the card path uses no model. A field whose quote stops matching its page on a weekly re-crawl is paused (handed off) until staff re-check it.
 

@@ -255,7 +255,7 @@ def to_md(r):
             L.append(f"- “{s['quote']}” — [{s['page']}]({s['url']}){'' if s['verified'] else ' (quote not re-verified this crawl)'}")
         L.append(f"- Why it matters: {c['impact']}")
         L.append("")
-    L += ["## Gaps (fields residents ask about that no page answers)", ""]
+    L += ["## Gaps (facts residents ask about that no page answers, or that are only in a PDF or on another site)", ""]
     for g in r["gaps"]:
         L.append(f"- **{g['service']} → {g['label']}**: {g['why']}")
     L += ["", "## Staleness and broken links", ""]

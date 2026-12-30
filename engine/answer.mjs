@@ -379,7 +379,7 @@ const GUARD_REPLY = {
 // Not DOH services: answer with a 211 referral instead of a wrong card.
 const OUT_OF_SCOPE = ["passport", "dmv", "driver license", "drivers license", "driver's license", "license plate", "tag renewal", "food stamp", "food stamps", "snap benefit",
   "ebt", "tax", "taxes", "vote", "voting", "weather", "marriage license", "divorce", "jury", "court date", "unemployment", "housing voucher", "section 8",
-  "hunting license", "fishing license", "business license", "gun license", "gun permit", "building permit", "traffic ticket", "parking ticket", "social security card", "new social security", "social security office", "car registration", "evicting me", "evicted", "eviction", "lawyer", "attorney", "pothole", "potholes", "power bill", "electric bill", "rent assistance",
+  "hunting license", "fishing license", "business license", "gun license", "gun permit", "building permit", "traffic ticket", "parking ticket", "social security card", "new social security", "social security office", "car registration", "evicting me", "evicted", "eviction", "lawyer", "attorney", "pothole", "potholes", "disney", "library", "good restaurant", "best restaurant", "good restaurants", "best restaurants", "power bill", "electric bill", "rent assistance",
   "tarjeta de seguro social", "desalojo", "abogado",
   "pasaporte", "licencia de conducir", "cupones de alimentos", "impuestos", "votar", "clima", "adopt a dog", "adopt a pet", "animal shelter", "trash pickup", "garbage"];
 
@@ -483,7 +483,10 @@ export function routeService(question, cards, kb = null) {
   // Fallback: BM25 over each card's name, keywords and field text.
   if (!cards._bm) Object.defineProperty(cards, "_bm", { value: new BM25(cards.filter((c) => c.id !== "general").map((c) => ({ id: c.id, text: cardDoc(c), path: [], card: c }))), enumerable: false });
   const hits = cards._bm.search(q, 2);
-  if (hits.length && hits[0].score >= 4.5 && (!hits[1] || hits[0].score >= hits[1].score * 1.3)) return { card: hits[0].chunk.card, score: hits[0].score, via: "card_bm25" };
+  // One shared word ("car" in "my car got towed") is a coincidence, not a match.
+  const shared = hits.length ? new Set(cards._bm.tok(cardDoc(hits[0].chunk.card))) : null;
+  const overlap = shared ? new Set(cards._bm.tok(q).filter((t) => shared.has(t))).size : 0;
+  if (hits.length && overlap >= 2 && hits[0].score >= 4.5 && (!hits[1] || hits[0].score >= hits[1].score * 1.3)) return { card: hits[0].chunk.card, score: hits[0].score, via: "card_bm25" };
   return { card: null, score: 0, via: null };
 }
 
@@ -648,7 +651,8 @@ function gapAnswer(card, field, lang) {
 function nearServices(question, kb, lang) {
   if (!kb._near) kb._near = new BM25(kb.cards.filter((c) => c.id !== "general" && c.id !== "locations").map((c) => ({ id: c.id, path: [], card: c,
     text: `${cardDoc(c)} ${Object.values(c.fields).filter(Boolean).map((f) => f.value).join(" ")}` })));
-  return kb._near.search(canon(question, kb), 3).filter((h) => h.score >= 3).map((h) => ({ id: h.chunk.id, name: (lang === "es" && h.chunk.card.name_es) || h.chunk.card.name }));
+  const words = canon(question, kb).split(" ").filter((w) => !/^(got|get|gett|have|need|want|help|thing|please|can|will|just|now|about|there|not)$/.test(w)).join(" ");
+  return kb._near.search(words, 3).filter((h, _, all) => h.score >= 3.5 && h.score >= 0.6 * all[0].score).map((h) => ({ id: h.chunk.id, name: (lang === "es" && h.chunk.card.name_es) || h.chunk.card.name }));
 }
 
 const cite = (f) => ({ url: f.source, quote: f.quote, title: f.source_title || null });
@@ -689,7 +693,7 @@ export function answer(question, kb, options = {}) {
   if (!options.noGuard) {
     const qn = norm(cleaned);
     const svcHit = routeService(cleaned, kb.cards, kb);
-    if (OUT_OF_SCOPE.some((w) => hasPhrase(qn, norm(w))) && !(svcHit.card && svcHit.card.id !== "general" && svcHit.via === "keywords")) {
+    if (OUT_OF_SCOPE.some((w) => hasPhrase(qn, norm(w))) && !(svcHit.card && svcHit.card.id !== "general" && svcHit.via === "keywords" && svcHit.score > 1)) {
       return finish({ ...base, route: "handoff", text: T[lang].outOfScope, handoff: null, citations: [], gap: { service: null, field: null, intent: null, out_of_scope: true } }, t0);
     }
     if (injected && qn.split(" ").filter((w) => w && !STOP.has(w)).length < 3) {
@@ -740,8 +744,10 @@ export function answer(question, kb, options = {}) {
   if (picked) { card = picked; via = "picked"; if (options.overview) { intent = "overview"; intents = ["overview"]; rankedIntents = []; } }
   if (HUMAN.test(qs) && via !== "keywords") { card = ctxCard || kb.cards.find((c) => c.id === "general"); via = "human"; intent = "contact"; intents = ["contact"]; }
   // Follow-up questions ("how much is it?", "and the hours?") stay on the service from the previous turn.
+  // ...but not when the message asks nothing about it and brings its own subject ("my car got towed").
+  const newTopic = !intent && qs.split(" ").filter((w) => w && !STOP.has(w) && !/^(got|get|have|need|want|about|there|they|them|he|she|him|her|his|we|us|also|then|just|ok|okay|and|not|no|yes|please|when|who|why|tell|me|más|mas|si|sobre|son|daughter|kid|kids|child|baby|mom|dad|wife|husband|adults?|hijo|hija|tambien)$/.test(w)).length >= 2;
   const shortQ = qs.split(" ").filter((w) => w && !STOP.has(w)).length <= 6;
-  if (ctxCard && via !== "keywords" && via !== "human" && via !== "picked" && (card === null || shortQ)) { card = ctxCard; via = "context"; }
+  if (ctxCard && via !== "keywords" && via !== "human" && via !== "picked" && (card === null || shortQ) && !newTopic) { card = ctxCard; via = "context"; }
   if (creole && !card) {
     return finish({ ...base, route: "handoff", service: null, intent, text: intent === "languages" ? T.en.langGap : T.en.noMatch, handoff: handoffCard(null, kb.generalContact, "en"), citations: [],
       gap: { service: null, field: intent === "languages" ? "languages" : null, intent, unanswered: true, language: "ht" } }, t0);
