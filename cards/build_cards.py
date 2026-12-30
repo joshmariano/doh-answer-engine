@@ -1000,6 +1000,14 @@ EVERYDAY = {
 for _c in cards:
     _c["keywords"] = _c["keywords"] + [w for w in EVERYDAY.get(_c["id"], []) if w not in _c["keywords"]]
 
+# Example questions per service (and some that aren't ours) for the closest-example matcher in engine/answer.mjs.
+_ex = json.loads((Path(__file__).resolve().parent / "examples.json").read_text())
+for _c in cards:
+    if _c["id"] == "general":
+        _c["not_ours"] = _ex["not_ours"]
+    elif _c["id"] in _ex["examples"]:
+        _c["examples"] = _ex["examples"][_c["id"]]
+
 # Structured weekly schedule (from the hours fields above) for open-now status.
 WEEKDAYS = [1, 2, 3, 4, 5]
 SCHEDULES = {
