@@ -185,7 +185,7 @@ cards = [
   {
     "id": "school_immunization_form", "area": "immunizations",
     "name": "School shot form (DH 680) and exemptions", "name_es": "Formulario escolar de vacunas (DH 680) y exenciones",
-    "keywords": ["school", "colegio", "papel azul", "blue form", "blue card", "blue paper", "tarjeta azul", "daycare", "day care", "guarderia", "dh 680", "dh680", "680", "school shot", "school shots", "school form", "school immunization", "school enrollment", "enroll", "kindergarten",
+    "keywords": ["school", "colegio", "papel azul", "blue form", "blue card", "blue paper", "tarjeta azul", "daycare", "day care", "guarderia", "dh 680", "dh680", "680", "sixth grade", "seventh grade", "first grade", "school registration", "school shot", "school shots", "school form", "school immunization", "school enrollment", "enroll", "kindergarten",
                  "school entry", "back to school", "exemption", "religious exemption", "dh 681", "681", "school-age", "school age", "school physical",
                  "formulario escolar", "escuela", "exencion", "matricula"],
     "fields": {
@@ -311,7 +311,7 @@ cards = [
   {
     "id": "std_clinic", "area": "clinic_services",
     "name": "STD/STI testing clinic", "name_es": "Clínica de pruebas de ETS/ITS",
-    "keywords": ["std", "stds", "sti", "stis", "std testing", "std test", "sti testing", "hiv test", "hiv testing", "chlamydia", "gonorrhea", "syphilis",
+    "keywords": ["std", "stds", "sti", "stis", "std testing", "std test", "penis", "vagina", "genital", "genitals", "sti testing", "hiv test", "hiv testing", "chlamydia", "gonorrhea", "syphilis",
                  "sexually transmitted", "ets", "prueba de vih", "clinica de ets", "enfermedades de transmision sexual"],
     "weak_keywords": ["get tested", "get checked", "tested", "checked", "something from my ex", "caught something", "burning when i pee", "hacerme la prueba"],
     "fields": {
@@ -580,7 +580,7 @@ NEW_CARDS = [
     "id": "disease_reporting", "area": "clinic_services",
     "name": "Report food poisoning or a disease outbreak (Epidemiology)", "name_es": "Reportar intoxicación alimentaria o un brote (Epidemiología)",
     "weak_keywords": ["restaurant", "restaurante", "diarrhea", "vomiting", "ate at", "sick after eating"],
-    "keywords": ["food poisoning", "foodborne illness", "got sick after eating", "sick from a restaurant", "outbreak", "pink eye", "hand foot and mouth", "strep throat", "lots of kids sick", "epidemiology", "reportable disease",
+    "keywords": ["food poisoning", "foodborne illness", "got sick after eating", "sick from a restaurant", "outbreak", "pink eye", "throwing up", "keeps throwing up", "whooping cough", "hand foot and mouth", "strep throat", "lots of kids sick", "epidemiology", "reportable disease",
                  "report a disease", "dead bird", "sick bird", "restaurant complaint", "hotel complaint", "intoxicacion alimentaria", "brote"],
     "fields": {
       "how_to": F("Use the online forms on the Epidemiology page. There is one to report food poisoning, one for a complaint about a health care facility, one for a hotel or restaurant, and one for a sick or dead bird.",

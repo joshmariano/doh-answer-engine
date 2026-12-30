@@ -110,6 +110,10 @@ Each test set is written and frozen in git before the engine sees it, and the fi
 | Dead-end fix, first run | Unsure v8 (60, frozen) | 78.3 | 47 of 60 on the first try. Filled in facts that were published but missed, added related facts to every 'not published' answer, and widened everyday wording. 19 older labels were corrected at the same time (evals/relabels_2026-12-30.json). |
 | Trained matcher, before | Wording v13 (77, frozen) | 76.6 | Same questions on the previous engine: 59 of 77. |
 | Trained matcher, first run | Wording v13 (77, frozen) | 85.7 | 66 of 77 answered or correctly refused; 5 more showed the right service as a button. One of 10 off-topic questions ('when is trash day') wrongly got a health answer. Written after the matcher was final, and not tuned on. |
+| More examples, before | Wording v14 (91, frozen) | 85.7 | Previous version: 78 of 91. |
+| More examples, first run | Wording v14 (91, frozen) | 86.8 | 79 of 91. More training examples alone barely helped; the misses showed single passing words ('record', 'shot') beating the whole question. |
+| Weak keywords yield, before | Wording v15 (92, frozen) | 89.1 | Previous version: 82 of 92 (67 of 77 health questions, 15 of 15 off-topic). |
+| Weak keywords yield, first run | Wording v15 (92, frozen) | 91.3 | 84 of 92 (70 of 77 health questions, 14 of 15 off-topic). 2 more health questions had the right service as a button. The misses were fixed afterwards, so later scores on this set are upper bounds. |
 
 **Current scores by set** (full pipeline vs. plain keyword search):
 
@@ -120,7 +124,7 @@ Each test set is written and frozen in git before the engine sees it, and the fi
 | Blind set v3 (frozen in git before the run) | 70 | **100** | 48.6 | 0 | 100 |
 | New services (12 cards added from the full-site crawl) | 34 | **97.1** | 41.2 | 0 | 100 |
 | Stress set v2 | 107 | **99.1** | 49.5 | 0 | 100 |
-| Held-out set | 37 | **100** | 45.9 | 0 | 100 |
+| Held-out set | 37 | **100** | 43.2 | 0 | 100 |
 | Dev set | 63 | **98.4** | 44.4 | 20 | 100 |
 
 Every card answer cites a quote verified verbatim against its source page. Cost per question is $0 and latency is about a millisecond because the card path uses no language model, only a small trained matcher that runs in the page. A field whose quote stops matching its page on a weekly re-crawl is paused (handed off) until staff re-check it.

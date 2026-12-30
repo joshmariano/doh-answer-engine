@@ -118,7 +118,10 @@
    "copias del certificado de mi abuelo que murio",
    "settling an estate need copies",
    "veteran died burial paperwork copies",
-   "title transfer after my dad died need certificate"
+   "title transfer after my dad died need certificate",
+   "acta de mi tio que murio",
+   "acta de un familiar fallecido",
+   "acta de defuncion de mi abuela"
   ],
   "immunizations": [
    "flu jab this week",
@@ -249,7 +252,10 @@
    "papel de vacunas para la escuela",
    "la escuela pide el formulario de vacunas",
    "school sent a letter about missing shots",
-   "homeschool to public school shot form"
+   "homeschool to public school shot form",
+   "proof of shots for sixth grade",
+   "proof of vaccines for school",
+   "starting middle school needs shot proof"
   ],
   "medical_records": [
    "send my file to another doctor",
@@ -359,7 +365,10 @@
    "permiso para construir con fosa",
    "septic alarm going off",
    "aerobic treatment unit permit",
-   "septic permit cost"
+   "septic permit cost",
+   "trailer on land without sewer",
+   "home that isn't on city sewer",
+   "property not connected to sewer"
   ],
   "well_water": [
    "rusty water from our well",
@@ -585,7 +594,9 @@
    "jaw hurts from a tooth",
    "cracked molar",
    "fluoride for kids",
-   "school dental sealant program"
+   "school dental sealant program",
+   "do you make dentures",
+   "get dentures"
   ],
   "prenatal": [
    "positive home pregnancy test what next",
@@ -924,7 +935,9 @@
    "clase de asiento de carro",
    "clases de parto",
    "ayuda para mama primeriza",
-   "program for pregnant moms with home visits"
+   "program for pregnant moms with home visits",
+   "someone to visit me at home after the baby is born",
+   "home visits for a new mom"
   ],
   "disease_reporting": [
    "i think the sushi made me sick",
@@ -987,7 +1000,11 @@
    "undercooked chicken made us sick",
    "kids sick after a field trip",
    "who tracks disease outbreaks",
-   "report illness from raw milk"
+   "report illness from raw milk",
+   "half the class is throwing up",
+   "kids at preschool are all vomiting",
+   "doctor's office needs to notify you of a measles patient",
+   "clinic reporting a patient with a notifiable disease"
   ],
   "sharps_disposal": [
    "drop off used syringes",
@@ -1076,7 +1093,10 @@
    "bloodborne pathogen course for tattoos",
    "perforaciones permiso",
    "piercing for my 13 year old",
-   "scalp micropigmentation license"
+   "scalp micropigmentation license",
+   "license to pierce ears",
+   "ear piercing license at a salon",
+   "the piercing place was dirty"
   ],
   "food_hygiene": [
    "who inspects bars",
@@ -1618,6 +1638,26 @@
   "que hora es",
   "receta de arroz",
   "abogado de divorcio",
-  "impuestos"
+  "impuestos",
+  "dog barks all night",
+  "dog won't stop barking",
+  "barking keeps me up",
+  "neighbor's dog is loud",
+  "dog digs under my fence",
+  "leash law",
+  "how do i train my puppy",
+  "el perro del vecino ladra mucho",
+  "chickens crowing at 5 am",
+  "neighbor's cat keeps coming in my yard",
+  "teach me french",
+  "teach me to dance",
+  "learn to play guitar",
+  "where's the closest coffee shop",
+  "where's the nearest starbucks coffee",
+  "nearest walmart",
+  "where is the closest target",
+  "piano lessons",
+  "cooking class",
+  "yoga class"
  ]
 }

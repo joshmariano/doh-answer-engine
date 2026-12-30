@@ -1,6 +1,6 @@
 # DOH-Orange public-page audit
 
-_Generated 2026-12-30T18:49:21+00:00 from 176 public documents. Unofficial prototype; public pages only._
+_Generated 2026-12-30T19:20:44+00:00 from 176 public documents. Unofficial prototype; public pages only._
 
 ## Fix list (priority order, copy-ready)
 
@@ -34,7 +34,7 @@ _Generated 2026-12-30T18:49:21+00:00 from 176 public documents. Unofficial proto
    _Suggested fix:_ Fix or remove the link (the file returns 404).
 15. **Free or low-cost mammograms and Pap tests: add phone** — The program page has no direct phone number or address for returning the application; only the main line appears.  
    _Suggested fix:_ Add a direct phone number and where to return the application: “Mail or bring your application to [address]; questions: [phone].”
-16. **Dental clinic (children; adults with Medicaid for emergencies): add appointment / walk-in policy** — No page says how to book a dental appointment. The Dental clinic came up 4x in my unanswered test questions.  
+16. **Dental clinic (children; adults with Medicaid for emergencies): add appointment / walk-in policy** — No page says how to book a dental appointment. The Dental clinic came up 3x in my unanswered test questions.  
    _Suggested fix:_ Add: “To make an appointment, call [number]” and whether new patients are accepted.
 17. **Report food poisoning or a disease outbreak (Epidemiology): add processing time** — No page says what happens after a foodborne illness report or whether the reporter is contacted. Reporting food poisoning or a disease outbreak came up 1x in my unanswered test questions.  
    _Suggested fix:_ Add: “After you report a foodborne illness, an epidemiologist [may call you within X days]. Keep any leftover food and receipts.”
@@ -464,7 +464,7 @@ _Generated 2026-12-30T18:49:21+00:00 from 176 public documents. Unofficial proto
 - how do i apply for medicaid (no service matched, eval set)
 - can you help me find a doctor for my kid (no service matched, eval set)
 - i need a health card to work in a restaurant (disease_reporting, eval set)
-- you guys are useless nobody ever answers the phone (dental, eval set)
+- you guys are useless nobody ever answers the phone (no service matched, eval set)
 - that didn't answer my question (birth_certificate, eval set)
 - 🤒 where can i get tested for flu (std_clinic, eval set)
 - do you do drug tests for jobs (std_clinic, eval set)

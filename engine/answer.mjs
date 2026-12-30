@@ -219,6 +219,9 @@ function vocab(kb) {
    "homes room rooms door window roof floor kitchen garden grass tree trees road roads street bridge car cars truck bike phone laptop computer internet website password email cable power light lights " +
    "gas oil fire police sheriff court judge jail lawyer legal divorce marry marriage wedding visa green passport flight hotel beach lake river rain storm hurricane weather news sports team score player " +
    "book books library class classes teacher college university job jobs work hire hiring boss coach church money taxes stamp stamps package mail puppy kitten horse chicken bird birds fish").split(" ").forEach((t) => known.add(t));
+  // Real words in either language are never "corrected" ("seis" is not "stis").
+  if (kb.matcher) for (const t of [...kb.matcher.words.split(" "), ...Object.keys(kb.matcher.es)]) known.add(t);
+  "uno dos tres cuatro cinco seis siete ocho nueve diez once doce quince veinte treinta meses anos semanas dias".split(" ").forEach((t) => known.add(t));
   kb._vocab = { targets: [...targets], known };
   return kb._vocab;
 }
@@ -338,7 +341,10 @@ export function guard(question) {
     .replace(/\binfected\b(?=.*\b(licen[sc]ed?|inspect\w*|report|complain\w*)\b)(?<=\b(tattoo|piercing)\b.*)/g, " ")
     .replace(/\b(ca ?n'?t|cannot|can not|could ?n'?t|never) find my (?=.{0,20}\b(certificate|form|papers|card)\b)/g, "lost ")
     .replace(/\bformula\b(?=.*\b(well|water)\b)|(?<=\b(well|water)\b.*)\bformula\b/g, " ")
-    .replace(/\bis it (ok|okay|safe) to (throw|toss|dispose|put)\b/g, " ").replace(/\brash\b(?=.*\b(inspect|private|privates|genital|genitals|down there))/, " ").replace(/\byellow fever\b|\bfiebre amarilla\b|\bcopias? de (mi|mis) (expedientes?|registros?)\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\btakes? insulin\b(?=.*\bneedles?\b)|\bcheck my (baby'?s?|kid'?s?|child'?s?|son'?s?|daughter'?s?)? ?(car seat|booster)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
+    .replace(/\bis it (ok|okay|safe) to (throw|toss|dispose|put)\b/g, " ")
+    .replace(/\bis it (ok|okay|safe) to\b(?=.*\bwell water\b)/g, " ")
+    .replace(/\bcheck my (?=(house|home|apartment|air|water|well|pool|septic|yard|office|building|kitchen|tattoo|piercing|car seat)\b)/g, " ")
+    .replace(/\b(that|who|which) did my (?=(tattoo|piercing|nails|eyebrows)\b)/g, " ").replace(/\brash\b(?=.*\b(inspect|private|privates|genital|genitals|down there))/, " ").replace(/\byellow fever\b|\bfiebre amarilla\b|\bcopias? de (mi|mis) (expedientes?|registros?)\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\btakes? insulin\b(?=.*\bneedles?\b)|\bcheck my (baby'?s?|kid'?s?|child'?s?|son'?s?|daughter'?s?)? ?(car seat|booster)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
   const ph = (list) => list.some((w) => hasPhrase(q, norm(w)));
   const re = (k) => GUARD_RE[k].some((r) => r.test(q));
   if (ph(GUARD.crisis) || re("crisis")) return "crisis";
