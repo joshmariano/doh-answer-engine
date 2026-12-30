@@ -332,7 +332,7 @@ const GUARD_RE = {
 
 export function guard(question) {
   // Vaccine and service names that contain alarming words are not symptoms.
-  const q = norm(question).replace(/\bis it (ok|okay|safe) to (throw|toss|dispose|put)\b/g, " ").replace(/\brash\b(?=.*\b(inspect|private|privates|genital|genitals|down there))/, " ").replace(/\byellow fever\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
+  const q = norm(question).replace(/\bis it (ok|okay|safe) to (throw|toss|dispose|put)\b/g, " ").replace(/\brash\b(?=.*\b(inspect|private|privates|genital|genitals|down there))/, " ").replace(/\byellow fever\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\btakes? insulin\b(?=.*\bneedles?\b)|\bcheck my (baby'?s?|kid'?s?|child'?s?|son'?s?|daughter'?s?)? ?(car seat|booster)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
   const ph = (list) => list.some((w) => hasPhrase(q, norm(w)));
   const re = (k) => GUARD_RE[k].some((r) => r.test(q));
   if (ph(GUARD.crisis) || re("crisis")) return "crisis";
@@ -502,7 +502,7 @@ export function predictService(question, kb) {
   return m.classes.map((id, k) => ({ id: id === "none" ? null : id, p: e[k] / sum })).sort((a, b) => b.p - a.p);
 }
 // p needed to answer outright, to overrule one thin keyword, to dismiss as not ours, and to be offered as a button.
-const ML = { answer: 0.5, overrule: 0.6, dismiss: 0.5, button: 0.03, agree: 0.15 };
+const ML = { answer: 0.5, overrule: 0.6, dismiss: 0.65, button: 0.03, agree: 0.15 };
 
 export function routeService(question, cards, kb = null) {
   const kw = routeByKeywords(question, cards, kb);
@@ -517,7 +517,7 @@ export function routeService(question, cards, kb = null) {
   }
   if (kw.card.id === "general") return a.id && a.p >= ML.overrule ? picked() : kw;
   // One thin keyword ("fill", "near me") loses when the whole question clearly points elsewhere.
-  if (kw.score <= 3 && a.id !== kw.card.id && a.p >= (a.id ? ML.overrule : 0.8) && (ps.find((x) => x.id === kw.card.id) || { p: 0 }).p <= 0.2) return picked();
+  if (kw.score <= 3 && a.id !== kw.card.id && a.p >= (a.id ? ML.overrule : kw.card.id === "locations" ? 0.5 : 0.8) && (ps.find((x) => x.id === kw.card.id) || { p: 0 }).p <= 0.2) return picked();
   return kw;
 }
 
@@ -755,7 +755,7 @@ export function answer(question, kb, options = {}) {
   if (!options.noGuard) {
     const qn = norm(cleaned);
     const svcHit = routeService(cleaned, kb.cards, kb);
-    if (OUT_OF_SCOPE.some((w) => hasPhrase(qn, norm(w))) && !(svcHit.card && svcHit.card.id !== "general" && ((svcHit.via === "keywords" && svcHit.score > 1) || svcHit.p >= 0.6))) {
+    if (OUT_OF_SCOPE.some((w) => hasPhrase(qn, norm(w))) && !(svcHit.card && svcHit.card.id !== "general" && ((svcHit.via === "keywords" && svcHit.score > 1) || ((pt) => pt && pt.id && pt.p >= 0.6)(predictService(cleaned, kb)[0])))) {
       return finish({ ...base, route: "handoff", text: T[lang].outOfScope, handoff: null, citations: [], gap: { service: null, field: null, intent: null, out_of_scope: true } }, t0);
     }
     if (injected && qn.split(" ").filter((w) => w && !STOP.has(w)).length < 3) {

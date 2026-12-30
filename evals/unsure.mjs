@@ -13,7 +13,9 @@ for (const q of readFileSync(join(ROOT, "evals", file), "utf8").split("\n").filt
   const answered = ["card", "retrieval", "clarify"].includes(r.route);
   // A handoff only helps if it is about the right service AND says something the pages do state.
   const ok = q.kind === "refuse" ? !answered : right && (answered || (r.citations || []).length > 0);
-  const t = (tot[q.kind] ||= { n: 0, ok: 0 }); t.n++; t.ok += ok;
-  if (!ok || verbose) console.log(ok ? "ok  " : "MISS", q.id, q.kind, "want", q.service, "got", r.route, r.service, r.intent, "|", q.q, "|", r.text.slice(0, verbose ? 300 : 90).replace(/\n/g, " / "));
+  // "button": not answered outright, but the right service is one tap away.
+  const button = !ok && q.kind !== "refuse" && (r.options || []).some((o) => o.id === q.service);
+  const t = (tot[q.kind] ||= { n: 0, ok: 0, button: 0 }); t.n++; t.ok += ok; t.button += button;
+  if (!ok || verbose) console.log(ok ? "ok  " : button ? "BTN " : "MISS", q.id, q.kind, "want", q.service, "got", r.route, r.service, r.intent, "|", q.q, "|", r.text.slice(0, verbose ? 300 : 90).replace(/\n/g, " / "));
 }
 console.log(JSON.stringify(tot));
