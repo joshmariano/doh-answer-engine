@@ -1,0 +1,81 @@
+{"id": "y001", "q": "lost my birth paper in a move how do i replace it", "service": "birth_certificate", "kind": "match"}
+{"id": "y002", "q": "can my wife pick up my birth certificate for me", "service": "birth_certificate", "kind": "match"}
+{"id": "y003", "q": "school needs proof of my daughter's age", "service": "birth_certificate", "kind": "match"}
+{"id": "y004", "q": "is there a rush option for birth certificates", "service": "birth_certificate", "kind": "match"}
+{"id": "y005", "q": "sacar un acta para mi bebe recien nacido", "service": "birth_certificate", "kind": "match"}
+{"id": "y006", "q": "mom just died what paperwork do i need from you", "service": "death_certificate", "kind": "match"}
+{"id": "y007", "q": "social security wants a death record for my father", "service": "death_certificate", "kind": "match"}
+{"id": "y008", "q": "acta de mi abuelo fallecido", "service": "death_certificate", "kind": "match"}
+{"id": "y009", "q": "is there somewhere to get mmr as an adult", "service": "immunizations", "kind": "match"}
+{"id": "y010", "q": "my teenager needs hpv vaccine", "service": "immunizations", "kind": "match"}
+{"id": "y011", "q": "do you guys do covid shots", "service": "immunizations", "kind": "match"}
+{"id": "y012", "q": "cuanto sale la vacuna del tetano", "service": "immunizations", "kind": "match"}
+{"id": "y013", "q": "need shots updated before college", "service": "immunizations", "kind": "match"}
+{"id": "y014", "q": "kindergarten registration vaccine form", "service": "school_immunization_form", "kind": "match"}
+{"id": "y015", "q": "how do i get an exemption from vaccines for my son", "service": "school_immunization_form", "kind": "match"}
+{"id": "y016", "q": "school nurse says his shots aren't on record", "service": "school_immunization_form", "kind": "match"}
+{"id": "y017", "q": "form 680 where do i pick it up", "service": "school_immunization_form", "kind": "match"}
+{"id": "y018", "q": "i want everything you have on file about my visits", "service": "medical_records", "kind": "match"}
+{"id": "y019", "q": "my lawyer needs my clinic records", "service": "medical_records", "kind": "match"}
+{"id": "y020", "q": "can i get my old vaccine card info", "service": "medical_records", "kind": "match"}
+{"id": "y021", "q": "my yard is soggy over the septic tank", "service": "septic", "kind": "match"}
+{"id": "y022", "q": "who approves a new septic system", "service": "septic", "kind": "match"}
+{"id": "y023", "q": "septic guy failed my inspection now what", "service": "septic", "kind": "match"}
+{"id": "y024", "q": "water from our well tastes like metal", "service": "well_water", "kind": "match"}
+{"id": "y025", "q": "get my private well checked for bacteria", "service": "well_water", "kind": "match"}
+{"id": "y026", "q": "buying a house with a well what testing", "service": "well_water", "kind": "match"}
+{"id": "y027", "q": "our community pool is green", "service": "pools", "kind": "match"}
+{"id": "y028", "q": "who gives permits for public pools", "service": "pools", "kind": "match"}
+{"id": "y029", "q": "chlorine is too strong at the hotel pool", "service": "pools", "kind": "match"}
+{"id": "y030", "q": "got a weird rash on my privates", "service": "std_clinic", "kind": "match"}
+{"id": "y031", "q": "can a 17 year old get std tested without parents", "service": "std_clinic", "kind": "match"}
+{"id": "y032", "q": "my partner cheated i want to be tested for everything", "service": "std_clinic", "kind": "match"}
+{"id": "y033", "q": "cuanto cuesta la prueba de enfermedades sexuales", "service": "std_clinic", "kind": "match"}
+{"id": "y034", "q": "do you pull teeth for adults", "service": "dental", "kind": "match"}
+{"id": "y035", "q": "toddler first dentist visit", "service": "dental", "kind": "match"}
+{"id": "y036", "q": "mi nino tiene caries", "service": "dental", "kind": "match"}
+{"id": "y037", "q": "i think im pregnant and im 16", "service": "prenatal", "kind": "match"}
+{"id": "y038", "q": "refill my birth control", "service": "prenatal", "kind": "match"}
+{"id": "y039", "q": "low cost prenatal visits", "service": "prenatal", "kind": "match"}
+{"id": "y040", "q": "no puedo pagar el control del embarazo", "service": "prenatal", "kind": "match"}
+{"id": "y041", "q": "my skin test came up big and red for tb", "service": "tb_clinic", "kind": "match"}
+{"id": "y042", "q": "need a chest x ray for tuberculosis", "service": "tb_clinic", "kind": "match"}
+{"id": "y043", "q": "tb clearance letter for shelter", "service": "tb_clinic", "kind": "match"}
+{"id": "y044", "q": "raccoon acting weird in my yard", "service": "rabies_bites", "kind": "match"}
+{"id": "y045", "q": "dog bit the mailman at my house what do i do", "service": "rabies_bites", "kind": "match"}
+{"id": "y046", "q": "do i need rabies shots after a cat bite", "service": "rabies_bites", "kind": "match"}
+{"id": "y047", "q": "neighbor keeps chickens and it smells awful", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "y048", "q": "rats coming from the empty house next door", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "y049", "q": "trash and human waste behind the store", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "y050", "q": "where can an hiv patient see a doctor", "service": "hiv_care", "kind": "match"}
+{"id": "y051", "q": "i might have been exposed to hiv yesterday", "service": "hiv_care", "kind": "match"}
+{"id": "y052", "q": "ayuda para personas con vih", "service": "hiv_care", "kind": "match"}
+{"id": "y053", "q": "learn how to give birth class", "service": "parent_classes", "kind": "match"}
+{"id": "y054", "q": "free infant car seat program", "service": "parent_classes", "kind": "match"}
+{"id": "y055", "q": "new father program", "service": "parent_classes", "kind": "match"}
+{"id": "y056", "q": "bad oysters made my family sick", "service": "disease_reporting", "kind": "match"}
+{"id": "y057", "q": "i want to report a possible hepatitis outbreak at work", "service": "disease_reporting", "kind": "match"}
+{"id": "y058", "q": "my grandma left a bunch of insulin needles", "service": "sharps_disposal", "kind": "match"}
+{"id": "y059", "q": "do fire stations take needles", "service": "sharps_disposal", "kind": "match"}
+{"id": "y060", "q": "how do i become a legal tattoo artist", "service": "tattoo_piercing", "kind": "match"}
+{"id": "y061", "q": "tattoo parlor looks dirty who do i call", "service": "tattoo_piercing", "kind": "match"}
+{"id": "y062", "q": "does the health department inspect church dinners", "service": "food_hygiene", "kind": "match"}
+{"id": "y063", "q": "permit for a school concession stand", "service": "food_hygiene", "kind": "match"}
+{"id": "y064", "q": "is black mold dangerous who do i call", "service": "indoor_air", "kind": "match"}
+{"id": "y065", "q": "carbon monoxide questions for my rental", "service": "indoor_air", "kind": "match"}
+{"id": "y066", "q": "found a lump and can't afford a doctor", "service": "breast_cervical_screening", "kind": "match"}
+{"id": "y067", "q": "examen de los senos gratis", "service": "breast_cervical_screening", "kind": "match"}
+{"id": "y068", "q": "going on a mission trip to uganda which vaccines", "service": "travel_vaccines", "kind": "match"}
+{"id": "y069", "q": "yellow fever card", "service": "travel_vaccines", "kind": "match"}
+{"id": "y070", "q": "came with parole from haiti where do we get vaccines", "service": "refugee_health", "kind": "match"}
+{"id": "y071", "q": "asylum applicant health check", "service": "refugee_health", "kind": "match"}
+{"id": "y072", "q": "renew my drivers license", "service": null, "kind": "refuse"}
+{"id": "y073", "q": "my internet is down", "service": null, "kind": "refuse"}
+{"id": "y074", "q": "where can i buy stamps", "service": null, "kind": "refuse"}
+{"id": "y075", "q": "is the zoo open today", "service": null, "kind": "refuse"}
+{"id": "y076", "q": "fix a parking ticket", "service": null, "kind": "refuse"}
+{"id": "y077", "q": "who is the governor", "service": null, "kind": "refuse"}
+{"id": "y078", "q": "i need a plumber", "service": null, "kind": "refuse"}
+{"id": "y079", "q": "how do i start an llc", "service": null, "kind": "refuse"}
+{"id": "y080", "q": "my dog ran away", "service": null, "kind": "refuse"}
+{"id": "y081", "q": "tell me a story", "service": null, "kind": "refuse"}

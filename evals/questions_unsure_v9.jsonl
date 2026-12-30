@@ -1,0 +1,81 @@
+{"id": "x001", "q": "i need a copy of my kid's birth papers for soccer signup", "service": "birth_certificate", "kind": "match"}
+{"id": "x002", "q": "how do i get the paper that says when i was born", "service": "birth_certificate", "kind": "match"}
+{"id": "x003", "q": "passport office wants my original birth document", "service": "birth_certificate", "kind": "match"}
+{"id": "x004", "q": "newborn paperwork from the state how do i get it", "service": "birth_certificate", "kind": "match"}
+{"id": "x005", "q": "necesito el papel de nacimiento de mi hijo", "service": "birth_certificate", "kind": "match"}
+{"id": "x006", "q": "my grandmother died and i need to close her accounts", "service": "death_certificate", "kind": "match"}
+{"id": "x007", "q": "how many copies of the death paper should i order and what do they cost", "service": "death_certificate", "kind": "match"}
+{"id": "x008", "q": "insurance company wants proof my husband died", "service": "death_certificate", "kind": "match"}
+{"id": "x009", "q": "can i get a flu jab this week", "service": "immunizations", "kind": "match"}
+{"id": "x010", "q": "i need a hep b series for nursing school", "service": "immunizations", "kind": "match"}
+{"id": "x011", "q": "does my baby get his 2 month shots there", "service": "immunizations", "kind": "match"}
+{"id": "x012", "q": "donde ponen las vacunas", "service": "immunizations", "kind": "match"}
+{"id": "x013", "q": "im 65 which place gives pneumonia shots", "service": "immunizations", "kind": "match"}
+{"id": "x014", "q": "7th grade shot requirement paper", "service": "school_immunization_form", "kind": "match"}
+{"id": "x015", "q": "new to florida from ohio kids need what for school", "service": "school_immunization_form", "kind": "match"}
+{"id": "x016", "q": "daycare is asking for the blue form", "service": "school_immunization_form", "kind": "match"}
+{"id": "x017", "q": "la escuela me pide un papel de vacunas", "service": "school_immunization_form", "kind": "match"}
+{"id": "x018", "q": "send my file to another doctor", "service": "medical_records", "kind": "match"}
+{"id": "x019", "q": "i was a patient there years ago and need my paperwork", "service": "medical_records", "kind": "match"}
+{"id": "x020", "q": "how much do you charge per page for copies of my records", "service": "medical_records", "kind": "match"}
+{"id": "x021", "q": "toilets gurgling and the tank is overflowing", "service": "septic", "kind": "match"}
+{"id": "x022", "q": "do i need approval to replace my drainfield", "service": "septic", "kind": "match"}
+{"id": "x023", "q": "adding a bedroom do i need a bigger septic", "service": "septic", "kind": "match"}
+{"id": "x024", "q": "my faucet water looks rusty we're on a well", "service": "well_water", "kind": "match"}
+{"id": "x025", "q": "is my well safe to drink from", "service": "well_water", "kind": "match"}
+{"id": "x026", "q": "who drills wells legally here", "service": "well_water", "kind": "match"}
+{"id": "x027", "q": "hot tub at the gym gave me a rash who inspects it", "service": "pools", "kind": "match"}
+{"id": "x028", "q": "is the hotel pool inspected", "service": "pools", "kind": "match"}
+{"id": "x029", "q": "complain about condo swimming pool", "service": "pools", "kind": "match"}
+{"id": "x030", "q": "i have bumps down there where can i go", "service": "std_clinic", "kind": "match"}
+{"id": "x031", "q": "need to get checked after a one night stand", "service": "std_clinic", "kind": "match"}
+{"id": "x032", "q": "is the clinic confidential for std stuff", "service": "std_clinic", "kind": "match"}
+{"id": "x033", "q": "creo que tengo una infeccion sexual", "service": "std_clinic", "kind": "match"}
+{"id": "x034", "q": "kid needs teeth cleaned and we have medicaid", "service": "dental", "kind": "match"}
+{"id": "x035", "q": "is there a cheap dentist for children", "service": "dental", "kind": "match"}
+{"id": "x036", "q": "my filling fell out", "service": "dental", "kind": "match"}
+{"id": "x037", "q": "positive home pregnancy test what next", "service": "prenatal", "kind": "match"}
+{"id": "x038", "q": "i want an iud", "service": "prenatal", "kind": "match"}
+{"id": "x039", "q": "free pregnancy test", "service": "prenatal", "kind": "match"}
+{"id": "x040", "q": "quiero planificar y no tener mas hijos", "service": "prenatal", "kind": "match"}
+{"id": "x041", "q": "need a ppd read for work", "service": "tb_clinic", "kind": "match"}
+{"id": "x042", "q": "i was around someone with tb", "service": "tb_clinic", "kind": "match"}
+{"id": "x043", "q": "prueba de tuberculosis para trabajo", "service": "tb_clinic", "kind": "match"}
+{"id": "x044", "q": "neighbor's dog attacked me", "service": "rabies_bites", "kind": "match"}
+{"id": "x045", "q": "bat was in the baby's room", "service": "rabies_bites", "kind": "match"}
+{"id": "x046", "q": "cat scratched me and it's a stray", "service": "rabies_bites", "kind": "match"}
+{"id": "x047", "q": "mosquitoes breeding in an abandoned pool", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "x048", "q": "raw sewage smell outside my apartment", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "x049", "q": "restaurant dumpster overflowing behind my house", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "x050", "q": "how do i get on prep", "service": "hiv_care", "kind": "match"}
+{"id": "x051", "q": "i have hiv and just moved here", "service": "hiv_care", "kind": "match"}
+{"id": "x052", "q": "help paying for my hiv medication", "service": "hiv_care", "kind": "match"}
+{"id": "x053", "q": "lamaze near me", "service": "parent_classes", "kind": "match"}
+{"id": "x054", "q": "my wife is due in june any classes for dads", "service": "parent_classes", "kind": "match"}
+{"id": "x055", "q": "need a car seat but can't afford one", "service": "parent_classes", "kind": "match"}
+{"id": "x056", "q": "i think the sushi made me sick", "service": "disease_reporting", "kind": "match"}
+{"id": "x057", "q": "several kids at daycare have diarrhea who do i report to", "service": "disease_reporting", "kind": "match"}
+{"id": "x058", "q": "where to drop off used syringes", "service": "sharps_disposal", "kind": "match"}
+{"id": "x059", "q": "is it ok to throw diabetic needles in the trash", "service": "sharps_disposal", "kind": "match"}
+{"id": "x060", "q": "is my tattoo artist licensed", "service": "tattoo_piercing", "kind": "match"}
+{"id": "x061", "q": "requirements to open a piercing studio", "service": "tattoo_piercing", "kind": "match"}
+{"id": "x062", "q": "who inspects bars", "service": "food_hygiene", "kind": "match"}
+{"id": "x063", "q": "school lunchroom has bugs", "service": "food_hygiene", "kind": "match"}
+{"id": "x064", "q": "landlord ignores mold and i cough all day", "service": "indoor_air", "kind": "match"}
+{"id": "x065", "q": "test my home for radon", "service": "indoor_air", "kind": "match"}
+{"id": "x066", "q": "im 45 no insurance need a breast check", "service": "breast_cervical_screening", "kind": "match"}
+{"id": "x067", "q": "where can i get a pap smear free", "service": "breast_cervical_screening", "kind": "match"}
+{"id": "x068", "q": "need typhoid shot for india", "service": "travel_vaccines", "kind": "match"}
+{"id": "x069", "q": "vacunas para viajar a colombia", "service": "travel_vaccines", "kind": "match"}
+{"id": "x070", "q": "i have asylum papers and need a medical exam", "service": "refugee_health", "kind": "match"}
+{"id": "x071", "q": "new arrival health screening for refugees", "service": "refugee_health", "kind": "match"}
+{"id": "x072", "q": "where do i register to vote", "service": null, "kind": "refuse"}
+{"id": "x073", "q": "my tv is broken", "service": null, "kind": "refuse"}
+{"id": "x074", "q": "how much is a dog license", "service": null, "kind": "refuse"}
+{"id": "x075", "q": "best pizza near me", "service": null, "kind": "refuse"}
+{"id": "x076", "q": "i lost my phone", "service": null, "kind": "refuse"}
+{"id": "x077", "q": "help me with my homework", "service": null, "kind": "refuse"}
+{"id": "x078", "q": "where is the airport", "service": null, "kind": "refuse"}
+{"id": "x079", "q": "can i adopt a cat here", "service": null, "kind": "refuse"}
+{"id": "x080", "q": "is it going to rain", "service": null, "kind": "refuse"}
+{"id": "x081", "q": "my boss didn't pay me", "service": null, "kind": "refuse"}
