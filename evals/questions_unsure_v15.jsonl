@@ -1,0 +1,92 @@
+{"id": "u15_001", "q": "my twins were born in July and I still have no certificates", "service": "birth_certificate", "kind": "match"}
+{"id": "u15_002", "q": "the school lost my original birth certificate", "service": "birth_certificate", "kind": "match"}
+{"id": "u15_003", "q": "can I order my birth certificate if I live in Texas now", "service": "birth_certificate", "kind": "match"}
+{"id": "u15_004", "q": "acta de nacimiento para sacar la real id", "service": "birth_certificate", "kind": "match"}
+{"id": "u15_005", "q": "my dad's name isn't on my birth certificate", "service": "birth_certificate", "kind": "match"}
+{"id": "u15_006", "q": "we need to prove my sister died so we can sell her car", "service": "death_certificate", "kind": "match"}
+{"id": "u15_007", "q": "how many death certificates should I order", "service": "death_certificate", "kind": "match"}
+{"id": "u15_008", "q": "the VA is asking for my dad's death paperwork", "service": "death_certificate", "kind": "match"}
+{"id": "u15_009", "q": "mi abuela fallecio ayer, que papel necesito", "service": "death_certificate", "kind": "match"}
+{"id": "u15_010", "q": "my son is behind on his shots", "service": "immunizations", "kind": "match"}
+{"id": "u15_011", "q": "is there anywhere to get a hepatitis A vaccine", "service": "immunizations", "kind": "match"}
+{"id": "u15_012", "q": "I'm starting as a nurse and need my MMR", "service": "immunizations", "kind": "match"}
+{"id": "u15_013", "q": "where can my grandmother get a shingles shot", "service": "immunizations", "kind": "match"}
+{"id": "u15_014", "q": "vacunas para un bebe de seis meses", "service": "immunizations", "kind": "match"}
+{"id": "u15_015", "q": "registration for kindergarten says I need form 680", "service": "school_immunization_form", "kind": "match"}
+{"id": "u15_016", "q": "my son is starting sixth grade and they want proof of shots", "service": "school_immunization_form", "kind": "match"}
+{"id": "u15_017", "q": "how do I file a religious exemption", "service": "school_immunization_form", "kind": "match"}
+{"id": "u15_018", "q": "la guarderia no acepta a mi hijo sin el papel de vacunas", "service": "school_immunization_form", "kind": "match"}
+{"id": "u15_019", "q": "I need a copy of everything from when I was a patient", "service": "medical_records", "kind": "match"}
+{"id": "u15_020", "q": "how do I send my records to my new doctor", "service": "medical_records", "kind": "match"}
+{"id": "u15_021", "q": "can I get my old test results on paper", "service": "medical_records", "kind": "match"}
+{"id": "u15_022", "q": "my drains are slow and I have a septic tank", "service": "septic", "kind": "match"}
+{"id": "u15_023", "q": "how much is a permit to replace a septic tank", "service": "septic", "kind": "match"}
+{"id": "u15_024", "q": "buying a home that isn't on city sewer", "service": "septic", "kind": "match"}
+{"id": "u15_025", "q": "my well water tastes like metal", "service": "well_water", "kind": "match"}
+{"id": "u15_026", "q": "where do I take a water sample from my well", "service": "well_water", "kind": "match"}
+{"id": "u15_027", "q": "is it safe to give well water to my baby", "service": "well_water", "kind": "match"}
+{"id": "u15_028", "q": "the hotel pool made my kids itch", "service": "pools", "kind": "match"}
+{"id": "u15_029", "q": "who inspects the pool at my apartment complex", "service": "pools", "kind": "match"}
+{"id": "u15_030", "q": "permiso para la piscina de un hotel", "service": "pools", "kind": "match"}
+{"id": "u15_031", "q": "my ex told me they have chlamydia", "service": "std_clinic", "kind": "match"}
+{"id": "u15_032", "q": "I want an HIV test but don't want anyone to know", "service": "std_clinic", "kind": "match"}
+{"id": "u15_033", "q": "I have a weird bump on my penis", "service": "std_clinic", "kind": "match"}
+{"id": "u15_034", "q": "donde me hago un examen de gonorrea", "service": "std_clinic", "kind": "match"}
+{"id": "u15_035", "q": "my kid has never been to a dentist", "service": "dental", "kind": "match"}
+{"id": "u15_036", "q": "my wisdom tooth is killing me", "service": "dental", "kind": "match"}
+{"id": "u15_037", "q": "necesito un dentista que no sea caro", "service": "dental", "kind": "match"}
+{"id": "u15_038", "q": "my gums are bleeding", "service": "dental", "kind": "match"}
+{"id": "u15_039", "q": "I think I'm pregnant", "service": "prenatal", "kind": "match"}
+{"id": "u15_040", "q": "where can I get the depo shot", "service": "prenatal", "kind": "match"}
+{"id": "u15_041", "q": "I'm five months pregnant and haven't seen a doctor", "service": "prenatal", "kind": "match"}
+{"id": "u15_042", "q": "my IUD needs to come out", "service": "prenatal", "kind": "match"}
+{"id": "u15_043", "q": "I need a TB test for a teaching job", "service": "tb_clinic", "kind": "match"}
+{"id": "u15_044", "q": "my skin test came up red and swollen", "service": "tb_clinic", "kind": "match"}
+{"id": "u15_045", "q": "someone at my shelter has TB", "service": "tb_clinic", "kind": "match"}
+{"id": "u15_046", "q": "a stray dog bit me", "service": "rabies_bites", "kind": "match"}
+{"id": "u15_047", "q": "my cat fought with a raccoon", "service": "rabies_bites", "kind": "match"}
+{"id": "u15_048", "q": "I woke up and there was a bat in the room", "service": "rabies_bites", "kind": "match"}
+{"id": "u15_049", "q": "my neighbor's garbage is attracting rats", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "u15_050", "q": "there's a broken sewer pipe spilling behind my building", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "u15_051", "q": "the abandoned lot is full of old tires and mosquitos", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "u15_052", "q": "mi vecino tiene basura por todas partes", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "u15_053", "q": "I lost my insurance and need my HIV medicine", "service": "hiv_care", "kind": "match"}
+{"id": "u15_054", "q": "how do I start PrEP", "service": "hiv_care", "kind": "match"}
+{"id": "u15_055", "q": "my friend with HIV needs help with rent", "service": "hiv_care", "kind": "match"}
+{"id": "u15_056", "q": "I'm having my first baby and want to take a class", "service": "parent_classes", "kind": "match"}
+{"id": "u15_057", "q": "can someone check that my car seat is installed right", "service": "parent_classes", "kind": "match"}
+{"id": "u15_058", "q": "classes for new fathers", "service": "parent_classes", "kind": "match"}
+{"id": "u15_059", "q": "I got really sick after eating oysters", "service": "disease_reporting", "kind": "match"}
+{"id": "u15_060", "q": "half my daughter's daycare is throwing up", "service": "disease_reporting", "kind": "match"}
+{"id": "u15_061", "q": "I want to report a case of hepatitis A", "service": "disease_reporting", "kind": "match"}
+{"id": "u15_062", "q": "where can I throw away my insulin needles", "service": "sharps_disposal", "kind": "match"}
+{"id": "u15_063", "q": "I have a box of used syringes at home", "service": "sharps_disposal", "kind": "match"}
+{"id": "u15_064", "q": "I want to open a tattoo shop", "service": "tattoo_piercing", "kind": "match"}
+{"id": "u15_065", "q": "the place that did my piercing seemed dirty", "service": "tattoo_piercing", "kind": "match"}
+{"id": "u15_066", "q": "can my 15 year old get a tattoo", "service": "tattoo_piercing", "kind": "match"}
+{"id": "u15_067", "q": "my son's school kitchen has roaches", "service": "food_hygiene", "kind": "match"}
+{"id": "u15_068", "q": "who inspects nursing home kitchens", "service": "food_hygiene", "kind": "match"}
+{"id": "u15_069", "q": "my apartment smells like mold and I keep coughing", "service": "indoor_air", "kind": "match"}
+{"id": "u15_070", "q": "how do I check my house for radon", "service": "indoor_air", "kind": "match"}
+{"id": "u15_071", "q": "I haven't had a Pap smear in ten years and have no insurance", "service": "breast_cervical_screening", "kind": "match"}
+{"id": "u15_072", "q": "mamografia gratis para mi mama", "service": "breast_cervical_screening", "kind": "match"}
+{"id": "u15_073", "q": "we're flying to Peru this summer, what vaccines do we need", "service": "travel_vaccines", "kind": "match"}
+{"id": "u15_074", "q": "do I need malaria pills for Nigeria", "service": "travel_vaccines", "kind": "match"}
+{"id": "u15_075", "q": "necesito vacunas para ir a la India", "service": "travel_vaccines", "kind": "match"}
+{"id": "u15_076", "q": "I was granted asylum last month and need a medical check", "service": "refugee_health", "kind": "match"}
+{"id": "u15_077", "q": "a family from Afghanistan I'm helping needs health exams", "service": "refugee_health", "kind": "match"}
+{"id": "u15_078", "q": "my trash wasn't picked up", "service": null, "kind": "refuse"}
+{"id": "u15_079", "q": "how do I renew my driver's license", "service": null, "kind": "refuse"}
+{"id": "u15_080", "q": "what time does Publix close", "service": null, "kind": "refuse"}
+{"id": "u15_081", "q": "I need a plumber", "service": null, "kind": "refuse"}
+{"id": "u15_082", "q": "my wifi is slow", "service": null, "kind": "refuse"}
+{"id": "u15_083", "q": "where can I pay a speeding ticket", "service": null, "kind": "refuse"}
+{"id": "u15_084", "q": "help me find an apartment", "service": null, "kind": "refuse"}
+{"id": "u15_085", "q": "is the beach open", "service": null, "kind": "refuse"}
+{"id": "u15_086", "q": "how do I file my taxes", "service": null, "kind": "refuse"}
+{"id": "u15_087", "q": "my neighbor's dog barks all night", "service": null, "kind": "refuse"}
+{"id": "u15_088", "q": "who won the game last night", "service": null, "kind": "refuse"}
+{"id": "u15_089", "q": "how do I get a fishing license", "service": null, "kind": "refuse"}
+{"id": "u15_090", "q": "donde puedo comprar una bicicleta", "service": null, "kind": "refuse"}
+{"id": "u15_091", "q": "I need help with my math homework", "service": null, "kind": "refuse"}
+{"id": "u15_092", "q": "what's the capital of Spain", "service": null, "kind": "refuse"}
