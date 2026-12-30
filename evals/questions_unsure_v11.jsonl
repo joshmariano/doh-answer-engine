@@ -1,0 +1,79 @@
+{"id": "z001", "q": "how can i obtain documentation of my birth", "service": "birth_certificate", "kind": "match"}
+{"id": "z002", "q": "my twins were born last month when can i get their certificates", "service": "birth_certificate", "kind": "match"}
+{"id": "z003", "q": "real id office rejected my hospital birth paper", "service": "birth_certificate", "kind": "match"}
+{"id": "z004", "q": "mi hija necesita su certificado de nacimiento para el pasaporte", "service": "birth_certificate", "kind": "match"}
+{"id": "z005", "q": "my uncle passed and the cemetery needs a document", "service": "death_certificate", "kind": "match"}
+{"id": "z006", "q": "bank won't release money without a death doc", "service": "death_certificate", "kind": "match"}
+{"id": "z007", "q": "necesito comprobante de que mi esposo fallecio", "service": "death_certificate", "kind": "match"}
+{"id": "z008", "q": "who can give my husband a whooping cough booster", "service": "immunizations", "kind": "match"}
+{"id": "z009", "q": "my infant is behind on vaccinations", "service": "immunizations", "kind": "match"}
+{"id": "z010", "q": "i want to protect myself from the flu", "service": "immunizations", "kind": "match"}
+{"id": "z011", "q": "vacuna para la neumonia", "service": "immunizations", "kind": "match"}
+{"id": "z012", "q": "enrolling my son in pre k what medical papers", "service": "school_immunization_form", "kind": "match"}
+{"id": "z013", "q": "transferring schools from georgia need immunization cert", "service": "school_immunization_form", "kind": "match"}
+{"id": "z014", "q": "we object to vaccines how do we get the waiver", "service": "school_immunization_form", "kind": "match"}
+{"id": "z015", "q": "get a printout of my past visits", "service": "medical_records", "kind": "match"}
+{"id": "z016", "q": "new doctor wants my history from your clinic", "service": "medical_records", "kind": "match"}
+{"id": "z017", "q": "how do i authorize someone to pick up my medical file", "service": "medical_records", "kind": "match"}
+{"id": "z018", "q": "sewage backing up from the tank into my shower", "service": "septic", "kind": "match"}
+{"id": "z019", "q": "selling my home does the septic need inspecting", "service": "septic", "kind": "match"}
+{"id": "z020", "q": "how do i schedule the final septic inspection", "service": "septic", "kind": "match"}
+{"id": "z021", "q": "is there arsenic or bacteria in my well", "service": "well_water", "kind": "match"}
+{"id": "z022", "q": "want to put in a well for my sprinklers", "service": "well_water", "kind": "match"}
+{"id": "z023", "q": "our well was flooded in the hurricane", "service": "well_water", "kind": "match"}
+{"id": "z024", "q": "apartment jacuzzi is disgusting", "service": "pools", "kind": "match"}
+{"id": "z025", "q": "does my airbnb pool need a permit", "service": "pools", "kind": "match"}
+{"id": "z026", "q": "kids got eye infections from the public pool", "service": "pools", "kind": "match"}
+{"id": "z027", "q": "where do i go for a syphilis shot treatment", "service": "std_clinic", "kind": "match"}
+{"id": "z028", "q": "painful urination after new partner", "service": "std_clinic", "kind": "match"}
+{"id": "z029", "q": "can men get tested for free", "service": "std_clinic", "kind": "match"}
+{"id": "z030", "q": "tuve sexo sin condon y tengo miedo", "service": "std_clinic", "kind": "match"}
+{"id": "z031", "q": "my daughter knocked out a baby tooth", "service": "dental", "kind": "match"}
+{"id": "z032", "q": "do you do braces", "service": "dental", "kind": "match"}
+{"id": "z033", "q": "need an emergency extraction and only have medicaid", "service": "dental", "kind": "match"}
+{"id": "z034", "q": "i want to stop getting pregnant", "service": "prenatal", "kind": "match"}
+{"id": "z035", "q": "first ultrasound no money", "service": "prenatal", "kind": "match"}
+{"id": "z036", "q": "where can teens get contraceptives", "service": "prenatal", "kind": "match"}
+{"id": "z037", "q": "estoy esperando un bebe que hago", "service": "prenatal", "kind": "match"}
+{"id": "z038", "q": "employer requires tuberculosis screening", "service": "tb_clinic", "kind": "match"}
+{"id": "z039", "q": "been spitting up phlegm for a month think it's tb", "service": "tb_clinic", "kind": "match"}
+{"id": "z040", "q": "my dad was diagnosed with tb do we all need testing", "service": "tb_clinic", "kind": "match"}
+{"id": "z041", "q": "a stray puppy nipped my hand", "service": "rabies_bites", "kind": "match"}
+{"id": "z042", "q": "fox came up to my kids and wasn't scared", "service": "rabies_bites", "kind": "match"}
+{"id": "z043", "q": "mi perro mordio al vecino", "service": "rabies_bites", "kind": "match"}
+{"id": "z044", "q": "the vacant lot is a dumping ground and stinks", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "z045", "q": "apartment complex has sewage in the courtyard", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "z046", "q": "tenant next door has maggots and garbage everywhere", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "z047", "q": "my test was reactive for hiv", "service": "hiv_care", "kind": "match"}
+{"id": "z048", "q": "can't pay for my antiretrovirals", "service": "hiv_care", "kind": "match"}
+{"id": "z049", "q": "medication that keeps you from catching hiv", "service": "hiv_care", "kind": "match"}
+{"id": "z050", "q": "we're first time parents want to learn", "service": "parent_classes", "kind": "match"}
+{"id": "z051", "q": "where can i learn infant cpr", "service": "parent_classes", "kind": "match"}
+{"id": "z052", "q": "someone to check my baby's car seat", "service": "parent_classes", "kind": "match"}
+{"id": "z053", "q": "wedding food got 20 guests sick", "service": "disease_reporting", "kind": "match"}
+{"id": "z054", "q": "is there an outbreak of measles going around", "service": "disease_reporting", "kind": "match"}
+{"id": "z055", "q": "how do i notify you about a case of hepatitis a", "service": "disease_reporting", "kind": "match"}
+{"id": "z056", "q": "my cat takes insulin where do the needles go", "service": "sharps_disposal", "kind": "match"}
+{"id": "z057", "q": "sharps bin pickup", "service": "sharps_disposal", "kind": "match"}
+{"id": "z058", "q": "can my 16 year old get a tattoo", "service": "tattoo_piercing", "kind": "match"}
+{"id": "z059", "q": "health permit for my microblading business", "service": "tattoo_piercing", "kind": "match"}
+{"id": "z060", "q": "saw a rat in the elementary school kitchen", "service": "food_hygiene", "kind": "match"}
+{"id": "z061", "q": "nursing home food is nasty who checks it", "service": "food_hygiene", "kind": "match"}
+{"id": "z062", "q": "mushrooms growing in my wall after the flood", "service": "indoor_air", "kind": "match"}
+{"id": "z063", "q": "is my house safe from radon gas", "service": "indoor_air", "kind": "match"}
+{"id": "z064", "q": "my mom is 52 uninsured and overdue for her mammogram", "service": "breast_cervical_screening", "kind": "match"}
+{"id": "z065", "q": "cervical cancer test no money", "service": "breast_cervical_screening", "kind": "match"}
+{"id": "z066", "q": "we're visiting family in the philippines any shots", "service": "travel_vaccines", "kind": "match"}
+{"id": "z067", "q": "necesito vacunas para ir a peru", "service": "travel_vaccines", "kind": "match"}
+{"id": "z068", "q": "our family has humanitarian parole and needs a health check", "service": "refugee_health", "kind": "match"}
+{"id": "z069", "q": "ukrainian refugee vaccinations", "service": "refugee_health", "kind": "match"}
+{"id": "z070", "q": "my flight was cancelled", "service": null, "kind": "refuse"}
+{"id": "z071", "q": "where's the nearest starbucks", "service": null, "kind": "refuse"}
+{"id": "z072", "q": "how do i cancel my gym membership", "service": null, "kind": "refuse"}
+{"id": "z073", "q": "i got a flat tire", "service": null, "kind": "refuse"}
+{"id": "z074", "q": "can you book me a hotel", "service": null, "kind": "refuse"}
+{"id": "z075", "q": "who do i call about a broken streetlight", "service": null, "kind": "refuse"}
+{"id": "z076", "q": "is walmart open late", "service": null, "kind": "refuse"}
+{"id": "z077", "q": "my kid is failing math", "service": null, "kind": "refuse"}
+{"id": "z078", "q": "how do i get my deposit back from my landlord", "service": null, "kind": "refuse"}
+{"id": "z079", "q": "recommend a movie", "service": null, "kind": "refuse"}
