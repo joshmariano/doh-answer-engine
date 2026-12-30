@@ -338,7 +338,7 @@ export function guard(question) {
     .replace(/\binfected\b(?=.*\b(licen[sc]ed?|inspect\w*|report|complain\w*)\b)(?<=\b(tattoo|piercing)\b.*)/g, " ")
     .replace(/\b(ca ?n'?t|cannot|can not|could ?n'?t|never) find my (?=.{0,20}\b(certificate|form|papers|card)\b)/g, "lost ")
     .replace(/\bformula\b(?=.*\b(well|water)\b)|(?<=\b(well|water)\b.*)\bformula\b/g, " ")
-    .replace(/\bis it (ok|okay|safe) to (throw|toss|dispose|put)\b/g, " ").replace(/\brash\b(?=.*\b(inspect|private|privates|genital|genitals|down there))/, " ").replace(/\byellow fever\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\btakes? insulin\b(?=.*\bneedles?\b)|\bcheck my (baby'?s?|kid'?s?|child'?s?|son'?s?|daughter'?s?)? ?(car seat|booster)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
+    .replace(/\bis it (ok|okay|safe) to (throw|toss|dispose|put)\b/g, " ").replace(/\brash\b(?=.*\b(inspect|private|privates|genital|genitals|down there))/, " ").replace(/\byellow fever\b|\bfiebre amarilla\b|\bcopias? de (mi|mis) (expedientes?|registros?)\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\btakes? insulin\b(?=.*\bneedles?\b)|\bcheck my (baby'?s?|kid'?s?|child'?s?|son'?s?|daughter'?s?)? ?(car seat|booster)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
   const ph = (list) => list.some((w) => hasPhrase(q, norm(w)));
   const re = (k) => GUARD_RE[k].some((r) => r.test(q));
   if (ph(GUARD.crisis) || re("crisis")) return "crisis";
@@ -508,7 +508,7 @@ export function predictService(question, kb) {
   return m.classes.map((id, k) => ({ id: id === "none" ? null : id, p: e[k] / sum })).sort((a, b) => b.p - a.p);
 }
 // p needed to answer outright, to overrule one thin keyword, to dismiss as not ours, and to be offered as a button.
-const ML = { answer: 0.5, overrule: 0.6, dismiss: 0.65, button: 0.03, agree: 0.15 };
+export const ML = { thin: 0.3, answer: 0.4, also: 0.15, sure: 0.6, overrule: 0.6, dismiss: 0.65, button: 0.03, agree: 0.15 };
 
 export function routeService(question, cards, kb = null) {
   const kw = routeByKeywords(question, cards, kb);
@@ -522,6 +522,8 @@ export function routeService(question, cards, kb = null) {
     return a.id && kw.card && kw.card.id === a.id && a.p >= ML.agree ? kw : { card: null, score: 0, via: null };
   }
   if (kw.card.id === "general") return a.id && a.p >= ML.overrule ? picked() : kw;
+  // A single passing word ("record", "shot") only wins when nothing else fits better.
+  if (kw.score <= 1 && a.id && a.id !== kw.card.id && a.p >= ML.thin && a.p >= 2 * (ps.find((x) => x.id === kw.card.id) || { p: 0 }).p) return picked();
   // One thin keyword ("fill", "near me") loses when the whole question clearly points elsewhere.
   if (kw.score <= 4 && a.id !== kw.card.id && a.p >= (a.id ? ML.overrule : kw.card.id === "locations" ? 0.5 : 0.8) && (ps.find((x) => x.id === kw.card.id) || { p: 0 }).p <= 0.2) return picked();
   return kw;
@@ -709,6 +711,12 @@ function gapAnswer(card, field, lang) {
   return { text: `${T[lang].gapWith(field, name)}\n${lines.join("\n")}\n\n${T[lang].gapTail}`, citations: extra.map((f) => cite(card.fields[f])), last_verified: card.last_verified };
 }
 
+function runnersUp(id, question, kb, lang) {
+  const ps = predictService(question, kb);
+  if (!ps.length || (ps.find((x) => x.id === id) || { p: 0 }).p >= ML.sure) return [];
+  return ps.filter((x) => x.id && x.id !== id && x.p >= ML.also).slice(0, 2).map((x) => kb.cards.find((c) => c.id === x.id)).map((c) => ({ id: c.id, name: (lang === "es" && c.name_es) || c.name }));
+}
+
 // Closest services when nothing matched outright, offered as buttons rather than answered as fact.
 function nearServices(question, kb, lang) {
   const ps = predictService(question, kb);
@@ -806,7 +814,7 @@ export function answer(question, kb, options = {}) {
 
   // [6] router
   let { intent, intents, ranked: rankedIntents = [] } = routeIntent(cleaned, kb);
-  let { card, via, p } = routeService(cleaned, kb.cards, kb);
+  let { card, via, p, score } = routeService(cleaned, kb.cards, kb);
   // options.service: the resident tapped a service by name (a clarify choice or a menu item), so there is nothing to guess.
   const picked = options.service ? kb.cards.find((c) => c.id === options.service) : null;
   if (picked) { card = picked; via = "picked"; if (options.overview) { intent = "overview"; intents = ["overview"]; rankedIntents = []; } }
@@ -831,6 +839,8 @@ export function answer(question, kb, options = {}) {
   base.service = card ? card.id : null;
   base.intent = intent;
   base.router = via;
+  // When the choice of service was not clear-cut, the runner-up is offered under the answer.
+  if (card && (via === "model" || (via === "keywords" && score <= 2)) && card.id !== "general") base._also = runnersUp(card.id, cleaned, kb, lang);
 
   // Language help asked with no service named: be straight about what the pages do and don't say.
   if (mode === "cards" && intent === "languages" && (!card || card.id === "general" || creole)) {
@@ -966,7 +976,8 @@ function finish(r, t0) {
   r.context = { service: (r.service && r.service !== "general" ? r.service : null) || (r._ctx && r._ctx.service) || null };
   // lead: a short human line shown above the answer (Creole notice, condolence). Kept out of text so the answer stays structured.
   r.lead = [r._creole && !r.route.startsWith("guard:") ? T.en.creole : null, r.lead || null].filter(Boolean).join(" ") || null;
-  delete r._ctx; delete r._creole;
+  if (r.route === "card" && r._also && r._also.length) r.also = r._also;
+  delete r._ctx; delete r._creole; delete r._also;
   return r;
 }
 const normSyn = (text) => { let q = norm(text); for (const [re, rep] of SYNONYMS) q = q.replace(re, rep); return q.replace(/\s+/g, " ").trim(); };

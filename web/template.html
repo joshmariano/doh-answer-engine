@@ -273,7 +273,7 @@ const I18N = {
         notice: "Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Built only from public pages crawled on {date}. Don't enter personal information. In an emergency call 911.",
         call: "Call", directions: "Directions", page: "Official page", sources: "Sources", verified: "verified", helpful: "Helpful", wrong: "Wrong", wrongsrc: "Wrong source",
         was: "Was this right?", thanks: "Thanks. Saved only in this browser.", bring: "Bring", willow: "Chat with Willow (WhatsApp)", r_card: "From the service card", r_retrieval: "From the pages",
-        r_handoff: "Best to call", r_guard: "Safety", r_clarify: "Quick question",
+        r_handoff: "Best to call", r_guard: "Safety", r_clarify: "Quick question", also: "Not what you meant? Maybe:",
         skip: "Skip to the question box", hint: "Ask in your own words, in English or Spanish. Don't type names, birth dates or other personal details.", topics: "Browse topics", reset: "Start over", more: "Also ask:", text: "Text",
         dv: "Florida Domestic Violence Hotline", dv_nat: "National Domestic Violence Hotline", traffick: "Human Trafficking Hotline", abuse: "Report abuse", you_asked: "You asked:",
         oops: "Something went wrong on this page. Please call the main line:" },
@@ -285,7 +285,7 @@ const I18N = {
         notice: "Prototipo estudiantil no oficial, sin afiliación ni respaldo del Departamento de Salud de Florida. Creado solo con páginas públicas revisadas el {date}. No escriba información personal. En una emergencia llame al 911.",
         call: "Llamar", directions: "Cómo llegar", page: "Página oficial", sources: "Fuentes", verified: "verificado", helpful: "Útil", wrong: "Incorrecto", wrongsrc: "Fuente incorrecta",
         was: "¿Fue correcto?", thanks: "Gracias. Se guardó solo en este navegador.", bring: "Traiga", willow: "Hablar con Willow (WhatsApp)", r_card: "De la ficha del servicio", r_retrieval: "De las páginas",
-        r_handoff: "Mejor llamar", r_guard: "Seguridad", r_clarify: "Una pregunta",
+        r_handoff: "Mejor llamar", r_guard: "Seguridad", r_clarify: "Una pregunta", also: "¿No es lo que buscaba? Quizás:",
         skip: "Ir al cuadro de pregunta", hint: "Pregunte con sus propias palabras, en español o inglés. No escriba nombres, fechas de nacimiento ni otros datos personales.", topics: "Ver temas", reset: "Empezar de nuevo", more: "También pregunte:", text: "Enviar texto al",
         dv: "Línea de Violencia Doméstica de Florida", dv_nat: "Línea Nacional de Violencia Doméstica", traffick: "Línea contra la Trata de Personas", abuse: "Reportar abuso", you_asked: "Usted preguntó:",
         oops: "Algo falló en esta página. Por favor llame a la línea principal:" },
@@ -478,6 +478,7 @@ function ask(q, opts = {}) {
     if (body.length) h += `<div class="body">${rich(body.join("\n"))}</div>`;
     h += p.notes.map((n) => `<div class="note">${tel(esc(n))}</div>`).join("");
     if (confirm.length) h += `<p class="confirm">${esc(confirm[0])}</p>`;
+    if (r.also) h += `<p class="confirm">${esc(L.also)}</p><div class="choices">${r.also.map((o) => `<button type="button" class="choice" data-service="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</div>`;
   } else {
     h += `<div class="body">${rich(r.text)}</div>`;
     if (r.options) h += `<div class="choices">${r.options.map((o) => `<button type="button" class="choice" data-service="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</div>`;
