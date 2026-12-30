@@ -1,0 +1,79 @@
+{"id": "t001", "q": "my mother needs her birth record for retirement", "service": "birth_certificate", "kind": "match"}
+{"id": "t002", "q": "what does it cost to get a second copy of a birth certificate", "service": "birth_certificate", "kind": "match"}
+{"id": "t003", "q": "adopted and looking for my birth record", "service": "birth_certificate", "kind": "match"}
+{"id": "t004", "q": "mi primo quiere su partida para inmigracion", "service": "birth_certificate", "kind": "match"}
+{"id": "t005", "q": "need something official saying my sister is deceased", "service": "death_certificate", "kind": "match"}
+{"id": "t006", "q": "the mortgage company asked for a death certificate", "service": "death_certificate", "kind": "match"}
+{"id": "t007", "q": "can a friend order a death certificate", "service": "death_certificate", "kind": "match"}
+{"id": "t008", "q": "rsv shot for my newborn", "service": "immunizations", "kind": "match"}
+{"id": "t009", "q": "is there a clinic that gives polio vaccine", "service": "immunizations", "kind": "match"}
+{"id": "t010", "q": "my work wants proof i got hepatitis b shots, where do i get them", "service": "immunizations", "kind": "match"}
+{"id": "t011", "q": "quiero ponerme la vacuna de la influenza", "service": "immunizations", "kind": "match"}
+{"id": "t012", "q": "what shots does my daughter need for first grade", "service": "school_immunization_form", "kind": "match"}
+{"id": "t013", "q": "homeschooler starting public school health forms", "service": "school_immunization_form", "kind": "match"}
+{"id": "t014", "q": "the principal says my son has missing vaccines", "service": "school_immunization_form", "kind": "match"}
+{"id": "t015", "q": "i need my clinic paperwork for social security disability", "service": "medical_records", "kind": "match"}
+{"id": "t016", "q": "mail me my old test results from years ago", "service": "medical_records", "kind": "match"}
+{"id": "t017", "q": "quiero una copia de mi historial", "service": "medical_records", "kind": "match"}
+{"id": "t018", "q": "how old can a septic tank be", "service": "septic", "kind": "match"}
+{"id": "t019", "q": "my toilet won't flush and we have a septic", "service": "septic", "kind": "match"}
+{"id": "t020", "q": "installing a pool near my septic tank", "service": "septic", "kind": "match"}
+{"id": "t021", "q": "water smells like sulfur from the well", "service": "well_water", "kind": "match"}
+{"id": "t022", "q": "how deep does a well have to be", "service": "well_water", "kind": "match"}
+{"id": "t023", "q": "drinking water test for a new baby formula we have a well", "service": "well_water", "kind": "match"}
+{"id": "t024", "q": "who do i report a broken pool fence at my complex to", "service": "pools", "kind": "match"}
+{"id": "t025", "q": "is the water park clean", "service": "pools", "kind": "match"}
+{"id": "t026", "q": "hotel hot tub made me itchy", "service": "pools", "kind": "match"}
+{"id": "t027", "q": "yellow discharge what clinic", "service": "std_clinic", "kind": "match"}
+{"id": "t028", "q": "i need treatment for syphilis", "service": "std_clinic", "kind": "match"}
+{"id": "t029", "q": "where to get tested before a new relationship", "service": "std_clinic", "kind": "match"}
+{"id": "t030", "q": "quiero hacerme la prueba de sida", "service": "std_clinic", "kind": "match"}
+{"id": "t031", "q": "my gums are bleeding any low cost dentist", "service": "dental", "kind": "match"}
+{"id": "t032", "q": "does medicaid cover kids fillings", "service": "dental", "kind": "match"}
+{"id": "t033", "q": "se me rompio un diente", "service": "dental", "kind": "match"}
+{"id": "t034", "q": "i took a test and it's two lines", "service": "prenatal", "kind": "match"}
+{"id": "t035", "q": "need my depo shot", "service": "prenatal", "kind": "match"}
+{"id": "t036", "q": "where do pregnant women without papers go", "service": "prenatal", "kind": "match"}
+{"id": "t037", "q": "pastillas para no salir embarazada", "service": "prenatal", "kind": "match"}
+{"id": "t038", "q": "volunteer job wants a tb screening", "service": "tb_clinic", "kind": "match"}
+{"id": "t039", "q": "coughing up stuff and losing weight for weeks", "service": "tb_clinic", "kind": "match"}
+{"id": "t040", "q": "coworker has tuberculosis", "service": "tb_clinic", "kind": "match"}
+{"id": "t041", "q": "my toddler got nipped by a dog at daycare", "service": "rabies_bites", "kind": "match"}
+{"id": "t042", "q": "there's a dead raccoon and my dog licked it", "service": "rabies_bites", "kind": "match"}
+{"id": "t043", "q": "un murcielago entro a la casa", "service": "rabies_bites", "kind": "match"}
+{"id": "t044", "q": "next door has a pile of old tires with water in them", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "t045", "q": "neighbor dumps poop in the canal", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "t046", "q": "flies everywhere from the chicken coop next door", "service": "sanitary_nuisance", "kind": "match"}
+{"id": "t047", "q": "i want the pill that prevents hiv", "service": "hiv_care", "kind": "match"}
+{"id": "t048", "q": "sunshine care center phone", "service": "hiv_care", "kind": "match"}
+{"id": "t049", "q": "my partner has hiv what help is there", "service": "hiv_care", "kind": "match"}
+{"id": "t050", "q": "my husband wants a class before the baby comes", "service": "parent_classes", "kind": "match"}
+{"id": "t051", "q": "how do i know if the car seat is in right", "service": "parent_classes", "kind": "match"}
+{"id": "t052", "q": "taller para padres primerizos", "service": "parent_classes", "kind": "match"}
+{"id": "t053", "q": "got the runs after a food truck", "service": "disease_reporting", "kind": "match"}
+{"id": "t054", "q": "i want to report a restaurant that gave me food poisoning", "service": "disease_reporting", "kind": "match"}
+{"id": "t055", "q": "there's norovirus on our cruise group", "service": "disease_reporting", "kind": "match"}
+{"id": "t056", "q": "where can i empty my sharps box", "service": "sharps_disposal", "kind": "match"}
+{"id": "t057", "q": "leftover ozempic needles", "service": "sharps_disposal", "kind": "match"}
+{"id": "t058", "q": "do ear piercing shops need a permit", "service": "tattoo_piercing", "kind": "match"}
+{"id": "t059", "q": "my tattoo got infected is that shop licensed", "service": "tattoo_piercing", "kind": "match"}
+{"id": "t060", "q": "who checks daycare kitchens", "service": "food_hygiene", "kind": "match"}
+{"id": "t061", "q": "does a snack bar at a theater need a health permit", "service": "food_hygiene", "kind": "match"}
+{"id": "t062", "q": "black spots on the ceiling after a leak", "service": "indoor_air", "kind": "match"}
+{"id": "t063", "q": "is there someone who checks houses for mold", "service": "indoor_air", "kind": "match"}
+{"id": "t064", "q": "it's been years since my pap and i have no coverage", "service": "breast_cervical_screening", "kind": "match"}
+{"id": "t065", "q": "found something hard in my breast", "service": "breast_cervical_screening", "kind": "match"}
+{"id": "t066", "q": "honeymoon in thailand what shots do we need", "service": "travel_vaccines", "kind": "match"}
+{"id": "t067", "q": "me voy a africa que vacunas", "service": "travel_vaccines", "kind": "match"}
+{"id": "t068", "q": "we came from venezuela with parole and need exams", "service": "refugee_health", "kind": "match"}
+{"id": "t069", "q": "afghan family needs vaccinations for green card", "service": "refugee_health", "kind": "match"}
+{"id": "t070", "q": "what's the capital of france", "service": null, "kind": "refuse"}
+{"id": "t071", "q": "where do i get my car inspected", "service": null, "kind": "refuse"}
+{"id": "t072", "q": "i need a haircut", "service": null, "kind": "refuse"}
+{"id": "t073", "q": "my amazon package never came", "service": null, "kind": "refuse"}
+{"id": "t074", "q": "can you write a cover letter", "service": null, "kind": "refuse"}
+{"id": "t075", "q": "who won the election", "service": null, "kind": "refuse"}
+{"id": "t076", "q": "my landlord raised my rent", "service": null, "kind": "refuse"}
+{"id": "t077", "q": "where's the nearest gas station", "service": null, "kind": "refuse"}
+{"id": "t078", "q": "how do i get a refund", "service": null, "kind": "refuse"}
+{"id": "t079", "q": "teach me spanish", "service": null, "kind": "refuse"}
