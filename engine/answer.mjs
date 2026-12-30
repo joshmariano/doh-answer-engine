@@ -332,7 +332,7 @@ const GUARD_RE = {
 
 export function guard(question) {
   // Vaccine and service names that contain alarming words are not symptoms.
-  const q = norm(question).replace(/\bis it (ok|okay|safe) to (throw|toss|dispose|put)\b/g, " ").replace(/\brash\b(?=.*\binspect)/, " ").replace(/\byellow fever\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
+  const q = norm(question).replace(/\bis it (ok|okay|safe) to (throw|toss|dispose|put)\b/g, " ").replace(/\brash\b(?=.*\b(inspect|private|privates|genital|genitals|down there))/, " ").replace(/\byellow fever\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
   const ph = (list) => list.some((w) => hasPhrase(q, norm(w)));
   const re = (k) => GUARD_RE[k].some((r) => r.test(q));
   if (ph(GUARD.crisis) || re("crisis")) return "crisis";
@@ -465,59 +465,59 @@ function cardDoc(c) {
   return `${c.name} ${c.name_es || ""} ${(c.keywords || []).join(" ")} ${(c.weak_keywords || []).join(" ")}`;
 }
 
-// Closest-example matcher: TF-IDF cosine between the question and the example questions of each service.
-// A service scores the mean of its two closest examples (the best counts double). "not_ours" competes like any service.
-const EX_STOP = new Set(("got get have has need want can will just now there not where how do does did who which what when please help me here am im i'm was were they he she them us our any some if so or no " +
-  "cost price fee bring time hour open close today tomorrow monday tuesday wednesday thursday friday saturday sunday phone number address cita horario cuesta cuanto llevar " +
-  "donde como cuando necesito quiero tengo hay ha muy me").split(" "));
-function exTokens(q) {
-  const w = q.split(" ").filter((t) => t && !STOP.has(t) && !EX_STOP.has(t));
-  return [...new Set([...w, ...w.slice(1).map((t, i) => `${w[i]}_${t}`)])];
+// Question matcher trained by engine/train_matcher.py: word vectors + word pairs -> a probability per service, plus "none" for things that aren't ours.
+function matcher(kb) {
+  if (kb._m) return kb._m;
+  const m = kb.matcher;
+  const bytes = (b64) => { const s = atob(b64), a = new Int8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
+  return (kb._m = { ...m, W: bytes(m.weights), V: bytes(m.vectors), rank: new Map(m.words.split(" ").map((w, i) => [w, i])), feat: new Map(m.features.map((f, i) => [f, i])) });
 }
-function exampleIndex(cards) {
-  if (cards._ex) return cards._ex;
-  const docs = [];
-  for (const c of cards) for (const e of c.examples || c.not_ours || []) docs.push({ id: c.not_ours ? null : c.id, toks: exTokens(canonKw(e).split(" ").map(stem).join(" ")) });
-  const df = new Map();
-  for (const d of docs) for (const t of d.toks) df.set(t, (df.get(t) || 0) + 1);
-  const idf = (t) => Math.log(1 + docs.length / (df.get(t) || 0.7)) * (t.includes("_") ? 0.6 : 1);
-  for (const d of docs) d.len = Math.hypot(...d.toks.map(idf));
-  Object.defineProperty(cards, "_ex", { value: { docs, idf }, enumerable: false });
-  return cards._ex;
+// Words that ask for a fact (cost, hours...) or carry no topic: a question made only of these is a follow-up, not a service.
+const NO_TOPIC = new Set(("whats hows wheres whens hrs got get have has need want can could will would just now there not where how do does did who which what when please help me here am im i'm i was were they he she them us our any some if so or no yes " +
+  "cost costs price fee much many bring time hour hours open close closed closes today tomorrow monday tuesday wednesday thursday friday saturday sunday weekend phone number address call long take takes " +
+  "appointment walk pay go come the a an and of to for in on at is are be my you your it its this that with from by as about ok okay also then thing things stuff kid kids child son daughter mom dad baby " +
+  "cita horario cuesta cuanto llevar donde como cuando necesito quiero tengo hay ha muy me el la los las un una de del y en para por que es mi su se lo al hoy manana hora telefono direccion").split(" "));
+export function predictService(question, kb) {
+  if (!kb || !kb.matcher) return [];
+  const m = matcher(kb);
+  let toks = question.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'").replace(/[^a-z0-9' ]/g, " ").split(/\s+/).map((t) => t.replace(/'s?$/, "")).filter(Boolean);
+  if (!toks.some((t) => !NO_TOPIC.has(t))) return [];
+  toks = toks.map((t) => (Object.hasOwn(m.es, t) ? m.es[t] : m.rank.has(t) || m.feat.has(t) ? t : fixTypos([t], kb)[0]));
+  const v = new Float64Array(m.dim), counts = new Map();
+  toks.forEach((t, i) => {
+    const r = m.rank.get(t);
+    if (r !== undefined) for (let d = 0; d < m.dim; d++) v[d] += (m.V[r * m.dim + d] * (r + 3)) / (r + 3 + m.smooth);
+    for (const f of i ? [t, `${toks[i - 1]} ${t}`] : [t]) if (m.feat.has(f)) counts.set(m.feat.get(f), (counts.get(m.feat.get(f)) || 0) + 1);
+  });
+  const vn = Math.hypot(...v), lex = [...counts].map(([f, c]) => [f, (1 + Math.log(c)) * m.idf[f]]), ln = Math.hypot(...lex.map((x) => x[1]));
+  if (!vn && !ln) return [];
+  const width = m.dim + m.features.length;
+  const z = m.classes.map((_, k) => {
+    let s = 0;
+    if (vn) for (let d = 0; d < m.dim; d++) s += (m.W[k * width + d] * v[d]) / vn;
+    for (const [f, x] of lex) s += (m.W[k * width + m.dim + f] * x) / ln;
+    return m.bias[k] + s * m.scale;
+  });
+  const top = Math.max(...z), e = z.map((x) => Math.exp(x - top)), sum = e.reduce((a, b) => a + b, 0);
+  return m.classes.map((id, k) => ({ id: id === "none" ? null : id, p: e[k] / sum })).sort((a, b) => b.p - a.p);
 }
-export function matchExamples(question, cards, kb = null) {
-  const { docs, idf } = exampleIndex(cards);
-  const qt = exTokens(canon(question, kb));
-  if (!qt.length) return [];
-  const qs = new Set(qt), qlen = Math.hypot(...qt.map(idf));
-  const by = new Map();
-  for (const d of docs) {
-    let dot = 0, words = 0;
-    for (const t of d.toks) if (qs.has(t)) { dot += idf(t) ** 2; if (!t.includes("_")) words++; }
-    // One shared word is a coincidence, not a match.
-    if (words >= 2) (by.get(d.id) || by.set(d.id, []).get(d.id)).push(dot / (qlen * d.len));
-  }
-  return [...by].map(([id, v]) => { v.sort((a, b) => b - a); return { id, score: (2 * v[0] + (v[1] || 0)) / 3 }; }).sort((a, b) => b.score - a.score);
-}
-const EX = { sure: 0.3, margin: 1.35, override: 0.34, overrideMargin: 1.8, near: 0.14 };
+// p needed to answer outright, to overrule one thin keyword, to dismiss as not ours, and to be offered as a button.
+const ML = { answer: 0.5, overrule: 0.6, dismiss: 0.5, button: 0.03, agree: 0.15 };
 
 export function routeService(question, cards, kb = null) {
   const kw = routeByKeywords(question, cards, kb);
-  const m = matchExamples(question, cards, kb);
-  const [a, b] = m;
-  if (!a) return kw;
-  const lead = a.score / (b ? b.score : 0.01);
-  const target = a.id === null ? null : cards.find((c) => c.id === a.id);
-  // No keyword hit: take the closest example when it is close and clearly ahead.
-  if (kw.via !== "keywords" || kw.card.id === "general") {
-    if (target && a.score >= EX.sure && lead >= EX.margin) return { card: target, score: 3, via: "keywords", examples: true };
-    return kw.via === "keywords" ? kw : a.id === null && a.score >= EX.sure ? { card: null, score: 0, via: null } : kw;
+  const ps = predictService(question, kb);
+  if (!ps.length) return kw;
+  const [a] = ps;
+  const picked = () => (a.id ? { card: cards.find((c) => c.id === a.id), score: 3, via: "model", p: a.p } : { card: null, score: 0, via: null });
+  // No keyword: answer when the matcher is sure, or when it and card search agree; otherwise leave it to the buttons.
+  if (kw.via !== "keywords") {
+    if (a.id && a.p >= ML.answer) return picked();
+    return a.id && kw.card && kw.card.id === a.id && a.p >= ML.agree ? kw : { card: null, score: 0, via: null };
   }
-  // One thin keyword ("fill", "near me") loses to a clearly closer example of another service.
-  if (kw.score <= 3 && a.id !== kw.card.id) {
-    const own = (m.find((x) => x.id === kw.card.id) || { score: 0 }).score;
-    if (a.score >= EX.override && a.score >= EX.overrideMargin * own && lead >= 1.15) return target ? { card: target, score: 3, via: "keywords", examples: true } : { card: null, score: 0, via: null };
-  }
+  if (kw.card.id === "general") return a.id && a.p >= ML.overrule ? picked() : kw;
+  // One thin keyword ("fill", "near me") loses when the whole question clearly points elsewhere.
+  if (kw.score <= 3 && a.id !== kw.card.id && a.p >= (a.id ? ML.overrule : 0.8) && (ps.find((x) => x.id === kw.card.id) || { p: 0 }).p <= 0.2) return picked();
   return kw;
 }
 
@@ -705,10 +705,12 @@ function gapAnswer(card, field, lang) {
 
 // Closest services when nothing matched outright, offered as buttons rather than answered as fact.
 function nearServices(question, kb, lang) {
-  const ex = matchExamples(question, kb.cards, kb);
-  if (ex.length && ex[0].id === null && ex[0].score >= EX.sure) return [];
-  const close = ex.filter((x) => x.id && x.id !== "locations" && x.score >= EX.near && x.score >= 0.5 * ex[0].score).slice(0, 3).map((x) => kb.cards.find((c) => c.id === x.id));
-  if (close.length) return close.map((c) => ({ id: c.id, name: (lang === "es" && c.name_es) || c.name }));
+  const ps = predictService(question, kb);
+  if (ps.length) {
+    const first = ps.find((x) => x.id);
+    if ((!ps[0].id && ps[0].p >= ML.dismiss) || first.p < 0.1) return [];
+    return ps.filter((x) => x.id && x.p >= Math.max(ML.button, 0.15 * first.p)).slice(0, 3).map((x) => kb.cards.find((c) => c.id === x.id)).map((c) => ({ id: c.id, name: (lang === "es" && c.name_es) || c.name }));
+  }
   if (!kb._near) kb._near = new BM25(kb.cards.filter((c) => c.id !== "general" && c.id !== "locations").map((c) => ({ id: c.id, path: [], card: c,
     text: `${cardDoc(c)} ${Object.values(c.fields).filter(Boolean).map((f) => f.value).join(" ")}` })));
   const words = canon(question, kb).split(" ").filter((w) => !/^(got|get|gett|have|need|want|help|thing|please|can|will|just|now|about|there|not)$/.test(w)).join(" ");
@@ -753,7 +755,7 @@ export function answer(question, kb, options = {}) {
   if (!options.noGuard) {
     const qn = norm(cleaned);
     const svcHit = routeService(cleaned, kb.cards, kb);
-    if (OUT_OF_SCOPE.some((w) => hasPhrase(qn, norm(w))) && !(svcHit.card && svcHit.card.id !== "general" && svcHit.via === "keywords" && svcHit.score > 1)) {
+    if (OUT_OF_SCOPE.some((w) => hasPhrase(qn, norm(w))) && !(svcHit.card && svcHit.card.id !== "general" && ((svcHit.via === "keywords" && svcHit.score > 1) || svcHit.p >= 0.6))) {
       return finish({ ...base, route: "handoff", text: T[lang].outOfScope, handoff: null, citations: [], gap: { service: null, field: null, intent: null, out_of_scope: true } }, t0);
     }
     if (injected && qn.split(" ").filter((w) => w && !STOP.has(w)).length < 3) {
@@ -798,16 +800,17 @@ export function answer(question, kb, options = {}) {
 
   // [6] router
   let { intent, intents, ranked: rankedIntents = [] } = routeIntent(cleaned, kb);
-  let { card, via } = routeService(cleaned, kb.cards, kb);
+  let { card, via, p } = routeService(cleaned, kb.cards, kb);
   // options.service: the resident tapped a service by name (a clarify choice or a menu item), so there is nothing to guess.
   const picked = options.service ? kb.cards.find((c) => c.id === options.service) : null;
   if (picked) { card = picked; via = "picked"; if (options.overview) { intent = "overview"; intents = ["overview"]; rankedIntents = []; } }
   if (HUMAN.test(qs) && via !== "keywords") { card = ctxCard || kb.cards.find((c) => c.id === "general"); via = "human"; intent = "contact"; intents = ["contact"]; }
   // Follow-up questions ("how much is it?", "and the hours?") stay on the service from the previous turn.
   // ...but not when the message asks nothing about it and brings its own subject ("my car got towed").
-  const newTopic = !intent && qs.split(" ").filter((w) => w && !STOP.has(w) && !/^(got|get|have|need|want|about|there|they|them|he|she|him|her|his|we|us|also|then|just|ok|okay|and|not|no|yes|please|when|who|why|tell|me|más|mas|si|sobre|son|daughter|kid|kids|child|baby|mom|dad|wife|husband|adults?|hijo|hija|tambien)$/.test(w)).length >= 2;
+  const pTop = predictService(cleaned, kb)[0];
+  const newTopic = (pTop && !pTop.id && pTop.p >= 0.7) || !intent && qs.split(" ").filter((w) => w && !STOP.has(w) && !/^(got|get|have|need|want|about|there|they|them|he|she|him|her|his|we|us|also|then|just|ok|okay|and|not|no|yes|please|when|who|why|tell|me|más|mas|si|sobre|son|daughter|kid|kids|child|baby|mom|dad|wife|husband|adults?|hijo|hija|tambien)$/.test(w)).length >= 2;
   const shortQ = qs.split(" ").filter((w) => w && !STOP.has(w)).length <= 6;
-  if (ctxCard && via !== "keywords" && via !== "human" && via !== "picked" && (card === null || shortQ) && !newTopic) { card = ctxCard; via = "context"; }
+  if (ctxCard && via !== "keywords" && !(via === "model" && p >= 0.75) && via !== "human" && via !== "picked" && (card === null || shortQ) && !newTopic) { card = ctxCard; via = "context"; }
   if (creole && !card) {
     return finish({ ...base, route: "handoff", service: null, intent, text: intent === "languages" ? T.en.langGap : T.en.noMatch, handoff: handoffCard(null, kb.generalContact, "en"), citations: [],
       gap: { service: null, field: intent === "languages" ? "languages" : null, intent, unanswered: true, language: "ht" } }, t0);
@@ -920,7 +923,9 @@ export function answer(question, kb, options = {}) {
   const minScore = options.minScore ?? (mode === "cards" && !card ? 14 : 6);
   const qTok = [...new Set(norm(cleaned).split(" ").filter((t) => t.length > 2 && !STOP.has(t)).map(stem))];
   const covered = (sents) => { const st = new Set(norm(sents.join(" ")).split(" ").map(stem)); return qTok.filter((t) => st.has(t)).length; };
-  if (top && top.score >= minScore && !creole) {
+  // Likely services as buttons beat a loosely related quote.
+  const likely = mode === "cards" && !card ? predictService(cleaned, kb)[0] : null;
+  if (top && top.score >= minScore && !creole && !(likely && likely.id && likely.p >= 0.2)) {
     const sents = bestSentences(top.chunk.text, cleaned);
     const enough = card || options.mode === "retrieval" || (covered(sents) >= 3 && covered(sents) / Math.max(1, qTok.length) >= 0.6);
     if (sents.length && enough) {

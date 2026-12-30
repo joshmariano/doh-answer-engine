@@ -20,7 +20,8 @@ export function loadKB() {
     if (c.sites) c.sites = c.sites.filter((_, i) => !bad.has(`${c.id}.site:${i}`));
   }
   const general = cards.find((c) => c.id === "general");
-  return { cards: cards.filter((c) => c.id !== "general").concat([general]), chunks, generalContact: general.handoff, closures: general.closures || [] };
+  const matcher = JSON.parse(readFileSync(join(ROOT, "data", "matcher.json"), "utf8"));
+  return { matcher, cards: cards.filter((c) => c.id !== "general").concat([general]), chunks, generalContact: general.handoff, closures: general.closures || [] };
 }
 
 export { ROOT };

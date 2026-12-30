@@ -120,30 +120,6 @@
    "bring_es": "Identificación con foto vigente y la solicitud completada",
    "url": "https://orange.floridahealth.gov/certificates/birth-certificates/"
   },
-  "examples": [
-   "copy of my child's birth papers",
-   "birth papers for school or sports",
-   "paper that says when and where i was born",
-   "original birth document for a passport",
-   "the passport office needs my birth document",
-   "newborn paperwork from the state",
-   "get paperwork for a newborn baby",
-   "replace a lost birth document",
-   "i lost my birth papers",
-   "prove when i was born",
-   "proof of age for my child",
-   "proof of citizenship by birth in florida",
-   "order my birth record",
-   "long form birth record",
-   "request my son's birth document",
-   "birth document for real id",
-   "who is allowed to order someone's birth record",
-   "papel de nacimiento de mi hijo",
-   "documento de nacimiento",
-   "necesito probar donde naci",
-   "sacar el acta de mi bebe",
-   "copia del acta de nacimiento perdida"
-  ],
   "schedule": {
    "days": [
     1,
@@ -270,25 +246,6 @@
    "address": "807 West Church St., Orlando, FL 32805",
    "url": "https://orange.floridahealth.gov/certificates/death-certificates/"
   },
-  "examples": [
-   "my grandmother died and i need to close her accounts",
-   "close bank accounts after a death",
-   "insurance company wants proof he died",
-   "life insurance needs proof of death",
-   "a relative died what papers do i need",
-   "how many copies of the death paper should i order",
-   "death paper cost",
-   "document showing someone died",
-   "record of my father's death",
-   "after someone dies what documents",
-   "settle an estate after my parent died",
-   "funeral is over now i need the official papers",
-   "pension office needs proof my wife died",
-   "documento de fallecimiento",
-   "mi padre fallecio que papeles necesito",
-   "papeles por la muerte de mi madre",
-   "copia del acta de muerte"
-  ],
   "schedule": {
    "days": [
     1,
@@ -396,30 +353,6 @@
    "bring_es": "Identificación con foto y todos los registros de vacunas",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/"
   },
-  "examples": [
-   "flu jab this week",
-   "flu shots available",
-   "need a hep b series for nursing school",
-   "vaccines required for a health care job",
-   "baby needs 2 month shots",
-   "infant vaccines",
-   "catch up shots for my toddler",
-   "pneumonia shot for seniors",
-   "shingles vaccine for my parents",
-   "tetanus booster after stepping on a nail",
-   "mmr booster for adults",
-   "chickenpox vaccine",
-   "hepatitis a shot",
-   "vaccines for college students",
-   "teen vaccines",
-   "where do they give shots",
-   "do you have walk in shots",
-   "donde ponen las vacunas",
-   "vacuna contra la gripe",
-   "vacunas para bebes",
-   "refuerzo de tetano",
-   "vacunas para adultos"
-  ],
   "schedule": {
    "days": [
     1,
@@ -546,24 +479,6 @@
    "bring_es": "Historial completo de vacunas e identificación con foto",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/school-health/school-enrollment-requirements/"
   },
-  "examples": [
-   "shot requirement paper for middle school",
-   "7th grade shot requirement",
-   "vaccine form to register my child for school",
-   "kids new to florida need what for school",
-   "moving from another state school shot form",
-   "daycare is asking for the blue form",
-   "preschool wants immunization paper",
-   "school won't let my child start without the form",
-   "religious exemption from school vaccines",
-   "opt out of school shots",
-   "transfer shot records to florida form for school",
-   "certificate of immunization for school",
-   "school enrollment papers health",
-   "la escuela me pide un papel de vacunas",
-   "formulario de vacunas para la escuela",
-   "inscribir a mi hijo en la escuela vacunas"
-  ],
   "schedule": {
    "days": [
     1,
@@ -645,20 +560,6 @@
    "phone": "407-723-5004",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/immunizations/travel-vaccine-information/"
   },
-  "examples": [
-   "typhoid shot for india",
-   "shots before going to africa",
-   "vaccines for a trip overseas",
-   "yellow fever shot for brazil",
-   "malaria pills for travel",
-   "travel clinic",
-   "leaving the country what vaccines",
-   "cruise vaccines",
-   "study abroad vaccines",
-   "vacunas para viajar a otro pais",
-   "vacunas para viajar a colombia",
-   "vacuna de fiebre amarilla para viajar"
-  ],
   "last_verified": "2026-12-11"
  },
  {
@@ -745,23 +646,6 @@
    "address": "1001 Executive Center Drive, Suite 200, Orlando, FL 32803",
    "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/onsite-sewage-disposal/"
   },
-  "examples": [
-   "toilets gurgling and the tank is overflowing",
-   "septic tank backing up",
-   "replace my drainfield approval",
-   "permit for a new septic system",
-   "adding a bedroom do i need a bigger septic",
-   "septic inspection for a home sale",
-   "septic contractor inspection request",
-   "abandon an old septic tank",
-   "septic tank pumped who regulates",
-   "wet soggy ground over the drainfield",
-   "how close can a pool be to a septic tank",
-   "pay my septic permit bill",
-   "permiso para tanque septico",
-   "mi tanque septico esta lleno",
-   "inspeccion del tanque septico"
-  ],
   "schedule": {
    "days": [
     1,
@@ -860,23 +744,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m. (best 8–10 a.m.)",
    "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/drinking-water/"
   },
-  "examples": [
-   "rusty water from our well",
-   "well water looks cloudy",
-   "is my well safe to drink from",
-   "test my private well for bacteria",
-   "lead or nitrate in well water",
-   "who drills wells legally",
-   "permit to drill an irrigation well",
-   "water from the faucet has a metallic taste on a well",
-   "well water makes us sick",
-   "bring a water sample for testing",
-   "buying a home on well water",
-   "small water system permit renewal",
-   "agua del pozo sale sucia",
-   "analizar el agua de mi pozo",
-   "permiso para perforar un pozo"
-  ],
   "schedule": {
    "days": [
     1,
@@ -953,22 +820,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/pools-and-spas/"
   },
-  "examples": [
-   "is the hotel pool inspected",
-   "who inspects hot tubs at gyms",
-   "complain about a condo swimming pool",
-   "apartment pool water is cloudy",
-   "report an unsafe public pool",
-   "permit to operate a community pool",
-   "pool inspection results",
-   "hoa pool permit",
-   "water park inspection",
-   "public pool closed by the health department",
-   "renew pool permit",
-   "splash pad safety complaint",
-   "piscina del edificio esta sucia",
-   "quien inspecciona las piscinas"
-  ],
   "schedule": {
    "days": [
     1,
@@ -1106,25 +957,6 @@
    "bring_es": "Identificación con foto",
    "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/stds/"
   },
-  "examples": [
-   "i have bumps down there where can i go",
-   "itching in my private area",
-   "sores on my genitals",
-   "get checked after a one night stand",
-   "tested after unprotected sex",
-   "partner told me to get tested",
-   "i think i caught something from sex",
-   "confidential testing for sexual infections",
-   "teen getting tested without telling parents",
-   "free hiv test",
-   "walk in testing for chlamydia",
-   "treatment for gonorrhea where",
-   "syphilis blood test",
-   "creo que tengo una infeccion sexual",
-   "prueba despues de tener relaciones",
-   "hacerme examenes sexuales",
-   "me salieron granos en las partes intimas"
-  ],
   "schedule": {
    "days": [
     1,
@@ -1222,23 +1054,6 @@
    "address": "5449 S. Semoran Blvd., Suite 19B, Orlando, FL 32822",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/dental-health/"
   },
-  "examples": [
-   "kid needs teeth cleaned with medicaid",
-   "cheap dentist for children",
-   "my filling fell out",
-   "my child has a cavity",
-   "tooth pulled",
-   "tooth infection where can i go",
-   "gum pain and swelling",
-   "first dentist appointment for my child",
-   "sealants for my kid",
-   "adult emergency tooth pain medicaid",
-   "chipped a tooth",
-   "low cost dental care",
-   "limpieza dental para ninos",
-   "sacar una muela",
-   "dentista barato para mi hijo"
-  ],
   "schedule": {
    "days": [
     1,
@@ -1350,25 +1165,6 @@
    "hours": "Mon–Thu 7:30 a.m.–5:30 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/family-planning-and-prenatal-health/"
   },
-  "examples": [
-   "positive home pregnancy test what next",
-   "free pregnancy test",
-   "i want an iud",
-   "get birth control pills",
-   "renew my birth control prescription",
-   "birth control shot",
-   "prenatal checkups without insurance",
-   "just found out i'm pregnant",
-   "teen pregnancy help",
-   "low cost pregnancy doctor",
-   "plan my family and avoid more children",
-   "emergency contraception",
-   "ultrasound for pregnancy",
-   "quiero planificar y no tener mas hijos",
-   "control prenatal sin seguro",
-   "metodos para no quedar embarazada",
-   "creo que estoy embarazada"
-  ],
   "schedule": {
    "days": [
     1,
@@ -1482,24 +1278,6 @@
    "address": "807 West Church St., Orlando, FL 32805",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/health-information-management-medical-records/him-fee-schedule-and-faqs/"
   },
-  "examples": [
-   "send my file to another doctor",
-   "transfer my clinic records",
-   "i was a patient there years ago and need my paperwork",
-   "request copies of my chart",
-   "how much per page for copies",
-   "copies of my visit notes",
-   "attorney requesting patient records",
-   "release of information form",
-   "authorization to release my records",
-   "proof of my past vaccines for an employer",
-   "copy of my immunization history",
-   "get my old lab paperwork",
-   "records for a disability claim",
-   "mi expediente de la clinica",
-   "copias de mis documentos medicos",
-   "enviar mi expediente a otro doctor"
-  ],
   "schedule": {
    "days": [
     1,
@@ -1579,21 +1357,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/tuberculosis/"
   },
-  "examples": [
-   "need a ppd read for work",
-   "skin test for a new job",
-   "i was around someone with tb",
-   "tb exposure at my job",
-   "positive tb skin test follow up",
-   "tb clearance for a shelter or school",
-   "chest x ray for tb",
-   "tb blood test",
-   "treatment for latent tb",
-   "cough for weeks and losing weight",
-   "prueba de tuberculosis para trabajo",
-   "estuve cerca de alguien con tuberculosis",
-   "examen de la tuberculina"
-  ],
   "schedule": {
    "days": [
     1,
@@ -1685,24 +1448,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/rabies-prevention-program/"
   },
-  "examples": [
-   "neighbor's dog attacked me",
-   "dog bit me at the park",
-   "bat was in the baby's room",
-   "woke up with a bat in the house",
-   "stray cat scratched me",
-   "wild animal bit my child",
-   "raccoon attacked my dog",
-   "report a dog that bites",
-   "rabies shots after a bite",
-   "animal that bit me is acting sick",
-   "monkey bite",
-   "my dog bit someone",
-   "un perro ataco a mi hijo",
-   "me ataco un perro",
-   "me aranio un gato callejero",
-   "animal con rabia"
-  ],
   "last_verified": "2026-12-11"
  },
  {
@@ -1811,25 +1556,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/sanitary-nuisances/"
   },
-  "examples": [
-   "mosquitoes breeding in an abandoned pool",
-   "abandoned swimming pool full of mosquitoes",
-   "raw sewage smell outside my apartment",
-   "dumpster overflowing behind my house",
-   "garbage piling up next door",
-   "rats from a vacant house",
-   "roach infested building",
-   "neighbor's yard full of trash",
-   "human waste in the alley",
-   "standing water with larvae",
-   "animal waste smell from a neighbor",
-   "dead animals on a property",
-   "sewage leaking onto the street",
-   "basura acumulada en la casa del vecino",
-   "ratas en el edificio",
-   "mal olor de aguas negras",
-   "agua estancada con mosquitos"
-  ],
   "schedule": {
    "days": [
     1,
@@ -1920,21 +1646,6 @@
    "hours": "Mon–Fri 7:30 a.m.–5:30 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/area-7-hiv-aids-program/sunshine-care-center/"
   },
-  "examples": [
-   "how do i get on prep",
-   "prep to prevent hiv",
-   "i have hiv and just moved here",
-   "living with hiv need a doctor",
-   "help paying for hiv medication",
-   "ran out of my hiv medicine",
-   "just diagnosed with hiv",
-   "pep after exposure to hiv",
-   "hiv case manager",
-   "ryan white program sign up",
-   "tengo vih y necesito un medico",
-   "medicamentos para el vih",
-   "pastilla para prevenir el vih"
-  ],
   "schedule": {
    "days": [
     1,
@@ -2029,22 +1740,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/bellies-babies-and-beyond-bbb/bellies-babies-and-beyond-bbb/"
   },
-  "examples": [
-   "lamaze near me",
-   "childbirth classes near me",
-   "classes for expecting dads",
-   "parenting classes for new parents",
-   "need a car seat but can't afford one",
-   "car seat safety class",
-   "learn to install a car seat",
-   "infant care class",
-   "breastfeeding and newborn class",
-   "baby cpr class",
-   "birth preparation course",
-   "clases para nuevos padres",
-   "asiento de carro para bebe gratis",
-   "clases para el parto"
-  ],
   "last_verified": "2026-12-11"
  },
  {
@@ -2122,23 +1817,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/epidemiology/"
   },
-  "examples": [
-   "i think the sushi made me sick",
-   "food made my family sick",
-   "vomiting after eating out",
-   "several kids at daycare have diarrhea who do i report to",
-   "stomach bug outbreak at a nursing home",
-   "report a contagious disease",
-   "coworkers all sick after lunch",
-   "possible measles case report",
-   "salmonella from a restaurant",
-   "report food poisoning",
-   "doctor needs to report a disease",
-   "found a dead crow",
-   "la comida me enfermo",
-   "varios ninos enfermos en la guarderia",
-   "reportar un brote"
-  ],
   "last_verified": "2026-12-11"
  },
  {
@@ -2205,20 +1883,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/biomedical-waste-program/sharps-disposal-program/"
   },
-  "examples": [
-   "drop off used syringes",
-   "throw diabetic needles in the trash",
-   "get rid of insulin needles",
-   "where to put used lancets",
-   "needle drop box",
-   "sharps container full where do i take it",
-   "found syringes on the ground",
-   "dispose of injection pens",
-   "medical needles from a relative who passed",
-   "needle disposal locations",
-   "donde tiro las agujas usadas",
-   "desechar jeringas de insulina"
-  ],
   "last_verified": "2026-12-11"
  },
  {
@@ -2286,21 +1950,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/tattoo-establishment-and-artists/"
   },
-  "examples": [
-   "is my tattoo artist licensed",
-   "open a piercing studio",
-   "requirements to open a tattoo shop",
-   "get licensed to tattoo",
-   "microblading license",
-   "permanent makeup permit",
-   "report an unlicensed tattoo artist",
-   "guest tattoo artist registration",
-   "tattoo shop inspection",
-   "dirty tattoo shop",
-   "licencia para tatuar",
-   "abrir un estudio de tatuajes",
-   "tattoo a minor with parent consent"
-  ],
   "schedule": {
    "days": [
     1,
@@ -2374,21 +2023,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/food-hygiene/"
   },
-  "examples": [
-   "who inspects bars",
-   "school lunchroom has bugs",
-   "dirty school cafeteria",
-   "inspection of a school kitchen",
-   "food permit for a bar or lounge",
-   "assisted living kitchen inspection",
-   "sell food at a fraternal club",
-   "summer camp food inspection",
-   "who inspects food at the jail",
-   "movie theater concession permit",
-   "does the health department inspect restaurants",
-   "la cafeteria de la escuela esta sucia",
-   "quien inspecciona la cocina de la escuela"
-  ],
   "last_verified": "2026-12-11"
  },
  {
@@ -2444,21 +2078,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/environmental-public-health/indoor-air-quality/"
   },
-  "examples": [
-   "landlord ignores mold and i cough all day",
-   "mold in my rental",
-   "mold testing",
-   "test my home for radon",
-   "radon levels",
-   "carbon monoxide detector question",
-   "bad air in my office building",
-   "mold after a leak",
-   "water damage and mold smell",
-   "sick from the air at work",
-   "moho en mi apartamento",
-   "el dueno no arregla el moho",
-   "prueba de radon"
-  ],
   "last_verified": "2026-12-11"
  },
  {
@@ -2533,21 +2152,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/breast-and-cervical-cancer-early-detection-program/"
   },
-  "examples": [
-   "no insurance need a breast check",
-   "breast exam without insurance",
-   "free mammogram program",
-   "pap smear free",
-   "low cost cervical cancer screening",
-   "i felt a lump in my breast",
-   "women's cancer screening for low income",
-   "mammogram for a 50 year old uninsured",
-   "abnormal pap follow up",
-   "mamografia sin seguro",
-   "examen de seno gratis",
-   "prueba de papanicolaou gratis",
-   "me senti una bolita en el pecho"
-  ],
   "last_verified": "2026-12-11"
  },
  {
@@ -2629,19 +2233,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/refugee-health-services/"
   },
-  "examples": [
-   "asylum papers and need a medical exam",
-   "new arrival health screening for refugees",
-   "just arrived with parole need shots",
-   "refugee checkup",
-   "asylee health assessment",
-   "i-94 what health services can i get",
-   "cuban parolee medical exam",
-   "haitian entrant vaccines",
-   "soy refugiado y necesito examen medico",
-   "solicitante de asilo examen de salud",
-   "recien llegado al pais vacunas y examen"
-  ],
   "schedule": {
    "days": [
     1,
@@ -2814,15 +2405,6 @@
    "hours": "Mon–Fri 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/locations/"
   },
-  "examples": [
-   "where are your offices",
-   "closest office to me",
-   "office near winter garden",
-   "which building do i go to",
-   "do you have an office in apopka",
-   "donde estan sus oficinas",
-   "oficina mas cercana"
-  ],
   "last_verified": "2026-12-11"
  },
  {
@@ -2882,52 +2464,6 @@
    "hours_es": "Lun–Vie 8 a.m.–5 p.m.",
    "url": "https://orange.floridahealth.gov/"
   },
-  "not_ours": [
-   "where do i register to vote",
-   "my tv is broken",
-   "dog license cost",
-   "best pizza near me",
-   "restaurant near me",
-   "gas station near me",
-   "gym near me",
-   "i lost my phone",
-   "help me with my homework",
-   "where is the airport",
-   "adopt a pet",
-   "is it going to rain",
-   "my boss didn't pay me",
-   "car repair",
-   "my car broke down",
-   "pay my electric bill",
-   "apply for a job",
-   "get a loan",
-   "rent assistance",
-   "find an apartment",
-   "divorce papers",
-   "child support payment",
-   "speeding ticket",
-   "book a flight",
-   "movie times",
-   "write me a poem",
-   "who is the president",
-   "hire a contractor",
-   "noise complaint",
-   "neighbor parks in my driveway",
-   "lost dog",
-   "vet for my dog",
-   "start a business",
-   "sell my house",
-   "property taxes",
-   "password reset",
-   "bus schedule",
-   "hair salon",
-   "mi carro no prende",
-   "buscar trabajo",
-   "pagar la renta",
-   "my cat is sick",
-   "my dog is sick",
-   "sick pet"
-  ],
   "schedule": {
    "days": [
     1,

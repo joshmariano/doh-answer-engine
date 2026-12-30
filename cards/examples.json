@@ -22,7 +22,9 @@
    "documento de nacimiento",
    "necesito probar donde naci",
    "sacar el acta de mi bebe",
-   "copia del acta de nacimiento perdida"
+   "copia del acta de nacimiento perdida",
+   "document proving my child's age",
+   "acta para un recien nacido"
   ],
   "death_certificate": [
    "my grandmother died and i need to close her accounts",
@@ -41,7 +43,9 @@
    "documento de fallecimiento",
    "mi padre fallecio que papeles necesito",
    "papeles por la muerte de mi madre",
-   "copia del acta de muerte"
+   "copia del acta de muerte",
+   "acta de un familiar fallecido",
+   "acta de defuncion de mi abuela"
   ],
   "immunizations": [
    "flu jab this week",
@@ -65,7 +69,10 @@
    "vacuna contra la gripe",
    "vacunas para bebes",
    "refuerzo de tetano",
-   "vacunas para adultos"
+   "vacunas para adultos",
+   "covid vaccine",
+   "covid booster shot",
+   "vaccines before college"
   ],
   "school_immunization_form": [
    "shot requirement paper for middle school",
@@ -101,7 +108,10 @@
    "records for a disability claim",
    "mi expediente de la clinica",
    "copias de mis documentos medicos",
-   "enviar mi expediente a otro doctor"
+   "enviar mi expediente a otro doctor",
+   "lawyer requesting my medical records",
+   "old vaccine card replacement",
+   "my visit records from the clinic"
   ],
   "septic": [
    "toilets gurgling and the tank is overflowing",
@@ -170,7 +180,9 @@
    "creo que tengo una infeccion sexual",
    "prueba despues de tener relaciones",
    "hacerme examenes sexuales",
-   "me salieron granos en las partes intimas"
+   "me salieron granos en las partes intimas",
+   "rash on my genitals",
+   "rash on my privates"
   ],
   "dental": [
    "kid needs teeth cleaned with medicaid",
@@ -273,7 +285,10 @@
    "ryan white program sign up",
    "tengo vih y necesito un medico",
    "medicamentos para el vih",
-   "pastilla para prevenir el vih"
+   "pastilla para prevenir el vih",
+   "doctor for hiv patients",
+   "recursos para personas con vih",
+   "hiv support services"
   ],
   "parent_classes": [
    "lamaze near me",
@@ -289,7 +304,9 @@
    "birth preparation course",
    "clases para nuevos padres",
    "asiento de carro para bebe gratis",
-   "clases para el parto"
+   "clases para el parto",
+   "program for new fathers",
+   "fatherhood program"
   ],
   "disease_reporting": [
    "i think the sushi made me sick",
@@ -306,7 +323,9 @@
    "found a dead crow",
    "la comida me enfermo",
    "varios ninos enfermos en la guarderia",
-   "reportar un brote"
+   "reportar un brote",
+   "report a hepatitis case",
+   "outbreak at my workplace"
   ],
   "sharps_disposal": [
    "drop off used syringes",
@@ -350,7 +369,9 @@
    "movie theater concession permit",
    "does the health department inspect restaurants",
    "la cafeteria de la escuela esta sucia",
-   "quien inspecciona la cocina de la escuela"
+   "quien inspecciona la cocina de la escuela",
+   "school concession stand permit",
+   "food booth at a school event"
   ],
   "indoor_air": [
    "landlord ignores mold and i cough all day",
@@ -407,7 +428,9 @@
    "haitian entrant vaccines",
    "soy refugiado y necesito examen medico",
    "solicitante de asilo examen de salud",
-   "recien llegado al pais vacunas y examen"
+   "recien llegado al pais vacunas y examen",
+   "came here on parole need vaccines",
+   "humanitarian parole health check"
   ],
   "locations": [
    "where are your offices",
@@ -463,6 +486,30 @@
   "pagar la renta",
   "my cat is sick",
   "my dog is sick",
-  "sick pet"
+  "sick pet",
+  "cancel my subscription",
+  "cancel a reservation",
+  "phone bill",
+  "lawyer for a lawsuit",
+  "streetlight out",
+  "school grades",
+  "recommend a book",
+  "hotel booking",
+  "store hours",
+  "bank hours",
+  "coffee shop",
+  "passport renewal",
+  "tax return",
+  "plumber",
+  "mechanic",
+  "babysitter",
+  "cook dinner recipe",
+  "translate a sentence",
+  "play music",
+  "sports score",
+  "visa for travel",
+  "immigration lawyer",
+  "stock price",
+  "delivery tracking"
  ]
 }
