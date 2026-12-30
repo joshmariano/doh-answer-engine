@@ -250,11 +250,12 @@ const KB_CARDS = /*CARDS*/null;
 const KB_CHUNKS = /*CHUNKS*/null;
 const AUDIT = /*AUDIT*/null;
 const EVALS = /*EVALS*/null;
+const MATCHER = /*MATCHER*/null;
 /*ENGINE*/
 </script>
 <script>
 const general = KB_CARDS.find((c) => c.id === "general");
-const kb = { cards: KB_CARDS.filter((c) => c.id !== "general").concat([general]), chunks: KB_CHUNKS, generalContact: general.handoff, closures: general.closures || [] };
+const kb = { matcher: MATCHER, cards: KB_CARDS.filter((c) => c.id !== "general").concat([general]), chunks: KB_CHUNKS, generalContact: general.handoff, closures: general.closures || [] };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/_(.+?)_/g, "<i>$1</i>");

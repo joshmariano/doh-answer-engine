@@ -56,7 +56,7 @@ Corrections to the Dec 11 plan, from the crawl itself:
 |---|---|---|---|---|---|
 {split_rows}
 
-Every card answer cites a quote verified verbatim against its source page. Cost per question is $0 and latency is about a millisecond because the card path uses no model. A field whose quote stops matching its page on a weekly re-crawl is paused (handed off) until staff re-check it.
+Every card answer cites a quote verified verbatim against its source page. Cost per question is $0 and latency is about a millisecond because the card path uses no language model, only a small trained matcher that runs in the page. A field whose quote stops matching its page on a weekly re-crawl is paused (handed off) until staff re-check it.
 
 Not run yet (need accounts): {", ".join(p["label"] for p in e.get("pending", []))}.
 """

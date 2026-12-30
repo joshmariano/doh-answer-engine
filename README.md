@@ -18,10 +18,11 @@ Unofficial student prototype, not affiliated with or endorsed by the Florida Dep
 [3] cards/build_cards.py    26 cards (24 services + general + office finder with 9 sites); every field = value + exact quote + source URL; blank = GAP
     engine/verify_cards.py  fails if any quote is not found verbatim on its page
 [4-9] engine/answer.mjs     guard -> language -> router -> card lookup -> retrieval -> handoff
+    engine/train_matcher.py trains data/matcher.json (word vectors + logistic regression) on cards/examples.json; rerun it after editing examples or keywords (pip install numpy scikit-learn)
     engine/llm.mjs          optional: Claude + Citations for long-tail questions (needs credentials)
 [10] scrubPII()             scrubs names, phones, emails, dates, SSNs before anything is logged
      engine/audit.py        gaps, conflicts (cards/conflicts.json, re-verified each run), staleness, phone inventory, unanswered
-     evals/run.mjs          441 questions in 7 sets (dev, held-out, stress, blind v3, new services, citizen v4, citizen v5), results JSON; evals/questions_guard_v6.jsonl is a separate frozen safety check; evals/unsure.mjs checks that no question dead-ends (sets v7, v8)
+     evals/run.mjs          441 questions in 7 sets (dev, held-out, stress, blind v3, new services, citizen v4, citizen v5), results JSON; evals/questions_guard_v6.jsonl is a separate frozen safety check; evals/unsure.mjs checks that no question dead-ends (sets v7 to v13)
      engine/review_changes.py   weekly staff review: changed cited pages, quotes that stopped matching
      web/widget.js          one-line "Ask a question" button for any page (iframe panel, no cookies)
      .github/workflows/weekly-refresh.yml   re-crawl, re-verify, rebuild, open a review issue (manual; weekly schedule is off by default)
@@ -53,6 +54,7 @@ node engine/ask.mjs --llm "I was born at home in 1985, what do I need?"
 - **Every answer is checkable.** Card quotes are verified verbatim against the crawl; conflict quotes are re-verified on every audit run.
 - **Honest evals.** Test sets are committed to git before the engine is run on them, and the first-run score is recorded (stress v2: 91.6%, blind v3: 82.9%, new services: 91.3%, citizen v4: 51.8%, citizen v5: 71.1%, safety check v6: 23/30 urgent caught, 16/20 look-alikes passed) before any fixes. See RESULTS.md.
 - **"I don't know" is never the whole answer.** If a fact isn't published, the reply says so, gives the related facts that are (with sources) and names the office. If no service matches, it offers the closest ones as buttons. On a frozen 60-question check this went from 56.7% to 78.3% on the first try (`node evals/unsure.mjs questions_unsure_v8.jsonl`).
+- **A small trained matcher handles new wording.** Keywords route first; a classifier trained on about 1,370 example questions fills in when they miss, runs in the page as plain arithmetic, and never writes an answer, it only picks the service. Weak guesses become buttons. On 77 unseen questions (v13) this went from 76.6% to 85.7%. Word vectors: GloVe via wink-embeddings-sg-100d (MIT).
 - **Stale facts don't ship.** If a quoted sentence disappears from its page, that field is paused (the helper hands off instead) until staff re-check it.
 - **Accessible.** 0 automated WCAG 2.1 AA violations (axe-core) on every tab; keyboard and screen-reader friendly; works on phones.
 - **Swappable model layer.** The only model call is in `engine/llm.mjs`, so it can move to whatever environment state IT approves.

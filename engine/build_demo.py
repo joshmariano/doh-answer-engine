@@ -39,6 +39,7 @@ def main():
               .replace("/*CHUNKS*/null", safe(json.dumps(chunks, ensure_ascii=False)))
               .replace("/*AUDIT*/null", safe(audit))
               .replace("/*EVALS*/null", safe(json.dumps(evals, ensure_ascii=False)))
+              .replace("/*MATCHER*/null", safe((ROOT / "data" / "matcher.json").read_text()))
               .replace("/*ENGINE*/", safe(engine)))
     (ROOT / "web" / "index.html").write_text(out)
     print(f"web/index.html {len(out)//1024} KB")

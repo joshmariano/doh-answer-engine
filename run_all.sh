@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Full refresh: crawl (polite, ~10 min because the site asks for a 10s crawl delay),
 # chunk, verify card citations, run evals, regenerate the audit and the demo page.
+# After editing cards/examples.json or card keywords, also run python3 -m engine.train_matcher
+# (pip install numpy scikit-learn); it rewrites data/matcher.json.
 # Skip the crawl with:  ./run_all.sh --no-crawl
 set -euo pipefail
 cd "$(dirname "$0")"

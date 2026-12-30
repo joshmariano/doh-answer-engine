@@ -1,6 +1,6 @@
 # DOH-Orange public-page audit
 
-_Generated 2026-12-30T02:56:38+00:00 from 176 public documents. Unofficial prototype; public pages only._
+_Generated 2026-12-30T18:49:21+00:00 from 176 public documents. Unofficial prototype; public pages only._
 
 ## Fix list (priority order, copy-ready)
 

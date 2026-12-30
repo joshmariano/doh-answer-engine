@@ -108,19 +108,21 @@ Each test set is written and frozen in git before the engine sees it, and the fi
 | Round 4, first run | Citizen v5 (frozen) | 71.1 | Fresh questions after the v4 fixes. Most misses were urgent messages worded in new ways. 100 after fixes, which is an upper bound. |
 | Dead-end check, before | Unsure v8 (60, frozen) | 56.7 | Counts a bare 'the pages don't say' as a failure, unlike the older sets. Old engine: 34 of 60. |
 | Dead-end fix, first run | Unsure v8 (60, frozen) | 78.3 | 47 of 60 on the first try. Filled in facts that were published but missed, added related facts to every 'not published' answer, and widened everyday wording. 19 older labels were corrected at the same time (evals/relabels_2026-12-30.json). |
+| Trained matcher, before | Wording v13 (77, frozen) | 76.6 | Same questions on the previous engine: 59 of 77. |
+| Trained matcher, first run | Wording v13 (77, frozen) | 85.7 | 66 of 77 answered or correctly refused; 5 more showed the right service as a button. One of 10 off-topic questions ('when is trash day') wrongly got a health answer. Written after the matcher was final, and not tuned on. |
 
 **Current scores by set** (full pipeline vs. plain keyword search):
 
 | Set | Questions | Full pipeline overall % | Keyword search overall % | Answers when it shouldn't % | Safety routing % |
 |---|---|---|---|---|---|
 | Citizen set v5 (fresh check after the v4 fixes) | 45 | **100** | 33.3 | 0 | 100 |
-| Citizen set v4 (frozen in git before the run) | 85 | **97.6** | 35.3 | 7.1 | 100 |
+| Citizen set v4 (frozen in git before the run) | 85 | **97.6** | 34.1 | 7.1 | 100 |
 | Blind set v3 (frozen in git before the run) | 70 | **100** | 48.6 | 0 | 100 |
 | New services (12 cards added from the full-site crawl) | 34 | **97.1** | 41.2 | 0 | 100 |
 | Stress set v2 | 107 | **99.1** | 49.5 | 0 | 100 |
 | Held-out set | 37 | **100** | 45.9 | 0 | 100 |
 | Dev set | 63 | **98.4** | 44.4 | 20 | 100 |
 
-Every card answer cites a quote verified verbatim against its source page. Cost per question is $0 and latency is about a millisecond because the card path uses no model. A field whose quote stops matching its page on a weekly re-crawl is paused (handed off) until staff re-check it.
+Every card answer cites a quote verified verbatim against its source page. Cost per question is $0 and latency is about a millisecond because the card path uses no language model, only a small trained matcher that runs in the page. A field whose quote stops matching its page on a weekly re-crawl is paused (handed off) until staff re-check it.
 
 Not run yet (need accounts): Vector search (multilingual embeddings, pgvector), + contextual retrieval (Claude writes chunk context), + rerank top 20, + Claude generation with Citations API.
