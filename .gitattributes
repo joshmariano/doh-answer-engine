@@ -1,0 +1,8 @@
+# Files written by scripts. GitHub leaves them out of the language bar and collapses them in diffs.
+web/index.html          linguist-generated
+RESULTS.md              linguist-generated
+cards/cards.json        linguist-generated
+data/*.json             linguist-generated
+data/*.jsonl            linguist-generated
+data/audit.md           linguist-generated
+evals/results/*.json    linguist-generated
