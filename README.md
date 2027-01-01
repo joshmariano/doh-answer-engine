@@ -27,7 +27,7 @@ flowchart TD
     G -- No --> S{"Which service is it?"}
     S -- Not sure --> B["Show the closest services<br/>as buttons"]
     S -- Found it --> F{"Is the fact on<br/>a public page?"}
-    F -- Yes --> A["Answer with the exact quote<br/>and a link to the page"]
+    F -- Yes --> A["Answer with the exact<br/>quote and a link"]
     F -- No --> N["Say it isn't published and<br/>give the office to call"]
 ```
 
