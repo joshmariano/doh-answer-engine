@@ -17,7 +17,7 @@ Two tools in one static web page:
 
 Every test set is written and locked in before the helper sees it, and I report the first try next to the score after fixes.
 
-- **Realistic questions (70):** right **82.9%** on the first try (plain keyword search: 47.1%), **98.6%** after fixing the general patterns the misses exposed.
+- **Realistic questions (70):** right **82.9%** on the first try (plain keyword search: 47.1%), **100%** after fixing the general patterns the misses exposed.
 - **The way residents really type (85: follow-ups, texting, vague asks):** **51.8%** on the first try, which is what prompted conversation memory, clarifying questions and the office finder. Now **97.6%**. A fresh set of 45 written afterwards scored **71.1%** first try and 100% after fixes.
 - **Not dead-ending (60, a stricter check where a bare "the pages don't say" counts as a miss):** **56.7%** before the latest update, **78.3%** on the first try after it. Fixing the misses it exposed brought it to 100%, which is an upper bound.
 - **New wording (77 fresh questions, written after the matcher was final):** **76.6%** on the previous version, **85.7%** on the first try with the trained matcher. In another 5 (6.5%) the right service was offered as a button. One of the 10 off-topic questions ("when is trash day") wrongly got a health answer.
