@@ -16,7 +16,7 @@ Ask a health-service question in English or Spanish and get an answer quoted fro
 - **10 contradictions found** across 176 public documents, such as two different closing times for the same clinic.
 - **What went badly: 51.8% right on the first try** on 85 questions written the way people really type, with follow-ups, texting style and vague asks. It scores 97.6% on them after fixes, but a fresh set of 45 first scored 71.1%, so expect misses on new wording.
 
-Every test set was saved in git before the engine saw it. All scores and findings are in [RESULTS.md](RESULTS.md).
+The questions behind these scores were saved in git before the engine saw them. All scores and findings are in [RESULTS.md](RESULTS.md).
 
 ## How a question becomes an answer
 
