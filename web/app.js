@@ -50,9 +50,22 @@ function locate(url, quote) {
 
 // ---------------- 1. the two quotes
 // The large time is the closing time each page gives. Both quotes come from data/audit.json.
+// The slider only asks "when do you get there?". It starts at 4:30, where the two pages split, and never moves by itself.
+const CLOSES = [960, 1020];
+let ARRIVE = 990;
+const clockText = (m) => `${Math.floor(m / 60) - 12}:${String(m % 60).padStart(2, "0")}`;
 function drawPair() {
-  const c = conflict("imm_hours");
-  $("#twoq").innerHTML = c.sides.map((s, k) => `<div class="side"><p class="time">${["4 p.m.", "5 p.m."][k]}</p>${quoteBlock(c, s)}</div>`).join("");
+  const c = conflict("imm_hours"), L = I18N[LANG];
+  $("#twoq").innerHTML = c.sides.map((s, k) => `<div class="side"><p class="time">${["4 p.m.", "5 p.m."][k]}</p><p class="state"></p>${quoteBlock(c, s)}</div>`).join("")
+    + `<div class="arrive"><label for="arrive" id="arriveSay"></label><input type="range" id="arrive" min="900" max="1080" step="5" aria-label="${esc(L.arrive)}"></div>`;
+  const range = $("#arrive"), set = () => {
+    ARRIVE = +range.value;
+    const open = CLOSES.map((t) => ARRIVE < t), text = L[open[0] ? "both_open" : open[1] ? "split_at" : "both_closed"];
+    $$("#twoq .side").forEach((el, k) => { el.classList.toggle("shut", !open[k]); el.querySelector(".state").textContent = open[k] ? L.open : L.closed; });
+    $("#arriveSay").innerHTML = esc(text).replace("{t}", `<b>${clockText(ARRIVE)}</b>`);
+    range.setAttribute("aria-valuetext", $("#arriveSay").textContent);
+  };
+  range.value = ARRIVE; range.oninput = set; set();
 }
 
 // ---------------- 2. ask
