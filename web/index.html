@@ -97,7 +97,7 @@ pre.code { background:var(--tint); border-radius:8px; padding:18px; overflow:aut
 <a class="skip" href="#q" data-i18n="skip"></a>
 <p class="unofficial"><span data-i18n="unofficial"></span> <span data-i18n="foot_911"></span></p>
 <header class="top">
-  <p class="byline"><span data-i18n="by"></span> <b>Josh Mariano</b></p>
+  <p class="byline"><span data-i18n="by"></span> <b>Josh Mariano</b>, UCF</p>
   <nav id="nav">
     <a href="https://github.com/joshmariano/doh-answer-engine" target="_blank" rel="noopener" data-i18n="nav_code"></a>
     <a href="https://www.linkedin.com/in/joshua-mariano-472198288/" target="_blank" rel="noopener">LinkedIn</a>
@@ -4539,7 +4539,7 @@ const I18N = {
     skip: "Skip to the question box", unofficial: "Unofficial student project, not affiliated with the Department of Health.", by: "Built by",
     nav_code: "Code",
     h1: "The county health website said its shots clinic closes at 4. It also said 5.",
-    what: "In December 2026 I saved 176 of its public documents and found 10 places where they conflict or leave you guessing. Then I built a tool that answers questions, shows the sentence each answer came from, and tells you when two pages disagree.",
+    what: "In December 2026 I saved 176 of its public documents and found 10 places like this, where they conflict or leave you guessing. I drafted a fix for each, and built a tool that answers questions, shows its source and tells you when two pages disagree. The pages may have changed since.",
     how_h: "How it works", how_p: "It works out which service you mean and gives you the fact with the sentence it came from. If the pages don't say, it gives you the office to call. No AI chatbot writes the answers.",
     details: "More details", files_h: "Working files", well_h: "How often it's right", well_p: "On 70 questions it had never seen, it got 58 right on the first try. Plain keyword search got 35. On 85 harder ones, typed the way people text, it got 44.",
     well_p2: "It isn't a safety service. On 20 urgent messages worded in new ways, it gave the right urgent reply to only 5. The test questions were written for this project, and no residents have tested it.",
@@ -4587,7 +4587,7 @@ const I18N = {
     skip: "Ir al cuadro de pregunta", unofficial: "Proyecto estudiantil no oficial, sin afiliación con el Departamento de Salud.", by: "Creado por",
     nav_code: "Código",
     h1: "El sitio de salud del condado decía que su clínica de vacunas cierra a las 4. También decía que a las 5.",
-    what: "En diciembre de 2026 guardé 176 de sus documentos públicos y encontré 10 puntos donde se contradicen o dejan dudas. Luego hice una herramienta que responde preguntas, muestra la frase de donde salió cada respuesta y le avisa cuando dos páginas no coinciden.",
+    what: "En diciembre de 2026 guardé 176 de sus documentos públicos y encontré 10 puntos como este, donde se contradicen o dejan dudas. Propuse un arreglo para cada uno e hice una herramienta que responde preguntas, muestra su fuente y le avisa cuando dos páginas no coinciden. Las páginas pueden haber cambiado desde entonces.",
     how_h: "Cómo funciona", how_p: "Averigua de qué servicio se trata y le da el dato con la frase de donde salió. Si las páginas no lo dicen, le da la oficina a la que debe llamar. Ningún chatbot de IA escribe las respuestas.",
     details: "Más detalles", files_h: "Archivos de trabajo", well_h: "Cuántas veces acierta", well_p: "En 70 preguntas que nunca había visto, acertó 58 en el primer intento. Una búsqueda simple por palabras clave acertó 35. En 85 más difíciles, escritas como mensajes de texto, acertó 44.",
     well_p2: "No es un servicio de seguridad. En 20 mensajes urgentes con frases nuevas, dio la respuesta urgente correcta solo en 5. Las preguntas de prueba se escribieron para este proyecto y ningún residente la ha probado.",
@@ -4890,15 +4890,17 @@ function ask(q, opts = {}) {
     const p = rowsFrom(r.text), isConfirm = (l) => /confirm|Confirme/.test(l);
     h += `<div class="title">${esc(p.title)}</div>`;
     if (p.status && !TEN.some((t) => t.direct && t.f.includes("hours") && t.cards.includes(r.service))) h += `<div class="status">${esc(L.listed)} ${esc(/^(open|closed|abiert|cerrad)/i.test(p.status) ? p.status[0].toLowerCase() + p.status.slice(1) : p.status[0].toUpperCase() + p.status.slice(1))}</div>`;
-    h += flag;
-    // When two pages disagree, the disputed line is left out of the facts and the rest goes under "More details".
+    // When two pages disagree, the disputed line is left out of the facts. The rest goes under "More details",
+    // unless the question asked for it (where to go, whether to book), in which case it comes first.
+    const nq = norm(q), asksOther = main && clash[0].f.includes("hours") && ["where_when", "appointment"].includes(r.intent) && (/\b(where|address|located|appointments?|walk|book|donde|direccion|queda|citas?)\b/.test(nq) || !/\b(when|time|hours?|open|close[sd]?|late|cuando|hora|horas|horario|abre|cierra|abiert[oa]|cerrad[oa])\b/.test(nq));
     const disputed = main ? clash[0].f.map((f) => FIELD_LABEL[r.lang][f]) : [], rows = p.rows.filter(([k]) => !disputed.includes(k));
     const facts = rows.length ? `<dl class="rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${tel(md(v))}</dd></div>`).join("")}</dl>` : "";
-    if (main) extra += facts; else h += facts;
+    if (main && !asksOther) { h += flag; extra += facts; } else h += facts + flag;
     const body = p.other.filter((l) => !isConfirm(l)), confirm = p.other.filter(isConfirm);
     if (body.length) h += rich(body.join("\n"));
     h += (main ? [] : p.notes).map((n) => `<div class="note">${tel(esc(n))}</div>`).join("") + (confirm.length && !main ? `<p class="confirm">${esc(confirm[0])}</p>` : "");
-    if (r.also) h += `<p class="confirm">${esc(L.also)}</p>${pick(r.also)}`;
+    const also = (r.also || []).filter((o) => o.id !== "death_certificate" || /\b(death|dead|died|dies|deceased|funeral|defuncion|muerte|muri\w*|fallec\w*)\b/.test(norm(q))); // never offered to someone who didn't bring it up
+    if (also.length) h += `<p class="confirm">${esc(L.also)}</p>${pick(also)}`;
   } else {
     h += flag + (urgent ? tel3(rich(r.text).replace(/<a class="tel"[^>]*>(.*?)<\/a>/g, "$1")) : rich(r.text)) + (r.options ? pick(r.options) : "");
   }

@@ -174,15 +174,17 @@ function ask(q, opts = {}) {
     const p = rowsFrom(r.text), isConfirm = (l) => /confirm|Confirme/.test(l);
     h += `<div class="title">${esc(p.title)}</div>`;
     if (p.status && !TEN.some((t) => t.direct && t.f.includes("hours") && t.cards.includes(r.service))) h += `<div class="status">${esc(L.listed)} ${esc(/^(open|closed|abiert|cerrad)/i.test(p.status) ? p.status[0].toLowerCase() + p.status.slice(1) : p.status[0].toUpperCase() + p.status.slice(1))}</div>`;
-    h += flag;
-    // When two pages disagree, the disputed line is left out of the facts and the rest goes under "More details".
+    // When two pages disagree, the disputed line is left out of the facts. The rest goes under "More details",
+    // unless the question asked for it (where to go, whether to book), in which case it comes first.
+    const nq = norm(q), asksOther = main && clash[0].f.includes("hours") && ["where_when", "appointment"].includes(r.intent) && (/\b(where|address|located|appointments?|walk|book|donde|direccion|queda|citas?)\b/.test(nq) || !/\b(when|time|hours?|open|close[sd]?|late|cuando|hora|horas|horario|abre|cierra|abiert[oa]|cerrad[oa])\b/.test(nq));
     const disputed = main ? clash[0].f.map((f) => FIELD_LABEL[r.lang][f]) : [], rows = p.rows.filter(([k]) => !disputed.includes(k));
     const facts = rows.length ? `<dl class="rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${tel(md(v))}</dd></div>`).join("")}</dl>` : "";
-    if (main) extra += facts; else h += facts;
+    if (main && !asksOther) { h += flag; extra += facts; } else h += facts + flag;
     const body = p.other.filter((l) => !isConfirm(l)), confirm = p.other.filter(isConfirm);
     if (body.length) h += rich(body.join("\n"));
     h += (main ? [] : p.notes).map((n) => `<div class="note">${tel(esc(n))}</div>`).join("") + (confirm.length && !main ? `<p class="confirm">${esc(confirm[0])}</p>` : "");
-    if (r.also) h += `<p class="confirm">${esc(L.also)}</p>${pick(r.also)}`;
+    const also = (r.also || []).filter((o) => o.id !== "death_certificate" || /\b(death|dead|died|dies|deceased|funeral|defuncion|muerte|muri\w*|fallec\w*)\b/.test(norm(q))); // never offered to someone who didn't bring it up
+    if (also.length) h += `<p class="confirm">${esc(L.also)}</p>${pick(also)}`;
   } else {
     h += flag + (urgent ? tel3(rich(r.text).replace(/<a class="tel"[^>]*>(.*?)<\/a>/g, "$1")) : rich(r.text)) + (r.options ? pick(r.options) : "");
   }
