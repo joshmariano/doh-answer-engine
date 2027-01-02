@@ -110,6 +110,24 @@ pre.code { background:var(--tint); border-radius:8px; padding:18px; overflow:aut
 @media (prefers-contrast:more) { :root { --soft:var(--ink); --rule:var(--edge); } }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; } }
 @media (max-width:350px) { .byline { white-space:normal; } .top, html[lang=es] .top { font-size:13px; gap:0 6px; } .top nav, html[lang=es] .top nav { gap:8px; } }
+
+/* The county health site's own colors and type, on the same layout. Values are its published theme colors. No logo or seal. */
+@media screen {
+  :root { --bg:#F5F5F5; --card:#FFFFFF; --ink:#111111; --on:#111111; --soft:#3E3F40; --rule:#D9DADB; --edge:#8A8C8E; --tint:#F3F2EC; --field:#FFFFFF; --accent:#00717B; --hit:#00A0AF; --mark:#FFF797; --markink:#111111; --navy:#112336; --head:#112336; --yellow:#FFCF01; --teal:#00A0AF; --arrow:#E27908; }
+  .time { color:var(--head); } h1, h2, h3, #deep h2 { font-stretch:75%; text-transform:uppercase; letter-spacing:0; color:var(--head); font-weight:750; }
+  .unofficial, .foot { background:var(--navy); color:#fff; border-color:var(--navy); } .foot b { color:#fff; }
+  .top { background:var(--card); } .top nav a { font-weight:600; }
+  main a:not(.line), .link, .fresh { color:var(--ink); font-weight:650; } .links.group a, .back a { font-weight:500; } .links.group a::after { border-color:var(--arrow); }
+  .samples .link { font-weight:500; }
+  #twoq b { background:var(--mark); color:var(--markink); }
+  form.ask button, .solid { background:var(--yellow); border-color:var(--yellow); color:#111; font-weight:700; } form.ask button:hover, .solid:hover { opacity:1; background:#FFDB40; }
+  .line:not(.solid) { border-color:var(--accent); color:var(--accent); font-weight:650; }
+  .group, #ten, .detail { border-radius:12px; box-shadow:inset 0 0 0 1px var(--rule); }
+  .turn > details > .ans { border-radius:6px; box-shadow:inset 0 0 0 1px var(--teal), inset 0 7px 0 var(--teal); }
+  .marks button.r { background:var(--hit); border-color:var(--hit); }
+  .skip { background:var(--navy); color:#fff; } .skip:focus { color:#fff; }
+}
+@media screen and (prefers-color-scheme:dark) { :root { --bg:#0B1724; --card:#112336; --ink:#FFFFFF; --on:#111111; --soft:#BBD5DC; --rule:#2C4157; --edge:#6C7F92; --tint:#1A3048; --field:#112336; --accent:#7ED0E0; --mark:#FFCF01; --head:#FFFFFF; --arrow:#F78E1E; } }
 </style>
 </head>
 <body>
