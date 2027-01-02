@@ -49,10 +49,10 @@ function locate(url, quote) {
 }
 
 // ---------------- 1. the two quotes
-// The large time is the closing time each page gives. Both quotes come from data/audit.json.
+// The marked words are the closing times. Both quotes come from data/audit.json.
 function drawPair() {
   const c = conflict("imm_hours");
-  $("#twoq").innerHTML = c.sides.map((s, k) => `<div class="side"><p class="time">${["4 p.m.", "5 p.m."][k]}</p>${quoteBlock(c, s)}</div>`).join("");
+  $("#twoq").innerHTML = c.sides.map((s, k) => quoteBlock(c, s, ["4 p.m.", "5 p.m."][k])).join("");
 }
 
 // ---------------- 2. ask
