@@ -2,7 +2,7 @@
 const I18N = {
   en: {
     skip: "Skip to the question box", unofficial: "Unofficial student project, not affiliated with the Department of Health.", by: "Built by",
-    nav_code: "Code",
+    nav_code: "Code", arrive: "Show up Monday at 4:30, and it depends which page you read.",
     h1: "The county health website said its shots clinic closes at 4. It also said 5.",
     what: "I found 10 spots like this, where its pages conflict or leave you guessing, and drafted a fix for each. This tool answers questions from 176 documents I saved in December 2026, and tells you when they disagree.",
     how_h: "How it works", how_p: "It works out which service you mean and gives you the fact with the sentence it came from. If the pages don't say, it gives you the office to call. No AI chatbot writes the answers.",
@@ -50,7 +50,7 @@ const I18N = {
   },
   es: {
     skip: "Ir al cuadro de pregunta", unofficial: "Proyecto estudiantil no oficial, sin afiliación con el Departamento de Salud.", by: "Creado por",
-    nav_code: "Código",
+    nav_code: "Código", arrive: "Si llega un lunes a las 4:30, que esté abierta depende de qué página leyó.",
     h1: "El sitio de salud del condado decía que su clínica de vacunas cierra a las 4. También decía que a las 5.",
     what: "Encontré 10 puntos como este, donde sus páginas se contradicen o dejan dudas, y propuse un arreglo para cada uno. Esta herramienta responde con 176 documentos que guardé en diciembre de 2026 y le avisa cuando no coinciden.",
     how_h: "Cómo funciona", how_p: "Averigua de qué servicio se trata y le da el dato con la frase de donde salió. Si las páginas no lo dicen, le da la oficina a la que debe llamar. Ningún chatbot de IA escribe las respuestas.",
