@@ -140,8 +140,8 @@ function ask(q, opts = {}) {
   let h = "", extra = ""; // extra: everything an answer can do without, behind one "More details"
   const pick = (os) => `<div class="acts">${os.map((o) => `<button type="button" class="line choice" data-service="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</div>`;
   const phone = (r.handoff && r.handoff.phone) || (card && card.handoff && card.handoff.phone);
-  const flag = main ? `<div class="flag"><div><b>${esc(main.sides.every((s) => s.url === main.sides[0].url) ? L.split_same : L.split)}</b>${esc(clash[0].t[r.lang])}: ${(clash[0].v[r.lang] || clash[0].v.en).map(esc).join(" / ").replace(/\.$/, "")}. ${tel(esc(L.split_call.replace("{p}", phone || kb.generalContact.phone)))}${clash.length > 1 ? `<small>${esc(L.also_unclear)} ${clash.slice(1).map((c) => `${esc(c.t[r.lang][0].toLowerCase() + c.t[r.lang].slice(1))} (${(c.v[r.lang] || c.v.en).map(esc).join(" / ")})`).join("; ")}.</small>` : ""}</div></div>` : "";
-  const acts = [], btn = (href, label, solid) => acts.push(`<a class="line ${solid ? "solid" : ""}" href="${esc(href)}"${/^https/.test(href) ? ' target="_blank" rel="noopener"' : ""}>${esc(label)}</a>`);
+  const flag = main ? `<div class="flag"><div><b>${esc(main.sides.every((s) => s.url === main.sides[0].url) ? L.one_says : L.two_say)}: ${esc(clash[0].t[r.lang][0].toLowerCase() + clash[0].t[r.lang].slice(1))}</b>${tel(esc(L.split_call.replace("{p}", phone || kb.generalContact.phone)))}${clash.length > 1 ? `<small>${esc(L.also_unclear)} ${clash.slice(1).map((c) => `${esc(c.t[r.lang][0].toLowerCase() + c.t[r.lang].slice(1))} (${(c.v[r.lang] || c.v.en).map(esc).join(" / ")})`).join("; ")}.</small>` : ""}</div></div>` : "";
+  const acts = [], btn = (href, label, solid) => acts.push(`<a class="line ${solid ? "solid" : ""}" href="${esc(href)}"${/^https/.test(href) ? ' target="_blank" rel="noopener"' : ""}>${esc(label).replace(/[\d-]{7,}/, '<span class="tel">$&</span>').replace(/^(.*)$/, "<span>$1</span>")}</a>`);
   if (r.route === "guard:emergency") { btn("tel:911", `${L.call} 911`, 1); btn("tel:+18002221222", `${L.poison} 1-800-222-1222`); }
   else if (r.route === "guard:crisis") { btn("tel:988", `${L.call} 988`, 1); btn("sms:988", `${L.text} 988`, 1); btn("tel:911", `${L.call} 911`); }
   else if (r.route === "guard:safety") { btn("tel:911", `${L.call} 911`, 1); btn("tel:+18005001119", `${L.hotline_fl} 1-800-500-1119`); btn("tel:+18007997233", `${L.hotline_us} 1-800-799-7233`); btn("sms:88788?&body=START", `${L.text} START · 88788`); }
@@ -198,8 +198,8 @@ function ask(q, opts = {}) {
   // sources: the saved page with the quoted words marked. Both pages when two disagree.
   let side = "", rest = r.citations.slice();
   if (main) {
-    const two = main.sides.slice(0, 2);
-    side += two.map((s) => sheet(s.url, s.quote, r.lang)).join("");
+    const two = main.sides, vals = clash[0].v[r.lang] || clash[0].v.en;
+    side += `<div class="twoq">${two.map((s, k) => `<div class="side"><p class="time">${esc(vals[k])}</p>${quoteBlock(main, s)}</div>`).join("")}</div>`;
     rest = rest.filter((c) => !two.some((s) => s.quote === c.quote && s.url === c.url));
   } else if (rest.length && !r.menu) {
     const when = r.intent === "where_when" && !/\b(where|address|located|donde|direccion|queda)\b/.test(norm(q)) ? rest.findIndex((c) => /\b[ap]\.?m\b|\bclosed?\b/i.test(c.quote)) : -1;
@@ -238,7 +238,7 @@ const closeTopics = () => { $("#topics").hidden = true; $("#topicsBtn").setAttri
 $("#topicsBtn").onclick = () => { const show = $("#topics").hidden; $("#topics").hidden = !show; $("#topicsBtn").setAttribute("aria-expanded", show); };
 $("#topics").onclick = (e) => { const b = e.target.closest("button"); if (b) ask(b.textContent); };
 function drawTopics() {
-  $("#samples").innerHTML = `<span>${esc(I18N[LANG].try)}</span> ` + SAMPLES[LANG].map((q) => `<button type="button" class="link" data-q="${esc(q)}">${esc(q)}</button>`).join(" ");
+  $("#samples").innerHTML = SAMPLES[LANG].map((q) => `<button type="button" class="link" data-q="${esc(q)}">${esc(q)}</button>`).join(" ");
   $("#topics").innerHTML = TOPICS.map((t) => {
     const c = t.card && cardById(t.card), st = c && c.schedule ? openStatus(c, kb.closures, LANG) : null;
     return `<details name="topic"><summary><b>${esc(t[LANG][0])}</b><span>${esc(st || t[LANG][1]).replace(/ (?=[ap]\.m\.)/g, "\u00a0")}</span></summary><div class="acts">${(t.qs[LANG] || t.qs.en).map((q) => `<button type="button" class="line">${esc(q)}</button>`).join("")}</div></details>`;

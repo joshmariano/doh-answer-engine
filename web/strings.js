@@ -4,12 +4,12 @@ const I18N = {
     skip: "Skip to the question box", unofficial: "Unofficial student project, not affiliated with the Department of Health.", by: "Built by",
     nav_code: "Code",
     h1: "The county health website said its shots clinic closes at 4. It also said 5.",
-    what: "In December 2026 I saved 176 of its public documents and found 10 places like this, where they conflict or leave you guessing. I drafted a fix for each, and built a tool that answers questions, shows its source and tells you when two pages disagree. The pages may have changed since.",
+    what: "I found 10 spots like this, where its pages conflict or leave you guessing, and drafted a fix for each. This tool answers questions from 176 documents I saved in December 2026, and tells you when they disagree.",
     how_h: "How it works", how_p: "It works out which service you mean and gives you the fact with the sentence it came from. If the pages don't say, it gives you the office to call. No AI chatbot writes the answers.",
-    details: "More details", files_h: "Working files", well_h: "How often it's right", w1: "70 new questions, first try", w1n: "58 of 70", w2: "Plain keyword search, same questions", w2n: "35 of 70", w3: "85 harder ones, typed the way people text", w3n: "44 of 85", w4: "Urgent messages worded in new ways", w4n: "5 of 20",
+    details: "More details", files_h: "Working files", well_h: "How often it's right", w1: "This tool, 70 new questions, first try", w1n: "58 of 70", w2: "Plain keyword search, same questions", w2n: "35 of 70", w3: "This tool, 85 harder ones typed the way people text", w3n: "44 of 85", w4: "This tool, urgent messages worded in new ways", w4n: "5 of 20",
     well_p2: "It misses most urgent messages it hasn't seen before, so it isn't a safety service. The test questions were written for this project, and no residents have tested it.",
     more_h: "Look closer", l_conf: "All 10 conflicts, with the fix I drafted for each", l_score: "Every test question and what it answered", l_how: "How I built it, and what it can't do", l_fix: "The full fix list for the web team, 46 items",
-    about: "Still about: {s}.", fresh: "Change topic", try: "Try:",
+    about: "Still about: {s}.", fresh: "Change topic",
     asof: "Saved {date}", 
     open: "Open", closed: "Closed", 
     
@@ -20,7 +20,7 @@ const I18N = {
     call: "Call", text: "Text", directions: "Directions", page: "Official page", helpful: "Helpful", wrong: "Wrong", wrongsrc: "Wrong source", was: "Was this right?", thanks: "Thanks. Saved only in this browser.",
     bring: "Bring", willow: "Chat with Willow (WhatsApp)", r_card: "", r_retrieval: "Closest text I found", r_handoff: "Best to call", r_clarify: "Quick question", also: "Not what you meant? Maybe:", more: "Also ask:",
     poison: "Poison Control", hotline_fl: "Florida Domestic Violence Hotline", hotline_us: "National hotline", oops: "Something went wrong on this page. Please call the main line:",
-    split: "Two pages disagree on this", also_unclear: "Also unclear on these pages:", split_same: "One page says two different things here", split_call: "I can't tell which one is right. Call {p} before you go.", listed: "Going by the hours listed:",
+    two_say: "Two pages disagree", one_says: "One page says two things", split: "Two pages disagree on this", also_unclear: "Also unclear on these pages:", split_call: "I can't tell which one is right. Call {p} before you go.", listed: "Going by the hours listed:",
     from: "From the saved page", other_src: "Other sources for this answer",
     t_h: "How it decided", t_guard: "Safety check", t_guard_ok: "Nothing urgent or private found", t_guard_hit: { medical: "Asks for medical advice, so it refers out", records: "Asks about a personal record, so it refers out", wic: "WIC has its own assistant" },
     t_read: "What it read", t_en: "English", t_es: "Spanish", t_ht: "Haitian Creole", t_typos: "Repaired typos", t_core: "Reduced to",
@@ -45,19 +45,19 @@ const I18N = {
       ["Work out the question", "Keyword rules go first. A matcher I trained covers other wording: 20,000 words, 6,068 features and 26 possible answers, small enough to run in this page.", "engine/train_matcher.py"],
       ["Answer with a quote", "The facts sit on cards, one per service. Each has the exact sentence it came from. If the pages don't say, it gives you the office to call.", "engine/answer.mjs"]],
     limits: ["It only knows what the pages said on the day I saved them.", "It can't tell which page is right when two disagree.", "It misses some urgent messages. It is not a safety service.", "Much of the routing is hand-built rules, so new wording can still fool it.", "No residents have used it, and the department hasn't reviewed it."],
-    back: "Back to the main page", enonly: "", foot_p: "I made this as a student. The Department of Health doesn't run, review or endorse it. It uses public pages only. County pages were saved on {date}, and four state pages on {date2}. Check with the office before you go.", foot_911: "In an emergency call 911.",
+    back: "Back to the main page", enonly: "", foot_p: "I made this as a student. The Department of Health doesn't run, review or endorse it. It uses public pages only. County pages were saved on {date}, and four state pages on {date2}. The pages may have changed since, so check with the office before you go.", foot_911: "In an emergency call 911.",
     d_audit: "Audit details", d_cards: "Service cards", d_evals: "All test results", d_embed: "Embed it", foot_1: "Department home page", 
   },
   es: {
     skip: "Ir al cuadro de pregunta", unofficial: "Proyecto estudiantil no oficial, sin afiliación con el Departamento de Salud.", by: "Creado por",
     nav_code: "Código",
     h1: "El sitio de salud del condado decía que su clínica de vacunas cierra a las 4. También decía que a las 5.",
-    what: "En diciembre de 2026 guardé 176 de sus documentos públicos y encontré 10 puntos como este, donde se contradicen o dejan dudas. Propuse un arreglo para cada uno e hice una herramienta que responde preguntas, muestra su fuente y le avisa cuando dos páginas no coinciden. Las páginas pueden haber cambiado desde entonces.",
+    what: "Encontré 10 puntos como este, donde sus páginas se contradicen o dejan dudas, y propuse un arreglo para cada uno. Esta herramienta responde con 176 documentos que guardé en diciembre de 2026 y le avisa cuando no coinciden.",
     how_h: "Cómo funciona", how_p: "Averigua de qué servicio se trata y le da el dato con la frase de donde salió. Si las páginas no lo dicen, le da la oficina a la que debe llamar. Ningún chatbot de IA escribe las respuestas.",
-    details: "Más detalles", files_h: "Archivos de trabajo", well_h: "Cuántas veces acierta", w1: "70 preguntas nuevas, primer intento", w1n: "58 de 70", w2: "Búsqueda por palabras clave, mismas preguntas", w2n: "35 de 70", w3: "85 más difíciles, escritas como mensajes de texto", w3n: "44 de 85", w4: "Mensajes urgentes con frases nuevas", w4n: "5 de 20",
+    details: "Más detalles", files_h: "Archivos de trabajo", well_h: "Cuántas veces acierta", w1: "Esta herramienta, 70 preguntas nuevas, primer intento", w1n: "58 de 70", w2: "Búsqueda por palabras clave, mismas preguntas", w2n: "35 de 70", w3: "Esta herramienta, 85 más difíciles, escritas como mensajes de texto", w3n: "44 de 85", w4: "Esta herramienta, mensajes urgentes con frases nuevas", w4n: "5 de 20",
     well_p2: "No detecta la mayoría de los mensajes urgentes que no ha visto antes, así que no es un servicio de seguridad. Las preguntas de prueba se escribieron para este proyecto y ningún residente la ha probado.",
     more_h: "Más detalles", l_conf: "Los 10 conflictos, con el arreglo que propuse para cada uno", l_score: "Cada pregunta de prueba y lo que respondió", l_how: "Cómo la hice y lo que no puede hacer", l_fix: "La lista completa de arreglos para el equipo web, 46 puntos",
-    about: "Seguimos con: {s}.", fresh: "Cambiar de tema", try: "Pruebe:",
+    about: "Seguimos con: {s}.", fresh: "Cambiar de tema",
     asof: "Guardada el {date}", 
     open: "Abierta", closed: "Cerrada", 
     
@@ -68,7 +68,7 @@ const I18N = {
     call: "Llamar al", text: "Enviar texto al", directions: "Cómo llegar", page: "Página oficial", helpful: "Útil", wrong: "Incorrecto", wrongsrc: "Fuente incorrecta", was: "¿Fue correcto?", thanks: "Gracias. Se guardó solo en este navegador.",
     bring: "Traiga", willow: "Hablar con Willow (WhatsApp)", r_card: "", r_retrieval: "El texto más cercano que encontré", r_handoff: "Mejor llamar", r_clarify: "Una pregunta", also: "¿No es lo que buscaba? Quizás:", more: "También pregunte:",
     poison: "Control de Envenenamiento", hotline_fl: "Línea de Violencia Doméstica de Florida", hotline_us: "Línea nacional", oops: "Algo falló en esta página. Por favor llame a la línea principal:",
-    split: "Dos páginas no coinciden en esto", also_unclear: "Tampoco queda claro en estas páginas:", split_same: "Una misma página dice dos cosas distintas", split_call: "No puedo saber cuál es correcta. Llame al {p} antes de ir.", listed: "Según el horario publicado:",
+    two_say: "Dos páginas no coinciden", one_says: "Una página dice dos cosas", split: "Dos páginas no coinciden en esto", also_unclear: "Tampoco queda claro en estas páginas:", split_call: "No puedo saber cuál es correcta. Llame al {p} antes de ir.", listed: "Según el horario publicado:",
     from: "De la página guardada", other_src: "Otras fuentes de esta respuesta",
     t_h: "Cómo decidió", t_guard: "Revisión de seguridad", t_guard_ok: "Nada urgente ni privado", t_guard_hit: { medical: "Pide consejo médico, así que lo remite", records: "Pregunta por un expediente personal, así que lo remite", wic: "WIC tiene su propia asistente" },
     t_read: "Lo que leyó", t_en: "Inglés", t_es: "Español", t_ht: "Criollo haitiano", t_typos: "Errores corregidos", t_core: "Reducido a",
@@ -93,7 +93,7 @@ const I18N = {
       ["Entender la pregunta", "Primero van las reglas de palabras clave. Un clasificador que entrené cubre otras formas de decirlo: 20,000 palabras, 6,068 rasgos y 26 respuestas posibles, y cabe en esta página.", "engine/train_matcher.py"],
       ["Responder con una cita", "Los datos están en fichas, una por servicio. Cada uno tiene la frase exacta de donde salió. Si las páginas no lo dicen, le da la oficina a la que debe llamar.", "engine/answer.mjs"]],
     limits: ["Solo sabe lo que decían las páginas el día que las guardé.", "No puede saber qué página tiene razón cuando dos no coinciden.", "No detecta algunos mensajes urgentes. No es un servicio de seguridad.", "Gran parte de la lógica son reglas hechas a mano, así que otras palabras aún pueden confundirla.", "Ningún residente la ha usado y el departamento no la ha revisado."],
-    back: "Volver a la página principal", enonly: "Esta página de trabajo está solo en inglés.", foot_p: "Hice esto como estudiante. El Departamento de Salud no lo administra, revisa ni respalda. Usa solo páginas públicas. Las páginas del condado se guardaron el {date}, y cuatro páginas estatales el {date2}. Confirme con la oficina antes de ir.", foot_911: "En una emergencia llame al 911.",
+    back: "Volver a la página principal", enonly: "Esta página de trabajo está solo en inglés.", foot_p: "Hice esto como estudiante. El Departamento de Salud no lo administra, revisa ni respalda. Usa solo páginas públicas. Las páginas del condado se guardaron el {date}, y cuatro páginas estatales el {date2}. Las páginas pueden haber cambiado, así que confirme con la oficina antes de ir.", foot_911: "En una emergencia llame al 911.",
     d_audit: "Detalles de la auditoría", d_cards: "Fichas de servicios", d_evals: "Todas las pruebas", d_embed: "Insertarlo", foot_1: "Inicio del departamento", 
   },
 };
@@ -126,7 +126,7 @@ const TEN_ES_FIX = {
 
 // One-tap questions under the box: one where pages disagree, one plain, one in the other language.
 const SAMPLES = {
-  en: ["When does the shots clinic close?", "How much is a birth certificate?", "¿Quién puede ir a la clínica dental?"],
+  en: ["When does the shots clinic close?", "How much is a birth certificate?", "¿Quién puede ir al dentista?"],
   es: ["¿Cuál es el horario de la clínica de vacunas?", "¿Cuánto cuesta un acta de nacimiento?", "Who can get dental care?"],
 };
 
