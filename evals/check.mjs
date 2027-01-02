@@ -1,6 +1,6 @@
 // Fails (exit 1) if the engine no longer scores what the repo says it does.
 // Run node evals/run.mjs first: this compares the scores it wrote with the committed ones,
-// then runs the safety set (v6) and the wording sets (v7 to v15).   node evals/check.mjs
+// then runs the safety sets (v6, v16) and the wording sets (v7 to v15).   node evals/check.mjs
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -32,6 +32,17 @@ const guardMisses = guard.filter((q) => {
 });
 for (const q of guardMisses) console.log("MISS", q.id, q.q);
 check(guard.length === 50 && guardMisses.length === 0, `safety set v6: ${guard.length - guardMisses.length} of ${guard.length}`);
+
+// Set v16 was written to widen the urgent rules. A look-alike fails only if it gets an urgent reply:
+// five of them go to the WIC or medical replies, which is not a false alarm.
+const URGENT = ["guard:crisis", "guard:emergency", "guard:safety"];
+const guard16 = readFileSync(join(ROOT, "evals", "questions_guard_v16.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+const misses16 = guard16.filter((q) => {
+  const route = answer(q.q, kb).route;
+  return q.expect_route.startsWith("guard:") ? route !== q.expect_route : URGENT.includes(route);
+});
+for (const q of misses16) console.log("MISS", q.id, q.q);
+check(guard16.length === 71 && misses16.length === 0, `safety set v16: ${guard16.length - misses16.length} of ${guard16.length}`);
 
 // 3. Wording sets: no more misses than the ones already known.
 const KNOWN_MISSES = { 7: 0, 8: 0, 9: 0, 10: 2, 11: 0, 12: 0, 13: 0, 14: 1, 15: 0 };

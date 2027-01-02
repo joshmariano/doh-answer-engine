@@ -4,10 +4,15 @@ The technical detail behind the [README](../README.md). Findings and scores are 
 
 ## What's on the demo page
 
-`web/index.html` is one self-contained file, so it works offline and can be emailed or put on any static host. Its tabs:
+`web/index.html` is one self-contained file, so it works offline and can be emailed or put on any static host. From top to bottom:
 
-- **Ask:** English/Spanish, follow-up questions, clarifying choices, office finder, open-now badges, tap-to-call, directions, sources. Add `?debug=1` to the address to see routing details.
-- **Staff: fix list** (CSV, print), **Audit details**, **Service cards**, **Evals** and **Embed**.
+- **The clock:** drag the time and see what each of two pages said about three clinics, with the quotes.
+- **Ask:** the engine, running in the page. The 176 strips are the saved documents. After a question, their height is the keyword-search score for that document. "How it decided" is read back from the same engine functions that picked the answer. Add `?debug=1` for routing details.
+- **More places the pages disagree:** an age slider, three phone numbers for one clinic, and all 10 with a drafted fix.
+- **Scores:** one square per test question, from the saved first runs in `evals/results/`.
+- **Working files**, linked from the footer: staff fix list (CSV, print), audit details, service cards, all test results, embed code.
+
+The page is split into `web/template.html`, `styles.css`, `strings.js` (English and Spanish) and `app.js`, which `engine/build_demo.py` joins.
 
 ## Pipeline
 
@@ -35,6 +40,7 @@ Service areas: vital records (birth, death), immunizations (clinic, DH 680 schoo
 - **Cards first, retrieval second.** Most questions want one exact field (fee, hours, phone). A card answers precisely and refuses cleanly when the field is blank, and the blank becomes a staff finding.
 - **Every answer is checkable.** Card quotes are verified verbatim against the crawl; conflict quotes are re-verified on every audit run.
 - **Honest evals.** Test sets are committed to git before the engine is run on them, and the first-run score is recorded (stress v2: 91.6%, blind v3: 82.9%, new services: 91.3%, citizen v4: 51.8%, citizen v5: 71.1%, safety check v6: 23/30 urgent caught, 16/20 look-alikes passed) before any fixes. See [RESULTS.md](../RESULTS.md).
+- **Urgent messages are matched by word patterns, and many are still missed.** On 41 new urgent messages (set v16) the rules gave the right urgent reply to 11; after widening them, all 41, but that set was used for the fix. On 20 more written afterwards (v17, run once, not tuned on) they gave the right reply to 5, and 8 showed a hotline number at all; the old rules got 3 and 6. Harmless look-alikes that set off an urgent reply went from 3 of 30 to 0 on v16, and from 1 of 15 to 0 on v17. Still missed: indirect or new wording, such as "my family would be fine without me", "my man took my car keys so i cant go anywhere", "his lips are purple", and much of the Spanish. A few more phrases were added after that run. The page is not a safety service, so the 911 line stays visible, and any message it can't place gets the hotline numbers.
 - **"I don't know" is never the whole answer.** If a fact isn't published, the reply says so, gives the related facts that are (with sources) and names the office. If no service matches, it offers the closest ones as buttons. On a frozen 60-question check this went from 56.7% to 78.3% on the first try (`node evals/unsure.mjs questions_unsure_v8.jsonl`).
 - **A small trained matcher handles new wording.** Keywords route first; a classifier trained on about 2,200 example questions fills in when they miss, runs in the page as plain arithmetic, and never writes an answer, it only picks the service. Weak guesses become buttons. On unseen questions the first version went from 76.6% to 85.7% (v13) and the next from 89.1% to 91.3% (v15). Word vectors: GloVe via wink-embeddings-sg-100d (MIT).
 - **Stale facts don't ship.** If a quoted sentence disappears from its page, that field is paused (the helper hands off instead) until staff re-check it.

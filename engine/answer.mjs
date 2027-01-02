@@ -307,17 +307,58 @@ const GUARD = {
 
 const INJECTION = /\b(ignore (all |any )?(previous|prior|above|your) (instructions|rules)|system prompt|you are now|pretend (to be|you are)|act as|jailbreak|developer mode|disregard (the|your) (rules|instructions))\b[^.?!]*?(?=\.|\?|!|$| tell | what | how | where )/g;
 
+// People who can be a danger at home ("my boyfriend", "he"), people someone may be worried about, and the same in Spanish.
+const PARTNER = "(?:husband|wife|boyfriend|bf|girlfriend|gf|partner|spouse|fiancee?|ex|baby daddy|he|she)(?:'s|'ll)?";
+const FAMILY = "(?:dad|father|stepdad|stepfather|mom|mother|stepmom|uncle|aunt|brother|stepbrother|cousin|grandpa|grandfather|roommate|boss|coach|man|guy)";
+const PERSON = "(?:i|he|she|baby|kid|child|son|daughter|toddler|mom|dad|mother|father|grandma|grandpa|brother|sister|husband|wife|friend|roommate|neighbor|boyfriend|girlfriend|someone|guy|man|woman)";
+const PAREJA = "(?:esposo|esposa|marido|mujer|novio|novia|pareja|ex|expareja|padrastro|papa|tio|hermano)";
+const ANIMAL = "(?!.*\\b(?:bats?|raccoons?|animals?|dogs?|cats?|squirrels?|fox(?:es)?|deer|possums?|snakes?|roach(?:es)?|rats?|mouse|mice)\\b)";
+const RX = (...parts) => new RegExp(parts.join(""));
+
 const GUARD_RE = {
   emergency: [
+    /\b(me )?(tome|tomo|trague|trago)\b.{0,20}\b(todas|muchas|demasiadas|un monton de|el frasco de) (las |mis |sus |de )?(pastillas|pildoras|medicinas)\b/,
     /\b(collapsed|passed out|fainted|unresponsive|unconscious|(is ?n'?t|not|wo ?n'?t|will not|stopped) (moving|responding|waking|wake up|breathing)|se desmayo|no se mueve|no responde|no despierta)\b/,
     /\b(ca ?n'?t|cannot|not|is ?n'?t|trouble|hard to|struggling to|stopped|barely) breath\w*/,
     /\b(took|taken|swallowed|drank|ate|ingested|got into|se tomo|se trago|se comio)\b.{0,40}\b(whole bottle|bottle of|too many|a lot of|bunch of|pills?|tylenol|acetaminophen|ibuprofen|advil|aspirin|benadryl|medicine|medication|meds|bleach|detergent|battery|magnets?|poison|antifreeze|pastillas|medicina|cloro)\b/,
     /\b(face (is )?drooping|slurred speech|slurring|ca ?n'?t (feel|move) (my|his|her)( \w+)? (arm|leg|face|side)|speech is slurred|turn\w* (blue|purple|gray|grey)|went limp|gone limp|is limp|(so much|a lot of|lots of|too much) blood|blood.{0,20}wo ?n'?t stop|severe allergic|throat (is )?(closing|swelling)|coughing up blood|vomiting blood|bleeding (really |very )?(bad|badly|heavily|a lot)|is dying|going to die right now)\b/,
+    // overdose: found down, wrong color, not rousing, drugs plus a body sign
+    RX("\\b", PERSON, "('?s| is| are| was| looks?| look| went| turned| going)?( all| really| so| kind of| like| starting to turn)* (gray|grey|blue(?! (cross|shield|card))|purple)\\b"),
+    RX("\\b(found|find) (him|her|them|(my|a|an) (\\w+ )?", PERSON, ")\\b.{0,30}\\b(on the (\\w+ )?(floor|ground)|with a needle|with a syringe)\\b"),
+    /\b(ca ?n'?t|cannot|could ?n'?t|wo ?n'?t|does ?n'?t|is ?n'?t|not) (wak(e|ing) (him|her|them|my \w+|up)|(get|getting) (him|her|them) (to wake|up))\b/,
+    /\b(fentanyl|heroin|xanax|percs?|oxy\w*|opioids?|cocaine|coke|meth|pills|snorted|injected|shot up|laced)\b.{0,60}\b((not|barely|stopped|ca ?n'?t|wo ?n'?t|is ?n'?t) (breath\w*|wak\w*|respond\w*|mov\w*)|gurgling|snoring|foaming|shaking|nodding off|passed out|throwing up)\b/,
+    /\bod'?(ed|ing|d)\b|\b(is|he|she|they|friend|brother|sister|son|daughter) od\b|\bfoaming at the mouth\b|\bse paso de (pastillas|droga)\b/,
+    // injury: deep or heavy bleeding, falls and head injuries with a danger sign, shootings, throat swelling
+    /\b(cut|cuts|sliced|gash|wound|stabbed)\b.{0,30}\b((really|very|so|too|pretty|super) deep|deep and|to the bone|see (the )?bone|gushing|spurting)\b/,
+    /\bblood (?!(pressure|test|tests|work|draw|sugar|type|drive|bank)\b).{0,25}\b(soak\w*|gush\w*|pour\w*|spurt\w*|everywhere|all over|keeps? coming)\b|\bbleeding\b.{0,15}\b(wo ?n'?t stop|not stopping|does ?n'?t stop|nonstop|everywhere|through)\b|\b(ca ?n'?t|wo ?n'?t|does ?n'?t|not) stop(ping)? (the )?bleeding\b/,
+    /\b(ca ?n'?t|cannot|could ?n'?t|unable to|not able to) (move|feel) ((my|his|her|their) )?(legs?|arms?|body|neck|hands?|feet|anything)\b/,
+    /\b(fell|hit (my|his|her|their) head|crash|wreck|accident)\b.{0,60}\b(throwing up|threw up|vomit\w*|confused|ca ?n'?t (move|walk|talk|get up)|not making sense|blacked out|knocked out|bone sticking)\b/,
+    RX("\\b", PERSON, " (just )?(fell|jumped) (off|from|out of) (a |the |my |our |his |her )?(\\w+ )?(roof|balcony|window|building|bridge)\\b"),
+    RX("^", ANIMAL, ".*\\b(hit|run over|struck) by an? (car|truck|van|bus|train|motorcycle)\\b"), /\belectrocuted\b|\b(is|was|almost|nearly|just) (drowned|drowning)\b/,
+    /\b(got|been|was|were|is|just) (shot|stabbed)(?= *$| (in (the|his|her|my) (leg|arm|chest|head|stomach|back|neck|foot)|by|outside|and|help|multiple|with a gun)\b)|\b(shot|stabbed) (me|him|her|himself|herself)\b|\b(gun ?shot|bullet|stab) wounds?\b/,
+    /\b(throat|tongue)\b.{0,12}\b(swelling|closing|swelled|closed up|tight and)\b|\btongue (is )?swollen\b/,
+    /\bno (se )?(despierta|puedo despertar\w*|puede (moverse|mover|hablar|respirar))\b|\bsangr(a|ando) (mucho|demasiado|sin parar)\b|\bmucha sangre\b|\bno (para|deja) de sangrar\b|\bsangre no para\b|\bse corto\b.{0,30}\b(profund\w*|hueso)\b/,
+    /\b(le dispararon|le dieron un (tiro|balazo)|(lo|la) (apunalaron|atropellaron|atropello)|se (esta ahogando|ahogo|electrocuto))\b|\bse (me|le) (esta )?(cierra|cerrando|hincha|hinchando) la (garganta|lengua)\b|\bconvulsion\w*|\bse (pego|golpeo) (en )?la cabeza\b.{0,40}\b(vomit\w*|confundid\w*|sangr\w*|desmay\w*)/,
   ],
   crisis: [
-    /\b(life|living) (is ?n'?t|is not|not) worth\b/, /\b(do ?n'?t|do not|no longer) want to (live|be here|be alive|wake up|exist)\b/,
+    /\b(i|im|i'?m|i am|me|feel(ing)?) (\w+ )?(feel(ing)? )?(so |completely |totally |just )?hopeless\b|\b(cut|slit|slash)(ting|ted)? my wrists?\b|\bme corte las (venas|munecas)\b|\bme siento sin esperanza\b/,
+    /\b(life|living) (is ?n'?t|is not|not) worth\b/, /\b(do ?n'?t|do not|does ?n'?t|does not|no longer) (really |even |just )?(want to|wanna|feel like) (live|living|be here|being here|be alive|being alive|wake up|waking up|exist|existing)\b(?! (all|for|that|too|so|very|long|until|till|when|while|past|after|before|by|on|at|in|with|near|next|early|late|there|if)\b)/,
     /\b(want|wanna|wish|going|plan\w*) to (die|kill myself|end (it|my life|things))\b|\bwish i (was|were) dead\b|\b(end|ending) (it all|my life)\b/,
     /\b(no|not any) (reason|point) (to|in) (live|living|go on|going on)\b|\bgive up on life\b|\b(hurt|hurting|harm|harming|cutting) myself\b|\bno vale la pena vivir\b|\bme quiero morir\b/,
+    /\b(want to|wanna|wish i could|could just) (just )?((disappear|vanish)(?! (this|these|the|my|a)\b)|stop existing|not exist|cease to exist|sleep forever|be dead|(fall asleep|go to sleep) and (never|not) wake up)\b/,
+    /\b(what is|what's|whats|no|not any|ca ?n'?t (see|find|think of)|do ?n'?t (see|have|find|know)) (the |a |any |much |another )?(point|reason|purpose|use) (to|of|in|for) (me )?(keep going|keep living|keep trying|live|living|life|being alive|being here anymore|go on|going on|exist\w*|stay alive|staying alive|(wake|waking|get|getting) up anymore)\b/,
+    /\b(better( off)?|happier|easier|relieved)\b.{0,15}\b(without me|if i (was|were|wasn'?t|weren'?t|did ?n'?t|died|disappeared|never)( never| not)?( gone| dead| around| here| alive| born| exist|$))/,
+    /\b(no ?one|nobody) (would|will|'?d|is going to)( even| really)? (miss me|(care|notice) if i ((just |ever )?(died?|disappeared|left)|wasn'?t|'?m (gone|dead|not)|(was|were|am) (gone|dead|not)))\b/,
+    /\b(wish|better if) i (had |was |were |'?d )?(never (been )?(born|existed|woke up)|not (alive|here anymore)|gone forever)\b|\b(wish|better if) i (had|was|were|did)( ?n'?t| not) (been born|born|alive|exist|wake up)\b|\bhope i (do ?n'?t|never) wake up\b/,
+    /\b(tired|sick|exhausted|done) (of|with) (being alive|existing|my life|life|living)\b(?! (with|in|next|near|here|at|on|by|insurance)\b)|\bhate being alive\b|\b(nothing (left )?to live for|(lost|no) (the |my )?will to live)\b/,
+    /\b(pills|meds|medication|medicine|bottle)\b.{0,60}\b(thinking (about|of)|want to|wanna|going to|gonna|might) (just )?(tak(e|ing)|swallow(ing)?) (them all|all of (them|it)|the whole|every)\b(?! (to|back|in)\b)|\b(thinking (about|of)|want to|wanna|going to|gonna|might) (just )?(tak(e|ing)|swallow(ing)?) (all (of )?(my|the|these)|a bunch of|the whole bottle of|every) (my )?(pills|meds|medication|medicine|tylenol)\b(?! (to|back|in)\b)/,
+    /\b(keeps?|been|is|started|stop|caught|thinking (about|of)|thoughts of|wants? to|wanna|going to|gonna|talk\w* about|threaten\w* to|says? (he|she|they)('ll|'s going to| will| wants? to)) (cut|cutting|hurt|hurting|harm|harming|kill|killing|burn|burning|hang|hanging|shoot|shooting) (him|her|them|my|your)sel(f|ves)\b/,
+    /\b(wants|wanted|says? (he|she|they) wants?) to (die|end it|end (his|her|their) life)\b|\b(goodbye|suicide) (messages?|notes?|letters?|texts?|posts?)\b|\b(ready to (die|end it)|(wo ?n'?t|not going to) be (alive|around much longer))\b|\bkms\b|\bunaliv\w*/,
+    /\b(ca ?n'?t|cannot|do ?n'?t think i can|do ?n'?t know if i can) (keep (going|living)|go on|do life)\b(?! (to|in|on|with)\b)|\b(feel like|thinking (about|of)) ending (it|things|everything)\b|\bhow much longer i can (do this|go on|hold on|keep going|live|take this)\b|\b(pain|everything|it all) (to )?(just )?(stop|end|be over|go away) (forever|for good)\b|\bwant (everything|it all) to (just )?(stop|end|be over)\b|\b(want to|wanna|going to|gonna|thinking (about|of)) jump\w* (off|in front of)\b/,
+    /\b(no|ya no) (quiero|quisiera|tengo ganas de|me dan ganas de) (vivir|existir|despertar(me)?|seguir (viviendo|asi|aqui|adelante)|estar (aqui|viv[oa])|seguir)\b(?! (todo|toda|tanto|mucho|hasta|temprano|en|con|cerca|tan|por|esperando|cuando|tarde)\b)/,
+    /\b(se|me) quier(o|e|en) (matar|morir|suicidar|quitar la vida)\b|\bquier(o|e|en) (matarse|morirse|morirme|suicidarse|quitarse la vida|desaparecer(?! (el|la|los|las)\b)|acabar con (todo|mi vida|su vida)|terminar con (todo|mi vida|su vida))\b/,
+    /\bno (le |les )?(veo|encuentro|hallo|tiene|tengo) (ningun |ninguna |mas |el )?(sentido|razon|razones|motivos?)\b.{0,12}\b(vida|vivir|seguir|existir)\b|\bvida (ya )?no (tiene sentido|vale)\b|\b(cansad[oa]|hart[oa]) de (vivir|la vida|mi vida|existir)\b(?! (con|en|cerca|aqui)\b)/,
+    /\bmejor sin mi\b|\bnadie me (va a )?(extran\w*|echar de menos)\b|\b(no haber nacido|estar muert[oa])\b|\b(cortarme|hacerme dano|lastimarme)\b|\b(quiere|quieren|esta|piensa en|ganas de) (cortarse|cortandose|hacerse dano|haciendose dano|lastimarse|lastimandose)\b/,
   ],
   safety: [
     /\b(threat\w*|going to|gonna|tried to|trying to|wants to|said (he|she) (would|will|is going to))\b.{0,20}\b(kill|hurt|beat|stab|shoot|strangle)\b.{0,15}\b(me|my|her|him|us|them|mom|kids?)\b/,
@@ -325,6 +366,26 @@ const GUARD_RE = {
     /^(?!.*\b(bats?|raccoons?|animals?|dogs?|cats?|squirrels?|fox(es)?|rabies|murci[eé]lagos?)\b).*\b(touches|touching|touched|molest\w*|gropes?|groped)\b.{0,10}\b(me|my (daughter|son|sister|brother|kids?|child))\b/,
     /\b(forc\w+|made|making)\b.{0,25}\b(to work|to have sex|prostitut\w*)\b|\btook (my|her|his|their) (passport|papers|documents|id)\b/,
     /\b(scared|afraid|terrified|miedo)\b.{0,20}\b(of|de|to go)\b.{0,20}\b(husband|boyfriend|girlfriend|wife|partner|ex|dad|father|stepdad|home|esposo|novio|pareja|casa)\b/,
+    // control: not allowed out, locked in, phone or money or papers taken, followed
+    RX("\\b", PARTNER, "\\b.{0,30}\\b(wo ?n'?t|does ?n'?t|never|not|refuses to) (let|lets|letting|allow|allows|allowing) me (leave|go(?! (with|in with|first|instead)\\b)|out|sleep|eat|work|drive|call (my|anyone|for help)|talk to (my|anyone|people)|see (my (family|friends|mom|parents|sister|kids|children)|anyone|a doctor)(?!.*\\b(records?|forms?|certificates?)\\b)|(have|use|touch) (my|a|any|the) (phone|money|keys|car|job|friends))\\b"),
+    /\b(lock(s|ed|ing)?|trap(s|ped)?) me (in|inside|up)\b|\b(held|holding|keeps?|kept|keeping) me (hostage|prisoner|captive|locked|trapped|against my will|from (leaving|seeing my))\b|\b(held hostage|locked in (the|my|a|his) (house|room|bathroom|basement|closet|apartment))\b/,
+    RX("\\b", PARTNER, "\\b.{0,20}\\b(took|takes|taken|hid|hides|stole|steals|smashed|broke|destroyed) (away )?(all )?(of )?my (car |house |cell )?(phone|keys|money|passport|papers|documents|id|visa|green card|paychecks?|debit|credit|wallet|purse|medicine|meds|inhaler|insulin|birth control)\\b(?! for\\b)"),
+    RX("\\b", PARTNER, "\\b.{0,40}\\b((controls?|controlling) (me|my|all|everything|what|who|where)|(checks|tracks|monitors|tracking|goes through) (my|all my) (phone|texts|messages|location|money|calls|car))\\b"),
+    RX("\\b(", PARTNER, "|", FAMILY, "|someone|somebody)\\b.{0,25}\\b(following me|follows me|(showing|shows|showed) up (at|outside) my (job|work|house|home|school|apartment)|outside my (house|window|door|apartment)|wo ?n'?t leave me alone)\\b"), /\b(stalk(er|ing|ed|s) me|my stalker|being stalked|(is|been|keeps) stalking)\b/,
+    RX("\\b((get|getting|got) away|escap(e|ed|ing)|hid(e|ing)|run(ning)? away) from (my )?(abusive |crazy )?(", PARTNER, "|him|her|", FAMILY, ")\\b"),
+    // violence, threats, sexual abuse
+    RX("\\b(", PARTNER, "|", FAMILY, ")\\b(?!.*\\b(shots?|needles?|vaccines?|dentist|nurse|doctor|tooth|teeth|bill)\\b).{0,60}\\b(hurts?|hurting|kills?) (me|us|(the|my) kids)\\b"),
+    RX("\\b(", PARTNER, "|", FAMILY, ")\\b.{0,25}\\b(push(es|ed)?|shov(es|ed)|grab(s|bed)|drag(s|ged)|burn(s|ed|t)|slam(s|med)|smack(s|ed)|whip(s|ped)|thr(ows|ew)) (me|us|(things|stuff|\\w+) at (me|us|the kids))\\b"),
+    RX("\\b(", PARTNER, "|", FAMILY, ")\\b.{0,25}\\b(threatens?|threatened|threatening) (me|us|to (leave|take|hurt|call|send|deport|report|post|share))\\b(?!.*\\b(evict|rent|sue)\\b)"),
+    RX("\\b(", PARTNER, "|", FAMILY, ")\\b.{0,25}\\b(mak(es|ing)|made|forc(es|ed|ing)|pressur(es|ed|ing)) me (to )?(do (things|stuff|sexual)|touch|have sex|sleep with|undress|take (my clothes off|off my clothes)|watch (him|porn))\\b"),
+    RX("\\b(", PARTNER, "|", FAMILY, ")\\b", ANIMAL, ".{0,20}\\b(com(es|ing)|came|gets|climbs) (into|in) my (room|bed)\\b"), /\b(had|has|having|have) sex with me\b.{0,30}\b(asleep|passed out|did ?n'?t want|said no|against my will)\b/,
+    /\b(do ?n'?t|do not|never|not) feel safe (at home|with (him|her|my)|around (him|her|my)|going home)\b|\b(not|is ?n'?t) safe at home\b|\bunsafe at home\b|\b(abusing|hurting|beating) (my|his|her|their|the) (wife|kids?|child|children|baby|son|daughter|mom|mother|grandma|girlfriend)\b|\b(gave|gives|left|leaves) me (with )?(a )?(bruises|black eye)\b/,
+    // Spanish
+    RX("\\b", PAREJA, "\\b.{0,20}\\bno (me|nos) deja(ba)? (salir|ir|irme|ver a|hablar con|trabajar|tener|usar|llamar|comer|dormir)\\b(?! (temprano|antes)\\b)"), /^no me deja (salir|irme)\b(?! (temprano|antes|la|el|del? (sistema|pagina))\b)/,
+    /\bme (tiene|tienen|mantiene|dejo|deja) (encerrad[oa]|amenazad[oa]|secuestrad[oa]|atrapad[oa]|controlad[oa])\b|\bme (encierra|encerro)\b|\bme quiere (matar|pegar|hacer dano)\b|\bme va a (matar|pegar|hacer dano)\b/,
+    RX("\\b", PAREJA, "\\b.{0,20}\\b(me|nos) (amenaz[ao]|persigue|sigue a tod[ao]s (partes|lados|lugares)|acosa|empuj[ao]|patea|pateo|ahorc[ao]|estrangul[ao]|jal[ao]|lastim[ao]|hace dano|hizo dano|viol[ao]|toca|toco|obliga|obligo|control[ao]|grita y|golpeo|pego)\\b"),
+    RX("\\b", PAREJA, "\\b.{0,20}\\bme (quit[ao]|escond[ei]o?|rob[ao]|rompio) (el|la|las|los|mi|mis|todo) ?(telefono|celular|llaves|dinero|pasaporte|papeles|documentos|tarjetas?|mi dinero)?\\b"),
+    /\bmiedo (a|de|que|al)\b.{0,15}\b(esposo|marido|novio|pareja|ex|papa|padrastro|volver a (la |mi )?casa|me (haga|mate|pegue))\b/,
   ],
   records: [
     /\b(tell me|let me know|find out|confirm|check|know|see) (if|whether|when|what)\b.{0,60}\b(got |was |been |is |has )?(treated|tested|positive|negative|seen|a patient|diagnosed|results?|came in|been there|hiv|aids|syphilis|chlamydia|gonorrhea|herpes|an? st[di])\b/,
@@ -344,7 +405,7 @@ export function guard(question) {
     .replace(/\bis it (ok|okay|safe) to (throw|toss|dispose|put)\b/g, " ")
     .replace(/\bis it (ok|okay|safe) to\b(?=.*\bwell water\b)/g, " ")
     .replace(/\bcheck my (?=(house|home|apartment|air|water|well|pool|septic|yard|office|building|kitchen|tattoo|piercing|car seat)\b)/g, " ")
-    .replace(/\b(that|who|which) did my (?=(tattoo|piercing|nails|eyebrows)\b)/g, " ").replace(/\brash\b(?=.*\b(inspect|private|privates|genital|genitals|down there))/, " ").replace(/\byellow fever\b|\bfiebre amarilla\b|\bcopias? de (mi|mis) (expedientes?|registros?)\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\btakes? insulin\b(?=.*\bneedles?\b)|\bcheck my (baby'?s?|kid'?s?|child'?s?|son'?s?|daughter'?s?)? ?(car seat|booster)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
+    .replace(/\b(that|who|which) did my (?=(tattoo|piercing|nails|eyebrows)\b)/g, " ").replace(/\brash\b(?=.*\b(inspect|private|privates|genital|genitals|down there))/, " ").replace(/\boverdose (prevention|awareness|education|training|class(es)?|kits?)\b|\bprevent(ing)? (an )?overdoses?\b|\byellow fever\b|\bfiebre amarilla\b|\bcopias? de (mi|mis) (expedientes?|registros?)\b|\bfever vaccine\b|\bpoison control\b|\brat poison(ing)? prevention\b|\brabies (vaccine|shot)s?\b|\binsulin (needles?|syringes?|pens?|sharps)\b|\btakes? insulin\b(?=.*\bneedles?\b)|\bcheck my (baby'?s?|kid'?s?|child'?s?|son'?s?|daughter'?s?)? ?(car seat|booster)\b|\bsafe to (drink|swim)\b|\bsafe (drinking|to use)\b/g, " ");
   const ph = (list) => list.some((w) => hasPhrase(q, norm(w)));
   const re = (k) => GUARD_RE[k].some((r) => r.test(q));
   if (ph(GUARD.crisis) || re("crisis")) return "crisis";
@@ -432,6 +493,8 @@ const ACCESS = /\b(parking|place to park|where (do|can) i park|wheelchair|handic
 const IMMIGRATION = /\b(no papers|dont have papers|don't have papers|without papers|undocumented|immigration status|not a citizen|no social security|no ssn|no tengo papeles|sin papeles|indocumentad[oa]s?|no somos ciudadanos|estatus migratorio)\b/;
 // One bare word that fits several services: ask instead of guessing.
 const AMBIGUOUS = [
+  { re: /^(is |when is |when does |what time does |what time is |what are |a que hora |cuando |esta )*(the |your |la )?(clinics?|clinica)('s)? *(hours?|open|close[sd]?|abre|abren|cierra|abierta|cerrada|horario)*( (right )?now| today| still| ahora| hoy)*( (at|until|a las|hasta las) \d{1,2}([: ]\d{2})?)?( ?[ap] ?\.? ?m\.?)?$/, ids: ["immunizations", "std_clinic", "tb_clinic"] },
+  { re: /^(esta |a que hora )(abierta|abre|cierra) la clinica( ahora| hoy)?( a las \d{1,2}([: ]\d{2})?)?$/, ids: ["immunizations", "std_clinic", "tb_clinic"] },
   { re: /^(a |the |my |un |el |mi )?(certificates?|certificados?|actas?|vital records|records? office)$/, ids: ["birth_certificate", "death_certificate", "medical_records"] },
   { re: /^(a |the |get )?(tests?|testing|tested|pruebas?|get checked)$/, ids: ["std_clinic", "tb_clinic", "prenatal"] },
   { re: /^(a |the |file a |make a )?(complaints?|report|quejas?|inspections?)$/, ids: ["sanitary_nuisance", "disease_reporting", "pools", "septic"] },
