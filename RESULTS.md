@@ -4,7 +4,7 @@ Unofficial prototype built only from public DOH-Orange and floridahealth.gov pag
 
 ## What the audit found on 176 public documents
 
-**10 conflicts** (same fact, different values; every quote re-verified against the crawl):
+**10 conflicts** or unclear spots (five are direct contradictions, where two pages give different answers; in the other five a page leaves something out or lists another phone number; every quote re-verified against the crawl):
 
 1. **Immunization Clinic closing time: 4 p.m. or 5 p.m.?** “The Immunization Clinic is open Monday – Friday from 8 a.m. – 4 p.m.” (Immunizations page) vs. “Immunizations Monday | 8 a.m. – 5 p.m.” (Central Health Center location page)
 2. **STD clinic hours: until 4 p.m. or 6 p.m.?** “Monday – Friday, 7:30 a.m. – 4 p.m. Closed for lunch from 12 p.m. – 1 p.m.” (STD/STI page) vs. “STD Services Monday | 7:30 a.m. – 6 p.m.” (Central Health Center location page)
@@ -92,7 +92,7 @@ Corrections to the Dec 11 plan, from the crawl itself:
 
 ## Answer quality (441 test questions in 7 sets)
 
-Each test set is written and frozen in git before the engine sees it, and the first-run score is reported next to the score after fixes. On 70 blind questions the first run was 82.9% (plain keyword search at the time: 47.1%). A harder set of 85 questions written the way residents really type (follow-ups, texting, vague asks) first scored 51.8%; after general fixes it scores 97.6%, and a fresh set of 45 written afterwards first scored 71.1%. Expect a new unseen question to land between the first-run and post-fix numbers. When the public pages don't say, it hands off to the right office instead of guessing, and every answer cites the page and exact quote it came from. Known limit: rule-based safety routing caught about 3 in 4 urgent messages worded in ways it had not seen, so a small model-based safety check is the first thing to add before any public launch.
+Each test set is written and frozen in git before the engine sees it, and the first-run score is reported next to the score after fixes. On 70 blind questions the first run was 82.9% (plain keyword search in the same run: 50.0%). A harder set of 85 questions written the way residents really type (follow-ups, texting, vague asks) first scored 51.8%; after general fixes it scores 97.6%, and a fresh set of 45 written afterwards first scored 71.1%. Expect a new unseen question to land between the first-run and post-fix numbers. When the public pages don't say, it hands off to the right office instead of guessing, and every answer cites the page and exact quote it came from. Known limit: rule-based safety routing caught about 3 in 4 urgent messages worded in ways it had not seen, so a small model-based safety check is the first thing to add before any public launch.
 
 **History on frozen sets (first runs are the honest numbers):**
 

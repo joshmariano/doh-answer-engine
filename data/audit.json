@@ -677,7 +677,7 @@
      "verified": true
     }
    ],
-   "impact": "Someone sent for a TB test who arrives at 3:45 may be turned away or not, depending on which page they read.",
+   "impact": "Someone sent for a TB test who arrives at 3:45 gets two different answers, depending on which page they read.",
    "explanation": "",
    "suggested_fix": "Use one cutoff on both pages: “TB Clinic: Monday–Friday, 8 a.m.–5 p.m. Last patient [time] Monday–Thursday and 11 a.m. Friday.”",
    "all_verified": true
@@ -2704,7 +2704,7 @@
    "priority": 1,
    "service": "Tuberculosis clinic",
    "title": "TB clinic: last patient at 3:30 p.m. or 4 p.m.?",
-   "why": "Someone sent for a TB test who arrives at 3:45 may be turned away or not, depending on which page they read.",
+   "why": "Someone sent for a TB test who arrives at 3:45 gets two different answers, depending on which page they read.",
    "fix": "Use one cutoff on both pages: “TB Clinic: Monday–Friday, 8 a.m.–5 p.m. Last patient [time] Monday–Thursday and 11 a.m. Friday.”",
    "pages": [
     "https://orange.floridahealth.gov/location/central-health-center-building-1/",

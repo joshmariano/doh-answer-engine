@@ -3,246 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orange County Health Services Helper (prototype)</title>
-<meta name="claude:search" content="Unofficial student prototype: a question-and-answer helper built from the public web pages of the health department in Orange County, Florida. Ask in English or Spanish about certificates, shots, clinics and inspections and get an answer with quoted sources. Also has a website fix list, audit tables, service cards and test results. Navy, teal and yellow with condensed capital headings, a search box, topic tiles and tabs.">
-<style>
-  /* Palette, type and shapes follow the public DOH-Orange site; no logo or seal is used. */
-  @font-face { font-family:"Mona Sans"; src:url(data:font/woff2;base64,/*FONT*/) format("woff2"); font-weight:200 900; font-stretch:75% 125%; font-display:swap; } /* SIL OFL 1.1, github/mona-sans */
-  :root { color-scheme:light; --navy:#112336; --teal:#00a0af; --accent:#00717b; --yellow:#ffcf01; --yellow-2:#ffdd4d; --sky:#00aeef; --orange:#f78e1e;
-          --ink:#111; --muted:#51565b; --line:#d3d5d7; --bg:#f5f5f5; --card:#fff; --accent-2:#e3f3f5; --tan:#f3f2ec;
-          --ok:#3f6212; --ok-bg:#eef5df; --warn:#8a4a00; --warn-bg:#fef1e0; --bad:#b0251b; --bad-bg:#fbe7e5; --chip:#ececec; --radius:6px;
-          --gut:max(24px, calc(50vw - 576px)); }
-  * { box-sizing:border-box; }
-  html { -webkit-text-size-adjust:100%; } html:has(#ask.on.chatting) { scroll-padding-bottom:150px; }
-  body { margin:0; font:16px/1.55 "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); overflow-x:clip; min-height:100vh; display:flex; flex-direction:column; }
-  a { color:var(--accent); }
-  button { font:inherit; color:inherit; }
-  :focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
-  .sr { position:absolute; left:-9999px; }
-  .caps, .brand b, nav button, h2, h3, .tile b, .a .title, .stat b, .scard h4, .fix .t, .foot h2 { font-stretch:75%; text-transform:uppercase; letter-spacing:0; }
-
-  /* header: navy strip, white bar, sky notice */
-  header { position:sticky; top:-48px; z-index:5; background:#fff; box-shadow:0 4px 14px rgba(17,35,54,.14); }
-  .util { background:var(--navy); color:#fff; } .util > div { min-height:48px; padding:6px var(--gut); display:flex; align-items:center; justify-content:space-between; gap:16px; }
-  .util a { color:#fff; font-weight:700; font-size:14px; display:inline-flex; align-items:center; gap:10px; }
-  .util a i { font-style:normal; font-weight:500; }
-  .lang { display:flex; border:1px solid #4d6072; border-radius:99px; padding:2px; flex:none; }
-  .lang button { border:0; background:none; border-radius:99px; padding:4px 14px; cursor:pointer; font-size:14px; font-weight:700; color:#fff; }
-  .lang button[aria-pressed=true] { background:var(--yellow); color:#111; }
-  .bar { padding:0 var(--gut); min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:8px 28px; }
-  .brand { line-height:1.1; flex:none; } .brand small { display:block; font-weight:700; font-size:13.5px; margin-bottom:3px; } .brand b { font-weight:700; font-size:27px; color:var(--navy); }
-  nav { display:flex; }
-  nav button { border:0; background:none; padding:8px 0; margin:0; cursor:pointer; font-size:19px; font-weight:500; white-space:nowrap; color:#111; border-bottom:4px solid transparent; border-top:4px solid transparent; }
-  nav button + button { margin-left:33px; position:relative; } nav button + button::before { content:""; position:absolute; left:-17px; top:0; bottom:0; width:1px; background:#babcbe; }
-  nav button:hover { border-bottom-color:var(--line); } nav button[aria-selected=true] { border-bottom-color:var(--teal); font-weight:700; }
-  .notice { background:var(--sky); color:#111; font-size:14px; font-weight:600; line-height:1.45; } .notice div { padding:9px var(--gut); }
-
-  .credit { background:#fff; font-size:14.5px; } .credit p { margin:0; padding:10px var(--gut); } .credit a, .foot .by a { font-weight:700; } .foot .by a { color:#fff; }
-
-  main { padding:0 var(--gut); flex:1 0 auto; width:100%; }
-  section[role=tabpanel] { display:none; padding-bottom:56px; } section[role=tabpanel].on { display:block; }
-  h2 { font-size:clamp(34px, 5vw, 56px); line-height:1; font-weight:700; margin:0; color:var(--navy); text-wrap:balance; }
-  h3 { font-size:26px; line-height:1.1; font-weight:700; color:var(--navy); margin:36px 0 14px; }
-  .band { background:var(--navy); color:#fff; margin:0 calc(-1 * var(--gut)) 28px; padding:44px var(--gut) 40px; } .band h2 { color:#fff; }
-  .lede { margin:14px 0 0; max-width:760px; color:#e6eaee; } .lede:empty { display:none; }
-  .panel { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; }
-
-  /* resident */
-  form.ask { display:flex; gap:10px; margin-top:22px; max-width:820px; }
-  form.ask input { flex:1; min-width:0; font:inherit; font-size:17px; color:#111; padding:14px 24px; border:2px solid #fff; border-radius:99px; background:#fff; }
-  form.ask input { text-overflow:ellipsis; } form.ask input::placeholder { color:#62676c; opacity:1; }
-  form.ask button { border:0; background:var(--yellow); color:#111; padding:0 34px; border-radius:99px; cursor:pointer; font-weight:700; } form.ask button:hover { background:var(--yellow-2); }
-  .hint { font-size:14.5px; color:#e6eaee; margin:14px 0 0; }
-  .tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
-  .tile { display:flex; flex-direction:column; align-items:flex-start; text-align:left; background:#fff; border:1px solid var(--teal); border-top-width:8px; border-radius:var(--radius); padding:16px 18px 14px; cursor:pointer; transition:box-shadow .15s; }
-  .tile:hover { box-shadow:0 6px 18px rgba(17,35,54,.16); }
-  .tile b { font-size:23px; line-height:1.08; font-weight:700; color:var(--navy); } .tile > span:not(.badge) { font-size:14.5px; line-height:1.4; color:var(--muted); margin-top:7px; }
-  .tile br { display:none; } .tile .badge { margin-top:auto; padding-top:12px; }
-  .tile[aria-pressed=true] { background:var(--accent-2); box-shadow:0 0 0 2px var(--teal); }
-  .badge, .status { font-size:13.5px; font-weight:600; line-height:1.35; padding-left:15px; position:relative; }
-  .badge::before, .status::before { content:""; position:absolute; left:0; bottom:.38em; width:8px; height:8px; border-radius:50%; background:#8a9097; } .badge::before { bottom:auto; top:calc(12px + .4em); }
-  .b-open { color:var(--ok); } .b-open::before { background:#6f9a1f; } .b-closed { color:var(--muted); }
-  .status { display:inline-block; font-size:15px; margin:2px 0 10px; }
-  .quick { display:flex; flex-wrap:wrap; gap:8px; scroll-margin:120px; }
-  .quick button, .choice, .actions a, .actions button, .composer-tools button, .toolbar button { display:inline-flex; align-items:center; border:2px solid var(--teal); background:#fff; color:var(--accent); border-radius:99px; padding:7px 18px; font-size:14.5px; font-weight:700; line-height:1.3; cursor:pointer; text-decoration:none; text-align:left; min-height:40px; }
-  .quick button:hover, .choice:hover, .actions a:hover, .composer-tools button:hover, .toolbar button:hover { background:var(--accent-2); }
-  .actions a.primary { background:var(--yellow); border-color:var(--yellow); color:#111; } .actions a.primary:hover { background:var(--yellow-2); border-color:var(--yellow-2); }
-  .actions a.primary.danger { background:var(--bad); border-color:var(--bad); color:#fff; }
-  #log { display:flex; flex-direction:column; gap:18px; }
-  .q { align-self:flex-end; background:var(--navy); color:#fff; padding:11px 20px; border-radius:22px 22px 4px 22px; max-width:80%; font-weight:500; scroll-margin-top:104px; }
-  .a { align-self:flex-start; background:#fff; border:1px solid var(--teal); border-top-width:8px; border-radius:var(--radius); padding:20px 24px; width:100%; max-width:800px; }
-  .q, .a { overflow-wrap:anywhere; }
-  .a .title { font-weight:700; font-size:30px; line-height:1.05; color:var(--navy); margin-bottom:8px; }
-  .route { display:table; font-size:13px; font-weight:700; line-height:1.3; border:1px solid var(--dot); border-radius:99px; padding:4px 14px 4px 28px; margin-bottom:12px; position:relative; --dot:var(--teal); }
-  .route::before { content:""; position:absolute; left:13px; top:50%; margin-top:-3px; width:6px; height:6px; border-radius:50%; background:var(--dot); }
-  .r-handoff, .r-clarify { --dot:var(--orange); } .r-guard { --dot:var(--bad); }
-  .rows { display:grid; grid-template-columns:max-content minmax(0,1fr); margin:4px 0 0; border-top:1px solid var(--line); }
-  .rows dt, .rows dd { padding:10px 0; border-bottom:1px solid var(--line); margin:0; } .rows dt { font-weight:700; color:var(--navy); padding-right:28px; }
-  .a p { margin:0 0 10px; } .a ul { margin:4px 0 10px; padding-left:20px; } .a li { margin:4px 0; }
-  .a .body p:last-child, .a .tail { margin-bottom:0; }
-  .a a.tel { white-space:nowrap; font-weight:700; }
-  .lead { margin:0 0 12px; } .lead-warn { background:var(--bad-bg); border:1px solid #e3a49e; color:#7a1810; border-radius:var(--radius); padding:10px 14px; font-weight:600; } .lead-warn a { color:#7a1810; }
-  .note { font-size:14.5px; color:#6b3900; background:var(--warn-bg); border-radius:var(--radius); padding:9px 14px; margin-top:12px; }
-  .a .confirm { font-size:14.5px; color:var(--muted); margin:14px 0 0; }
-  .actions, .choices, .more { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; align-items:center; }
-  .more { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); } .more span { font-size:14.5px; color:var(--muted); margin-right:4px; }
-  .ask-which { font-weight:700; font-size:18px; }
-  .handoff { margin-top:12px; background:var(--tan); border-radius:var(--radius); padding:14px 18px; }
-  .a .sites { list-style:none; padding:0; margin:10px 0; } .a .sites li { border-top:1px solid var(--line); padding:14px 0; margin:0; }
-  .sites b, .sites .svc, .sites .addr { display:block; } .sites b { color:var(--navy); font-size:17px; } .sites .svc { font-size:14.5px; color:var(--accent); font-weight:600; } .sites .addr { font-size:15px; } .sites .actions { margin-top:10px; }
-  details.src { margin-top:14px; font-size:14px; color:var(--muted); } details.src summary { cursor:pointer; font-weight:600; } details.src li { margin:8px 0; } details.src q { color:var(--ink); }
-  .fb { display:flex; align-items:center; gap:6px; margin-top:12px; font-size:14px; color:var(--muted); flex-wrap:wrap; }
-  .fb button { border:1px solid #babcbe; background:#fff; border-radius:99px; padding:3px 12px; cursor:pointer; font-size:13.5px; color:var(--muted); min-height:28px; } .fb button[aria-pressed=true] { background:var(--navy); color:#fff; border-color:var(--navy); }
-  .meta { font-size:12.5px; color:#5f6b7a; margin-top:6px; }
-  .composer { display:none; position:sticky; bottom:0; z-index:4; margin:28px calc(-1 * var(--gut)) -56px; padding:14px var(--gut) calc(12px + env(safe-area-inset-bottom)); background:var(--navy); }
-  .composer-in { max-width:800px; } .composer form.ask { margin-top:0; }
-  .composer-tools { display:flex; gap:8px; margin-top:10px; } .composer-tools button { background:none; border:1px solid #6f8092; color:#fff; font-weight:600; padding:5px 16px; min-height:36px; } .composer-tools button:hover { background:#24384d; }
-  .chatting .composer { display:block; } .chatting .hero { display:none; } .chatting .band { display:none; } .chatting.topics-open .hero { display:block; padding-top:28px; } .chatting #log { padding-top:28px; min-height:calc(100vh - 250px); } body:has(#ask.on.chatting) .foot { display:none; } .tiles { scroll-margin-top:104px; }
-  .skip { position:absolute; left:8px; top:-80px; background:#fff; color:var(--accent); padding:10px 14px; border-radius:6px; z-index:20; font-weight:700; border:2px solid var(--accent); } .skip:focus { top:8px; }
-  @media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto !important; transition:none !important; } }
-
-  /* staff */
-  .stats { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; margin-bottom:24px; }
-  .stat { background:#fff; border:1px solid var(--teal); border-top-width:8px; border-radius:var(--radius); padding:14px 16px; } .stat b { display:block; font-size:44px; line-height:1; color:var(--navy); font-weight:700; } .stat span { color:var(--muted); font-size:14.5px; line-height:1.3; display:block; margin-top:4px; }
-  .toolbar { display:flex; gap:8px; margin:0 0 20px; flex-wrap:wrap; } .toolbar button:first-child { background:var(--yellow); border-color:var(--yellow); color:#111; } .toolbar button[hidden] { display:none; }
-  .fix { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:12px; display:grid; grid-template-columns:52px minmax(0,1fr); gap:20px; } .fix > * { min-width:0; overflow-wrap:anywhere; }
-  .fix .n { background:var(--navy); color:#fff; width:52px; height:52px; border-radius:var(--radius); display:grid; place-items:center; font-weight:700; font-size:24px; font-stretch:75%; }
-  .fix .t { font-weight:700; font-size:22px; line-height:1.12; color:var(--navy); } .fix .why { color:var(--muted); margin:6px 0 12px; } .fix .sug { background:var(--tan); padding:12px 16px; border-radius:var(--radius); }
-  .fix .row { display:flex; gap:8px 10px; align-items:center; margin-top:12px; flex-wrap:wrap; font-size:14px; }
-  .pill { font-size:13px; padding:2px 12px; border-radius:99px; font-weight:700; } .pill::first-letter { text-transform:uppercase; } .pill { display:inline-block; }
-  .p1 { background:var(--bad); color:#fff; } .p2 { background:var(--warn-bg); color:var(--warn); } .p3 { background:var(--chip); color:#43484d; }
-  .k-conflict, .k-gap, .k-other { background:#fff; box-shadow:inset 0 0 0 1px #8a9097; color:#43484d; }
-  .tablewrap { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); font-size:14.5px; } .tablewrap td { overflow-wrap:break-word; }
-  th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; } th { background:var(--navy); color:#fff; font-weight:600; font-size:14px; line-height:1.3; }
-  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; } tr.best td { background:var(--accent-2); font-weight:700; }
-  .conf { margin-bottom:12px; } .conf .side { margin:6px 0 0; } .conf .impact { color:var(--muted); font-size:14.5px; margin-top:8px; }
-  .tag { font-size:13px; color:var(--muted); margin-left:8px; }
-  .sev-high { color:var(--bad); font-weight:700; } .sev-medium { color:var(--warn); font-weight:700; } .sev-low, .sev-info { color:var(--muted); }
-  .cardgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start; }
-  .scard { border-color:var(--teal); border-top-width:8px; overflow-wrap:anywhere; } .scard h4 { margin:0 0 6px; font-size:23px; line-height:1.08; color:var(--navy); } .scard dl { margin:8px 0 0; font-size:14.5px; } .scard dt { font-weight:700; margin-top:10px; } .scard dd { margin:0; }
-  .cov { height:8px; background:var(--chip); border-radius:99px; overflow:hidden; margin-top:10px; } .cov i { display:block; height:100%; background:var(--teal); }
-  .gap { color:var(--warn); font-weight:600; } .small { font-size:14px; color:var(--muted); } a.small { color:var(--accent); }
-  pre.code { background:var(--navy); color:#fff; padding:20px; border-radius:var(--radius); overflow:auto; font-size:14px; }
-
-  .foot { background:var(--navy); color:#fff; padding:40px var(--gut); display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:28px 64px; border-top:1px solid #4d6072; }
-  .foot h2 { color:#fff; font-size:26px; } .foot p { margin:12px 0 0; max-width:60ch; color:#e6eaee; } .foot ul { list-style:none; margin:10px 0 0; padding:0; } .foot li { border-bottom:1px solid #4d6072; } .foot li a { display:flex; align-items:center; min-height:46px; color:#fff; text-decoration:none; } .foot li a:hover { text-decoration:underline; } .foot li a::before { content:"\2192"; color:var(--orange); margin-right:18px; }
-
-  @media (max-width:1180px) { header { position:static; } .bar { flex-wrap:wrap; padding-top:14px; } nav { width:100%; overflow-x:auto; } .q, .tiles { scroll-margin-top:12px; } }
-  @media (max-width:960px) { .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); } .stats { grid-template-columns:repeat(3,minmax(0,1fr)); } .cardgrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media (max-width:640px) { :root { --gut:16px; } .util a i { display:none; } .util a { font-size:13px; line-height:1.25; } .lang button { padding:4px 11px; font-size:13px; } .bar { padding-top:12px; } .brand { flex:1 1 100%; } .brand b { font-size:min(22px, 6.3vw); } nav button { font-size:18px; } .notice { font-size:13px; font-weight:500; }
-    .band { padding-top:26px; padding-bottom:26px; margin-bottom:16px; } form.ask { gap:8px; margin-top:16px; } form.ask input { padding:12px 18px; font-size:16px; } form.ask button { padding:0 22px; } .hint { font-size:14px; }
-    .tiles { gap:10px; } .tile { padding:12px 12px 11px; } .tile b { font-size:20px; } .tile > span:not(.badge) { font-size:14px; } .badge { font-size:13px; }
-    .a { padding:16px; } .a .title { font-size:26px; } .q { max-width:92%; } .rows { grid-template-columns:minmax(0,1fr); } .rows dt { border-bottom:0; padding-bottom:0; } .rows dd { padding-top:2px; }
-    .composer { padding-top:10px; } .composer-tools { margin-top:8px; }
-    .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .cardgrid, .foot { grid-template-columns:minmax(0,1fr); } .fix { grid-template-columns:minmax(0,1fr); gap:12px; padding:16px; } .fix .n { width:40px; height:40px; font-size:20px; } }
-  @media (pointer:coarse) { .quick button, .choice, .actions a, .fb button, nav button, .lang button, .composer-tools button, .toolbar button, details.src summary { min-height:44px; } .fb { gap:8px; } .fb button { padding:8px 14px; } details.src summary { padding:10px 0; } .util a { min-height:44px; } }
-  @media print { header, .notice, .toolbar, .fb, .credit, .foot { display:none; } section[role=tabpanel] { display:none !important; } section.on { display:block !important; } .band { background:none; padding:0 0 16px; } .band h2, .lede { color:#111; } .fix { break-inside:avoid; } }
-  .embed { --gut:14px; } .embed .bar, .embed .credit, .embed .foot { display:none; } .embed header { position:static; } .embed .band { padding:18px var(--gut); } .embed .band h2 { font-size:28px; } .embed .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .embed .notice { font-size:13px; font-weight:500; }
-</style>
+<title>It's 4:30. Is the clinic open? | Josh Mariano</title>
+<meta name="description" content="One page of a county health website said the clinic closed at 4. Another said 5. An unofficial student project that found where the pages disagree and answers questions with exact quotes.">
+<meta name="claude:search" content="Unofficial student project about the public web pages of the health department in Orange County, Florida. Drag the time to see where two pages disagree about clinic hours, ask a question in English or Spanish and get an answer with the exact quote, browse 10 conflicts with drafted fixes, and see test results question by question. Also has a website fix list, audit tables and service cards.">
+<style>/*CSS*/</style>
 </head>
 <body>
-<a class="skip" href="#q" data-i18n="skip">Skip to the question box</a>
-<header>
-  <div class="util"><div>
-    <a href="https://orange.floridahealth.gov/" target="_blank" rel="noopener"><span data-i18n="official">Official DOH-Orange site</span><i>orange.floridahealth.gov</i></a>
-    <div class="lang" role="group" aria-label="Language">
-      <button data-lang="en" aria-pressed="true">English</button><button data-lang="es" aria-pressed="false">Español</button>
-    </div>
-  </div></div>
-  <div class="bar">
-    <div class="brand"><small data-i18n="proto">Unofficial student prototype</small><b>Orange County Health Services Helper</b></div>
-    <nav role="tablist" aria-label="Views">
-      <button role="tab" data-tab="ask" aria-selected="true" data-i18n="tab_ask">Ask</button>
-      <button role="tab" data-tab="fixes" aria-selected="false">Staff: fix list</button>
-      <button role="tab" data-tab="audit" aria-selected="false">Audit details</button>
-      <button role="tab" data-tab="cards" aria-selected="false">Service cards</button>
-      <button role="tab" data-tab="evals" aria-selected="false">Evals</button>
-      <button role="tab" data-tab="embed" aria-selected="false">Embed</button>
-    </nav>
+<a class="skip" href="#q" data-i18n="skip"></a>
+<p class="unofficial"><span data-i18n="unofficial"></span> <span data-i18n="foot_911"></span></p>
+<header class="top">
+  <p class="byline"><span data-i18n="by"></span> <b>Josh Mariano</b>, UCF</p>
+  <nav id="nav">
+    <a href="#ask" data-i18n="nav_ask"></a>
+    <a href="#disagree" data-i18n="nav_dis"></a>
+    <a href="#scores" data-i18n="nav_score"></a>
+    <a href="https://github.com/joshmariano/doh-answer-engine" target="_blank" rel="noopener" data-i18n="nav_code"></a>
+    <a href="https://www.linkedin.com/in/joshua-mariano-472198288/" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true" lang="en" aria-label="EN, English">EN</button><button type="button" data-lang="es" aria-pressed="false" lang="es" aria-label="ES, Español">ES</button>
   </div>
 </header>
-  <div class="notice"><div data-i18n="notice">Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Built only from public pages crawled on {date}. Don't enter personal information. In an emergency call 911.</div></div>
-  <div class="credit"><p><span data-i18n="by">Built by</span> <a href="https://www.linkedin.com/in/joshua-mariano-472198288/" target="_blank" rel="noopener">Josh Mariano</a>, UCF. <a href="#evals" data-goto="evals" data-i18n="score">82.9% right on 70 questions it had never seen</a> <span data-i18n="score_kw">(keyword search: 47.1%).</span> <a href="https://github.com/joshmariano/doh-answer-engine" target="_blank" rel="noopener" data-i18n="code">Code</a></p></div>
-<main>
-  <section id="ask" role="tabpanel" class="on">
-    <div class="hero">
-      <div class="band">
-      <h2 data-i18n="hero">What do you need from the health department?</h2>
-      <div id="heroForm"><form class="ask" id="askForm" role="search">
-        <label for="q" class="sr" data-i18n="ask_label">Your question</label>
-        <input id="q" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="500" data-i18n-ph="placeholder" placeholder="e.g. How much is a birth certificate?">
-        <button data-i18n="ask_btn">Ask</button>
-      </form></div>
-      <p class="hint" data-i18n="hint">Ask in your own words, in English or Spanish. Don't type names, birth dates or other personal details.</p>
-      </div>
-      <div class="tiles" id="tiles"></div>
+
+<main id="home">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="ask-time">
+      <h1 id="h1"><span class="sr" data-i18n="h1_sr"></span><span class="l1" aria-hidden="true"><span id="its"></span> <span class="clock" id="clock" data-t="4:30">4:30</span></span><span class="l2" aria-hidden="true" data-i18n="h1_q"></span></h1>
+      <p class="what" data-i18n="what"></p>
     </div>
-    <div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
-    <div class="composer" id="composer">
-      <div class="composer-in">
-        <div id="composerSlot"></div>
-        <div class="composer-tools"><button type="button" id="topicsBtn" aria-expanded="false" aria-controls="tiles" data-i18n="topics">Browse topics</button><button type="button" id="resetBtn" data-i18n="reset">Start over</button></div>
+    <div class="slips" id="slips"></div>
+    <div class="dial" id="dial">
+      <span class="draghint" aria-hidden="true" data-i18n="drag"></span><div class="axis" aria-hidden="true" id="axis"></div>
+      <div class="drows" id="drows"></div>
+      <div class="lane"><div class="handle" id="handle" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="720" aria-valuemax="1140" aria-valuenow="990"><span class="knob"><svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><path d="M7 1 2 6l5 5M19 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></div></div>
+    </div>
+    <div class="under"><p class="dialnote" id="dialnote"></p>
+      <p class="next"><button type="button" class="line solid" id="tryit" data-i18n="tryit"></button><span><b data-i18n="proof"></b> <a href="#scores" data-i18n="proof_l"></a></span></p></div>
+  </section>
+
+  <section class="askscene" id="ask" aria-labelledby="askh">
+    <div class="wrap">
+      <h2 id="askh" data-i18n="ask_h"></h2>
+      <p class="sub" data-i18n="ask_sub"></p>
+      <form class="ask" id="askForm" role="search">
+        <label for="q" class="sr" data-i18n="ask_label"></label>
+        <input id="q" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="500">
+        <button data-i18n="ask_btn"></button>
+      </form>
+      <p class="hint" data-i18n="hint"></p>
+      <div class="samples" id="samples"></div>
+      <div class="field" id="field">
+        <div class="strips" id="strips" aria-hidden="true"></div>
+        <p class="readout" id="readout"></p>
       </div>
+      <div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+      <div class="tools"><button type="button" class="line" id="topicsBtn" aria-expanded="false" aria-controls="topics" data-i18n="topics"></button><button type="button" class="line" id="resetBtn" data-i18n="reset" hidden></button></div>
+      <div class="topics" id="topics" hidden></div>
     </div>
   </section>
 
-  <section id="fixes" role="tabpanel">
-    <div class="band">
-    <h2>Fix list for the web team</h2>
-    <p class="lede">Every item comes from the public pages and is re-checked on each crawl. Suggested text uses [brackets] where staff need to fill in the real value; nothing in brackets is a claim.</p>
+  <section class="more" id="disagree" aria-labelledby="dish">
+    <h2 id="dish" data-i18n="dis_h"></h2>
+    <p class="sub" data-i18n="dis_sub"></p>
+    <div class="agebox" id="agebox"></div>
+    <div class="pair"><div class="phones" id="phones3"></div><div class="travel" id="travel"></div></div>
+    <h3 data-i18n="ten_h"></h3>
+    <p class="sub small" data-i18n="ten_sub"></p>
+    <div id="ten"></div>
+    <p class="after"><a href="#fixes" data-i18n="ten_more"></a></p>
+  </section>
+
+  <section class="scores" id="scores" aria-labelledby="scoh">
+    <div class="wrap">
+      <h2 id="scoh" data-i18n="sco_h"></h2>
+      <p class="sub" data-i18n="sco_sub"></p>
+      <div class="boards" id="boards"></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+      <p class="sconote" data-i18n="sco_note"></p>
+      <p class="after"><a href="#evals" data-i18n="sco_more"></a></p>
     </div>
+  </section>
+
+  <section class="made" id="made" aria-labelledby="madeh">
+    <h2 id="madeh" data-i18n="made_h"></h2>
+    <div class="madegrid"><ol id="steps"></ol><div><h3 data-i18n="lim_h"></h3><ul id="limits"></ul></div></div>
+  </section>
+</main>
+
+<main id="deep" hidden>
+  <p class="back"><a href="#" data-i18n="back"></a></p>
+  <p class="enonly" data-i18n="enonly"></p>
+  <section data-page="fixes" hidden>
+    <h2 tabindex="-1">Fix list for the web team</h2>
+    <p class="sub">Every item comes from the public pages and is re-checked on each crawl. Suggested text uses [brackets] where staff need to fill in the real value. Nothing in brackets is a claim. It describes the pages as saved on Dec 12, 2026, with four state pages saved on Dec 30, 2026, so check the live page before changing anything.</p>
     <div class="stats" id="fixStats"></div>
-    <div class="toolbar"><button id="csvCopy">Copy as CSV</button><button id="csv">Download CSV</button><button id="print">Print</button></div>
+    <div class="toolbar"><button type="button" class="line" id="csvCopy">Copy as CSV</button><button type="button" class="line" id="csv">Download CSV</button><button type="button" class="line" id="print">Print</button></div>
     <div id="fixList"></div>
   </section>
-
-  <section id="audit" role="tabpanel">
-    <div class="band">
-    <h2>Audit details</h2>
-    <p class="lede">Conflicts (with the exact quotes), gaps, staleness, every phone and fax number found, and the questions that ended in a handoff.</p>
-    </div>
-    <h3>Conflicts</h3><div id="conflicts"></div>
+  <section data-page="audit" hidden>
+    <h2 tabindex="-1">Audit details</h2>
+    <p class="sub">Conflicts with the exact quotes, gaps, old files and broken links, every phone and fax number found, and the questions that ended in a handoff.</p>
+    <h3>Conflicts and unclear spots</h3><div id="conflicts"></div>
     <h3>Gaps</h3><div class="tablewrap" id="gaps"></div>
-    <h3>Staleness and broken links</h3><div class="tablewrap" id="stale"></div>
+    <h3>Older files and broken links</h3><div class="tablewrap" id="stale"></div>
     <h3>Phone and fax numbers on the crawled pages</h3><div id="phones"></div>
-    <h3>Unanswered questions (handoffs)</h3><div class="tablewrap" id="unanswered"></div>
+    <h3>Questions that ended in a handoff</h3><div class="tablewrap" id="unanswered"></div>
   </section>
-
-  <section id="cards" role="tabpanel">
-    <div class="band">
-    <h2>Service cards</h2>
-    <p class="lede">One card per service. Each filled field links to its source page and exact quote, verified against the crawl. The bar shows how many of the questions residents ask about this service the public pages answer.</p>
-    </div>
+  <section data-page="cards" hidden>
+    <h2 tabindex="-1">Service cards</h2>
+    <p class="sub">One card per service. Each filled field links to its source page and exact quote, checked against the saved copy. The count shows how many of nine common questions about that service the public pages answer.</p>
     <div class="cardgrid" id="cardgrid"></div>
   </section>
-
-  <section id="evals" role="tabpanel">
-    <div class="band">
-    <h2>How well it works</h2>
-    <p class="lede" id="evalLede"></p>
-    </div>
+  <section data-page="evals" hidden>
+    <h2 tabindex="-1">All test results</h2>
+    <p class="sub" id="evalLede"></p>
     <div id="evalTables"></div>
     <h3>Not yet run (need accounts)</h3><div id="pending"></div>
     <h3>Remaining misses (all sets)</h3><div class="tablewrap" id="misses"></div>
   </section>
-
-  <section id="embed" role="tabpanel">
-    <div class="band">
-    <h2>Put it on a page</h2>
-    <p class="lede">The whole helper is one static file with no server, database, cookies or tracking, so IT can host it anywhere (or not at all: the fix list is useful on its own). To add a help button to an existing page:</p>
-    </div>
+  <section data-page="embed" hidden>
+    <h2 tabindex="-1">Put it on a page</h2>
+    <p class="sub">The whole tool is one static file with no server, database, cookies or tracking. This adds a help button to an existing page. Nobody has deployed it on an official site.</p>
     <pre class="code" id="snippet"></pre>
-    <p class="small">Weekly refresh: a scheduled job re-crawls the public pages, re-verifies every quote, and rebuilds this file and the fix list. Any card field whose source text changed is flagged for review instead of silently updated.</p>
+    <p class="small">The optional refresh job re-crawls the public pages, re-checks every quote, and rebuilds this file and the fix list. If a card's source text changed, it opens an issue for a person to review.</p>
+    <p class="after"><a href="?embed=1">See the small version</a></p>
   </section>
 </main>
+
 <footer class="foot">
-  <div><h2 data-i18n="foot_h">About this prototype</h2><p data-i18n="foot_p"></p><p class="by"><span data-i18n="by">Built by</span> <a href="https://www.linkedin.com/in/joshua-mariano-472198288/" target="_blank" rel="noopener">Josh Mariano</a>, UCF. <a href="#evals" data-goto="evals" data-i18n="score">82.9% right on 70 questions it had never seen</a> <span data-i18n="score_kw">(keyword search: 47.1%).</span> <a href="https://github.com/joshmariano/doh-answer-engine" target="_blank" rel="noopener" data-i18n="code">Code</a></p></div>
-  <div><h2 data-i18n="foot_l">Official pages</h2><ul>
-    <li><a href="https://orange.floridahealth.gov/" target="_blank" rel="noopener" data-i18n="foot_1">DOH-Orange home</a></li>
-    <li><a href="https://orange.floridahealth.gov/certificates/" target="_blank" rel="noopener" data-i18n="foot_2">Certificates</a></li>
-    <li><a href="tel:+14078581400" data-i18n="foot_3">Main line: 407-858-1400</a></li>
-  </ul></div>
+  <div><p class="fh" data-i18n="foot_h"></p><p data-i18n="foot_p"></p><p class="big911" data-i18n="foot_911"></p></div>
+  <div><p class="fh" data-i18n="foot_d"></p><ul>
+    <li><a href="#fixes" data-i18n="d_fix"></a></li><li><a href="#audit" data-i18n="d_audit"></a></li><li><a href="#cards" data-i18n="d_cards"></a></li><li><a href="#evals" data-i18n="d_evals"></a></li><li><a href="#embed" data-i18n="d_embed"></a></li></ul></div>
+  <div><p class="fh" data-i18n="foot_l"></p><ul>
+    <li><a href="https://orange.floridahealth.gov/" target="_blank" rel="noopener" data-i18n="foot_1"></a></li>
+    <li><a href="https://orange.floridahealth.gov/certificates/" target="_blank" rel="noopener" data-i18n="foot_2"></a></li>
+    <li><a href="tel:+14078581400" data-i18n="foot_3"></a></li></ul></div>
 </footer>
 
 <script>
@@ -251,377 +146,15 @@ const KB_CHUNKS = /*CHUNKS*/null;
 const AUDIT = /*AUDIT*/null;
 const EVALS = /*EVALS*/null;
 const MATCHER = /*MATCHER*/null;
+const DOCS = /*DOCS*/null;
+const FIRST_RUNS = /*FIRSTRUNS*/null;
 /*ENGINE*/
 </script>
 <script>
-const general = KB_CARDS.find((c) => c.id === "general");
-const kb = { matcher: MATCHER, cards: KB_CARDS.filter((c) => c.id !== "general").concat([general]), chunks: KB_CHUNKS, generalContact: general.handoff, closures: general.closures || [] };
-const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/_(.+?)_/g, "<i>$1</i>");
-const PARAMS = new URLSearchParams(location.search);
-let LANG = PARAMS.get("lang") === "es" || PARAMS.get("lang") === "en" ? PARAMS.get("lang") : (navigator.language || "en").startsWith("es") ? "es" : "en";
-// Embedded in the widget panel: resident view only, compact header.
-if (PARAMS.get("embed") === "1") document.documentElement.classList.add("embed");
-
-const I18N = {
-  en: { by: "Built by", score: "82.9% right on 70 questions it had never seen", score_kw: "(keyword search: 47.1%).", code: "Code",
-        proto: "Unofficial student prototype", official: "Official DOH-Orange site", foot_h: "About this prototype", foot_l: "Official pages", foot_1: "DOH-Orange home", foot_2: "Certificates", foot_3: "Main line: 407-858-1400",
-        foot_p: "A student project that answers questions from DOH-Orange's public pages and links every source. It is not run, reviewed or endorsed by the Florida Department of Health. Pages last read on {date}; confirm details with the office before you go.",
-        tab_ask: "Ask", hero: "What do you need from the health department?",
-        placeholder: "e.g. How much is a birth certificate?", ask_btn: "Ask", ask_label: "Your question",
-        notice: "Unofficial student prototype, not affiliated with or endorsed by the Florida Department of Health. Built only from public pages crawled on {date}. Don't enter personal information. In an emergency call 911.",
-        call: "Call", directions: "Directions", page: "Official page", sources: "Sources", verified: "verified", helpful: "Helpful", wrong: "Wrong", wrongsrc: "Wrong source",
-        was: "Was this right?", thanks: "Thanks. Saved only in this browser.", bring: "Bring", willow: "Chat with Willow (WhatsApp)", r_card: "From the service card", r_retrieval: "From the pages",
-        r_handoff: "Best to call", r_guard: "Safety", r_clarify: "Quick question", also: "Not what you meant? Maybe:",
-        skip: "Skip to the question box", hint: "Ask in your own words, in English or Spanish. Don't type names, birth dates or other personal details.", topics: "Browse topics", reset: "Start over", more: "Also ask:", text: "Text",
-        dv: "Florida Domestic Violence Hotline", dv_nat: "National Domestic Violence Hotline", traffick: "Human Trafficking Hotline", abuse: "Report abuse", you_asked: "You asked:",
-        oops: "Something went wrong on this page. Please call the main line:" },
-  es: { by: "Creado por", score: "82.9% de aciertos en 70 preguntas que nunca había visto", score_kw: "(búsqueda por palabras clave: 47.1%).", code: "Código",
-        proto: "Prototipo estudiantil no oficial", official: "Sitio oficial de DOH-Orange", foot_h: "Sobre este prototipo", foot_l: "Páginas oficiales", foot_1: "Inicio de DOH-Orange", foot_2: "Certificados", foot_3: "Línea principal: 407-858-1400",
-        foot_p: "Un proyecto estudiantil que responde preguntas con las páginas públicas de DOH-Orange y enlaza cada fuente. No está administrado, revisado ni respaldado por el Departamento de Salud de Florida. Páginas leídas por última vez el {date}; confirme los detalles con la oficina antes de ir.",
-        tab_ask: "Preguntar", hero: "¿Qué necesita del departamento de salud?",
-        placeholder: "p. ej. ¿Cuánto cuesta un acta de nacimiento?", ask_btn: "Preguntar", ask_label: "Su pregunta",
-        notice: "Prototipo estudiantil no oficial, sin afiliación ni respaldo del Departamento de Salud de Florida. Creado solo con páginas públicas revisadas el {date}. No escriba información personal. En una emergencia llame al 911.",
-        call: "Llamar", directions: "Cómo llegar", page: "Página oficial", sources: "Fuentes", verified: "verificado", helpful: "Útil", wrong: "Incorrecto", wrongsrc: "Fuente incorrecta",
-        was: "¿Fue correcto?", thanks: "Gracias. Se guardó solo en este navegador.", bring: "Traiga", willow: "Hablar con Willow (WhatsApp)", r_card: "De la ficha del servicio", r_retrieval: "De las páginas",
-        r_handoff: "Mejor llamar", r_guard: "Seguridad", r_clarify: "Una pregunta", also: "¿No es lo que buscaba? Quizás:",
-        skip: "Ir al cuadro de pregunta", hint: "Pregunte con sus propias palabras, en español o inglés. No escriba nombres, fechas de nacimiento ni otros datos personales.", topics: "Ver temas", reset: "Empezar de nuevo", more: "También pregunte:", text: "Enviar texto al",
-        dv: "Línea de Violencia Doméstica de Florida", dv_nat: "Línea Nacional de Violencia Doméstica", traffick: "Línea contra la Trata de Personas", abuse: "Reportar abuso", you_asked: "Usted preguntó:",
-        oops: "Algo falló en esta página. Por favor llame a la línea principal:" },
-};
-const TOPICS = [
-  { card: "birth_certificate", en: ["Birth certificates", "Cost, ID, hours, ordering"], es: ["Actas de nacimiento", "Costo, ID, horario"],
-    qs: { en: ["How much is a birth certificate?", "What do I need to bring?", "Is vital records open today?", "How long does it take?"],
-          es: ["¿Cuánto cuesta un acta de nacimiento?", "¿Qué necesito llevar para el acta de nacimiento?", "¿Está abierta hoy la oficina de actas de nacimiento?"] } },
-  { card: "death_certificate", en: ["Death certificates", "Cost, who can get cause of death"], es: ["Certificados de defunción", "Costo y requisitos"],
-    qs: { en: ["How much is a death certificate?", "Who can get the cause of death?", "Death before 2009?"], es: ["¿Cuánto cuesta un certificado de defunción?", "¿Qué documentos necesito para el acta de defunción?"] } },
-  { card: "immunizations", en: ["Shots & school forms", "DH 680, appointments, what to bring"], es: ["Vacunas y formulario escolar", "DH 680, citas"],
-    qs: { en: ["How do I get the school shot form DH 680?", "What do I bring to my kid's shot appointment?", "When is the shot clinic open?", "Do you give travel vaccines?"],
-          es: ["¿Cómo obtengo el formulario de vacunas para la escuela?", "¿Cuál es el horario de la clínica de vacunas?"] } },
-  { card: "std_clinic", en: ["STD/HIV testing", "Walk-in hours, cost, results"], es: ["Pruebas de ETS/VIH", "Horario, costo, resultados"],
-    qs: { en: ["What are the STD clinic hours?", "How much does STD testing cost?", "How long do results take?"], es: ["¿Cuánto cuesta la prueba de ETS?", "¿Qué necesito llevar a la clínica de ETS?"] } },
-  { card: "dental", en: ["Kids' dental", "Medicaid, hours, location"], es: ["Dental para niños", "Medicaid, horario"],
-    qs: { en: ["Can my child get dental care here?", "Where is the dental clinic?"], es: ["¿La clínica dental acepta Medicaid?", "¿Dónde está la clínica dental?"] } },
-  { card: "prenatal", en: ["Pregnancy & birth control", "Eligibility, cost, tests"], es: ["Embarazo y anticonceptivos", "Elegibilidad, costo"],
-    qs: { en: ["How much is prenatal care without insurance?", "Free birth control for teens?"], es: ["¿Cuánto cuesta el paquete prenatal?"] } },
-  { card: "septic", en: ["Septic, wells & pools", "Inspections, water testing, bills"], es: ["Sépticos, pozos y piscinas", "Inspecciones, agua"],
-    qs: { en: ["How do I request a septic inspection?", "My well water smells bad, who do I call?", "Pay my septic bill online"], es: ["¿A quién llamo por mi tanque séptico?"] } },
-  { card: "medical_records", en: ["Medical records", "Copies, cost, how long"], es: ["Expedientes médicos", "Copias, costo"],
-    qs: { en: ["How do I request my medical records?", "How much are copies?", "How long does it take?"], es: ["¿Cuánto tardan mis expedientes médicos?"] } },
-  { card: "tb_clinic", en: ["TB testing", "Clinic hours, last patient"], es: ["Prueba de TB", "Horario de la clínica"],
-    qs: { en: ["Where do I get a TB test?", "What time is the last TB patient on Friday?"], es: ["¿Dónde me hago la prueba de tuberculosis?"] } },
-  { card: "hiv_care", en: ["HIV care & PrEP", "Sunshine Care Center, Ryan White"], es: ["Atención de VIH y PrEP", "Sunshine Care Center"],
-    qs: { en: ["Where can I get HIV care?", "Where can I get PrEP?"], es: ["¿Dónde recibo atención de VIH?"] } },
-  { card: "rabies_bites", en: ["Animal bites", "Who to call, quarantine"], es: ["Mordeduras de animales", "A quién llamar"],
-    qs: { en: ["A stray dog bit my child. Who do I report it to?", "How long is a dog quarantined after a bite?"], es: ["Un perro me mordió, ¿a quién llamo?"] } },
-  { card: "sanitary_nuisance", en: ["Report a health hazard", "Sewage, waste, food poisoning"], es: ["Reportar un peligro", "Aguas negras, basura, comida"],
-    qs: { en: ["How do I report raw sewage in my neighborhood?", "I got food poisoning at a restaurant. How do I report it?"], es: ["¿Cómo reporto aguas negras en mi vecindario?"] } },
-  { card: "parent_classes", en: ["Parent & car seat classes", "Childbirth, new dads, car seats"], es: ["Clases para padres", "Parto, papás, asientos de auto"],
-    qs: { en: ["How much is the car seat class?", "Do you have childbirth classes in Spanish?"], es: ["¿Tienen clases de parto en español?"] } },
-  { card: "breast_cervical_screening", en: ["Mammograms & Pap tests", "Free or low cost, ages 40–64"], es: ["Mamografías y Papanicolaou", "Gratis o bajo costo, 40–64 años"],
-    qs: { en: ["I'm 52 with no insurance and need a mammogram", "How do I apply for the free Pap test program?"], es: ["Necesito una mamografía y no tengo seguro"] } },
-  { card: "sharps_disposal", en: ["Needles, mold & more", "Sharps drop-off, mold, tattoo permits"], es: ["Agujas, moho y más", "Agujas usadas, moho, tatuajes"],
-    qs: { en: ["Where can I throw away used insulin needles?", "Can you test my apartment for mold?", "Who inspects tattoo shops?"], es: ["¿Dónde boto agujas usadas?"] } },
-  { card: null, wic: true, en: ["WIC", "Answered by Willow, Florida WIC's assistant"], es: ["WIC", "Lo responde Willow, la asistente de WIC"],
-    qs: { en: ["How do I apply for WIC?"], es: ["¿Cómo solicito WIC?"] } },
-];
-
-function applyLang() {
-  document.documentElement.lang = LANG;
-  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
-  document.querySelectorAll("[data-i18n]").forEach((el) => el.textContent = I18N[LANG][el.dataset.i18n].replace("{date}", (AUDIT.crawl.crawled_at || "").slice(0, 10)));
-  document.querySelectorAll("[data-i18n-ph]").forEach((el) => el.placeholder = I18N[LANG][el.dataset.i18nPh]);
-  renderTiles();
-}
-document.querySelectorAll("[data-lang]").forEach((b) => b.onclick = () => { LANG = b.dataset.lang; applyLang(); });
-document.querySelectorAll("[role=tab]").forEach((b) => b.onclick = () => {
-  document.querySelectorAll("[role=tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
-  document.querySelectorAll("[role=tabpanel]").forEach((s) => s.classList.toggle("on", s.id === b.dataset.tab));
-  try { history.replaceState(null, "", "#" + b.dataset.tab); } catch {} window.scrollTo(0, 0);
-});
-document.querySelectorAll("[data-goto]").forEach((a) => a.onclick = (e) => { e.preventDefault(); const t = document.querySelector(`[data-tab="${a.dataset.goto}"]`); t.click(); t.focus({ preventScroll: true }); });
-$("nav[role=tablist]").addEventListener("keydown", (e) => {
-  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-  const tabs = [...document.querySelectorAll("[role=tab]")]; const i = tabs.indexOf(document.activeElement); if (i < 0) return;
-  const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click();
-});
-if (location.hash) document.querySelector(`[data-tab="${location.hash.slice(1)}"]`)?.click();
-
-function cardById(id) { return KB_CARDS.find((c) => c.id === id); }
-function renderTiles() {
-  $("#tiles").innerHTML = TOPICS.map((t, i) => {
-    const c = t.card && cardById(t.card);
-    const st = c && c.schedule ? openStatus(c, kb.closures, LANG) : null;
-    const open = st && /^(Open|Abierto)/.test(st);
-    return `<button type="button" class="tile" aria-pressed="false" data-i="${i}"><b>${esc(t[LANG][0])}</b><span>${esc(t[LANG][1])}</span>${st ? `<br><span class="badge ${open ? "b-open" : "b-closed"}">${esc(st).replace(/ (?=[ap]\.m\.)/g, "\u00a0")}</span>` : ""}</button>`;
-  }).join("") + `<div class="quick" id="quick" style="grid-column:1/-1"></div>`;
-}
-// Show a topic's questions right under its own row of tiles, not after all sixteen.
-function placeQuick() {
-  const on = $('.tile[aria-pressed="true"]'), quick = $("#quick"); if (!on || !on.offsetParent) return;
-  quick.remove();
-  [...document.querySelectorAll(".tile")].filter((t) => t.offsetTop === on.offsetTop).pop().after(quick);
-}
-window.addEventListener("resize", placeQuick);
-$("#tiles").onclick = (e) => {
-  const tile = e.target.closest(".tile");
-  if (tile) {
-    const t = TOPICS[+tile.dataset.i];
-    document.querySelectorAll(".tile").forEach((x) => x.setAttribute("aria-pressed", x === tile));
-    $("#quick").innerHTML = (t.qs[LANG] || t.qs.en).map((q) => `<button type="button">${esc(q)}</button>`).join("");
-    placeQuick();
-    $("#quick").scrollIntoView({ block: "nearest" });
-    return;
-  }
-  if (e.target.closest("#quick button")) ask(e.target.textContent);
-};
-$("#askForm").onsubmit = (e) => { e.preventDefault(); const v = $("#q").value.trim(); if (v) { ask(v); $("#q").value = ""; if (coarse) $("#q").blur(); } };
-
-function rowsFrom(text) {
-  // Turn "**Label:** value" lines from the engine into a definition list.
-  const lines = text.split("\n");
-  const title = lines.shift();
-  const rows = [], notes = [], other = [];
-  let status = null;
-  for (const l of lines) {
-    let m;
-    if ((m = l.match(/^\*\*([^*]+?)\*\*$/))) status = m[1];
-    else if ((m = l.match(/^\*\*([^*]+?):\*\* (.*)$/))) rows.push([m[1], m[2]]);
-    else if ((m = l.match(/^_(.+)_$/))) notes.push(m[1]);
-    else if (l.trim()) other.push(l);
-  }
-  return { title, status, rows, notes, other };
-}
-function mapsLink(addr) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr); }
-function telLink(p) { const d = p.replace(/\D/g, ""); return d.length <= 3 ? "tel:" + d : "tel:+1" + d.slice(-10); }
-// Phone numbers in answer text become tap-to-call links.
-const tel = (html) => html.replace(/(?<![\d-])((?:1-)?\d{3}-\d{3}-\d{4})(?![\d-])/g, (m) => `<a class="tel" href="${telLink(m)}">${m}</a>`);
-// Engine text to HTML: bold/italic, "- " lines as a list, phone links.
-function rich(text) {
-  const out = []; let list = null;
-  for (const l of String(text || "").split("\n")) {
-    if (/^- /.test(l)) { (list ||= []).push(`<li>${tel(md(l.slice(2)))}</li>`); continue; }
-    if (list) { out.push(`<ul>${list.join("")}</ul>`); list = null; }
-    if (l.trim()) out.push(`<p>${tel(md(l))}</p>`);
-  }
-  if (list) out.push(`<ul>${list.join("")}</ul>`);
-  return out.join("");
-}
-const FOLLOW = {
-  en: { fee: ["Cost", "How much does it cost?"], hours: ["Hours", "What are the hours?"], documents: ["What to bring", "What do I need to bring?"], location: ["Where", "Where is it?"],
-        how_to: ["How to do it", "How do I do it?"], eligibility: ["Who can get it", "Who can get it?"], appointment: ["Appointments", "Do I need an appointment?"], processing_time: ["How long", "How long does it take?"] },
-  es: { fee: ["Costo", "¿Cuánto cuesta?"], hours: ["Horario", "¿Cuál es el horario?"], documents: ["Qué traer", "¿Qué necesito llevar?"], location: ["Dónde", "¿Dónde queda?"],
-        how_to: ["Cómo hacerlo", "¿Cómo lo hago?"], eligibility: ["Quién puede", "¿Quién puede recibirlo?"], appointment: ["Citas", "¿Necesito cita?"], processing_time: ["Cuánto tarda", "¿Cuánto tarda?"] },
-};
-const SHOWN = { fee: /^\*\*(Cost|Costo):/m, hours: /^\*\*(Hours|Horario):/m, documents: /^\*\*(What to bring|Qué traer):/m, location: /^\*\*(Where|Dónde):/m,
-  how_to: /^\*\*(How to do it|Cómo hacerlo):/m, eligibility: /^\*\*(Who can get it|Quién puede[^:]*):/m, appointment: /^\*\*(Appointments?[^:]*|Citas?[^:]*):/m, processing_time: /^\*\*(How long[^:]*|Processing[^:]*|Cuánto tarda[^:]*|Tiempo[^:]*):/m };
-
-let CTX = null;          // the service the conversation is about, so "how much?" works as a follow-up
-let TURN = 0;
-let SOURCES_SHOWN = false; // the first answer with sources opens them; later ones stay folded
-const DEBUG = PARAMS.get("debug") === "1";
-const coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
-
-function startChat() {
-  const sec = $("#ask");
-  if (sec.classList.contains("chatting")) return;
-  sec.classList.add("chatting");
-  const had = document.activeElement === $("#q");
-  $("#composerSlot").appendChild($("#askForm"));
-  if (had && !coarse) $("#q").focus({ preventScroll: true });
-  $("#topicsBtn").setAttribute("aria-expanded", "false");
-}
-function resetChat() {
-  CTX = null; TURN = 0; SOURCES_SHOWN = false;
-  $("#log").innerHTML = "";
-  $("#ask").classList.remove("chatting", "topics-open");
-  $("#heroForm").appendChild($("#askForm"));
-  $("#q").value = ""; window.scrollTo(0, 0); if (!coarse) $("#q").focus();
-}
-
-function ask(q, opts = {}) {
-  q = String(q).trim().slice(0, 500);
-  if (!q) return;
-  const lang = detectLanguage(q) === "es" ? "es" : LANG;
-  let r;
-  try { r = answer(q, kb, { lang, context: CTX, service: opts.service, overview: !!opts.service }); }
-  catch (err) { r = { route: "handoff", lang, text: I18N[lang].oops, handoff: { office: "DOH-Orange", phone: kb.generalContact.phone, url: kb.generalContact.url }, citations: [], context: CTX }; }
-  CTX = r.context && r.context.service ? r.context : (r.route.startsWith("guard") || r.route === "chat" ? CTX : null);
-  const L = I18N[r.lang] || I18N.en;
-  startChat();
-  $("#ask").classList.remove("topics-open"); $("#topicsBtn").setAttribute("aria-expanded", "false");
-  const log = $("#log");
-  log.insertAdjacentHTML("beforeend", `<div class="q"><span class="sr">${esc(L.you_asked)} </span>${esc(q)}</div>`);
-  const kind = r.route.split(":")[0];
-  const card = r.service && cardById(r.service);
-  let h = "";
-  if (kind !== "chat") h += `<span class="route r-${kind}">${esc(L["r_" + kind] || kind)}</span>`;
-  if (r.lead) h += `<div class="lead ${r.safety_net ? "lead-warn" : ""}">${tel(md(r.lead)).replace(/\b(911|988)\b/g, (m) => `<a class="tel" href="tel:${m}">${m}</a>`)}</div>`;
-
-  if (r.route === "clarify") {
-    h += `<p class="ask-which">${esc(r.text.split("\n")[0])}</p><div class="choices">${r.options.map((o) => `<button type="button" class="choice" data-service="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</div>`;
-  } else if (r.menu) {
-    const lines = r.text.split("\n");
-    h += `<p>${esc(lines[0])}</p><div class="choices">${kb.cards.filter((c) => c.id !== "general").map((c) => `<button type="button" class="choice" data-service="${esc(c.id)}">${esc((r.lang === "es" && c.name_es) || c.name)}</button>`).join("")}<button type="button" class="choice" data-ask="${esc(r.lang === "es" ? "¿Cómo solicito WIC?" : "How do I apply for WIC?")}">WIC</button></div><p class="tail">${tel(md(lines[lines.length - 1]))}</p>`;
-  } else if (kind === "card" && r.sites && /^- /m.test(r.text)) {
-    const lines = r.text.split("\n").filter((l) => l.trim() && !/^- /.test(l) && !/confirm|Confirme/.test(l));
-    h += `<div class="title">${esc(lines[0])}</div>${lines[1] ? `<p>${tel(md(lines[1]))}</p>` : ""}<ul class="sites">${r.sites.map((s) => `<li><b>${esc((r.lang === "es" && s.name_es) || s.name)}</b><span class="svc">${esc((r.lang === "es" && s.services_es) || s.services)}</span><span class="addr">${esc(s.address)}</span>
-      <span class="actions"><a href="${telLink(s.phone)}">${esc(L.call)} ${esc(s.phone)}</a><a href="${mapsLink(s.address)}" target="_blank" rel="noopener">${esc(L.directions)}</a></span></li>`).join("")}</ul>${lines.slice(2).map((l) => `<p class="tail">${tel(md(l))}</p>`).join("")}`;
-  } else if (kind === "card") {
-    const p = rowsFrom(r.text);
-    h += `<div class="title">${esc(p.title)}</div>`;
-    if (p.status) h += `<div class="status ${/^(Open|Abierto)/.test(p.status) ? "b-open" : "b-closed"}">${esc(p.status)}</div>`;
-    if (p.rows.length) h += `<dl class="rows">${p.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${tel(md(v))}</dd>`).join("")}</dl>`;
-    const confirm = p.other.filter((l) => /confirm|Confirme/.test(l));
-    const body = p.other.filter((l) => !/confirm|Confirme/.test(l));
-    if (body.length) h += `<div class="body">${rich(body.join("\n"))}</div>`;
-    h += p.notes.map((n) => `<div class="note">${tel(esc(n))}</div>`).join("");
-    if (confirm.length) h += `<p class="confirm">${esc(confirm[0])}</p>`;
-    if (r.also) h += `<p class="confirm">${esc(L.also)}</p><div class="choices">${r.also.map((o) => `<button type="button" class="choice" data-service="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</div>`;
-  } else {
-    h += `<div class="body">${rich(r.text)}</div>`;
-    if (r.options) h += `<div class="choices">${r.options.map((o) => `<button type="button" class="choice" data-service="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</div>`;
-  }
-
-  // actions
-  const acts = [];
-  const ph = (r.handoff && r.handoff.phone) || (card && card.handoff && card.handoff.phone);
-  if (r.route === "guard:emergency") acts.push(`<a class="primary danger" href="tel:911">${esc(L.call)} 911</a><a href="tel:+18002221222">Poison Control 1-800-222-1222</a>`);
-  else if (r.route === "guard:crisis") acts.push(`<a class="primary danger" href="tel:988">${esc(L.call)} 988</a><a href="sms:988">${esc(L.text)} 988</a>`);
-  else if (r.route === "guard:safety") acts.push(`<a class="primary danger" href="tel:911">${esc(L.call)} 911</a><a href="tel:+18005001119">${esc(L.call)} 1-800-500-1119</a><a href="sms:88788?&body=START">${esc(L.text)} START · 88788</a>`);
-  else if (r.route === "guard:wic") acts.push(`<a class="primary" href="https://wa.me/18337034425" target="_blank" rel="noopener">${esc(L.willow)}</a><a href="tel:+14078581494">${esc(L.call)} 407-858-1494</a>`);
-  else if (r.route === "guard:medical") acts.push(`<a class="primary" href="tel:211">${esc(L.call)} 211</a>`);
-  else if (ph && !r.sites && kind !== "chat" && !r.menu) acts.push(`<a class="primary" href="${telLink(ph)}">${esc(L.call)} ${esc(ph)}</a>`);
-  const plainRoute = !r.route.startsWith("guard") && kind !== "chat" && !r.sites && !r.menu && kind !== "clarify";
-  const addr = (r.handoff && r.handoff.address) || (card && card.handoff && card.handoff.address);
-  if (addr && plainRoute) acts.push(`<a href="${mapsLink(addr)}" target="_blank" rel="noopener">${esc(L.directions)}</a>`);
-  const url = (r.handoff && r.handoff.url) || (card && card.handoff && card.handoff.url);
-  if (url && plainRoute) acts.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(L.page)}</a>`);
-  if (r.handoff && kind === "handoff") {
-    const o = r.handoff;
-    h += `<div class="handoff"><b>${esc(o.office)}</b><br>${tel(esc(o.phone))}${o.hours ? " · " + esc(o.hours) : ""}${o.address ? "<br>" + esc(o.address) : ""}${o.bring ? `<br>${esc(L.bring)}: ${esc(o.bring)}` : ""}</div>`;
-  }
-  if (acts.length) h += `<div class="actions">${acts.join("")}</div>`;
-
-  // follow-ups: the other things this card can answer, one tap each
-  if (kind === "card" && card && !r.sites && !r.menu && card.id !== "general") {
-    const more = Object.keys(FOLLOW.en).filter((f) => card.fields[f] && !SHOWN[f].test(r.text)).slice(0, 4);
-    if (more.length) h += `<div class="more"><span>${esc(L.more)}</span>${more.map((f) => `<button type="button" class="choice" data-ask="${esc(FOLLOW[r.lang][f][1])}">${esc(FOLLOW[r.lang][f][0])}</button>`).join("")}</div>`;
-  }
-  if (r.citations?.length) {
-    h += `<details class="src"${SOURCES_SHOWN ? "" : " open"}><summary>${esc(L.sources)} (${r.citations.length})${r.last_verified ? ` · ${esc(L.verified)} ${esc(r.last_verified)}` : ""}</summary><ul>` +
-      r.citations.map((c) => `<li><q>${esc(c.quote)}</q><br><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url.replace(/^https:\/\//, ""))}</a></li>`).join("") + "</ul></details>";
-    SOURCES_SHOWN = true;
-  }
-  const id = "t" + (++TURN);
-  const wantsFb = ["card", "retrieval", "handoff"].includes(kind) && !r.menu;
-  if (wantsFb) h += `<div class="fb"><span>${esc(L.was)}</span><button type="button" data-v="helpful" aria-pressed="false">${esc(L.helpful)}</button><button type="button" data-v="wrong" aria-pressed="false">${esc(L.wrong)}</button><button type="button" data-v="wrong_source" aria-pressed="false">${esc(L.wrongsrc)}</button></div>`;
-  if (DEBUG) h += `<div class="meta">${esc(r.route)} · ${esc(r.service || "–")} · ${esc(r.intent || "–")} · ${esc(r.router || "–")} · ${r.latency_ms} ms</div>`;
-  log.insertAdjacentHTML("beforeend", `<div class="a" id="${id}" lang="${esc(r.lang)}">${h}</div>`);
-  const el = $("#" + id);
-  // Show the question at the top of the screen so the start of the answer is what people read first.
-  el.previousElementSibling.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-  el.onclick = (e) => {
-    const c = e.target.closest(".choice");
-    if (c) { ask(c.dataset.ask || c.textContent, c.dataset.service ? { service: c.dataset.service } : {}); return; }
-    const b = e.target.closest(".fb button"); if (!b) return;
-    b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    try {
-      const fb = JSON.parse(localStorage.getItem("doh_feedback") || "[]");
-      fb.push({ at: new Date().toISOString(), question: scrubPII(q), route: r.route, service: r.service, intent: r.intent, rating: b.dataset.v, gap: r.gap });
-      localStorage.setItem("doh_feedback", JSON.stringify(fb.slice(-200)));
-    } catch {}
-    b.parentElement.querySelector("span").textContent = L.thanks;
-  };
-}
-$("#topicsBtn").onclick = () => { const on = $("#ask").classList.toggle("topics-open"); $("#topicsBtn").setAttribute("aria-expanded", on); if (on) $("#tiles").scrollIntoView({ block: "start" }); };
-$("#resetBtn").onclick = resetChat;
-
-// ---------------- staff: fix list
-(function renderFixes() {
-  const A = AUDIT, F = A.fix_list;
-  $("#fixStats").innerHTML = [
-    [F.filter((x) => x.priority === 1).length, "fix first"], [A.conflicts.length, "conflicting facts"], [A.gaps.length, "missing answers"],
-    [A.staleness.filter((s) => s.severity === "high").length, "broken links"], [A.phones.length, "phone & fax numbers"], [A.crawl.ok, "public documents checked"],
-  ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
-  const kindCls = (k) => (k === "conflict" ? "k-conflict" : k === "gap" ? "k-gap" : "k-other");
-  $("#fixList").innerHTML = F.map((x) => `<div class="fix"><div class="n">${x.n}</div><div>
-    <div class="t">${esc(x.title)}</div><div class="why">${esc(x.why)}</div><div class="sug">${esc(x.fix)}</div>
-    <div class="row"><span class="pill p${x.priority}">${["", "fix first", "next", "later"][x.priority]}</span><span class="pill ${kindCls(x.kind)}">${esc(x.kind.replace(/_/g, " "))}</span>
-    ${x.pages.slice(0, 3).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace("https://orange.floridahealth.gov", "").replace(/^https:\/\//, "") || "/")}</a>`).join(" ")}</div></div></div>`).join("");
-  // Hosts that show this page in a sandboxed frame block downloads and printing, so only Copy is offered there.
-  if (window.self !== window.top) { $("#csv").hidden = true; $("#print").hidden = true; }
-  $("#print").onclick = () => window.print();
-  const toCsv = () => {
-    const rows = [["#", "priority", "type", "service", "issue", "why", "suggested fix", "pages"]].concat(F.map((x) => [x.n, x.priority, x.kind, x.service, x.title, x.why, x.fix, x.pages.join(" ")]));
-    return rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-  };
-  $("#csvCopy").onclick = async (e) => {
-    const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(toCsv()); b.textContent = "Copied"; } catch { b.textContent = "Copy was blocked"; }
-    setTimeout(() => { b.textContent = "Copy as CSV"; }, 2000);
-  };
-  $("#csv").onclick = () => {
-    const csv = toCsv();
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "doh-orange-fix-list.csv"; a.click();
-  };
-})();
-
-// ---------------- audit details
-(function renderAudit() {
-  const A = AUDIT;
-  $("#conflicts").innerHTML = A.conflicts.map((c) => `<div class="panel conf"><b>${esc(c.title)}</b><span class="tag">${esc(c.service)}</span>
-    ${c.sides.map((s) => `<div class="side">“${esc(s.quote)}” <span class="small">— <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.page)}</a>${s.verified ? " ✓" : " (not re-verified)"}</span></div>`).join("")}
-    <div class="impact">${esc(c.impact)}</div></div>`).join("");
-  $("#gaps").innerHTML = `<table><tr><th>Service</th><th>Missing</th><th>Note</th></tr>${A.gaps.map((g) => `<tr><td>${esc(g.service)}</td><td>${esc(g.label)}</td><td>${esc(g.why)}</td></tr>`).join("")}</table>`;
-  $("#stale").innerHTML = `<table><tr><th>Severity</th><th>Issue</th><th>Detail</th></tr>${A.staleness.map((s) => `<tr><td class="sev-${s.severity}">${s.severity}</td><td>${esc(s.type.replace(/_/g, " "))}</td><td>${esc(s.detail)}<br><a class="small" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a></td></tr>`).join("")}</table>`;
-  $("#phones").innerHTML = `<details><summary>${A.phones.length} numbers, most-repeated first</summary><div class="tablewrap"><table><tr><th>Number</th><th class="num">Pages</th><th>Where</th></tr>${A.phones.map((p) => `<tr><td>${esc(p.phone)}</td><td class="num">${p.count}</td><td class="small">${p.pages.map((u) => esc(u.replace("https://orange.floridahealth.gov", ""))).join(", ")}</td></tr>`).join("")}</table></div></details>`;
-  let fb = [];
-  try { fb = JSON.parse(localStorage.getItem("doh_feedback") || "[]").filter((f) => f.rating !== "helpful"); } catch {}
-  const un = A.unanswered.concat(fb.map((f) => ({ question: f.question, service: f.service, source: "this browser: " + f.rating })));
-  $("#unanswered").innerHTML = `<table><tr><th>Question</th><th>Service</th><th>Source</th></tr>${un.map((u) => `<tr><td>${esc(u.question)}</td><td>${esc(u.service || "no service matched")}</td><td class="small">${esc(u.source)}</td></tr>`).join("")}</table>`;
-})();
-
-// ---------------- cards
-(function renderCards() {
-  const LAB = { eligibility: "Who can get it", documents: "What to bring", fee: "Cost", location: "Where", hours: "Hours", phone: "Phone", appointment: "Appointments / walk-ins", processing_time: "Processing time", how_to: "How to", languages: "Languages", mailing_address: "Mailing address" };
-  const CORE = ["fee", "documents", "location", "hours", "phone", "appointment", "processing_time", "eligibility", "how_to"];
-  $("#cardgrid").innerHTML = KB_CARDS.filter((c) => c.id !== "general").map((c) => {
-    const have = CORE.filter((k) => c.fields[k]).length;
-    return `<div class="panel scard"><h4>${esc(c.name)}</h4><div class="small">${esc(c.area.replace(/_/g, " "))} · verified ${esc(c.last_verified)} · ${have}/${CORE.length} core answers published</div>
-    <div class="cov"><i style="width:${Math.round(100 * have / CORE.length)}%"></i></div><dl>
-    ${c.notice ? `<dt>Notice</dt><dd>${esc(c.notice.value)}</dd>` : ""}
-    ${Object.entries(c.fields).map(([k, f]) => f ? `<dt>${LAB[k] || k}</dt><dd>${esc(f.value)} <a class="small" href="${esc(f.source)}" target="_blank" rel="noopener" title="${esc(f.quote)}">[source]</a></dd>` : (c.gap_reasons && c.gap_reasons[k] ? `<dt>${LAB[k] || k}</dt><dd class="gap">Not published <span class="small" style="font-weight:400">${esc(c.gap_reasons[k])}</span></dd>` : "")).join("")}
-    </dl></div>`;
-  }).join("");
-})();
-
-// ---------------- evals
-(function renderEvals() {
-  const cols = [["answer_accuracy", "Correct answer %"], ["handoff_accuracy", "Hands off when it should %"], ["false_answer_rate", "Answers when it shouldn't %"], ["guard_accuracy", "Safety routing %"], ["overall_accuracy", "Overall %"], ["service_routing_accuracy", "Right service %"], ["avg_latency_ms", "ms"]];
-  const splits = EVALS.split_info;
-  $("#evalLede").innerHTML = esc(EVALS.lede || "");
-  $("#evalTables").innerHTML = splits.map((sp) => {
-    const rows = EVALS.configs.map((c) => ({ label: c.label, s: c.by_split[sp.id] })).filter((r) => r.s && r.s.n);
-    if (!rows.length) return "";
-    return `<h3>${esc(sp.title)} (${rows[0].s.n} questions)</h3><p class="small">${esc(sp.note)}</p><div class="tablewrap"><table><tr><th>Configuration</th>${cols.map(([, l]) => `<th class="num">${l}</th>`).join("")}</tr>${rows.map((r, i) => `<tr class="${i === rows.length - 1 ? "best" : ""}"><td>${esc(r.label)}</td>${cols.map(([k]) => `<td class="num">${r.s[k] ?? "–"}</td>`).join("")}</tr>`).join("")}</table></div>`;
-  }).join("") + (EVALS.history ? `<h3>Progress</h3><div class="tablewrap"><table><tr><th>Version</th><th>Test set</th><th class="num">Overall %</th><th>Note</th></tr>${EVALS.history.map((h) => `<tr><td>${esc(h.version)}</td><td>${esc(h.set)}</td><td class="num">${h.overall}</td><td class="small">${esc(h.note)}</td></tr>`).join("")}</table></div>` : "");
-  $("#pending").innerHTML = `<div class="tablewrap"><table><tr><th>Configuration</th><th>Needs</th></tr>${EVALS.pending.map((p) => `<tr><td>${esc(p.label)}</td><td>${esc(p.needs)}</td></tr>`).join("")}</table></div>`;
-  const full = EVALS.configs.find((c) => c.id === "cards");
-  const blind = EVALS.blind_split || "heldout";
-  const miss = full.rows.filter((r) => !r.correct);
-  $("#misses").innerHTML = miss.length ? `<table><tr><th>Question</th><th>Expected</th><th>Got</th><th>Answer</th></tr>${miss.map((r) => `<tr><td>${esc(r.q)}</td><td>${esc(r.expect)}</td><td>${esc(r.route)}</td><td class="small">${esc(r.answer.slice(0, 160))}</td></tr>`).join("")}</table>` : "<p class='small'>None.</p>";
-})();
-
-$("#snippet").textContent = `<!-- Health services helper: one line on any page -->
-<script src="https://YOUR-HOST/doh-helper/widget.js" defer><\/script>
-<!-- options: data-lang="es"  data-label="Ask a question"  data-src="https://YOUR-HOST/doh-helper/" -->
-
-<!-- or link the full page -->
-<a href="https://YOUR-HOST/doh-helper/">Ask a question about our services</a>`;
-document.querySelectorAll(".tablewrap, pre.code").forEach((el) => { el.tabIndex = 0; }); // sideways scrolling by keyboard
-applyLang();
+/*STRINGS*/
+</script>
+<script>
+/*APP*/
 </script>
 </body>
 </html>

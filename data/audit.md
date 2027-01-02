@@ -22,7 +22,7 @@ _Generated 2026-12-30T19:20:44+00:00 from 176 public documents. Unofficial proto
    _Suggested fix:_ On the Immunizations page, change “others that may be considered for international travel” to “Travel vaccines are not offered here; see Travel Vaccine Information for local providers.”
 9. **VitalChek: 'authorized' vs 'recommended', and fee differences** — The birth-certificate page shows $15/$8 but never says the online price differs; only the hub page mentions it. Residents comparing prices see a mismatch without an explanation.  
    _Suggested fix:_ On the Birth Certificates page, add one sentence under Fees: “Ordering online through VitalChek costs more than ordering in person or by mail because VitalChek adds its own fees.”
-10. **TB clinic: last patient at 3:30 p.m. or 4 p.m.?** — Someone sent for a TB test who arrives at 3:45 may be turned away or not, depending on which page they read.  
+10. **TB clinic: last patient at 3:30 p.m. or 4 p.m.?** — Someone sent for a TB test who arrives at 3:45 gets two different answers, depending on which page they read.  
    _Suggested fix:_ Use one cutoff on both pages: “TB Clinic: Monday–Friday, 8 a.m.–5 p.m. Last patient [time] Monday–Thursday and 11 a.m. Friday.”
 11. **Broken link** — Linked from https://orange.floridahealth.gov/programs-and-services/clinical-and-nutrition-services/wic/ but returns HTTP 404.  
    _Suggested fix:_ Fix or remove the link (the file returns 404).
@@ -150,7 +150,7 @@ _Generated 2026-12-30T19:20:44+00:00 from 176 public documents. Unofficial proto
 ### TB clinic: last patient at 3:30 p.m. or 4 p.m.?  (Tuberculosis clinic)
 - “The last patient will be seen at 3:30 p.m., Monday – Thursday” — [Tuberculosis page](https://orange.floridahealth.gov/programs-and-services/infectious-disease-services/tuberculosis/)
 - “Monday – Thursday, the last patient will be seen at 4 p.m.” — [Central Health Center location page](https://orange.floridahealth.gov/location/central-health-center-building-1/)
-- Why it matters: Someone sent for a TB test who arrives at 3:45 may be turned away or not, depending on which page they read.
+- Why it matters: Someone sent for a TB test who arrives at 3:45 gets two different answers, depending on which page they read.
 
 ## Gaps (facts residents ask about that no page answers, or that are only in a PDF or on another site)
 

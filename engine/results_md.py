@@ -20,7 +20,7 @@ Unofficial prototype built only from public DOH-Orange and floridahealth.gov pag
 
 ## What the audit found on {a['crawl']['ok']} public documents
 
-**{len(a['conflicts'])} conflicts** (same fact, different values; every quote re-verified against the crawl):
+**{len(a['conflicts'])} conflicts** or unclear spots (five are direct contradictions, where two pages give different answers; in the other five a page leaves something out or lists another phone number; every quote re-verified against the crawl):
 
 {conf}
 
