@@ -20,10 +20,10 @@ const savedOn = (url, lang = LANG) => say("asof", { date: niceDate((docByUrl.get
 const COUNTY_DATE = DOCS[0][3], STATE_DATE = DOCS.map((d) => d[3]).sort().pop();
 const ext = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`;
 const conflict = (id) => AUDIT.conflicts.find((c) => c.id === id);
-// A side is blue if it is on the first page named in the conflict, vermilion if it is on the other one.
-const inkOf = (c, side) => (side.url === c.sides[0].url ? "one" : "two");
-const quoteBlock = (c, s, mark) => `<div class="q2 ${inkOf(c, s)}"><blockquote lang="en">“${markIn(s.quote, mark)}”</blockquote><cite>${ext(s.url, esc(s.page))}</cite><span class="saved">${savedOn(s.url)}</span></div>`;
-const markIn = (quote, mark) => { const i = mark ? quote.lastIndexOf(mark) : -1; return i < 0 ? esc(quote).replace(/ \| /g, '<span class="cell"></span>') : esc(quote.slice(0, i)) + `<b>${esc(mark)}</b>` + esc(quote.slice(i + mark.length)); };
+const quoteBlock = (c, s, mark) => `<div class="q2"><blockquote lang="en">${isRow(s.quote) ? markIn(s.quote, mark) : `“${markIn(s.quote, mark)}”`}</blockquote><cite>${ext(s.url, esc(s.page))}</cite><span class="saved">${savedOn(s.url)}</span></div>`;
+const isRow = (quote) => / \| /.test(quote); // a table row, so it is shown without quotation marks
+const bars = (html) => html.replace(/ \| /g, " · ");
+const markIn = (quote, mark) => { const i = mark ? quote.lastIndexOf(mark) : -1; return i < 0 ? bars(esc(quote)) : bars(esc(quote.slice(0, i))) + `<b>${esc(mark)}</b>` + esc(quote.slice(i + mark.length)); };
 
 // Find a quote inside the saved text, ignoring only spacing, dash and quote-mark style (same rule as engine/verify_cards.py).
 function flatten(s) {
@@ -48,97 +48,12 @@ function locate(url, quote) {
   return null;
 }
 
-// ---------------- 1. the clock
-const DAY = [720, 1140];
-let NOW = 990, ROW = 0;
-const clockText = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(m % 60).padStart(2, "0")}`;
-const shortTime = (m) => `${((Math.floor(m / 60) + 11) % 12) + 1}${m % 60 ? ":" + String(m % 60).padStart(2, "0") : ""}`;
-const pct = (m) => (100 * (m - DAY[0])) / (DAY[1] - DAY[0]);
-function verdict(row, side, t) {
-  if (row.last) return t <= side.spans[0][1] ? ["intime", true] : ["late", false];
-  if (side.lunch && t >= side.lunch[0] && t < side.lunch[1]) return ["lunch", false];
-  return side.spans.some(([a, b]) => t >= a && t < b) ? ["open", true] : ["closed", false];
+// ---------------- 1. the two quotes
+// The marked words are the closing times. Both quotes come from data/audit.json.
+function drawPair() {
+  const c = conflict("imm_hours");
+  $("#twoq").innerHTML = c.sides.map((s, k) => quoteBlock(c, s, ["4 p.m.", "5 p.m."][k])).join("");
 }
-const splits = (row, t) => verdict(row, row.sides[0], t)[0] !== verdict(row, row.sides[1], t)[0];
-
-function drawDial() {
-  const L = I18N[LANG];
-  $("#axis").innerHTML = [0, 1, 2, 3, 4, 5, 6].map((h) => `<span style="left:${(100 * h) / 7}%">${h ? h + (h === 6 ? " p.m." : "") : 12}</span>`).join("");
-  $("#drows").innerHTML = CLOCKS.map((r, i) => `<div class="drow" data-row="${i}"><button type="button" class="nm">${esc(r.name[LANG])}</button>${r.sides.map((s, k) => {
-    const ends = s.spans[s.spans.length - 1][1], label = `${s.short[LANG]}, ${say("until", { t: shortTime(ends) })}`;
-    return `<div class="track ${k ? "two" : "one"}">${s.lunch ? `<span class="gap" style="left:${pct(s.lunch[0])}%;width:${pct(s.lunch[1]) - pct(s.lunch[0])}%">${L.lunch}</span>` : ""}<span class="bar" style="left:${Math.max(0, pct(s.lunch ? s.lunch[1] : DAY[0]))}%;width:${pct(ends) - Math.max(0, pct(s.lunch ? s.lunch[1] : DAY[0]))}%">${esc(label)}</span></div><div class="vd ${k ? "two" : "one"}"></div>`;
-  }).join("")}</div>`).join("");
-  $("#dialnote").innerHTML = tel(esc(say("note", { date: niceDate(COUNTY_DATE) })));
-  $("#handle").setAttribute("aria-label", L.slider);
-  setTime(NOW, true);
-}
-function setTime(t, force) {
-  t = Math.max(DAY[0], Math.min(DAY[1], Math.round(t / 5) * 5));
-  if (t === NOW && !force) return;
-  NOW = t;
-  const L = I18N[LANG], live = CLOCKS.map((r) => splits(r, t));
-  if (!live[ROW] && live.includes(true)) ROW = live.indexOf(true);
-  const clock = $("#clock"), text = clockText(t);
-  clock.textContent = text; clock.dataset.t = text; clock.style.setProperty("--off", [0, 0.022, 0.036, 0.036][live.filter(Boolean).length] + "em");
-  $("#its").textContent = LANG === "es" ? (Math.floor(t / 60) === 13 ? "Es la" : "Son las") : "It's";
-  const h = $("#handle"); h.style.left = pct(t) + "%"; h.firstElementChild.style.left = Math.max(-37, -12 - (pct(t) / 100) * $(".lane").clientWidth) + "px"; // keeps the knob on screen at noon
-  h.setAttribute("aria-valuenow", t);
-  const spoken = [];
-  $$(".drow").forEach((el, i) => {
-    el.classList.toggle("on", i === ROW); el.querySelector(".nm").setAttribute("aria-pressed", i === ROW);
-    const vs = el.querySelectorAll(".vd"), said = CLOCKS[i].sides.map((s) => verdict(CLOCKS[i], s, t));
-    vs.forEach((v, k) => { v.textContent = L[said[k][0]]; v.classList.toggle("no", !said[k][1]); });
-    spoken.push(`${CLOCKS[i].name[LANG]}: ${live[i] ? said.map((x, k) => `${CLOCKS[i].sides[k].page[LANG]}, ${L[x[0]]}`).join("; ") : L[said[0][0]]}`);
-  });
-  h.setAttribute("aria-valuetext", `${L.monday} ${text} p.m. ${spoken.join(". ")}.`);
-  const row = CLOCKS[ROW], c = conflict(row.id);
-  const html = row.sides.map((s, k) => {
-    const src = c.sides[k], v = verdict(row, s, t);
-    const body = s.row ? `<div class="trow" lang="en"><span>${s.row[0]}</span><span>Monday</span><span>${markIn(s.row[1], s.mark)}</span></div>` : `<blockquote lang="en">“${markIn(src.quote, s.mark)}”</blockquote>`;
-    return `<div class="slip ${k ? "two" : "one"}"><p class="v big">${L[v[0]]}</p><div><p class="who">${L.said} ${ext(src.url, esc(s.page[LANG]))}${s.row ? `, ${L.tablerow}` : ""}</p>${body}<p class="saved">${savedOn(src.url)}</p></div></div>`;
-  }).join("");
-  if ($("#slips").innerHTML !== html && $("#slips").dataset.key !== html) { $("#slips").innerHTML = html; $("#slips").dataset.key = html; }
-}
-(function dialInput() {
-  const dial = $("#dial"), lane = $(".lane"), handle = $("#handle"), clock = $("#clock");
-  let drag = null, nudging = 0;
-  const stop = () => { cancelAnimationFrame(nudging); nudging = 0; };
-  const at = (x) => { const b = lane.getBoundingClientRect(); return DAY[0] + ((x - b.left) / b.width) * (DAY[1] - DAY[0]); };
-  const down = (el, rel) => el.addEventListener("pointerdown", (e) => {
-    if (e.button || e.target.closest("button, a")) return;
-    stop(); const b = lane.getBoundingClientRect();
-    if (!rel && (e.clientX < b.left - 24 || e.clientX > b.right + 24)) return;
-    drag = { id: e.pointerId, x: e.clientX, t: NOW, rel, touch: e.pointerType === "touch" };
-    el.setPointerCapture(e.pointerId);
-    if (!rel && !drag.touch) setTime(at(e.clientX));
-    if (!drag.touch) { e.preventDefault(); handle.focus({ preventScroll: true }); }
-  });
-  const move = (e) => { if (!drag || e.pointerId !== drag.id) return; setTime(drag.rel ? drag.t + (e.clientX - drag.x) * 0.9 : at(e.clientX)); };
-  const up = (e) => { if (drag && drag.touch && !drag.rel && e.type === "pointerup" && Math.abs(e.clientX - drag.x) < 6) setTime(at(e.clientX)); drag = null; };
-  down(dial, false); down(clock, true);
-  for (const el of [dial, clock]) { el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); }
-  handle.addEventListener("keydown", (e) => {
-    const step = { ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15, PageUp: 60, PageDown: -60 }[e.key];
-    if (step) setTime(NOW + step); else if (e.key === "Home") setTime(DAY[0]); else if (e.key === "End") setTime(DAY[1]); else return;
-    stop(); e.preventDefault();
-  });
-  $("#drows").addEventListener("click", (e) => { const b = e.target.closest(".nm"); if (b) { stop(); pickRow(+b.parentElement.dataset.row); } });
-  // One short nudge so people see it moves. Any touch, key or scroll ends it, and it never repeats.
-  if (!still && !EMBED && !location.hash) setTimeout(() => {
-    if (drag || NOW !== 990 || scrollY > 40) return;
-    const path = [[0, 990], [700, 1050], [1000, 1050], [1900, 945], [2250, 945], [3000, 990]], t0 = performance.now();
-    const step = (now) => {
-      const ms = Math.max(0, now - t0), i = path.findIndex((p) => p[0] > ms);
-      if (i < 0) { setTime(990); nudging = 0; return; }
-      const [a, b] = [path[i - 1], path[i]], u = (ms - a[0]) / (b[0] - a[0]), k = u * u * (3 - 2 * u);
-      setTime(a[1] + (b[1] - a[1]) * k); nudging = requestAnimationFrame(step);
-    };
-    nudging = requestAnimationFrame(step);
-    for (const ev of ["pointerdown", "keydown", "wheel"]) addEventListener(ev, () => { if (nudging) { stop(); if (ev === "wheel") setTime(990); } }, { once: true, passive: true });
-  }, 1400);
-})();
-// Choosing a clinic also moves the time to where its two pages split, if they don't split right now.
-function pickRow(i) { ROW = i; setTime(splits(CLOCKS[i], NOW) ? NOW : CLOCKS[i].sides[0].spans.slice(-1)[0][1] + 15, true); }
 
 // ---------------- 2. ask
 const cardById = (id) => KB_CARDS.find((c) => c.id === id);
@@ -168,45 +83,8 @@ function rowsFrom(text) { // "**Label:** value" lines become a definition list
   return { title, status, rows, notes, other };
 }
 
-// The strip field. Height is the real word count; on a question, the level is the engine's own BM25 score for that document.
-const longest = Math.max(...DOCS.map((d) => d[2]));
-$("#strips").innerHTML = DOCS.map((d) => `<i style="--h:${(3 + 97 * (d[2] / longest) ** 0.4).toFixed(1)}"></i>`).join("");
-const strips = $$("#strips i");
-let READOUT = null; // re-renders the line under the strips when the language changes
-function scoreDocs(q) {
-  const bm = kb.bm25 || (kb.bm25 = new BM25(kb.chunks)), best = new Map();
-  for (const h of bm.search(q, kb.chunks.length)) if (!best.has(h.chunk.url)) best.set(h.chunk.url, h.score);
-  return best; // search() returns best first, so the first hit per document is its top score
-}
-function light(best, sources = new Map()) {
-  const top = Math.max(...best.values(), 0.001);
-  $("#strips").classList.toggle("lit", best.size > 0 || sources.size > 0);
-  strips.forEach((el, i) => { const url = DOCS[i][0]; el.style.setProperty("--s", ((best.get(url) || 0) / top).toFixed(3)); el.className = sources.has(url) ? "src " + sources.get(url) : ""; });
-}
-function readout(fn) { READOUT = fn; $("#readout").innerHTML = fn(); }
-const idle = () => { light(new Map()); readout(() => esc(I18N[LANG][coarse ? "field_idle_tap" : "field_idle"])); };
-$("#strips").addEventListener("pointermove", (e) => {
-  const b = $("#strips").getBoundingClientRect(); let i = strips.indexOf(e.target);
-  if (i < 0) i = strips.findIndex((el) => el.getBoundingClientRect().right >= e.clientX);
-  strips.forEach((el, k) => el.classList.toggle("at", k === i)); const d = DOCS[i]; if (!d || !b.width) return;
-  $("#readout").innerHTML = `<b>${esc(d[1])}</b> · ${d[2] ? say("words", { n: d[2].toLocaleString("en-US") }) : I18N[LANG].nowords}`;
-});
-$("#strips").addEventListener("pointerleave", () => { strips.forEach((el) => el.classList.remove("at")); if (READOUT) $("#readout").innerHTML = READOUT(); });
-
 const URGENT = /^guard:(emergency|crisis|safety)$/;
 const looksUrgent = (q) => { const g = guard(q); return (g && URGENT.test("guard:" + g)) || RISK.test(norm(q)); };
-let typing = 0;
-$("#q").addEventListener("input", () => {
-  clearTimeout(typing);
-  typing = setTimeout(() => {
-    const q = $("#q").value.trim();
-    if (!q || looksUrgent(q)) return idle();
-    const best = scoreDocs(q), [g] = predictService(q, kb);
-    light(best);
-    readout(() => esc(say("field_live", { n: best.size }) + (g && g.p >= 0.2 ? " " + (g.id ? say("guess", { s: cardName(cardById(g.id)), p: Math.round(g.p * 100) }) : say("guess_none", { p: Math.round(g.p * 100) })) : "")));
-  }, 90);
-});
-
 // Known conflicts that bear on this answer: same service, and a field the answer shows.
 function conflictsFor(r, q) {
   const shown = new Set([...String(r.text).matchAll(/\*\*([^*:]+):\*\*/g)].map((m) => Object.keys(FIELD_LABEL[r.lang]).find((k) => FIELD_LABEL[r.lang][k] === m[1])));
@@ -216,16 +94,9 @@ function conflictsFor(r, q) {
   const weight = (t) => (t.id === "travel" ? 4 : t.f.some((f) => asked.has(f) && shown.has(f)) ? 3 : t.id === "dental_ages" ? 2 : 0) + (t.direct ? 0.5 : 0);
   return hits.sort((a, b) => weight(b) - weight(a));
 }
-function sheet(url, quote, ink, lang) {
-  const hit = locate(url, quote), L = I18N[lang], doc = docByUrl.get(url) || { title: url };
-  let body = `<mark>${esc(quote)}</mark>`, path = "";
-  if (hit) {
-    const t = hit.chunk.text; let a = Math.max(0, hit.from - 190), b = Math.min(t.length, hit.to + 230);
-    if (a) a = t.indexOf(" ", a) + 1; if (a > hit.from) a = hit.from; if (b < t.length) b = Math.max(hit.to, t.lastIndexOf(" ", b));
-    body = `${a ? "… " : ""}${esc(t.slice(a, hit.from))}<mark>${esc(t.slice(hit.from, hit.to))}</mark>${esc(t.slice(hit.to, b))}${b < t.length ? " …" : ""}`;
-    path = hit.chunk.path.filter((p) => p !== doc.title).slice(-1)[0] || "";
-  }
-  return `<figure class="sheet ${ink}"><figcaption>${esc(doc.title)}${path ? `<span class="path" lang="en">${esc(path)}</span>` : ""}</figcaption><div class="txt" lang="en">${body}</div><div class="foot2">${ext(url, esc(L.open_page))} · ${savedOn(url, lang)}</div></figure>`;
+function sheet(url, quote, lang) {
+  const doc = docByUrl.get(url) || { title: url };
+  return `<figure class="sheet"><blockquote lang="en">${isRow(quote) ? bars(esc(quote)) : `“${esc(quote)}”`}</blockquote><figcaption>${ext(url, esc(doc.title))} · <span class="saved">${savedOn(url, lang)}</span></figcaption></figure>`;
 }
 function traceHtml(q, r, ms, found) {
   const L = I18N[r.lang], g = r.route.startsWith("guard:") ? r.route.slice(6) : null, steps = [];
@@ -239,8 +110,8 @@ function traceHtml(q, r, ms, found) {
   steps.push([`${L.t_svc}`, `${bars}${esc(why)}`]);
   const fields = r.intent && INTENT_FIELDS[r.intent] && !g ? INTENT_FIELDS[r.intent].map((f) => FIELD_LABEL[r.lang][f]).join(", ") : "";
   steps.push([L.t_fact, g || !svc ? esc(L.t_fact_skip) : r.intent && r.intent !== "overview" ? esc(fields + (r.route === "handoff" ? `. ${L.t_fact_gap}` : "")) : esc(L.t_fact_none)]);
-  steps.push([L.t_quote, esc(!r.citations.length ? L.t_quote_none : found ? (found < r.citations.length ? L.t_quote_some : L.t_quote_ok).replace("{a}", found).replace("{b}", r.citations.length) : L.t_quote_build)]);
-  return `<section class="trace" id="trace${TURN + 1}"><h4>${esc(L.t_h)} <span>${esc(L.t_ms.replace("{n}", ms < 0.1 ? "<0.1" : ms.toFixed(1)))}</span></h4><ol>${steps.map(([h, b]) => `<li><b>${esc(h)}</b>${b}</li>`).join("")}</ol></section>`;
+  steps.push([`${L.t_quote}`, esc(!r.citations.length ? L.t_quote_none : found ? (found < r.citations.length ? L.t_quote_some : L.t_quote_ok).replace("{a}", found).replace("{b}", r.citations.length) : L.t_quote_build)]);
+  return `<div class="trace"><p class="kick2">${esc(L.t_h)}</p><ol>${steps.map(([h, b]) => `<li><b>${esc(h)}</b>${b}</li>`).join("")}</ol></div>`;
 }
 
 const FOLLOWS = /^(and|ok|okay|so|also|but|what about|how about|what if|for|is it|is that|are they|do they|does it|can i|can my|same|y|e|o|pero|que tal|para|tambien|es|son|puedo)\b|\b(it|that|they|there|this|them|eso|ahi|alli)\b/;
@@ -249,7 +120,6 @@ let CTX = null, TURN = 0; // CTX: the service being talked about, so "how much?"
 function ask(q, opts = {}) {
   q = String(q).trim().slice(0, 500);
   if (!q) return;
-  clearTimeout(typing);
   const lang = detectLanguage(q) === "es" ? "es" : LANG, t0 = performance.now(), had = CTX;
   let r, alone = false; // alone: a stray message, so the service before it is still remembered
   try {
@@ -267,7 +137,7 @@ function ask(q, opts = {}) {
   r.citations ||= [];
   const clash = urgent || !card ? [] : conflictsFor(r, q), main = clash[0] && conflict(clash[0].id);
 
-  let h = "";
+  let h = "", extra = ""; // extra: everything an answer can do without, behind one "More details"
   const pick = (os) => `<div class="acts">${os.map((o) => `<button type="button" class="line choice" data-service="${esc(o.id)}">${esc(o.name)}</button>`).join("")}</div>`;
   const phone = (r.handoff && r.handoff.phone) || (card && card.handoff && card.handoff.phone);
   const flag = main ? `<div class="flag"><div><b>${esc(main.sides.every((s) => s.url === main.sides[0].url) ? L.split_same : L.split)}</b>${esc(clash[0].t[r.lang])}: ${(clash[0].v[r.lang] || clash[0].v.en).map(esc).join(" / ").replace(/\.$/, "")}. ${tel(esc(L.split_call.replace("{p}", phone || kb.generalContact.phone)))}${clash.length > 1 ? `<small>${esc(L.also_unclear)} ${clash.slice(1).map((c) => `${esc(c.t[r.lang][0].toLowerCase() + c.t[r.lang].slice(1))} (${(c.v[r.lang] || c.v.en).map(esc).join(" / ")})`).join("; ")}.</small>` : ""}</div></div>` : "";
@@ -281,11 +151,15 @@ function ask(q, opts = {}) {
   else if (phone && !r.sites && kind !== "chat" && !r.menu) btn(telLink(phone), `${L.call} ${phone}`, 1);
   const plain = kind !== "guard" && kind !== "chat" && !r.sites && !r.menu && kind !== "clarify" && !urgent;
   const addr = (r.handoff && r.handoff.address) || (card && card.handoff && card.handoff.address), url = (r.handoff && r.handoff.url) || (card && card.handoff && card.handoff.url);
+  const actions = acts.length ? `<div class="acts">${acts.join("")}</div>` : "";
+  acts.length = 0;
   if (plain && addr) btn(mapsLink(addr), L.directions);
   if (plain && url) btn(url, L.page);
-  const actions = acts.length ? `<div class="acts">${acts.join("")}</div>` : "";
+  const links = acts.length ? `<div class="acts">${acts.join("")}</div>` : "";
 
   if (urgent) h += actions; // numbers first, everything else after
+  // Nothing matched, so it could be an emergency worded in a way the rules miss. That line comes before anything else.
+  if (kind === "handoff" && !card && !urgent) h += `<p class="safe">${tel3(esc(T[r.lang].safetyNet))}</p>`;
   if (L["r_" + kind] && !urgent) h += `<p class="kicker">${esc(L["r_" + kind])}</p>`;
   if (r.router === "context" && card) h += `<p class="about">${esc(L.about.replace("{s}", cardName(card, r.lang)))} <button type="button" class="fresh">${esc(L.fresh)}</button></p>`;
   if (r.lead) h += `<div class="lead">${tel3(md(r.lead))}</div>`;
@@ -301,46 +175,43 @@ function ask(q, opts = {}) {
     h += `<div class="title">${esc(p.title)}</div>`;
     if (p.status && !TEN.some((t) => t.direct && t.f.includes("hours") && t.cards.includes(r.service))) h += `<div class="status">${esc(L.listed)} ${esc(/^(open|closed|abiert|cerrad)/i.test(p.status) ? p.status[0].toLowerCase() + p.status.slice(1) : p.status[0].toUpperCase() + p.status.slice(1))}</div>`;
     h += flag;
-    if (p.rows.length) h += `<dl class="rows">${p.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${tel(md(v))}</dd></div>`).join("")}</dl>`;
+    // When two pages disagree, the disputed line is left out of the facts and the rest goes under "More details".
+    const disputed = main ? clash[0].f.map((f) => FIELD_LABEL[r.lang][f]) : [], rows = p.rows.filter(([k]) => !disputed.includes(k));
+    const facts = rows.length ? `<dl class="rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${tel(md(v))}</dd></div>`).join("")}</dl>` : "";
+    if (main) extra += facts; else h += facts;
     const body = p.other.filter((l) => !isConfirm(l)), confirm = p.other.filter(isConfirm);
     if (body.length) h += rich(body.join("\n"));
-    h += (main ? [] : p.notes).map((n) => `<div class="note">${tel(esc(n))}</div>`).join("") + (confirm.length ? `<p class="confirm">${esc(confirm[0])}</p>` : "");
+    h += (main ? [] : p.notes).map((n) => `<div class="note">${tel(esc(n))}</div>`).join("") + (confirm.length && !main ? `<p class="confirm">${esc(confirm[0])}</p>` : "");
     if (r.also) h += `<p class="confirm">${esc(L.also)}</p>${pick(r.also)}`;
   } else {
     h += flag + (urgent ? tel3(rich(r.text).replace(/<a class="tel"[^>]*>(.*?)<\/a>/g, "$1")) : rich(r.text)) + (r.options ? pick(r.options) : "");
   }
-  if (kind === "handoff" && !card && !urgent) h += `<p class="safe">${tel3(esc(T[r.lang].safetyNet))}</p>`;
+  
   if (r.handoff && kind === "handoff") { const o = r.handoff; h += `<div class="handoff"><b>${esc(o.office)}</b><br>${tel(esc(o.phone))}${o.hours ? " · " + esc(o.hours) : ""}${o.address ? "<br>" + esc(o.address) : ""}${o.bring ? `<br>${esc(L.bring)}: ${esc(o.bring)}` : ""}</div>`; }
-  if (!urgent) h += actions;
   if (kind === "card" && card && !r.sites && !r.menu && card.id !== "general") { // the other things this card can answer, one tap each
-    const more = Object.keys(FOLLOW.en).filter((f) => card.fields[f] && !SHOWN[f].test(r.text)).slice(0, 4);
-    if (more.length) h += `<div class="acts"><span>${esc(L.more)}</span>${more.map((f) => `<button type="button" class="line choice" data-ask="${esc(FOLLOW[r.lang][f][1])}">${esc(FOLLOW[r.lang][f][0])}</button>`).join("")}</div>`;
+    const more = Object.keys(FOLLOW.en).filter((f) => card.fields[f] && !SHOWN[f].test(r.text)).slice(0, 3);
+    if (more.length) extra += `<div class="acts"><span>${esc(L.more)}</span>${more.map((f) => `<button type="button" class="line choice" data-ask="${esc(FOLLOW[r.lang][f][1])}">${esc(FOLLOW[r.lang][f][0])}</button>`).join("")}</div>`;
   }
 
-  // sources: the saved page with the quoted words marked. Two inks when two pages disagree, one when they don't.
+  // sources: the saved page with the quoted words marked. Both pages when two disagree.
   let side = "", rest = r.citations.slice();
-  const ink = new Map(rest.map((c) => [c.url, "ink"]));
   if (main) {
     const two = main.sides.slice(0, 2);
-    side += two.map((s) => sheet(s.url, s.quote, inkOf(main, s), r.lang)).join("");
-    for (const s of two) ink.set(s.url, inkOf(main, s));
+    side += two.map((s) => sheet(s.url, s.quote, r.lang)).join("");
     rest = rest.filter((c) => !two.some((s) => s.quote === c.quote && s.url === c.url));
-  } else if (rest.length && !r.menu) { const c = rest.shift(); side += sheet(c.url, c.quote, "ink", r.lang); }
-  if (rest.length && side) side += `<details class="others"${rest.length <= 3 ? " open" : ""}><summary>${esc(L.other_src)} (${rest.length})</summary><ul>${rest.map((c) => `<li><q lang="en">${esc(c.quote)}</q><br>${ext(c.url, esc((docByUrl.get(c.url) || { title: c.url }).title))} · <span class="saved">${savedOn(c.url, r.lang)}</span></li>`).join("")}</ul></details>`;
-  if (side) side = `<div><p class="kick2">${esc(L.from)}</p>${side}</div>`;
+  } else if (rest.length && !r.menu) {
+    const when = r.intent === "where_when" && !/\b(where|address|located|donde|direccion|queda)\b/.test(norm(q)) ? rest.findIndex((c) => /\b[ap]\.?m\b|\bclosed?\b/i.test(c.quote)) : -1;
+    const [c] = rest.splice(Math.max(0, when), 1); side += sheet(c.url, c.quote, r.lang); }
+  const others = rest.length && side ? `<div><p class="kick2">${esc(L.other_src)}</p><ul class="others">${rest.map((c) => `<li>${sheet(c.url, c.quote, r.lang)}</li>`).join("")}</ul></div>` : "";
   const found = r.citations.filter((c) => locate(c.url, c.quote)).length;
   const wantsFb = ["card", "retrieval", "handoff"].includes(kind) && !r.menu && !urgent;
+  const after = urgent ? "" : actions; // the call button sits under the quote
+  const fold = urgent || kind === "chat" || r.menu ? "" : [extra + links, others, traceHtml(q, r, ms, found), wantsFb ? `<div class="fb"><span>${esc(L.was)}</span><button type="button" data-v="helpful" aria-pressed="false">${esc(L.helpful)}</button><button type="button" data-v="wrong" aria-pressed="false">${esc(L.wrong)}</button><button type="button" data-v="wrong_source" aria-pressed="false">${esc(L.wrongsrc)}</button></div>` : ""].filter(Boolean).join("");
   const id = "t" + ++TURN;
-  $$(".turn details").forEach((d) => { if (!d.classList.contains("others")) d.open = false; });
-  $("#log").insertAdjacentHTML("afterbegin", `<article class="turn" id="${id}" lang="${r.lang}"><details open><summary><span><span class="sr">${esc(L.you_asked)} </span>${esc(q)}</span></summary><div class="ans ${side ? "" : "solo"}"><div>${h}</div>${side}${urgent || kind === "chat" ? "" : traceHtml(q, r, ms, found)}${wantsFb ? `<div class="fb"><span>${esc(L.was)}</span><button type="button" data-v="helpful" aria-pressed="false">${esc(L.helpful)}</button><button type="button" data-v="wrong" aria-pressed="false">${esc(L.wrong)}</button><button type="button" data-v="wrong_source" aria-pressed="false">${esc(L.wrongsrc)}</button></div>` : ""}${DEBUG ? `<div class="meta">${esc(r.route)} · ${esc(r.service || "–")} · ${esc(r.intent || "–")} · ${esc(r.router || "–")} · ${ms.toFixed(1)} ms</div>` : ""}</div></details>${main ? `<p class="flagline"><b>${esc(L.split)}.</b> ${esc(clash[0].t[r.lang])}: ${(clash[0].v[r.lang] || clash[0].v.en).map(esc).join(" / ")}</p>` : ""}</article>`);
+  $$(".turn details").forEach((d) => { if (!d.classList.contains("fold")) d.open = false; });
+  $("#log").insertAdjacentHTML("afterbegin", `<article class="turn" id="${id}" lang="${r.lang}"><details open><summary><span><span class="sr">${esc(L.you_asked)} </span>${esc(q)}</span></summary><div class="ans"><div>${h}</div>${side ? `<div class="srcs">${side}</div>` : ""}${after}${fold ? `<details class="fold"><summary>${esc(L.details)}</summary><div class="ans">${fold}</div></details>` : ""}${DEBUG ? `<div class="meta">${esc(r.route)} · ${esc(r.service || "–")} · ${esc(r.intent || "–")} · ${esc(r.router || "–")} · ${ms.toFixed(1)} ms</div>` : ""}</div></details>${main ? `<p class="flagline"><b>${esc(L.split)}.</b> ${esc(clash[0].t[r.lang])}: ${(clash[0].v[r.lang] || clash[0].v.en).map(esc).join(" / ")}</p>` : ""}</article>`);
 
-  if (!urgent && kind !== "chat") {
-    const best = scoreDocs(q), titles = [...ink.keys()].filter((u) => docByUrl.has(u)).map((u) => docByUrl.get(u).title), first = [...best.keys()][0];
-    light(best, ink);
-    const how = ` ${esc(say("t_ms", { n: ms < 0.1 ? "<0.1" : ms.toFixed(1) }))}. <a href="#trace${TURN}">`;
-    readout(() => (titles.length ? esc(say(best.size ? "field_hit" : "field_zero", { n: best.size, m: titles.length, t: titles.slice(0, 3).join("; ") + (titles.length > 3 ? "…" : "") })) + (first && !ink.has(first) ? " " + esc(say("field_kw", { t: docByUrl.get(first).title })) : "") : esc(say("field_none", { n: best.size }))) + how + esc(I18N[LANG].see_how) + "</a>");
-  } else idle();
-  $("#samples").hidden = true; $("#resetBtn").hidden = false; $("#q").value = ""; $("#q").placeholder = I18N[LANG].followup;
+  $("#samples").hidden = true; $("#topicsBtn").hidden = false; $("#resetBtn").hidden = false; $("#q").value = ""; $("#q").placeholder = I18N[LANG].followup;
   closeTopics(); if (coarse) $("#q").blur();
   $("#askForm").scrollIntoView({ behavior: still || urgent ? "instant" : "smooth", block: "start" });
 
@@ -358,47 +229,26 @@ function ask(q, opts = {}) {
     b.parentElement.querySelector("span").textContent = L.thanks;
   };
 }
-$("#tryit").onclick = () => ask(SAMPLES[LANG][0][0]);
 $("#askForm").onsubmit = (e) => { e.preventDefault(); ask($("#q").value); };
 $("#samples").onclick = (e) => { const b = e.target.closest("button"); if (b) ask(b.dataset.q); };
-$("#resetBtn").onclick = () => { CTX = null; TURN = 0; $("#log").innerHTML = ""; $("#ask").classList.remove("urgent"); $("#samples").hidden = false; $("#resetBtn").hidden = true; $("#q").value = ""; $("#q").placeholder = I18N[LANG].placeholder; idle(); if (!coarse) $("#q").focus(); };
+$("#resetBtn").onclick = () => { CTX = null; TURN = 0; $("#log").innerHTML = ""; $("#ask").classList.remove("urgent"); $("#samples").hidden = false; $("#topicsBtn").hidden = true; $("#resetBtn").hidden = true; closeTopics(); $("#q").value = ""; $("#q").placeholder = I18N[LANG].placeholder; if (!coarse) $("#q").focus(); };
 const closeTopics = () => { $("#topics").hidden = true; $("#topicsBtn").setAttribute("aria-expanded", "false"); };
 $("#topicsBtn").onclick = () => { const show = $("#topics").hidden; $("#topics").hidden = !show; $("#topicsBtn").setAttribute("aria-expanded", show); };
 $("#topics").onclick = (e) => { const b = e.target.closest("button"); if (b) ask(b.textContent); };
 function drawTopics() {
-  $("#samples").innerHTML = SAMPLES[LANG].map(([q, tag]) => `<button type="button" class="line" data-q="${esc(q)}">${esc(q)} ${EMBED ? "" : `<small>${esc(tag)}</small>`}</button>`).join("");
+  $("#samples").innerHTML = `<span>${esc(I18N[LANG].try)}</span> ` + SAMPLES[LANG].map((q) => `<button type="button" class="link" data-q="${esc(q)}">${esc(q)}</button>`).join(" ");
   $("#topics").innerHTML = TOPICS.map((t) => {
     const c = t.card && cardById(t.card), st = c && c.schedule ? openStatus(c, kb.closures, LANG) : null;
     return `<details name="topic"><summary><b>${esc(t[LANG][0])}</b><span>${esc(st || t[LANG][1]).replace(/ (?=[ap]\.m\.)/g, "\u00a0")}</span></summary><div class="acts">${(t.qs[LANG] || t.qs.en).map((q) => `<button type="button" class="line">${esc(q)}</button>`).join("")}</div></details>`;
   }).join("");
 }
 
-// ---------------- 3. more places the pages disagree
-let AGE = 3;
-function drawMore() {
-  const L = I18N[LANG], ages = conflict("dental_ages"), phones = conflict("dental_phone"), travel = conflict("travel"), starts = [2, 4];
-  $("#agebox").innerHTML = `<p class="ageh">${esc(L.age_h).replace("{n}", '<span class="clock" id="ageN" data-t="3">3</span>' + (LANG === "es" ? " <span id=\"ageU\">años</span>" : ""))}</p><p class="ageq">${esc(L.age_q)}</p>
-    <div class="agegrid">${[0, 1].map((k) => `<div class="pg">${esc(ages.sides[k].page)}</div><div class="cells ${k ? "two" : "one"}" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => `<i class="${i + 1 >= starts[k] ? "y" : ""}" data-a="${i + 1}"></i>`).join("")}</div><div class="vd ${k ? "two" : "one"}"></div>`).join("")}
-    <div class="sp"></div><div><div class="nums" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => `<span data-a="${i + 1}">${i + 1}</span>`).join("")}</div><input type="range" id="age" min="1" max="20" value="${AGE}" aria-label="${esc(L.age_label)}"></div><div></div></div>
-    <p class="agesay" id="agesay"></p><div class="agequotes">${quoteBlock(ages, ages.sides[0], "2 through 20")}${quoteBlock(ages, ages.sides[1], "4 to 20")}</div>`;
-  const set = (a) => {
-    AGE = a; $("#age").value = a;
-    const yes = starts.map((s) => a >= s), n = $("#ageN"), split = yes[0] !== yes[1];
-    n.textContent = a; n.dataset.t = a; n.style.setProperty("--off", split ? "0.05em" : "0em"); if ($("#ageU")) $("#ageU").textContent = a === 1 ? "año" : "años";
-    $$("#agebox [data-a]").forEach((el) => el.classList.toggle("at", +el.dataset.a === a));
-    $$("#agebox .vd").forEach((el, k) => { el.textContent = yes[k] ? L.yes : L.no; el.classList.toggle("no", !yes[k]); });
-    $("#agesay").textContent = split ? L.age_split : yes[0] ? L.age_both : L.age_neither;
-    $("#age").setAttribute("aria-valuetext", `${a}. ${$("#agesay").textContent}`);
-  };
-  $("#age").oninput = (e) => set(+e.target.value);
-  $("#agebox").onclick = (e) => { const c = e.target.closest("i[data-a]"); if (c) set(+c.dataset.a); };
-  set(AGE);
-  const num = (s) => s.quote.match(/\d{3}-\d{3}-\d{4}/)[0];
-  $("#phones3").innerHTML = `<h3>${esc(L.ph_h)}</h3>` + phones.sides.map((s, k) => `<p class="n big ${inkOf(phones, s)}"><small>407</small>${num(s).slice(4)}</p><p class="w">${ext(s.url, esc([L.ph_first, L.ph_second, L.ph_third][k]))} <span class="saved">${savedOn(s.url)}</span></p>`).join("");
-  $("#travel").innerHTML = `<h3>${esc(L.tr_h)}</h3>${quoteBlock(travel, travel.sides[0], "may be considered")}${quoteBlock(travel, travel.sides[1], "does not provide")}`;
+// ---------------- 3. the 10 conflicts
+function drawTen() {
+  const L = I18N[LANG];
   $("#ten").innerHTML = TEN.map((t, i) => {
     const c = conflict(t.id), v = t.v[LANG] || t.v.en;
-    return `<details class="item"><summary><span class="no">${i + 1}</span><span class="tt">${esc(t.t[LANG])}</span><span class="vals">${v.map((x, k) => `<span class="${inkOf(c, c.sides[k])}">${esc(x)}</span>`).join("")}</span><span class="kind">${t.direct ? L.direct : L.unclear}</span></summary><div class="in"><div class="qs">${c.sides.map((s) => quoteBlock(c, s)).join("")}</div><p class="fixit"><b>${L.fix}.</b> ${esc(LANG === "es" ? TEN_ES_FIX[t.id] : c.suggested_fix)}</p></div></details>`;
+    return `<details class="item"><summary><span class="no">${i + 1}</span><span class="tt">${esc(t.t[LANG])}</span><span class="vals">${v.map((x, k) => `<span>${esc(x)}</span>`).join("")}</span><span class="kind">${t.direct ? L.direct : L.unclear}</span></summary><div class="in"><div class="qs">${c.sides.map((s) => quoteBlock(c, s)).join("")}</div><p class="fixit"><b>${L.fix}.</b> ${esc(LANG === "es" ? TEN_ES_FIX[t.id] : c.suggested_fix)}</p></div></details>`;
   }).join("");
 }
 
@@ -445,16 +295,17 @@ function applyLang() {
   $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
   $$("[data-i18n]").forEach((el) => { el.textContent = say(el.dataset.i18n, { date: niceDate(COUNTY_DATE), date2: niceDate(STATE_DATE) }); });
   $("#q").placeholder = I18N[LANG][$("#log").children.length ? "followup" : "placeholder"];
-  drawDial(); drawTopics(); drawMore(); drawScores(); drawMade(); if (READOUT) $("#readout").innerHTML = READOUT();
+  drawPair(); drawTopics(); drawTen(); drawScores(); drawMade();
 }
 $$("[data-lang]").forEach((b) => { b.onclick = () => { LANG = b.dataset.lang; applyLang(); }; });
 const DEEP = $$("[data-page]").map((s) => s.dataset.page);
 let PLACE = 0, LEFT = 0; // where the reader was on the main page before opening a working file
-addEventListener("scroll", () => { if (!$("#home").hidden && !DEEP.includes(location.hash.slice(1))) PLACE = scrollY; }, { passive: true });
+addEventListener("scroll", () => { if (!$("#home").hidden && !DEEP.includes(location.hash.slice(1)) && !MOVED[location.hash.slice(1)]) PLACE = scrollY; }, { passive: true });
+const MOVED = { disagree: "conflicts", made: "how" }; // links to sections of the earlier page still work
 function route(first) {
-  const id = location.hash.slice(1), deep = DEEP.includes(id), was = !$("#deep").hidden;
+  const raw = location.hash.slice(1), id = MOVED[raw] || raw, deep = DEEP.includes(id), was = !$("#deep").hidden;
   $("#home").hidden = deep; $("#deep").hidden = !deep;
-  $$("[data-page]").forEach((s) => { s.hidden = s.dataset.page !== id; });
+  $$("[data-page]").forEach((s) => { s.hidden = s.dataset.page !== id; if (!s.hidden) $(".enonly").hidden = "both" in s.dataset; });
   if (deep) { if (!was) LEFT = PLACE; scrollTo({ top: 0, behavior: "instant" }); if (!first) $(`[data-page="${id}"] h2`).focus({ preventScroll: true }); }
   else if (was || first) { const t = id && document.getElementById(id); if (t) t.scrollIntoView({ behavior: "instant" }); else if (was) scrollTo({ top: LEFT, behavior: "instant" }); }
 }
@@ -463,8 +314,6 @@ addEventListener("hashchange", () => route(false));
 // ---------------- working files: fix list, audit, cards, all results, embed
 (function renderFixes() {
   const A = AUDIT, F = A.fix_list;
-  $("#fixStats").innerHTML = [[F.filter((x) => x.priority === 1).length, "to fix first"], [A.conflicts.length, "conflicts or unclear spots"], [A.gaps.length, "missing answers"],
-    [A.staleness.filter((s) => s.severity === "high").length, "broken links"], [A.phones.length, "phone and fax numbers"], [A.crawl.ok, "public documents checked"]].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
   $("#fixList").innerHTML = F.map((x) => `<div class="fix"><div class="n">${x.n}</div><div><div class="t">${esc(x.title)}</div><div class="why">${esc(x.why)}</div><div class="sug">${esc(x.fix)}</div>
     <div class="row"><b>${["", "fix first", "next", "later"][x.priority]}</b><span>${esc(x.kind.replace(/_/g, " "))}</span>${x.pages.slice(0, 3).map((u) => ext(u, esc(u.replace("https://orange.floridahealth.gov", "").replace(/^https:\/\//, "") || "/"))).join(" ")}</div></div></div>`).join("");
   // Hosts that show this page in a sandboxed frame block downloads and printing, so only Copy is offered there.
@@ -476,7 +325,7 @@ addEventListener("hashchange", () => route(false));
 })();
 (function renderAudit() {
   const A = AUDIT, table = (heads, rows) => `<table><tr>${heads.map((h) => `<th>${h}</th>`).join("")}</tr>${rows.join("")}</table>`;
-  $("#conflicts").innerHTML = A.conflicts.map((c) => `<div class="conf"><h4>${esc(c.title)}</h4><div class="qs">${c.sides.map((s) => `<div class="q2 ${inkOf(c, s)}"><blockquote>“${esc(s.quote)}”</blockquote><cite>${ext(s.url, esc(s.page))}</cite><span class="saved">Saved ${niceDate(docByUrl.get(s.url).date, "en")}. ${s.verified ? "Quote matches the saved page." : "Quote not re-checked."}</span></div>`).join("")}</div><div class="impact">${esc(c.impact)}</div></div>`).join("");
+  $("#conflicts").innerHTML = A.conflicts.map((c) => `<div class="conf"><h4>${esc(c.title)}</h4><div class="qs">${c.sides.map((s) => `<div class="q2"><blockquote>“${esc(s.quote)}”</blockquote><cite>${ext(s.url, esc(s.page))}</cite><span class="saved">Saved ${niceDate(docByUrl.get(s.url).date, "en")}. ${s.verified ? "Quote matches the saved page." : "Quote not re-checked."}</span></div>`).join("")}</div><div class="impact">${esc(c.impact)}</div></div>`).join("");
   $("#gaps").innerHTML = table(["Service", "Missing", "Note"], A.gaps.map((g) => `<tr><td>${esc(g.service)}</td><td>${esc(g.label)}</td><td>${esc(g.why)}</td></tr>`));
   $("#stale").innerHTML = table(["Severity", "Issue", "Detail"], A.staleness.map((s) => `<tr><td>${s.severity}</td><td>${esc(s.type.replace(/_/g, " "))}</td><td>${esc(s.detail)}<br><span class="small">${ext(s.url, esc(s.url))}</span></td></tr>`));
   $("#phones").innerHTML = `<details><summary>${A.phones.length} numbers, most repeated first</summary><div class="tablewrap">${table(["Number", "Pages", "Where"], A.phones.map((p) => `<tr><td>${esc(p.phone)}</td><td class="num">${p.count}</td><td><span class="small">${p.pages.map((u) => esc(u.replace("https://orange.floridahealth.gov", ""))).join(", ")}</span></td></tr>`))}</div></details>`;
@@ -488,13 +337,13 @@ addEventListener("hashchange", () => route(false));
   const CORE = ["fee", "documents", "location", "hours", "phone", "appointment", "processing_time", "eligibility", "how_to"];
   $("#cardgrid").innerHTML = KB_CARDS.filter((c) => c.id !== "general").map((c) => {
     const have = CORE.filter((k) => c.fields[k]).length;
-    return `<div class="scard"><h4>${esc(c.name)}</h4><div class="pips" aria-hidden="true">${CORE.map((k) => `<i class="${c.fields[k] ? "y" : ""}"></i>`).join("")}</div><div class="small">${savedOn((Object.values(c.fields).find(Boolean) || {}).source, "en")}. ${have} of ${CORE.length} answered on the pages</div><dl>${c.notice ? `<dt>Notice</dt><dd>${esc(c.notice.value)}</dd>` : ""}
+    return `<div class="scard"><h4>${esc(c.name)}</h4><div class="pips" aria-hidden="true">${CORE.map((k) => `<i class="${c.fields[k] ? "y" : ""}"></i>`).join("")}</div><div class="small">${savedOn((Object.values(c.fields).find(Boolean) || {}).source, "en")}. Something is published on ${have} of ${CORE.length} common questions</div><dl>${c.notice ? `<dt>Notice</dt><dd>${esc(c.notice.value)}</dd>` : ""}
     ${Object.entries(c.fields).map(([k, f]) => f ? `<dt>${LAB[k] || k}</dt><dd>${esc(f.value)} <a href="${esc(f.source)}" target="_blank" rel="noopener" title="${esc(f.quote)}">Source</a></dd>` : c.gap_reasons && c.gap_reasons[k] ? `<dt>${LAB[k] || k}</dt><dd><b class="gap0">Not published.</b> ${esc(c.gap_reasons[k])}</dd>` : "").join("")}</dl></div>`;
   }).join("");
 })();
 (function renderEvals() {
   const cols = [["answer_accuracy", "Correct answer %"], ["handoff_accuracy", "Hands off when it should %"], ["false_answer_rate", "Answers when it shouldn't %"], ["guard_accuracy", "Safety routing %"], ["overall_accuracy", "Overall %"], ["service_routing_accuracy", "Right service %"], ["avg_latency_ms", "ms"]];
-  $("#evalLede").textContent = "These tables show scores after fixes, so most are close to 100 and overstate how it does on new wording. The first tries are in the Progress table and on the main page. Every set was written for this project. No residents have tested it.";
+  $("#evalLede").textContent = "These tables show scores after fixes, so most are close to 100 and overstate how it does on new wording. The first tries are in the Progress table and on the scores page. Every set was written for this project. No residents have tested it.";
   $("#evalTables").innerHTML = (EVALS.history ? `<h3>Progress</h3><div class="tablewrap"><table><tr><th>Version</th><th>Test set</th><th class="num">Overall %</th><th>Note</th></tr>${EVALS.history.map((h) => `<tr><td>${esc(h.version)}</td><td>${esc(h.set)}</td><td class="num">${h.overall}</td><td>${esc(h.note)}</td></tr>`).join("")}</table></div>` : "") + EVALS.split_info.map((sp) => {
     const rows = EVALS.configs.map((c) => ({ label: c.label, s: c.by_split[sp.id] })).filter((r) => r.s && r.s.n);
     if (!rows.length) return "";
@@ -512,6 +361,6 @@ $("#snippet").textContent = `<!-- one line on any page -->
 <a href="https://YOUR-HOST/doh-helper/">Ask a question about our services</a>`;
 $$(".tablewrap, pre.code").forEach((el) => { el.tabIndex = 0; }); // sideways scrolling by keyboard
 
-idle(); applyLang(); route(true);
+applyLang(); route(true);
 // Build the word index before the first question, so the time shown under an answer is the answer and not the setup.
 (window.requestIdleCallback || setTimeout)(() => answer("how much is a birth certificate", kb, { lang: "en" }));

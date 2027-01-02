@@ -3,20 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>It's 4:30. Is the clinic open? | Josh Mariano</title>
-<meta name="description" content="One page of a county health website said the clinic closed at 4. Another said 5. An unofficial student project that found where the pages disagree and answers questions with exact quotes.">
-<meta name="claude:search" content="Unofficial student project about the public web pages of the health department in Orange County, Florida. Drag the time to see where two pages disagree about clinic hours, ask a question in English or Spanish and get an answer with the exact quote, browse 10 conflicts with drafted fixes, and see test results question by question. Also has a website fix list, audit tables and service cards.">
+<title>One clinic, two closing times | Josh Mariano</title>
+<meta name="description" content="One page of a county health website said a clinic closed at 4. Another said 5. An unofficial student tool that answers questions with the exact words from the page, and says so when pages disagree.">
+<meta name="claude:search" content="Unofficial student project about the public web pages of the health department in Orange County, Florida. Ask a question in English or Spanish and get an answer with the exact quote, or a note that two pages disagree. Linked pages list 10 conflicts with drafted fixes, a website fix list, service cards and test results question by question. A plain white page with one question box.">
 <style>/*CSS*/</style>
 </head>
 <body>
 <a class="skip" href="#q" data-i18n="skip"></a>
 <p class="unofficial"><span data-i18n="unofficial"></span> <span data-i18n="foot_911"></span></p>
 <header class="top">
-  <p class="byline"><span data-i18n="by"></span> <b>Josh Mariano</b>, UCF</p>
+  <p class="byline"><span data-i18n="by"></span> <b>Josh Mariano</b></p>
   <nav id="nav">
-    <a href="#ask" data-i18n="nav_ask"></a>
-    <a href="#disagree" data-i18n="nav_dis"></a>
-    <a href="#scores" data-i18n="nav_score"></a>
     <a href="https://github.com/joshmariano/doh-answer-engine" target="_blank" rel="noopener" data-i18n="nav_code"></a>
     <a href="https://www.linkedin.com/in/joshua-mariano-472198288/" target="_blank" rel="noopener">LinkedIn</a>
   </nav>
@@ -26,77 +23,69 @@
 </header>
 
 <main id="home">
-  <section class="hero" id="top" aria-labelledby="h1">
-    <div class="ask-time">
-      <h1 id="h1"><span class="sr" data-i18n="h1_sr"></span><span class="l1" aria-hidden="true"><span id="its"></span> <span class="clock" id="clock" data-t="4:30">4:30</span></span><span class="l2" aria-hidden="true" data-i18n="h1_q"></span></h1>
-      <p class="what" data-i18n="what"></p>
-    </div>
-    <div class="slips" id="slips"></div>
-    <div class="dial" id="dial">
-      <span class="draghint" aria-hidden="true" data-i18n="drag"></span><div class="axis" aria-hidden="true" id="axis"></div>
-      <div class="drows" id="drows"></div>
-      <div class="lane"><div class="handle" id="handle" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="720" aria-valuemax="1140" aria-valuenow="990"><span class="knob"><svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><path d="M7 1 2 6l5 5M19 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span></div></div>
-    </div>
-    <div class="under"><p class="dialnote" id="dialnote"></p>
-      <p class="next"><button type="button" class="line solid" id="tryit" data-i18n="tryit"></button><span><b data-i18n="proof"></b> <a href="#scores" data-i18n="proof_l"></a></span></p></div>
+  <section class="intro" aria-labelledby="h1">
+    <h1 id="h1" data-i18n="h1"></h1>
+    <div class="twoq" id="twoq"></div>
+    <p class="what" data-i18n="what"></p>
   </section>
 
-  <section class="askscene" id="ask" aria-labelledby="askh">
-    <div class="wrap">
-      <h2 id="askh" data-i18n="ask_h"></h2>
-      <p class="sub" data-i18n="ask_sub"></p>
-      <form class="ask" id="askForm" role="search">
-        <label for="q" class="sr" data-i18n="ask_label"></label>
-        <input id="q" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="500">
-        <button data-i18n="ask_btn"></button>
-      </form>
-      <p class="hint" data-i18n="hint"></p>
-      <div class="samples" id="samples"></div>
-      <div class="field" id="field">
-        <div class="strips" id="strips" aria-hidden="true"></div>
-        <p class="readout" id="readout"></p>
-      </div>
-      <div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
-      <div class="tools"><button type="button" class="line" id="topicsBtn" aria-expanded="false" aria-controls="topics" data-i18n="topics"></button><button type="button" class="line" id="resetBtn" data-i18n="reset" hidden></button></div>
-      <div class="topics" id="topics" hidden></div>
-    </div>
+  <section id="ask" aria-label="Ask">
+    <form class="ask" id="askForm" role="search">
+      <label for="q" class="sr" data-i18n="ask_label"></label>
+      <input id="q" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="500">
+      <button data-i18n="ask_btn"></button>
+    </form>
+    <p class="samples" id="samples"></p>
+    <p class="hint" data-i18n="hint"></p>
+    <div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+    <p class="tools"><button type="button" class="link" id="topicsBtn" aria-expanded="false" aria-controls="topics" data-i18n="topics" hidden></button><button type="button" class="link" id="resetBtn" data-i18n="reset" hidden></button></p>
+    <div class="topics" id="topics" hidden></div>
   </section>
 
-  <section class="more" id="disagree" aria-labelledby="dish">
-    <h2 id="dish" data-i18n="dis_h"></h2>
-    <p class="sub" data-i18n="dis_sub"></p>
-    <div class="agebox" id="agebox"></div>
-    <div class="pair"><div class="phones" id="phones3"></div><div class="travel" id="travel"></div></div>
-    <h3 data-i18n="ten_h"></h3>
-    <p class="sub small" data-i18n="ten_sub"></p>
-    <div id="ten"></div>
-    <p class="after"><a href="#fixes" data-i18n="ten_more"></a></p>
-  </section>
-
-  <section class="scores" id="scores" aria-labelledby="scoh">
-    <div class="wrap">
-      <h2 id="scoh" data-i18n="sco_h"></h2>
-      <p class="sub" data-i18n="sco_sub"></p>
-      <div class="boards" id="boards"></div>
-      <div class="detail" id="detail" aria-live="polite"></div>
-      <p class="sconote" data-i18n="sco_note"></p>
-      <p class="after"><a href="#evals" data-i18n="sco_more"></a></p>
-    </div>
-  </section>
-
-  <section class="made" id="made" aria-labelledby="madeh">
-    <h2 id="madeh" data-i18n="made_h"></h2>
-    <div class="madegrid"><ol id="steps"></ol><div><h3 data-i18n="lim_h"></h3><ul id="limits"></ul></div></div>
+  <section class="about" id="about">
+    <h2 data-i18n="how_h"></h2>
+    <p data-i18n="how_p"></p>
+    <h2 data-i18n="well_h"></h2>
+    <p data-i18n="well_p"></p>
+    <p data-i18n="well_p2"></p>
+    <h2 data-i18n="more_h"></h2>
+    <ul class="links">
+      <li><a href="#conflicts" data-i18n="l_conf"></a></li>
+      <li><a href="#scores" data-i18n="l_score"></a></li>
+      <li><a href="#how" data-i18n="l_how"></a></li>
+      <li><a href="#fixes" data-i18n="l_fix"></a></li>
+    </ul>
   </section>
 </main>
 
 <main id="deep" hidden>
   <p class="back"><a href="#" data-i18n="back"></a></p>
   <p class="enonly" data-i18n="enonly"></p>
+  <section data-page="conflicts" data-both hidden>
+    <h2 tabindex="-1" data-i18n="ten_h"></h2>
+    <p class="sub" data-i18n="dis_sub"></p>
+    <p class="sub" data-i18n="ten_sub"></p>
+    <div id="ten"></div>
+  </section>
+  <section data-page="scores" data-both hidden>
+    <h2 tabindex="-1" data-i18n="sco_h"></h2>
+    <p class="sub" data-i18n="sco_sub"></p>
+    <div class="boards" id="boards"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <p class="sub" data-i18n="sco_note"></p>
+    <p class="after"><a href="#evals" data-i18n="sco_more"></a></p>
+  </section>
+  <section data-page="how" data-both hidden>
+    <h2 tabindex="-1" data-i18n="made_h"></h2>
+    <ol id="steps"></ol>
+    <h3 data-i18n="lim_h"></h3>
+    <ul id="limits"></ul>
+    <h3 data-i18n="files_h"></h3>
+    <ul class="links"><li><a href="#evals" data-i18n="d_evals"></a></li><li><a href="#audit" data-i18n="d_audit"></a></li><li><a href="#cards" data-i18n="d_cards"></a></li><li><a href="#embed" data-i18n="d_embed"></a></li></ul>
+  </section>
   <section data-page="fixes" hidden>
     <h2 tabindex="-1">Fix list for the web team</h2>
     <p class="sub">Every item comes from the public pages and is re-checked on each crawl. Suggested text uses [brackets] where staff need to fill in the real value. Nothing in brackets is a claim. It describes the pages as saved on Dec 12, 2026, with four state pages saved on Dec 30, 2026, so check the live page before changing anything.</p>
-    <div class="stats" id="fixStats"></div>
     <div class="toolbar"><button type="button" class="line" id="csvCopy">Copy as CSV</button><button type="button" class="line" id="csv">Download CSV</button><button type="button" class="line" id="print">Print</button></div>
     <div id="fixList"></div>
   </section>
@@ -111,7 +100,7 @@
   </section>
   <section data-page="cards" hidden>
     <h2 tabindex="-1">Service cards</h2>
-    <p class="sub">One card per service. Each filled field links to its source page and exact quote, checked against the saved copy. The count shows how many of nine common questions about that service the public pages answer.</p>
+    <p class="sub">One card per service. Each filled field links to its source page and exact quote, checked against the saved copy. The count is out of nine common questions about that service.</p>
     <div class="cardgrid" id="cardgrid"></div>
   </section>
   <section data-page="evals" hidden>
@@ -131,13 +120,8 @@
 </main>
 
 <footer class="foot">
-  <div><p class="fh" data-i18n="foot_h"></p><p data-i18n="foot_p"></p><p class="big911" data-i18n="foot_911"></p></div>
-  <div><p class="fh" data-i18n="foot_d"></p><ul>
-    <li><a href="#fixes" data-i18n="d_fix"></a></li><li><a href="#audit" data-i18n="d_audit"></a></li><li><a href="#cards" data-i18n="d_cards"></a></li><li><a href="#evals" data-i18n="d_evals"></a></li><li><a href="#embed" data-i18n="d_embed"></a></li></ul></div>
-  <div><p class="fh" data-i18n="foot_l"></p><ul>
-    <li><a href="https://orange.floridahealth.gov/" target="_blank" rel="noopener" data-i18n="foot_1"></a></li>
-    <li><a href="https://orange.floridahealth.gov/certificates/" target="_blank" rel="noopener" data-i18n="foot_2"></a></li>
-    <li><a href="tel:+14078581400" data-i18n="foot_3"></a></li></ul></div>
+  <p data-i18n="foot_p"></p>
+  <p><a href="https://orange.floridahealth.gov/" target="_blank" rel="noopener" data-i18n="foot_1"></a></p>
 </footer>
 
 <script>

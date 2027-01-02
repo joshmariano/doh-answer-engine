@@ -14,7 +14,7 @@ def main():
     stale = "\n".join(f"- {x['detail']} ({x['url']})" for x in a["staleness"] if x["severity"] in ("high", "medium"))
     hist = "\n".join(f"| {h['version']} | {h['set']} | {h['overall']} | {h['note']} |" for h in e.get("history", []))
     split_rows = "\n".join(f"| {si['title']} | {s('cards', si['id'])['n']} | **{s('cards', si['id'])['overall_accuracy']}** | {s('keyword_rag', si['id'])['overall_accuracy']} | {s('cards', si['id'])['false_answer_rate']} | {s('cards', si['id'])['guard_accuracy']} |" for si in e["split_info"])
-    md = f"""# Results summary (crawl of {a['crawl']['crawled_at'][:10]})
+    md = f"""# Results summary (county pages saved 2026-12-12, four state pages {a['crawl']['crawled_at'][:10]})
 
 Unofficial prototype built only from public DOH-Orange and floridahealth.gov pages. No patient data, no internal access.
 

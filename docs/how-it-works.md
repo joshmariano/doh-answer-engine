@@ -6,11 +6,10 @@ The technical detail behind the [README](../README.md). Findings and scores are 
 
 `web/index.html` is one self-contained file, so it works offline and can be emailed or put on any static host. From top to bottom:
 
-- **The clock:** drag the time and see what each of two pages said about three clinics, with the quotes.
-- **Ask:** the engine, running in the page. The 176 strips are the saved documents. After a question, their height is the keyword-search score for that document. "How it decided" is read back from the same engine functions that picked the answer. Add `?debug=1` for routing details.
-- **More places the pages disagree:** an age slider, three phone numbers for one clinic, and all 10 with a drafted fix.
-- **Scores:** one square per test question, from the saved first runs in `evals/results/`.
-- **Working files**, linked from the footer: staff fix list (CSV, print), audit details, service cards, all test results, embed code.
+- **The problem:** two quotes about the same clinic with different closing times.
+- **Ask:** the engine, running in the page. Each answer shows the exact quotes it came from. "How it decided" opens to what the engine did, read back from the same functions that picked the answer. Add `?debug=1` for routing details.
+- **A short summary:** how it works, how often it's right, and links to the rest.
+- **Linked pages:** all 10 conflicts with a drafted fix, every test question from the saved first runs in `evals/results/`, how it was made and its limits, the staff fix list (CSV, print), audit details, service cards, all test results, embed code.
 
 The page is split into `web/template.html`, `styles.css`, `strings.js` (English and Spanish) and `app.js`, which `engine/build_demo.py` joins.
 

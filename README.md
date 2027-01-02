@@ -1,14 +1,14 @@
-# It's 4:30. Is the clinic open?
+# One clinic, two closing times
 
 [![checks](https://github.com/joshmariano/doh-answer-engine/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/joshmariano/doh-answer-engine/actions/workflows/checks.yml)
 
-It depends which page you read. One page of a county health website said the shots clinic closed at 4. Another said 5. This project saved 176 public documents from that site, lists 10 places where they conflict or leave you guessing, and answers questions in English or Spanish with the exact quote and a link to the page.
+One page of a county health website said the shots clinic closed at 4. Another said 5. This project saved 176 public documents from that site, lists 10 places where they conflict or leave you guessing, and answers questions in English or Spanish with the exact quote and a link to the page.
 
 **Unofficial student project, not affiliated with the Department of Health.** Public pages only. No patient data, no logins, no internal systems.
 
-**[Drag the clock in the live demo](https://joshmariano.github.io/doh-answer-engine/)**
+**[Ask it something in the live demo](https://joshmariano.github.io/doh-answer-engine/)**
 
-![The opening screen: a draggable clock set to 4:30, where one page says the clinic is closed and another says it is open](docs/screenshot-home.png)
+![The opening screen: two quotes from the county website, one saying the shots clinic closes at 4 and one saying 5, above a box to ask a question](docs/screenshot-home.png)
 
 ## Key results
 

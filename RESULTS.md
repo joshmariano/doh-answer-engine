@@ -1,4 +1,4 @@
-# Results summary (crawl of 2026-12-30)
+# Results summary (county pages saved 2026-12-12, four state pages 2026-12-30)
 
 Unofficial prototype built only from public DOH-Orange and floridahealth.gov pages. No patient data, no internal access.
 
